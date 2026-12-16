@@ -2,9 +2,10 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Modal, Tag, TextButton } from '@freshworks/dew-components';
 import { studioMark } from '../../routes/discover/data';
-import { AppMark } from '../../routes/discover/jobs/AppMark';
+
 import zendeskLogo from '../../assets/v23/onboarding/zendesk-logo.png';
 import logoFreshservice from '../../assets/discover/logo-freshservice.svg';
+import logoFreshdesk from '../../assets/v23/onboarding/freshdesk-mark.svg';
 import '../../components/connect-auth-modal.css';
 import '../connect-helpdesk.css';
 
@@ -66,21 +67,39 @@ function ZendeskMark({ size = 40 }: { size?: number }) {
   return <span className="s1-mark" style={{ width: size, height: size }}><img src={zendeskLogo} alt="Zendesk" /></span>;
 }
 
-/** a) Start: one primary action, two secondary helpdesks, one line on what happens next. */
+export type HelpdeskOption = { id: string; name: string; logo?: string; host: string };
+/** The helpdesks offered, as equal choices. Example hosts. */
+export const HELPDESK_OPTIONS: HelpdeskOption[] = [
+  { id: 'freshservice', name: 'Freshservice', logo: logoFreshservice, host: 'acme.freshservice.com' },
+  { id: 'servicenow', name: 'ServiceNow', host: 'acme.service-now.com' },
+  { id: 'freshdesk', name: 'Freshdesk', logo: logoFreshdesk, host: 'acme.freshdesk.com' },
+  { id: 'zendesk', name: 'Zendesk', logo: zendeskLogo, host: ZENDESK_HOST },
+];
+export const optionOf = (name: string) => HELPDESK_OPTIONS.find((o) => o.name === name) ?? HELPDESK_OPTIONS[3];
+
+function HelpdeskMark({ name, size = 40 }: { name: string; size?: number }) {
+  const o = optionOf(name);
+  if (o.id === 'zendesk') return <ZendeskMark size={size} />;
+  if (o.logo) return <span className="s1-mark is-plain" style={{ width: size, height: size }}><img src={o.logo} alt={o.name} /></span>;
+  return <span className="s1-mark is-sn" style={{ width: size, height: size }} aria-label={o.name} role="img">S</span>;
+}
+
+/** a) Start: pick a helpdesk from four equal choices, then connect it. One line on what happens next. */
 function Start({ onConnect }: { onConnect: (app: string) => void }) {
+  const [pick, setPick] = useState<string | null>(null);
   return (
     <div className="s1 s1-start">
-      <div className="s1-start-main">
-        <ZendeskMark size={44} />
-        <div className="s1-start-copy">
-          <p className="s1-lead">Next, we read your last 90 days of tickets and your Help Center.</p>
-        </div>
-        <TextButton variant="primary" type="button" onClick={() => onConnect('Zendesk')}>Connect Zendesk</TextButton>
+      <p className="s1-lead">Pick your helpdesk. Next, we read your last 90 days of tickets and your Help Center.</p>
+      <div className="s1-choices" role="radiogroup" aria-label="Your helpdesk">
+        {HELPDESK_OPTIONS.map((o) => (
+          <button key={o.id} type="button" role="radio" aria-checked={pick === o.name} className={'s1-choice' + (pick === o.name ? ' is-on' : '')} onClick={() => setPick(o.name)}>
+            <HelpdeskMark name={o.name} size={36} />
+            <span>{o.name}</span>
+          </button>
+        ))}
       </div>
-      <div className="s1-alt">
-        <span>Or connect</span>
-        <button type="button" className="s1-alt-btn" onClick={() => onConnect('Freshservice')}><img src={logoFreshservice} alt="" />Freshservice</button>
-        <button type="button" className="s1-alt-btn" onClick={() => onConnect('ServiceNow')}><span className="s1-alt-sn" aria-hidden="true">S</span>ServiceNow</button>
+      <div className="s1-start-act">
+        <TextButton variant="primary" type="button" disabled={!pick} onClick={() => pick && onConnect(pick)}>{pick ? 'Connect ' + pick : 'Connect'}</TextButton>
       </div>
     </div>
   );
@@ -101,13 +120,13 @@ export function ZendeskAuthModal({ open, app, onCancel, onApprove }: { open: boo
             <Modal.Header title={'Connect ' + app} hideCloseBtn={busy} />
             <Modal.Body className="cam-body">
               <div className="cam-swap">
-                <span className="cam-mark">{app === 'Zendesk' ? <ZendeskMark size={56} /> : <AppMark app={app} />}</span>
+                <span className="cam-mark"><HelpdeskMark name={app} size={56} /></span>
                 <span className="cam-swap-icon"><Swap /></span>
                 <span className="cam-mark is-studio"><img src={studioMark} alt="" /></span>
               </div>
               <h3 className="cam-title"><b>Workforce Studio</b> wants to access your {app} account</h3>
               <dl className="cam-details">
-                {app === 'Zendesk' ? <div><dt>Account</dt><dd>{ZENDESK_HOST}</dd></div> : null}
+                <div><dt>Account</dt><dd>{optionOf(app).host}</dd></div>
                                 <div><dt>Access</dt><dd>Read tickets and Help Center</dd></div>
               </dl>
               <p className="cam-note">Read-only. Digits ask before they change anything.</p>
@@ -136,7 +155,7 @@ function Row({ label, value, state, children }: { label: string; value?: string;
 }
 
 /** c) Reading your helpdesk, and d) Done. The same list; done shows every row finished plus the one next action. */
-function Read({ done, onDone }: { done: boolean; onDone: () => void }) {
+function Read({ app, done, onDone }: { app: string; done: boolean; onDone: () => void }) {
   const ms = useElapsed(!done);
   const t = done ? READ_MS : ms;
   const finished = done || t >= READ_MS;
@@ -159,10 +178,10 @@ function Read({ done, onDone }: { done: boolean; onDone: () => void }) {
   return (
     <div className="s1 s1-read">
       <div className="s1-read-head">
-        <ZendeskMark size={36} />
+        <HelpdeskMark name={app} size={36} />
         <div className="s1-read-copy">
-          <h3>{finished ? 'Zendesk connected' : 'Reading your helpdesk'}</h3>
-          <p>{ZENDESK_HOST} · Last 90 days</p>
+          <h3>{finished ? app + ' connected' : 'Reading your helpdesk'}</h3>
+          <p>{optionOf(app).host} · Last 90 days</p>
         </div>
         {finished ? null : <span className="s1-live"><span className="s1-live-dot" aria-hidden="true" />Reading</span>}
       </div>
@@ -197,7 +216,7 @@ function Read({ done, onDone }: { done: boolean; onDone: () => void }) {
   );
 }
 
-export default function ConnectHelpdesk({ state, onConnect, onDone }: { state: 'start' | 'reading' | 'done'; onConnect: (app: string) => void; onDone: () => void }) {
+export default function ConnectHelpdesk({ state, app, onConnect, onDone }: { state: 'start' | 'reading' | 'done'; app: string; onConnect: (app: string) => void; onDone: () => void }) {
   if (state === 'start') return <Start onConnect={onConnect} />;
-  return <Read done={state === 'done'} onDone={onDone} />;
+  return <Read app={app} done={state === 'done'} onDone={onDone} />;
 }

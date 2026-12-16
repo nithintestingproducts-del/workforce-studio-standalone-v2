@@ -1,0 +1,41 @@
+/* Screen 2, Your helpdesk, decoded. Reuses the Usage page's an-* cards, stats and tables. Dew tokens only. */
+.s2-kicker { display: inline-flex; align-items: center; gap: var(--spacing-075); margin: 0; font-size: var(--fs-body-sm); font-weight: var(--font-weight-medium); color: var(--color-text-brand); }
+.s2-hero-h { margin: 0; max-width: 760px; font-size: 18px; line-height: 26px; font-weight: var(--font-weight-regular, 400); color: var(--color-text-primary); }
+.s2-hero-h b { font-weight: var(--font-weight-semi-bold); }
+.s2-split { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--color-fill-container); }
+.s2-split span { display: block; height: 100%; }
+.s2-split .is-auto { background: var(--color-fill-brand); }
+.s2-split .is-ask { background: var(--color-fill-semantic-info-mild, #88beff); }
+.s2-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--spacing-100) var(--spacing-300); font-size: var(--fs-body-sm); color: var(--color-text-secondary); }
+.s2-legend li { display: inline-flex; align-items: center; gap: var(--spacing-075); }
+.s2-legend b { font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.s2-legend i { width: 8px; height: 8px; border-radius: 50%; }
+.s2-legend .is-auto { background: var(--color-fill-brand); }
+.s2-legend .is-ask { background: var(--color-fill-semantic-info-mild, #88beff); }
+.s2-legend .is-rest { background: var(--color-boundary-border-mild); }
+
+.s2-types td:last-child { width: 42%; }
+
+.s2-gaps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.s2-gap { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-200); padding: var(--spacing-150) 0; border-top: 1px solid var(--color-boundary-border-mildest); }
+.s2-gap:first-child { border-top: 0; padding-top: 0; }
+.s2-gap:last-child { padding-bottom: 0; }
+.s2-gap-copy { display: grid; gap: 2px; min-width: 0; }
+.s2-gap p { margin: 0; font-size: var(--fs-body); line-height: 20px; }
+.s2-gap-t { color: var(--color-text-primary); }
+.s2-gap-t b { font-weight: var(--font-weight-semi-bold); }
+.s2-gap-d { color: var(--color-text-secondary); }
+
+.s2-foot { display: flex; justify-content: flex-end; }
+.s2-next { gap: var(--spacing-075); }
+
+/* Types and gaps side by side, so the whole read and the next action fit on one screen. */
+.s2-cols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--spacing-250); align-items: stretch; }
+.s2-cols .an-card { align-content: start; }
+.s2 .an-card { padding: var(--spacing-200) var(--spacing-250); }
+.s2-cols .s2-types td:last-child { width: 46%; }
+.s2-gap { align-items: flex-start; }
+.s2-gap .s2-gap-copy { flex: 1; }
+.s2-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+.s2-gap-n { color: var(--color-text-secondary); font-size: var(--fs-body-sm) !important; }
+.s2-gap { align-items: center; }

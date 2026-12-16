@@ -8,6 +8,7 @@ import CustomIntegration from './pages/CustomIntegration';
 import Monitor from './pages/Monitor';
 import Usage, { UsageDigit } from './pages/Usage';
 import Admin, { AdminEdit } from './pages/Admin';
+import Decoded from './pages/Decoded';
 
 /** The standalone Workforce Studio, at /standalone. It stands apart from the Freshservice navigation and the /discover Studio. */
 export default function StandaloneApp() {
@@ -28,7 +29,8 @@ export default function StandaloneApp() {
         <Route path="digits" element={<Digits />} />
         <Route path="automations" element={<Placeholder title="Automations" lede="What wakes a Digit, and what it may do on its own." />} />
         {/* Settings is a dialog opened from the navigation; its old address goes Home. */}
-        <Route path="story/found" element={<Placeholder title="Your helpdesk, decoded" lede="What we found in your last 90 days of tickets." />} />
+        <Route path="story/found" element={<Decoded />} />
+        <Route path="story/workforce" element={<Placeholder title="Recommended workforce" lede="The Digits we recommend for your tickets." />} />
         <Route path="settings" element={<Navigate to="/standalone/home" replace />} />
         <Route path="*" element={<Navigate to="home" replace />} />
       </Route>

@@ -28,8 +28,16 @@ function joinNames(names: string[]): string {
 const Tick = () => <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>;
 const Lock = () => <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>;
 
+/** What each step gives you, shown while it is locked. */
+const VALUE: Record<StepId, string> = {
+  helpdesk: '',
+  knowledge: 'Connect Confluence or SharePoint so Digits answer from all your docs, not just the Help Center.',
+  digits: 'Hire the Digits that fit your tickets, and see what each one can take off your team.',
+  test: 'Replay your latest tickets to see what Digits resolve on their own before they go live.',
+};
+
 const TITLES: Record<StepId, string> = {
-  helpdesk: 'Connect Zendesk',
+  helpdesk: 'Connect your helpdesk',
   knowledge: 'Connect knowledge sources',
   digits: 'Hire Digital workers',
   test: 'Test run',
@@ -81,6 +89,7 @@ export default function Home() {
       return (
         <ConnectHelpdesk
           state={s1 === 'auth' ? 'start' : s1}
+          app={authApp}
           onConnect={(app) => { setAuthApp(app); goS1('auth'); }}
           onDone={() => { actions.connectHelpdesk('zendesk'); goS1('done'); }}
         />
@@ -140,7 +149,7 @@ export default function Home() {
     <div className="lc sa-home">
       <header className="sa-hello">
         <div>
-          <h1 className="sa-hello-title">{greeting(new Date().getHours())}, {user.name}</h1>
+          <h1 className="sa-hello-title"><span aria-hidden="true">👋</span> {greeting(new Date().getHours())}, {user.name}</h1>
           <p className="sa-hello-sub">Let's get your Digits ready for {user.org}.</p>
         </div>
         <TextButton variant="secondary" type="button" prefixIcon="BookGuide" onClick={toHow}>How Digits work</TextButton>
@@ -162,13 +171,14 @@ export default function Home() {
                       <span className="ss-step-t">Step {i + 1}: {TITLES[id]}</span>
                       <span className="ss-step-s">Coming soon</span>
                     </button>
-                    <p className="ss-step-note">Try your Digits on your latest {ARTICLE_COUNT} articles.</p>
+                    <p className="ss-step-note">{VALUE.test}</p>
                   </li>
                 );
               }
               const done = id === 'helpdesk' ? helpdeskReady : isDone(state, id);
               const stored = lockedReason(state, id);
-              const reason = stored === 'Set up your helpdesk first.' && helpdeskReady ? null : stored;
+              /* Always show the value: a locked step says what it unlocks, never what blocks it. */
+              const reason = stored === 'Set up your helpdesk first.' && helpdeskReady ? null : stored !== null ? VALUE[id] : stored;
               const locked = reason !== null;
               const isOpen = opened === id && !locked && !done;
               const storyOpen = id === 'helpdesk' && (isOpen || done || pinned !== null);
