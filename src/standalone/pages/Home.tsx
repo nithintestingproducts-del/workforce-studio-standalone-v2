@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import ConnectHelpdesk, { ZendeskAuthModal, CONNECT_STATES, type ConnectState } from './ConnectHelpdesk';
 import { TextButton } from '@freshworks/dew-components';
 import WorkerAvatar from '../../components/WorkerAvatar';
 import { ChannelDemo } from '../../routes/discover/rollout/launch/LaunchHome';
 import { LaunchMap } from '../../routes/discover/rollout/launch/LaunchMap';
 import { HEADLINE, INTRO } from '../../routes/discover/rollout/launch/setupCopy';
-import { ARTICLE_COUNT, digits, helpdeskById, helpdesks, sampleArticles, user, type DigitId, type HelpdeskId } from '../data';
+import { ARTICLE_COUNT, digits, helpdeskById, sampleArticles, user, type DigitId, type HelpdeskId } from '../data';
 import { useChatDock } from '../chat';
 import { COMING_SOON, REQUIRED, STEP_ORDER, currentStep, doneCount, isDone, lockedReason, useSetup, type StepId } from '../store';
 
@@ -28,7 +29,7 @@ const Tick = () => <svg width="12" height="12" viewBox="0 0 24 24" fill="none" s
 const Lock = () => <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>;
 
 const TITLES: Record<StepId, string> = {
-  helpdesk: 'Set up helpdesk',
+  helpdesk: 'Connect Zendesk',
   knowledge: 'Connect knowledge sources',
   digits: 'Hire Digital workers',
   test: 'Test run',
@@ -39,10 +40,17 @@ export default function Home() {
   const chat = useChatDock();
   /** The step the person opened. null follows the current step; 'none' means they closed everything. */
   const [openId, setOpenId] = useState<StepId | 'none' | null>(null);
-  const [pickHelpdesk, setPickHelpdesk] = useState<HelpdeskId>(state.helpdesk ?? 'freshservice');
+  const pickHelpdesk: HelpdeskId = state.helpdesk ?? 'freshservice';
   const [pickDigits, setPickDigits] = useState<DigitId[]>(state.digits.length ? state.digits : ['concierge']);
   const [showAll, setShowAll] = useState(false);
   const [busy, setBusy] = useState<StepId | null>(null);
+  /* Screen 1 of the story. ?s1= pins a state for review; otherwise it follows the setup. */
+  const [params, setParams] = useSearchParams();
+  const pinned = params.get('s1') as ConnectState | null;
+  const [s1, setS1] = useState<ConnectState>(pinned && CONNECT_STATES.includes(pinned) ? pinned : state.helpdesk ? 'done' : 'start');
+  const [authApp, setAuthApp] = useState('Zendesk');
+  useEffect(() => { if (pinned && CONNECT_STATES.includes(pinned)) setS1(pinned); }, [pinned]);
+  const goS1 = (next: ConnectState) => { setS1(next); if (pinned) { const p = new URLSearchParams(params); p.set('s1', next); setParams(p, { replace: true }); } };
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -52,7 +60,9 @@ export default function Home() {
     timer.current = setTimeout(() => { run(); setBusy(null); setOpenId(null); }, CONNECT_MS);
   };
 
-  const count = doneCount(state);
+  /* Step 1 counts as done once Zendesk has been read, so step 2 opens from the story's Done state. */
+  const helpdeskReady = isDone(state, 'helpdesk') || s1 === 'done';
+  const count = helpdeskReady ? Math.max(1, doneCount(state)) : doneCount(state);
   const current = currentStep(state);
   const opened: StepId | null = openId === 'none' ? null : openId ?? current;
   const helpdeskName = helpdeskById(state.helpdesk ?? pickHelpdesk).name;
@@ -69,17 +79,11 @@ export default function Home() {
   const body = (id: StepId) => {
     if (id === 'helpdesk') {
       return (
-        <>
-          <p>Tickets stay where your team works.</p>
-          <div role="radiogroup" aria-label="Your helpdesk" className="ss-seg">
-            {helpdesks.map((h) => (
-              <button key={h.id} type="button" role="radio" aria-checked={pickHelpdesk === h.id} className={pickHelpdesk === h.id ? 'is-on' : undefined} onClick={() => setPickHelpdesk(h.id)}>{h.name}</button>
-            ))}
-          </div>
-          <div className="ss-step-act">
-            <TextButton variant="primary" type="button" loading={busy === id} onClick={() => after(id, () => actions.connectHelpdesk(pickHelpdesk))}>Connect {helpdeskById(pickHelpdesk).name}</TextButton>
-          </div>
-        </>
+        <ConnectHelpdesk
+          state={s1 === 'auth' ? 'start' : s1}
+          onConnect={(app) => { setAuthApp(app); goS1('auth'); }}
+          onDone={() => { actions.connectHelpdesk('zendesk'); goS1('done'); }}
+        />
       );
     }
     if (id === 'knowledge') {
@@ -162,25 +166,28 @@ export default function Home() {
                   </li>
                 );
               }
-              const done = isDone(state, id);
-              const reason = lockedReason(state, id);
+              const done = id === 'helpdesk' ? helpdeskReady : isDone(state, id);
+              const stored = lockedReason(state, id);
+              const reason = stored === 'Set up your helpdesk first.' && helpdeskReady ? null : stored;
               const locked = reason !== null;
               const isOpen = opened === id && !locked && !done;
+              const storyOpen = id === 'helpdesk' && (isOpen || done || pinned !== null);
               return (
-                <li key={id} className={`ss-step${done ? ' is-done' : ''}${isOpen ? ' is-open' : ''}${locked ? ' is-locked' : ''}`}>
-                  <button type="button" className="ss-step-h" aria-expanded={isOpen} disabled={locked} onClick={() => setOpenId(isOpen ? 'none' : id)}>
-                    <span className="ss-step-n" aria-hidden="true">{done ? <Tick /> : locked ? <Lock /> : i + 1}</span>
+                <li key={id} className={`ss-step${done && id !== 'helpdesk' ? ' is-done' : ''}${isOpen || storyOpen ? ' is-open' : ''}${locked ? ' is-locked' : ''}`}>
+                  <button type="button" className="ss-step-h" aria-expanded={isOpen || storyOpen} disabled={locked} onClick={() => setOpenId(isOpen ? 'none' : id)}>
+                    <span className={'ss-step-n' + (done ? ' is-tick' : '')} aria-hidden="true">{done ? <Tick /> : locked ? <Lock /> : i + 1}</span>
                     <span className="ss-step-t">Step {i + 1}: {TITLES[id]}</span>
-                    {done ? <span className="ss-step-s">Done</span> : locked ? <span className="ss-step-s">Locked</span> : null}
+                    {done && id !== 'helpdesk' ? <span className="ss-step-s">Done</span> : locked ? <span className="ss-step-s">Locked</span> : null}
                   </button>
-                  {done ? (
+                  {storyOpen ? <div className="ss-step-b s1-step-b">{body(id)}</div> : null}
+                  {done && !storyOpen ? (
                     <p className="ss-step-done">
                       {doneLine[id]}{' '}
                       <button type="button" className="sa-link" onClick={() => { actions.undo(id); setOpenId(id); }}>Change</button>
                     </p>
                   ) : null}
                   {locked ? <p className="ss-step-note">{reason}</p> : null}
-                  {isOpen ? <div className="ss-step-b">{body(id)}</div> : null}
+                  {isOpen && !storyOpen ? <div className="ss-step-b">{body(id)}</div> : null}
                 </li>
               );
             })}
@@ -204,7 +211,9 @@ export default function Home() {
       </section>
       <section aria-labelledby="lc-how-h" className="lc-sec"><LaunchMap hand={null} /></section>
 
-      <p className="sa-reset"><button type="button" className="sa-link" onClick={() => { actions.reset(); setOpenId(null); setShowAll(false); }}>Reset this demo</button></p>
+      <ZendeskAuthModal open={s1 === 'auth'} app={authApp} onCancel={() => goS1('start')} onApprove={() => goS1('reading')} />
+
+      <p className="sa-reset"><button type="button" className="sa-link" onClick={() => { actions.reset(); setOpenId(null); setShowAll(false); goS1('start'); }}>Reset this demo</button></p>
     </div>
   );
 }
