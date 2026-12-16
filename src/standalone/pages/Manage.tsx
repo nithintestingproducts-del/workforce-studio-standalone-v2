@@ -86,6 +86,20 @@ export function AdminPage() {
         {GUARDS.map((x, i) => <div key={x.t} className="mg-row"><div><b>{x.t}</b><span>{x.s}</span></div>{x.fixed ? <span className="mg-ok">Always on</span> : <Sw on={g[i]} label={x.t} onChange={(v) => setG((s) => s.map((y, j) => (j === i ? v : y)))} />}</div>)}
       </section>
       <section className="mg-card">
+        <h2>Instances and workspaces</h2>
+        <div className="mg-row"><div><b>Acme Corp</b><span>Zendesk · acme.zendesk.com · 3 Digits</span></div><span className="mg-ok">Test mode</span></div>
+        <div className="mg-row"><div><b>Acme EU</b><span>Freshservice · acme-eu.freshservice.com</span></div><span className="mg-muted">Not connected</span></div>
+        <div className="mg-row mg-foot-row"><span>Each workspace keeps its own helpdesk, knowledge and Digits.</span><TextButton variant="secondary" size="mini" type="button">Add workspace</TextButton></div>
+      </section>
+      <section className="mg-card">
+        <h2>Org settings</h2>
+        <div className="mg-row"><div><b>Organisation name</b></div><span className="mg-role">Acme Corp</span></div>
+        <div className="mg-row"><div><b>Domain</b></div><span className="mg-role">acme.example</span></div>
+        <div className="mg-row"><div><b>Data region</b></div><span className="mg-role">India</span></div>
+        <div className="mg-row"><div><b>SSO and identity</b><span>Members sign in with your company account</span></div><span className="mg-ok">Okta SSO · on</span></div>
+        <div className="mg-row"><div><b>Default time zone</b></div><span className="mg-role">Asia/Calcutta</span></div>
+      </section>
+      <section className="mg-card">
         <h2>What each Digit may do</h2>
         {DIGITS.map((d) => (
           <div key={d.id} className="mg-row mg-digit">

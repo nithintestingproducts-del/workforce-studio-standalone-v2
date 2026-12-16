@@ -15,3 +15,7 @@
 .mg-rec { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-200); padding: var(--spacing-150) var(--spacing-200); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--border-radius-large); background: var(--color-fill-semantic-info-mildest); }
 .mg-rec > div { display: grid; gap: 2px; }
 .mg-rec span { color: var(--color-text-secondary); font-size: var(--fs-body-sm); }
+.mg-muted { color: var(--color-text-secondary) !important; font-size: var(--fs-body-sm); }
+.mg .mg-row { padding-top: 7px; padding-bottom: 7px; min-height: 38px; }
+.mg .mg-card h2 { padding-top: 10px; }
+.mg { gap: var(--spacing-150); }
