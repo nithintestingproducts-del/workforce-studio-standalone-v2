@@ -24,7 +24,7 @@ export const STORY: { q: string; label: string }[] = [
   { q: 's4=running', label: 'Replaying 200 tickets' },
   { q: 's4=result', label: 'Test run results' },
   { q: 's4=complete', label: 'Get started complete' },
-  { q: 's5=inbox', label: 'Approvals: your Digits learn' },
+  { q: 's5=clean', label: 'Approvals: your Digits learn' },
   { q: 's6=solved', label: 'A ticket solved in Zendesk' },
   { q: 's7=progress', label: 'Your progress' },
 ];

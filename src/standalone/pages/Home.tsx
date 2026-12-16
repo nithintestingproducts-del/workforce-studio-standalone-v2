@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import ConnectHelpdesk, { ZendeskAuthModal, CONNECT_STATES, type ConnectState } from './ConnectHelpdesk';
 import StoryBar from './StoryBar';
 import TestRun, { RUN, TEST_STATES, type TestState } from './TestRun';
-import { Approvals, Solved, Progress } from './AfterStory';
+import { Approvals, ApprovalsClean, Solved, Progress } from './AfterStory';
 import HireDigits, { HIRE_PINS, type HireState } from './HireDigits';
 import ConnectKnowledge, { KNOWLEDGE_STATES, type KnowledgeState } from './ConnectKnowledge';
 import { TextButton } from '@freshworks/dew-components';
@@ -208,7 +208,7 @@ export default function Home() {
     );
   };
 
-  const later = params.get('s5') ? <Approvals story={!!params.get('story')} /> : params.get('s6') ? <Solved story={!!params.get('story')} /> : params.get('s7') ? <Progress /> : null;
+  const later = params.get('s5') ? (params.get('s5') === 'clean' ? <ApprovalsClean story={!!params.get('story')} /> : <Approvals story={!!params.get('story')} approved={params.get('s5') === 'approved'} />) : params.get('s6') ? <Solved story={!!params.get('story')} /> : params.get('s7') ? <Progress /> : null;
   if (later) return <div className="sa-home">{later}{params.get('story') ? <StoryBar onRestart={() => { actions.reset(); integrationStore.setStatus('okta', 'off'); setOpenId(null); freddy.set(null); }} /> : null}</div>;
   return (
     <div className="lc sa-home">
