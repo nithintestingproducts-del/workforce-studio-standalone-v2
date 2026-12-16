@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import ConnectHelpdesk, { ZendeskAuthModal, CONNECT_STATES, type ConnectState } from './ConnectHelpdesk';
+import ConnectKnowledge, { KNOWLEDGE_STATES, type KnowledgeState } from './ConnectKnowledge';
 import { TextButton } from '@freshworks/dew-components';
 import WorkerAvatar from '../../components/WorkerAvatar';
 import { ChannelDemo } from '../../routes/discover/rollout/launch/LaunchHome';
@@ -59,6 +60,12 @@ export default function Home() {
   const [authApp, setAuthApp] = useState('Zendesk');
   useEffect(() => { if (pinned && CONNECT_STATES.includes(pinned)) setS1(pinned); }, [pinned]);
   const goS1 = (next: ConnectState) => { setS1(next); if (pinned) { const p = new URLSearchParams(params); p.set('s1', next); setParams(p, { replace: true }); } };
+  /* Step 2 of the story. ?s2= pins a state for review; otherwise it follows the setup. */
+  const pinned2 = params.get('s2') as KnowledgeState | null;
+  const [s2, setS2] = useState<KnowledgeState>(pinned2 && KNOWLEDGE_STATES.includes(pinned2) ? pinned2 : state.knowledge === 'allowed' ? 'done' : 'recommend');
+  const [sources, setSources] = useState<string[]>(['Confluence', 'SharePoint']);
+  useEffect(() => { if (pinned2 && KNOWLEDGE_STATES.includes(pinned2)) setS2(pinned2); }, [pinned2]);
+  const goS2 = (next: KnowledgeState) => { setS2(next); if (pinned2) { const p = new URLSearchParams(params); p.set('s2', next); setParams(p, { replace: true }); } };
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -69,11 +76,13 @@ export default function Home() {
   };
 
   /* Step 1 counts as done once Zendesk has been read, so step 2 opens from the story's Done state. */
-  const helpdeskReady = isDone(state, 'helpdesk') || s1 === 'done';
-  const count = helpdeskReady ? Math.max(1, doneCount(state)) : doneCount(state);
+  const helpdeskReady = isDone(state, 'helpdesk') || s1 === 'done' || pinned2 !== null;
+  const count = (helpdeskReady ? Math.max(1, doneCount(state)) : doneCount(state)) + (s2 === 'done' && !isDone(state, 'knowledge') ? 1 : 0);
   const current = currentStep(state);
-  const opened: StepId | null = openId === 'none' ? null : openId ?? current;
-  const helpdeskName = helpdeskById(state.helpdesk ?? pickHelpdesk).name;
+  /* While step 2 shows its Done state, step 3 waits collapsed with its value; its one next action is in step 2. */
+  const opened: StepId | null = openId === 'none' ? null : openId ?? (current === 'digits' && s2 === 'done' ? null : current);
+  /* The story runs on Zendesk, so a step 2 opened by link still names it. */
+  const helpdeskName = helpdeskById(state.helpdesk ?? (pinned2 ? 'zendesk' : pickHelpdesk)).name;
   const hired = digits.filter((d) => state.digits.includes(d.id)).map((d) => d.name);
   const toHow = () => document.getElementById('how')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
@@ -84,6 +93,17 @@ export default function Home() {
     test: '',
   };
 
+  const knowledgeBody = () => (
+    <ConnectKnowledge
+      state={s2}
+      sources={sources}
+      onConnect={(picked) => { setSources(picked); goS2('reading'); }}
+      onDone={() => { actions.allowKnowledge(); goS2('done'); }}
+      onNext={() => setOpenId('digits')}
+      nextValue={VALUE.digits}
+    />
+  );
+
   const body = (id: StepId) => {
     if (id === 'helpdesk') {
       return (
@@ -91,7 +111,7 @@ export default function Home() {
           state={s1 === 'auth' ? 'start' : s1}
           app={authApp}
           onConnect={(app) => { setAuthApp(app); goS1('auth'); }}
-          onDone={() => { actions.connectHelpdesk('zendesk'); goS1('done'); }}
+          onDone={() => { actions.connectHelpdesk('zendesk'); goS1('done'); /* Hand over to step 2: drop the step 1 pin so step 2 opens and step 1 folds. */ if (pinned) { const q = new URLSearchParams(params); q.delete('s1'); setParams(q, { replace: true }); } setOpenId(null); }}
         />
       );
     }
@@ -175,29 +195,32 @@ export default function Home() {
                   </li>
                 );
               }
-              const done = id === 'helpdesk' ? helpdeskReady : isDone(state, id);
+              const done = id === 'helpdesk' ? helpdeskReady : id === 'knowledge' ? isDone(state, id) || s2 === 'done' : isDone(state, id);
               const stored = lockedReason(state, id);
               /* Always show the value: a locked step says what it unlocks, never what blocks it. */
               const reason = stored === 'Set up your helpdesk first.' && helpdeskReady ? null : stored !== null ? VALUE[id] : stored;
               const locked = reason !== null;
               const isOpen = opened === id && !locked && !done;
-              const storyOpen = id === 'helpdesk' && (isOpen || done || pinned !== null);
+              const storyOpen = id === 'helpdesk' && (openId === 'helpdesk' || (!done && (isOpen || pinned !== null)) || (done && opened === 'helpdesk' && pinned2 === null));
+              const story2 = id === 'knowledge' && helpdeskReady && (isOpen || done || pinned2 !== null) && (pinned2 !== null || opened === 'knowledge' || done);
               return (
-                <li key={id} className={`ss-step${done && id !== 'helpdesk' ? ' is-done' : ''}${isOpen || storyOpen ? ' is-open' : ''}${locked ? ' is-locked' : ''}`}>
-                  <button type="button" className="ss-step-h" aria-expanded={isOpen || storyOpen} disabled={locked} onClick={() => setOpenId(isOpen ? 'none' : id)}>
+                <li key={id} className={`ss-step${done && id !== 'helpdesk' ? ' is-done' : ''}${isOpen || storyOpen || story2 ? ' is-open' : ''}${locked ? ' is-locked' : ''}`}>
+                  <button type="button" className="ss-step-h" aria-expanded={isOpen || storyOpen || story2} disabled={locked} onClick={() => setOpenId(isOpen ? 'none' : id)}>
                     <span className={'ss-step-n' + (done ? ' is-tick' : '')} aria-hidden="true">{done ? <Tick /> : locked ? <Lock /> : i + 1}</span>
                     <span className="ss-step-t">Step {i + 1}: {TITLES[id]}</span>
                     {done && id !== 'helpdesk' ? <span className="ss-step-s">Done</span> : locked ? <span className="ss-step-s">Locked</span> : null}
                   </button>
-                  {storyOpen ? <div className="ss-step-b s1-step-b">{body(id)}</div> : null}
-                  {done && !storyOpen ? (
+                  {storyOpen || story2 ? <div className="ss-step-b s1-step-b">{story2 ? knowledgeBody() : body(id)}</div> : null}
+                  {done && !storyOpen && !story2 ? (
                     <p className="ss-step-done">
                       {doneLine[id]}{' '}
                       <button type="button" className="sa-link" onClick={() => { actions.undo(id); setOpenId(id); }}>Change</button>
                     </p>
                   ) : null}
                   {locked ? <p className="ss-step-note">{reason}</p> : null}
-                  {isOpen && !storyOpen ? <div className="ss-step-b">{body(id)}</div> : null}
+                  {isOpen && !storyOpen && !story2 ? <div className="ss-step-b">{body(id)}</div> : null}
+                  {/* Always show the value: a collapsed step that can be opened says what it gives you. */}
+                  {!locked && !done && !isOpen && !storyOpen && !story2 && VALUE[id] ? <p className="ss-step-note">{VALUE[id]}</p> : null}
                 </li>
               );
             })}
