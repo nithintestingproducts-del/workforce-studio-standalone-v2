@@ -18,3 +18,12 @@
   .s3p-ticket-h { flex-wrap: wrap; }
 }
 
+
+/* Phone: keep Get started inside the viewport. */
+@media (max-width: 640px) {
+  .sa-home, .sa-home * { min-width: 0; }
+  .sa-home { max-width: 100%; overflow-x: hidden; }
+  .s1-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .s2-cols { grid-template-columns: minmax(0, 1fr); }
+  .sa-home .s3h-row { flex-wrap: wrap; }
+}
