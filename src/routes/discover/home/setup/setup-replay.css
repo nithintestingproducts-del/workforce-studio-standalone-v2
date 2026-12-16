@@ -1,0 +1,488 @@
+/*
+  The replay, inside chapter 1 ("Watch it handle your real tickets"): sub heading,
+  ticket tabs, the two compare cards, the staged timeline and the month-replay trial. Scoped under .ps, uses the
+  foundation tokens from setup.css. Motion is transform and opacity, plus the result slot
+  opening by grid rows (0fr to 1fr).
+
+  No layout shift: every ticket's detail is stacked in one grid cell
+  (.ps-rp__stack). Only the picked one is visible, the others are
+  visibility:hidden ghosts, so the cell is always as tall as the tallest ticket.
+*/
+
+/* ---- Sub heading ----------------------------------------------------------------------- */
+
+.ps .ps-rp__sub {
+  margin-top: var(--ps-sp-1);
+  font-size: var(--ps-fs-16);
+  line-height: var(--ps-lh-16);
+}
+
+.ps .ps-rp__lead {
+  margin: var(--ps-sp-half) 0 var(--ps-sp-2);
+  color: var(--ps-muted);
+}
+
+/* ---- Ticket tabs ----------------------------------------------------------------------- */
+
+.ps .ps-rp__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ps-sp-1);
+  margin-bottom: var(--ps-sp-2);
+}
+
+.ps .ps-rp__tab {
+  flex: 0 1 auto;
+  min-width: 200px;
+  padding: var(--ps-sp-1) var(--ps-sp-2);
+  border: 0;
+  border-radius: var(--ps-radius-control);
+  background: var(--ps-surface);
+  box-shadow: inset 0 0 0 1px var(--ps-line);
+  text-align: left;
+  transition: transform var(--ps-dur) var(--ps-ease), box-shadow var(--ps-dur) var(--ps-ease);
+}
+
+.ps .ps-rp__tab small {
+  display: block;
+  font-size: var(--ps-fs-12);
+  line-height: var(--ps-lh-12);
+  color: var(--ps-muted);
+}
+
+.ps .ps-rp__tab b {
+  display: block;
+  font-size: var(--ps-fs-14);
+  line-height: var(--ps-lh-14);
+  font-weight: var(--ps-fw-semibold);
+}
+
+.ps .ps-rp__tab[aria-selected='true'] {
+  box-shadow: inset 0 0 0 2px var(--ps-navy);
+}
+
+.ps .ps-rp__tab:active {
+  transform: scale(0.97);
+}
+
+/* ---- Compare cards ---------------------------------------------------------------------- */
+
+.ps .ps-rp__cmp {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ps-sp-2);
+}
+
+.ps .ps-rp__col {
+  --rp-accent: var(--ps-faint-deco);
+  min-width: 0;
+  padding: var(--ps-sp-3);
+}
+
+.ps .ps-rp__col--worker {
+  box-shadow: 0 0 0 2px var(--rp-accent), var(--ps-shadow);
+}
+
+.ps .ps-rp__col h4 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ps-sp-1);
+  margin-bottom: var(--ps-sp-1);
+  font-size: var(--ps-fs-16);
+  line-height: var(--ps-lh-16);
+  font-weight: var(--ps-fw-semibold);
+}
+
+.ps .ps-rp__who-card {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ps-sp-1);
+}
+
+.ps .ps-rp__time {
+  font-size: var(--ps-fs-26);
+  line-height: var(--ps-lh-26);
+  font-weight: var(--ps-fw-bold);
+  letter-spacing: var(--ps-ls-heading);
+}
+
+.ps .ps-rp__col--team .ps-rp__time {
+  color: var(--ps-warn);
+}
+
+.ps .ps-rp__col--worker .ps-rp__time {
+  color: var(--ps-ok);
+}
+
+.ps .ps-rp__caption {
+  color: var(--ps-muted);
+}
+
+/* One cell, every ticket stacked: the tallest sets the height. */
+.ps .ps-rp__stack {
+  display: grid;
+}
+
+.ps .ps-rp__layer {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.ps .ps-rp__layer.is-ghost {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ---- Timeline --------------------------------------------------------------------------- */
+
+.ps .ps-rp__tl {
+  position: relative;
+  margin: var(--ps-sp-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ps .ps-rp__tl::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: var(--ps-line);
+}
+
+.ps .ps-rp__tl li {
+  position: relative;
+  padding: var(--ps-sp-half) 0 var(--ps-sp-1) 28px;
+  color: var(--ps-ink2);
+}
+
+.ps .ps-rp__tl li::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 10px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ps-faint-deco);
+  border-radius: 50%;
+  background: var(--ps-surface);
+}
+
+.ps .ps-rp__tl small {
+  display: block;
+  font-size: var(--ps-fs-12);
+  line-height: var(--ps-lh-12);
+  color: var(--ps-muted);
+}
+
+.ps .ps-rp__col--worker .ps-rp__tl li::before {
+  border-color: var(--rp-accent);
+}
+
+.ps .ps-rp__col--worker .ps-rp__tl li.is-end::before {
+  border-color: var(--ps-ok);
+  background: var(--ps-ok);
+}
+
+.ps .ps-rp__col--worker .ps-rp__tl li.is-hand::before {
+  border-color: var(--ps-warn);
+  background: var(--ps-warn);
+}
+
+/* Steps appear one after another. The delay is set inline (stepDelayMs). */
+.ps .ps-rp__tl.is-anim li {
+  animation: ps-rp-step 450ms ease-out both;
+}
+
+@keyframes ps-rp-step {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ps .ps-rp__used {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ps-sp-1);
+  margin: var(--ps-sp-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ps .ps-rp__used li {
+  padding: var(--spacing-025) var(--ps-sp-1);
+  border-radius: var(--border-radius-medium);
+  background: var(--ps-chip);
+  color: var(--ps-ink2);
+  font-size: var(--ps-fs-12);
+  line-height: var(--ps-lh-12);
+}
+
+/* ---- Trial ------------------------------------------------------------------------------ */
+
+.ps .ps-rp__note {
+  margin-top: var(--ps-sp-1);
+  font-size: var(--ps-fs-12);
+  line-height: var(--ps-lh-12);
+  color: var(--ps-muted);
+}
+
+.ps .ps-rp__trial {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 var(--ps-sp-3);
+  margin-top: var(--ps-sp-2);
+  padding: var(--ps-sp-3);
+}
+
+.ps .ps-rp__trial-title {
+  font-size: var(--ps-fs-16);
+  line-height: var(--ps-lh-16);
+  font-weight: var(--ps-fw-semibold);
+  color: var(--ps-ink);
+  letter-spacing: 0;
+}
+
+.ps .ps-rp__trial-body {
+  color: var(--ps-muted);
+}
+
+/* The action slot is always one button tall and wide enough for the longest state, so idle, running and done never change the layout. */
+.ps .ps-rp__action {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 176px;
+  min-height: 40px;
+}
+
+.ps .ps-rp__run {
+  display: flex;
+  align-items: center;
+  gap: var(--ps-sp-1);
+  color: var(--ps-muted);
+}
+
+/* The result tiles: a slot that takes no room until the replay is done, then eases open (grid rows 0fr to 1fr). */
+.ps .ps-rp__results {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--ps-dur-slow) var(--ps-ease);
+}
+
+.ps .ps-rp__results.is-open {
+  grid-template-rows: 1fr;
+}
+
+/* The clip is a block formatting context, so the tiles' 16px top margin stays inside it. */
+.ps .ps-rp__results-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ps .ps-rp__tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--ps-sp-2);
+  margin-top: var(--ps-sp-2);
+}
+
+.ps .ps-rp__results:not(.is-open) .ps-rp__tiles {
+  visibility: hidden;
+}
+
+.ps .ps-rp__tile {
+  padding: var(--ps-sp-2);
+  border-radius: var(--ps-radius-control);
+  background: var(--ps-sunken);
+}
+
+.ps .ps-rp__tile b {
+  display: block;
+  font-size: var(--ps-fs-26);
+  line-height: var(--ps-lh-26);
+  font-weight: var(--ps-fw-bold);
+  letter-spacing: var(--ps-ls-heading);
+}
+
+.ps .ps-rp__tile > span {
+  color: var(--ps-muted);
+}
+
+.ps .ps-rp__tile--ok b {
+  color: var(--ps-ok);
+}
+
+.ps .ps-rp__tile--warn b {
+  color: var(--ps-warn);
+}
+
+/* ---- Empty and skeleton ------------------------------------------------------------------ */
+
+.ps .ps-rp__empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--ps-sp-1);
+  padding: var(--ps-sp-4) var(--ps-sp-3);
+}
+
+.ps .ps-rp__empty h4 {
+  font-size: var(--ps-fs-16);
+  line-height: var(--ps-lh-16);
+}
+
+.ps .ps-rp__empty p {
+  margin-bottom: var(--ps-sp-1);
+  color: var(--ps-muted);
+}
+
+.ps .ps-rp__sk-tab {
+  flex: 0 1 240px;
+  min-width: 200px;
+  height: 56px;
+}
+
+.ps .ps-rp__sk-card {
+  min-height: 468px;
+  padding: var(--ps-sp-3);
+  display: grid;
+  align-content: start;
+  gap: var(--ps-sp-2);
+}
+
+.ps .ps-rp__sk-card .ps-skeleton {
+  height: 16px;
+}
+
+.ps .ps-rp__sk-card .ps-skeleton:nth-child(2) {
+  height: 32px;
+  width: 40%;
+}
+
+
+.ps .ps-rp__sk-text {
+  height: 48px;
+}
+
+.ps .ps-rp__sk-btn {
+  width: 176px;
+  height: 40px;
+}
+
+.ps .ps-rp__sk-note {
+  width: 280px;
+  max-width: 100%;
+  height: 16px;
+  margin-top: var(--ps-sp-1);
+}
+
+.ps .ps-rp__sk-sub {
+  width: 320px;
+  max-width: 100%;
+  height: 24px;
+  margin-top: var(--ps-sp-1);
+}
+
+.ps .ps-rp__sk-lead {
+  max-width: 680px;
+  height: 24px;
+  margin: var(--ps-sp-half) 0 var(--ps-sp-2);
+}
+
+/* ---- Hover: pointer devices only ---------------------------------------------------------- */
+
+@media (hover: hover) and (pointer: fine) {
+  .ps .ps-rp__tab:hover {
+    transform: translateY(-1px);
+    box-shadow: inset 0 0 0 1px var(--ps-faint-deco), var(--ps-shadow);
+  }
+
+  .ps .ps-rp__tab[aria-selected='true']:hover {
+    box-shadow: inset 0 0 0 2px var(--ps-navy), var(--ps-shadow);
+  }
+
+  .ps .ps-rp__tab:active:hover {
+    transform: scale(0.97);
+  }
+}
+
+/* ---- Small screens ----------------------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  /* Stacked: the skeleton keeps the stacked heights, measured at 900px wide. */
+  .ps .ps-rp__sk-card {
+    min-height: 410px;
+  }
+
+  .ps .ps-rp__cmp,
+  .ps .ps-rp__trial {
+    grid-template-columns: 1fr;
+  }
+
+  .ps .ps-rp__action {
+    justify-content: flex-start;
+    min-width: 0;
+    margin-top: var(--ps-sp-2);
+  }
+
+  .ps .ps-rp__sk-lead {
+    height: 48px;
+  }
+}
+
+/* Tabs become one scrolling row. The padding keeps the focus ring from being clipped. */
+@media (max-width: 560px) {
+  .ps .ps-rp__tabs {
+    flex-wrap: nowrap;
+    margin: 0 calc(var(--ps-sp-half) * -1) var(--ps-sp-2);
+    padding: var(--ps-sp-half);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--ps-sp-half);
+  }
+
+  .ps .ps-rp__tab,
+  .ps .ps-rp__sk-tab {
+    flex: 0 0 min(260px, 80%);
+    scroll-snap-align: start;
+  }
+
+  .ps .ps-rp__col,
+  .ps .ps-rp__trial {
+    padding: var(--ps-sp-2);
+  }
+
+  .ps .ps-rp__tiles {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Reduced motion: every step is there at once ------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .ps .ps-rp__results {
+    transition: none;
+  }
+
+  .ps .ps-rp__tl.is-anim li {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .ps .ps-rp__tab,
+  .ps .ps-rp__tab:hover,
+  .ps .ps-rp__tab:active {
+    transform: none;
+  }
+}

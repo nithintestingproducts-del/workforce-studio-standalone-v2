@@ -1,0 +1,351 @@
+/* Value as the landing page: one Right now line, and the merged worker table. */
+/* Own status colours: Monitor's --po-* tokens exist only inside its page, and these pieces sit on Value. */
+.val-page, .pf-monitor {
+  --vh-warn: var(--color-text-semantic-warning, #b45309);
+  --vh-warn-dot: var(--color-fill-semantic-warning-bold, #f59e0b);
+  --vh-bad-dot: var(--color-fill-semantic-error-bold, #dc2626);
+  --vh-ok-dot: var(--color-fill-semantic-success-bold, #16a34a);
+}
+
+.vh-link { display: inline-flex; align-items: center; gap: 2px; font-size: var(--fs-body-sm); font-weight: var(--fw-semibold); color: var(--color-text-link, var(--pf-brand-text)); text-decoration: none; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .vh-link:hover { text-decoration: underline; } }
+.vh-link:focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: 2px; border-radius: 4px; }
+
+.vh-tone { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--vh-warn-dot); }
+.vh-tone.is-bad { background: var(--vh-bad-dot); }
+.vh-tone.is-info { background: var(--text-muted); }
+.vh-tone.is-ok { background: var(--vh-ok-dot); }
+
+/* Worker table */
+.vh-st { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-body-sm); color: var(--text-strong); }
+.vh-st i { width: 8px; height: 8px; border-radius: 50%; background: var(--vh-ok-dot); }
+.vh-st.is-warn i { background: var(--vh-warn-dot); }
+.vh-st.is-muted i { background: var(--text-muted); }
+.vh-st.is-bad i { background: var(--vh-bad-dot); }
+.vh-low { color: var(--vh-warn); font-weight: var(--fw-semibold); }
+.vh-lb td:first-child { white-space: nowrap; }
+
+/* Back to Value, above Monitor's title. */
+.vh-back { display: inline-flex; align-items: center; gap: 4px; margin-bottom: var(--sp-2); font-size: var(--fs-body-sm); font-weight: var(--fw-semibold); color: var(--text-muted); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .vh-back:hover { color: var(--text-strong); } }
+
+.vh-who { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.vh-who > span { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.25; }
+.vh-who .vh-st { font-size: var(--fs-caption); color: var(--text-muted); }
+
+/* More air between the page's sections. Cards inside a row keep their tighter gap, so each row still reads as one group. */
+.eco-page.is-home .eco-tab { gap: var(--sp-8); }
+.eco-page.is-home .eco-section { gap: var(--sp-4); }
+
+/* One card for capacity and work handled. Hours are the headline; item counts are small and muted. */
+.eco-kpis.is-v1.is-merged { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); }
+@media (max-width: 860px) { .eco-kpis.is-v1.is-merged { grid-template-columns: minmax(0, 1fr); } }
+.vh-cap { gap: var(--sp-3); }
+.vh-cap-top { display: flex; flex-direction: column; gap: var(--sp-2); }
+.vh-cap-hero { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); }
+.vh-cap-hero > b { font-size: 24px; line-height: 1; font-weight: var(--fw-bold); letter-spacing: -0.02em; color: var(--text-strong); }
+.vh-cap-unit { margin-left: calc(-1 * var(--sp-2)); font-size: 14px; font-weight: var(--fw-medium); color: var(--text-muted); }
+.vh-cap-hero .eco-kpi-delta { align-self: center; }
+
+/* Digital FTEs: one person icon, right under the total. */
+.vh-fte { display: flex; align-items: center; gap: var(--sp-3); }
+.vh-fte-p { flex: none; width: 18px; height: 25px; color: var(--eco-dw-deep, var(--color-fill-brand)); }
+.vh-fte-p svg { display: block; width: 100%; height: 100%; }
+.vh-fte-text { display: flex; flex-direction: column; line-height: 1.3; font-size: var(--fs-body-sm); color: var(--text-strong); }
+.vh-fte-text > span { display: inline-flex; align-items: center; gap: var(--sp-1); }
+.vh-fte-text b { font-size: 16px; font-weight: var(--fw-bold); }
+.vh-fte-text small { font-size: var(--fs-caption); color: var(--text-muted); }
+
+/* The two groups and their paths. Count is muted, hours are bold. */
+.vh-groups { display: flex; flex-direction: column; }
+.vh-g { border-top: 1px solid var(--line); }
+.vh-g summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding-block: var(--sp-3); }
+.vh-g summary::-webkit-details-marker { display: none; }
+.vh-g summary:focus-visible { outline: 2px solid var(--color-boundary-focus); outline-offset: 2px; border-radius: 6px; }
+.vh-g[open] > summary .eco-wrow-chev { transform: rotate(45deg); }
+.vh-gn { display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-body); font-weight: var(--fw-semibold); color: var(--text-strong); min-width: 0; }
+.vh-gn .eco-dot { margin: 0; flex: none; }
+.vh-pv { display: inline-flex; align-items: baseline; justify-content: flex-end; gap: var(--sp-2); white-space: nowrap; }
+.vh-ct { font-size: var(--fs-caption); color: var(--text-muted); }
+.vh-ct + b::before { content: '·'; margin-right: var(--sp-2); font-weight: var(--fw-regular, 400); color: var(--text-muted); }
+.vh-ghrs { min-width: 72px; text-align: right; font-size: 20px; line-height: 1.1; font-weight: var(--fw-bold); letter-spacing: -0.01em; color: var(--text-strong); }
+.vh-paths { list-style: none; margin: 0; padding: 0 0 var(--sp-3) calc(12px + var(--sp-3)); display: grid; gap: var(--sp-2); }
+.vh-paths li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-body-sm); color: var(--text-muted); }
+.vh-paths li.vh-subhead { display: block; margin-top: var(--sp-1); font-size: var(--fs-caption); font-weight: var(--fw-semibold); color: var(--text-muted); }
+.vh-pl { display: inline-flex; align-items: center; gap: var(--sp-1); color: var(--text-strong); }
+.vh-paths .vh-pv b { min-width: 64px; text-align: right; font-weight: var(--fw-semibold); color: var(--text-strong); }
+
+/* The donut: the total and its change in the middle, a divider, then Digit FTEs and the groups on the right. */
+.vh-cap-body { display: grid; grid-template-columns: 200px 1px minmax(0, 1fr); gap: var(--sp-5); align-items: start; }
+@media (max-width: 760px) { .vh-cap-body { grid-template-columns: minmax(0, 1fr); justify-items: stretch; } .vh-donut { justify-self: center; } .vh-pipe { display: none; } }
+.vh-pipe { align-self: stretch; background: var(--line); }
+.vh-cap-side { display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; }
+.vh-cap-side .vh-fte { padding-bottom: var(--sp-2); }
+.vh-cap-side .vh-groups .vh-g:first-child { border-top: 1px solid var(--line); }
+.vh-donut { position: relative; width: 200px; height: 200px; }
+.vh-donut svg { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
+.vh-donut circle { fill: none; stroke-width: 24; }
+.vh-donut-track { stroke: var(--line); }
+.vh-donut-seg { stroke: color-mix(in srgb, var(--eco-c) 62%, var(--surface-card)); transition: opacity 150ms var(--ease-out, ease-out); }
+.vh-donut-seg.is-dim, .vh-g.is-dim { opacity: 0.45; }
+.vh-g { transition: opacity 150ms var(--ease-out, ease-out); }
+.vh-donut-mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; }
+.vh-donut-hrs { display: inline-flex; align-items: baseline; gap: 4px; }
+.vh-donut-hrs b { font-size: 24px; line-height: 1; font-weight: var(--fw-bold); letter-spacing: -0.02em; color: var(--text-strong); }
+.vh-donut-hrs > span { font-size: 14px; color: var(--text-muted); }
+.eco-worktile .vh-donut-mid .eco-kpi-delta, .vh-donut-mid .dv-delta { align-self: center; }
+.vh-donut-mid small { max-width: 112px; font-size: var(--fs-caption); line-height: 1.25; color: var(--text-muted); }
+@media (prefers-reduced-motion: reduce) { .vh-donut-seg, .vh-g { transition: none; } }
+
+/* MTTR: the figure, its change, a trend, and the two groups. */
+.vh-mttr { gap: var(--sp-2); }
+.vh-mttr-hero { display: flex; align-items: baseline; gap: var(--sp-1); margin-top: calc(var(--sp-2) * -1); }
+.vh-mttr-hero .vh-mttr-per { margin-left: var(--sp-1); }
+.vh-mttr-hero .eco-kpi-delta, .vh-mttr-hero .dv-delta { margin-left: auto; align-self: center; }
+.vh-mttr-hero > b:first-child { font-size: 24px; line-height: 1; font-weight: var(--fw-bold); letter-spacing: -0.02em; color: var(--text-strong); }
+.vh-mttr-hero .vh-cap-unit { margin-left: 0; }
+.vh-mttr .eco-kpi-delta, .vh-mttr .dv-delta { align-self: flex-start; }
+.vh-mttr-base { margin: calc(var(--sp-1) * -1) 0 0; font-size: 12px; line-height: 1.4; color: var(--text-muted); }
+.vh-mttr-base .num { font-size: 14px; font-weight: var(--fw-semibold); color: var(--text-strong); }
+.vh-mttr-chg { margin: 0; display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-caption); color: var(--text-muted); }
+.vh-mttr-rows { list-style: none; margin: auto 0 0; padding: var(--sp-3) 0 0; border-top: 1px solid var(--line); display: grid; gap: var(--sp-2); }
+.vh-mttr-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--sp-3); align-items: center; font-size: var(--fs-body-sm); }
+.vh-mttr-name { display: inline-flex; align-items: center; gap: var(--sp-2); color: var(--text-strong); }
+.vh-mttr-name .eco-dot { margin: 0; flex: none; }
+.vh-mttr-rows b { font-weight: var(--fw-semibold); color: var(--text-strong); text-align: right; }
+.vh-mttr-note { margin: 0; font-size: var(--fs-caption); line-height: 1.4; color: var(--text-muted); }
+/* A part of a worker's capacity with nothing to open: the same row as a group header, without the chevron. */
+.vh-g-flat { border-top: 1px solid var(--line); }
+.vh-g-row { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: var(--sp-3) 0; }
+.vh-g-flat .eco-wrow-chev { visibility: hidden; }
+.vh-cap-side .vh-groups .vh-g-flat:first-child { border-top: 1px solid var(--line); }
+/* A worker's Capacity created card beside its smaller KPI cards (MTTR), like the Value page. */
+.vh-cap-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 280px); gap: var(--sp-4); align-items: stretch; }
+@media (max-width: 900px) { .vh-cap-row { grid-template-columns: minmax(0, 1fr); } }
+
+/* Capacity created and Digit FTEs as one card: hours on the left, the same hours as full-time people on the right. */
+.vh-cf { display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1.3fr); gap: var(--sp-5); align-items: stretch; }
+.vh-cf-col { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
+.vh-cf-fig { display: flex; align-items: baseline; gap: var(--sp-2); margin: 0; }
+.vh-cf-fig b { font-size: 24px; line-height: 1; font-weight: var(--fw-bold); letter-spacing: -0.03em; color: var(--text-strong); }
+.vh-cf-fig span { font-size: 14px; font-weight: var(--fw-medium); color: var(--text-muted); }
+.vh-cf-d { margin: 0; }
+.vh-cf-people { display: flex; gap: var(--sp-2); align-items: flex-end; margin-top: var(--sp-2); }
+.vh-cf-p { position: relative; display: block; width: 26px; height: 36px; }
+.vh-cf-p-base, .vh-cf-p-fill { position: absolute; inset: 0; display: block; }
+.vh-cf-p-base { color: var(--line-strong, var(--line)); }
+.vh-cf-p-fill { color: var(--eco-dw-deep, var(--color-fill-brand)); }
+.vh-cf-p svg { display: block; width: 100%; height: 100%; }
+.vh-cf-note { font-size: var(--fs-caption); color: var(--text-muted); }
+.vh-cf-row { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--sp-4); align-items: stretch; }
+@media (max-width: 1100px) { .vh-cf-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .vh-cf-row > .vh-cf { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .vh-cf-row { grid-template-columns: minmax(0, 1fr); } .vh-cf { grid-template-columns: minmax(0, 1fr); } .vh-cf .vh-pipe { display: none; } }
+.eco-kpi-spark { display: block; width: 120px; height: 28px; margin-top: var(--sp-2); color: var(--eco-dw-deep, var(--color-fill-brand)); }
+
+/* Tickets as a heading over its two groups; Support work is its own group beside it. */
+.vh-sh { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); padding-block: var(--sp-2) var(--sp-1); border-top: 1px solid var(--line); font-size: var(--fs-section, 16px); font-weight: var(--fw-semibold); color: var(--text-strong); }
+.vh-sh .vh-ghrs { font-size: 20px; }
+.vh-from { margin-left: var(--sp-2); font-size: var(--fs-caption); font-weight: var(--fw-regular, 400); color: var(--text-muted); }
+.vh-g .vh-gn { align-items: baseline; }
+.vh-g .vh-gn .eco-dot { align-self: center; }
+.vh-g.is-support { border-top: 1px solid var(--line); margin-top: var(--sp-1); }
+.vh-cap .is-support { --eco-c: var(--eco-support, #7c5ce6); }
+.vh-cap .eco-dot.is-support, .vh-cap .eco-dot.is-deflected, .vh-cap .eco-dot.is-auto { background: color-mix(in srgb, var(--eco-c) 62%, var(--surface-card)); }
+.vh-paths .vh-pl .vh-from { margin-left: var(--sp-2); }
+.vh-paths .vh-pv > b:only-child { font-weight: var(--fw-semibold); }
+
+/* Agent Concierge in Capacity created over time: a lighter tint of the Employee Concierge colour. */
+.is-w6 { --eco-c: color-mix(in srgb, var(--dv-c1) 55%, var(--surface-card)); --eco-ink: var(--dv-c1-ink); }
+.eco-bar-seg.is-w6 { fill: var(--eco-c); }
+.eco-dot.is-w6 { background: var(--eco-c); }
+
+/* Value page layout rules: the MTTR card keeps its own height, and both cards respond to the width they are given, not the screen. */
+.eco-page.is-home .eco-tab { container-type: inline-size; }
+.eco-kpis.is-v1.is-merged { align-items: start; }
+@container (max-width: 980px) { .eco-kpis.is-v1.is-merged { grid-template-columns: minmax(0, 1fr); } }
+.vh-cap, .vh-mttr { container-type: inline-size; }
+@container (max-width: 600px) { .vh-cap-body { grid-template-columns: minmax(0, 1fr); } .vh-cap-body .vh-donut { justify-self: center; } .vh-cap-body .vh-pipe { display: none; } }
+.vh-mttr-name, .vh-mttr-rows b { white-space: nowrap; }
+.vh-mttr-per { font-size: var(--fs-caption); color: var(--text-muted); }
+
+/* Hierarchy: Tickets and Support work are the same level, each a section with a heading and a total. Their rows sit flush under the heading, with no guide line or indent. */
+.vh-top + .vh-top { margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid var(--line); }
+.vh-top .vh-sh { border-top: 0; padding-block: 0 var(--sp-2); }
+.vh-sh-name { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.vh-sh-name .eco-dot { margin: 0; flex: none; }
+.vh-kids { margin: 0; padding: 0; }
+.vh-kids .vh-g { border-top: 0; }
+.vh-kids .vh-g + .vh-g { border-top: 1px solid var(--line); }
+.vh-kids .vh-paths.is-flat { padding: 0; padding-block: var(--sp-1); }
+.vh-top.is-dim { opacity: 0.45; }
+.vh-top { transition: opacity 150ms var(--ease-out, ease-out); }
+@media (prefers-reduced-motion: reduce) { .vh-top { transition: none; } }
+.vh-g.is-support { border-top: 0; margin-top: 0; }
+
+/* Table: the heading carries the explanation, and the way into a worker is one arrow. */
+.vh-th { display: inline-flex; align-items: center; gap: var(--sp-1); }
+.eco-row-cta.is-icon { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; color: var(--text-muted); }
+@media (hover: hover) and (pointer: fine) { .val-link-row:hover .eco-row-cta.is-icon { background: var(--surface-sunken, #f3f4f6); color: var(--text-strong); } }
+
+/* MTTR rows stay on one line: below this width the names shorten to Resolved and Assisted. */
+.vh-mttr .vh-mttr-name .vh-short { display: none; }
+@container (max-width: 240px) { .vh-mttr .vh-mttr-name .vh-full { display: none; } .vh-mttr .vh-mttr-name .vh-short { display: inline; } }
+
+/* The MTTR column heading is long, so it wraps instead of widening the table. */
+.vh-lb .val-table thead th { white-space: normal; line-height: 1.25; vertical-align: bottom; }
+.vh-lb .val-table thead th.n:nth-last-child(2) { min-width: 120px; max-width: 170px; }
+
+/* Capacity created and the MTTR card start at the same height. Opening a group lets Capacity grow; MTTR keeps this height. */
+.eco-page.is-home { --vh-cards-h: 300px; }
+@container (min-width: 981px) { .eco-kpis.is-v1.is-merged > .vh-cap, .eco-kpis.is-v1.is-merged > .vh-mttr { min-height: var(--vh-cards-h); } }
+.vh-mttr .dv-delta, .vh-mttr .eco-kpi-delta { align-self: flex-start; }
+
+/* The flat view: every part is one plain row. Tickets and Support work are headings; the Digits behind Support work get their own colour. */
+.vh-cap .is-support2 { --eco-c: color-mix(in srgb, var(--eco-support, #7c5ce6) 55%, var(--surface-card)); }
+.vh-cap .eco-dot.is-support2 { background: color-mix(in srgb, var(--eco-c) 62%, var(--surface-card)); }
+.vh-cap .vh-fte { padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line); }
+.vh-top .vh-paths.is-flat { padding: 0 0 var(--sp-1); gap: var(--sp-3); }
+.vh-top .vh-paths.is-flat li { font-size: var(--fs-body); color: var(--text-strong); transition: opacity 150ms var(--ease-out, ease-out); }
+.vh-top .vh-paths.is-flat li.is-dim { opacity: 0.45; }
+.vh-top .vh-paths.is-flat .vh-pl { gap: var(--sp-2); }
+.vh-top .vh-paths.is-flat .vh-pl .eco-dot { margin: 0; flex: none; }
+.vh-top .vh-paths.is-flat .vh-pv b { min-width: 0; font-size: var(--fs-body); }
+.vh-top .vh-paths.is-flat .vh-ct { font-size: var(--fs-body-sm); }
+@media (prefers-reduced-motion: reduce) { .vh-top .vh-paths.is-flat li { transition: none; } }
+
+/* Resolved and Assisted open to their split, closed by default. The ambient Digits are plain rows, indented to line up with the others. */
+.vh-top .vh-paths.is-flat li.vh-open { display: block; }
+.vh-top .vh-paths.is-flat li.vh-leaf { padding-left: calc(12px + var(--sp-3)); }
+.vh-x > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; }
+.vh-x > summary::-webkit-details-marker { display: none; }
+.vh-x > summary:focus-visible { outline: 2px solid var(--color-boundary-focus); outline-offset: 2px; border-radius: 6px; }
+.vh-x[open] > summary .eco-wrow-chev { transform: rotate(45deg); }
+.vh-sub { list-style: none; margin: var(--sp-2) 0 0; padding: 0 0 0 calc(12px + var(--sp-3) + 17px); display: grid; gap: var(--sp-2); }
+.vh-sub li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-body-sm); color: var(--text-strong); }
+.vh-sub .vh-pl { display: inline-flex; align-items: center; gap: var(--sp-1); }
+.vh-sub .vh-pv b { min-width: 64px; text-align: right; font-weight: var(--fw-semibold); }
+
+/* The donut sits in the middle of the card's body, so it stays centred beside the list whether the groups are open or closed. */
+.vh-cap-body > .vh-donut { align-self: center; }
+
+/* "153 hrs is equal to 3.8 Digit FTEs": the hours are the quiet part, the FTEs the figure. */
+.vh-fte-eq { color: var(--text-muted); }
+.vh-fte-text > span { flex-wrap: wrap; }
+
+/* Option A: Capacity created is the lighter card (55%), MTTR gets room for its trend (45%). */
+.eco-kpis.is-v1.is-merged { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: stretch; }
+@container (max-width: 980px) { .eco-kpis.is-v1.is-merged { grid-template-columns: minmax(0, 1fr); } }
+
+/* The donut carries only the total; its change sits under it, outside the ring. */
+.vh-cap.is-simple .vh-cap-body { grid-template-columns: auto 1px minmax(0, 1fr); align-items: center; flex: 1; }
+@container (max-width: 460px) { .vh-cap.is-simple .vh-cap-body { grid-template-columns: minmax(0, 1fr); } .vh-cap.is-simple .vh-pipe { display: none; } }
+.vh-donut-col { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); justify-self: center; }
+.vh-cap.is-simple .vh-donut { width: 176px; height: 176px; }
+.eco-worktile .vh-donut-col .eco-kpi-delta, .vh-donut-col .dv-delta { align-self: center; }
+
+/* The two groups, one row each, then the way into the detail. */
+.vh-sum { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.vh-sum li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding-block: var(--sp-3); font-size: var(--fs-body); font-weight: var(--fw-semibold); color: var(--text-strong); transition: opacity 150ms var(--ease-out, ease-out); }
+.vh-sum li + li { border-top: 1px solid var(--line); }
+.vh-sum li.is-dim { opacity: 0.45; }
+.vh-sum .vh-pl { gap: var(--sp-2); }
+.vh-sum .eco-dot { margin: 0; flex: none; }
+.vh-sum b { font-size: 16px; font-weight: var(--fw-bold); white-space: nowrap; }
+.vh-cap.is-simple .vh-fte { border-bottom: 0; padding-bottom: 0; }
+.vh-see { align-self: flex-start; }
+@media (prefers-reduced-motion: reduce) { .vh-sum li { transition: none; } }
+
+/* See details. Dew portals the modal to <body>, outside .proto, so the dialog is its own .proto and brings its own colours. */
+.proto.vh-cap-dialog { --eco-dw: var(--color-fill-brand); --eco-dw-deep: var(--color-fill-semantic-info-bold); }
+.proto.vh-cap-dialog .is-auto { --eco-c: var(--eco-dw-deep); }
+.proto.vh-cap-dialog .is-deflected { --eco-c: var(--eco-dw); }
+.proto.vh-cap-dialog .is-support { --eco-c: var(--eco-support, #7c5ce6); }
+.proto.vh-cap-dialog .is-support2 { --eco-c: color-mix(in srgb, var(--eco-support, #7c5ce6) 55%, var(--surface-card)); }
+.proto.vh-cap-dialog .eco-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin: 0; flex: none; background: color-mix(in srgb, var(--eco-c) 62%, var(--surface-card)); }
+/* Two group cards: name and total, a split bar, then the Digits with their paths indented once. */
+.vh-dd { display: flex; flex-direction: column; gap: var(--sp-3); }
+.vh-dd-g { border: 1px solid var(--line); border-radius: 12px; padding: var(--sp-4) var(--sp-4) var(--sp-2); display: flex; flex-direction: column; gap: var(--sp-3); }
+.vh-dd-top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); }
+.vh-dd-top > b { font-size: var(--fs-body); font-weight: var(--fw-semibold); color: var(--text-strong); }
+.vh-dd-tot { font-size: 20px; font-weight: var(--fw-bold); letter-spacing: -0.02em; color: var(--text-strong); }
+.vh-dd-tot small { margin-left: 3px; font-size: 13px; font-weight: var(--fw-medium); color: var(--text-muted); }
+.vh-dd-split { display: flex; gap: 3px; height: 12px; }
+.vh-dd-split i { display: block; height: 100%; min-width: 6px; flex-basis: 0; border-radius: 4px; background: color-mix(in srgb, var(--eco-c) 62%, var(--surface-card)); }
+.vh-dd-rows { list-style: none; margin: 0; padding: 0; }
+.vh-dd-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto 64px; gap: var(--sp-4); align-items: baseline; padding-block: var(--sp-2); font-size: var(--fs-body); color: var(--text-strong); }
+.vh-dd-rows li:not(.is-sub) + li:not(.is-sub), .vh-dd-rows li.is-sub + li:not(.is-sub) { border-top: 1px solid var(--line); margin-top: var(--sp-1); padding-top: var(--sp-3); }
+.vh-dd-rows li.is-sub { padding-block: 3px; padding-left: calc(10px + var(--sp-2)); font-size: var(--fs-body-sm); }
+.vh-dd-n { display: inline-flex; align-items: center; gap: var(--sp-2); min-width: 0; font-weight: var(--fw-semibold); }
+.is-sub .vh-dd-n { font-weight: var(--fw-regular, 400); }
+.vh-dd-c { text-align: right; font-size: var(--fs-body-sm); color: var(--text-muted); white-space: nowrap; }
+.vh-dd-h { text-align: right; font-weight: var(--fw-bold); white-space: nowrap; }
+.is-sub .vh-dd-h { font-weight: var(--fw-medium); }
+
+/* MTTR trend: follows the period filter. The line stretches with the card; dots and labels are HTML so they stay round and sharp. */
+.vh-trend { margin: var(--sp-2) 0 0; display: flex; flex-direction: column; gap: var(--sp-1); flex: 1; min-height: 104px; }
+.vh-trend-plot { position: relative; flex: 1; display: grid; grid-template-columns: 26px minmax(0, 1fr); min-height: 88px; }
+.vh-trend-y { position: relative; }
+.vh-trend-y span { position: absolute; right: 6px; transform: translateY(-50%); font-size: 12px; line-height: 1; color: var(--text-muted); }
+.vh-trend-area { position: relative; margin-block: 6px; }
+.vh-trend-grid { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid var(--line); }
+.vh-trend-area svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.vh-trend-line { fill: none; stroke: var(--eco-dw-deep, var(--color-fill-brand)); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.vh-trend-fill { fill: color-mix(in srgb, var(--eco-dw-deep, var(--color-fill-brand)) 10%, transparent); }
+.vh-trend-dot { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--eco-dw-deep, var(--color-fill-brand)); box-shadow: 0 0 0 2px var(--surface-card); transform: translate(-50%, -50%); pointer-events: none; }
+.vh-trend-tip { position: absolute; transform: translate(-50%, calc(-100% - 10px)); display: flex; flex-direction: column; align-items: center; padding: 2px 6px; border-radius: 6px; background: var(--surface-card); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); white-space: nowrap; pointer-events: none; line-height: 1.2; }
+.vh-trend-tip.is-left { transform: translate(calc(-100% + 8px), calc(-100% - 10px)); align-items: flex-end; }
+.vh-trend-tip b { font-size: var(--fs-caption); font-weight: var(--fw-semibold); color: var(--text-strong); }
+.vh-trend-tip span { font-size: 12px; color: var(--text-muted); }
+.vh-trend-hit { position: absolute; inset: -6px 0; display: flex; }
+.vh-trend-hit span { flex: 1; }
+.vh-trend-x { padding-left: 26px; }
+.vh-trend-x > div { position: relative; height: 14px; }
+.vh-trend-x span { position: absolute; top: 0; transform: translateX(-50%); font-size: 12px; line-height: 14px; color: var(--text-muted); white-space: nowrap; }
+.vh-trend-x span:first-child { transform: none; }
+.vh-trend-x span:last-child { transform: translateX(-100%); }
+.vh-mttr .vh-mttr-rows { margin-top: var(--sp-2); }
+.vh-cap.is-simple .vh-cap-body { width: 100%; align-self: stretch; justify-items: stretch; }
+.vh-cap.is-simple .vh-cap-side { width: 100%; }
+/* Keep the divider in its column; only a really narrow card stacks, and then it drops the divider. */
+.vh-cap.is-simple .vh-cap-body .vh-pipe { display: block; }
+@container (max-width: 460px) { .vh-cap.is-simple .vh-cap-body { grid-template-columns: minmax(0, 1fr); } .vh-cap.is-simple .vh-cap-body .vh-pipe { display: none; } }
+
+/* MTTR, simplified: one quiet line, one chip. The rows' changes are plain text so the card has a single highlight. */
+.vh-trend.is-min { flex: 0 0 auto; min-height: 0; margin: var(--sp-3) 0 0; gap: 4px; }
+.vh-trend.is-min .vh-trend-area { height: 64px; margin: 0; }
+.vh-trend.is-min .vh-trend-line { stroke-width: 1.8; }
+.vh-trend.is-min .vh-trend-fill { fill: color-mix(in srgb, var(--eco-dw-deep, var(--color-fill-brand)) 7%, transparent); }
+.vh-trend.is-min .vh-trend-dot { width: 7px; height: 7px; }
+.vh-trend-tip.is-right { transform: translate(-8px, calc(-100% - 10px)); align-items: flex-start; }
+.vh-trend-ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); }
+.vh-mttr .vh-mttr-rows { margin-top: auto; }
+.vh-mttr-rows .dv-delta, .vh-mttr-rows .eco-kpi-delta { background: transparent; padding: 0; box-shadow: none; }
+
+/* Balance with Capacity created: the same rhythm (header, figure, one visual, rows), with the same space between each part. */
+.vh-mttr { gap: var(--sp-3); }
+.vh-mttr .vh-mttr-hero { margin-top: 0; }
+.vh-mttr > .eco-kpi-delta, .vh-mttr > .dv-delta { margin-top: calc(-1 * var(--sp-2)); }
+.vh-mttr-rows .eco-kpi-delta, .vh-mttr-rows .dv-delta { margin: 0; align-self: center; }
+.vh-trend.is-min { margin: 0; padding-right: 6px; }
+.vh-trend.is-min .vh-trend-area { height: 88px; }
+.vh-trend.is-min .vh-trend-dot { transform: translate(-50%, -50%); }
+/* Rows read like Capacity created's: no rule above them, a hairline between, the change in a fixed column. */
+.vh-mttr .vh-mttr-rows { border-top: 0; padding-top: 0; gap: 0; margin-top: auto; }
+.vh-mttr .vh-mttr-rows li { grid-template-columns: minmax(0, 1fr) auto 52px; padding-block: var(--sp-1); }
+.vh-mttr .vh-mttr-rows li + li { border-top: 1px solid var(--line); }
+.vh-mttr .vh-mttr-rows li > :last-child { justify-self: start; }
+
+/* MTTR header: two headlines side by side (the Digits' time, and how it compares with the 2026 average), labels under the numbers,
+   the change pill under the Digits' figure. A hairline down the middle splits the two. */
+.vh-mttr-duo { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--sp-6); align-items: start; }
+.vh-mttr-duo.is-single { grid-template-columns: minmax(0, 1fr); }
+.vh-mttr-col { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-1); min-width: 0; }
+.vh-mttr-duo .vh-mttr-hero { margin: 0; }
+.vh-mttr-rule { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--line); }
+.vh-mttr-vs { display: flex; align-items: baseline; gap: var(--sp-1); color: var(--color-text-brand); }
+.vh-mttr-vs b { font-size: 24px; line-height: 28px; font-weight: var(--fw-bold); letter-spacing: -0.02em; }
+.vh-mttr-vs span { font-size: 14px; font-weight: var(--fw-semibold); }
+.vh-mttr-k { margin: 0; font-size: 12px; line-height: 1.4; color: var(--text-muted); text-wrap: pretty; }
+.vh-mttr-pill { margin-top: var(--sp-1); white-space: nowrap; }
+.vh-mttr-pill * { white-space: nowrap; }
+.vh-mttr-pill .dv-delta, .vh-mttr-pill .eco-kpi-delta { margin: 0; }

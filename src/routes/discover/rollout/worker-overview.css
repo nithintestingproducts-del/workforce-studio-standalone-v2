@@ -1,0 +1,277 @@
+/* Worker Overview before first deploy: a hero with one number, every step as an accordion card, How it works, Help and resources. */
+.wo {
+  --wo-ink: var(--color-text-primary); --wo-2: var(--color-text-secondary); --wo-mute: var(--color-text-secondary);
+  --wo-line: var(--color-boundary-border-mildest); --wo-soft: var(--color-fill-container);
+  --wo-blue: var(--color-fill-brand); --wo-green: var(--color-fill-semantic-success-bold); --wo-tint: var(--color-fill-semantic-highlight-mildest); --wo-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* The one vertical padding of every open card, above and below, for every step of every worker. */
+  --wo-body-pad: 24px;
+  display: flex; flex-direction: column; gap: var(--spacing-250); color: var(--wo-ink);
+}
+:where(.wo) :where(p, h2, ol, ul) { margin: 0; }
+:where(.wo) :where(ol, ul) { padding: 0; list-style: none; }
+.wo-chip { display: inline-flex; align-items: center; padding: 1px var(--spacing-100); border-radius: var(--border-radius-circular); background: var(--wo-soft); color: var(--wo-mute); font-size: 12px; font-weight: var(--font-weight-semi-bold); line-height: 18px; white-space: nowrap; }
+.wo-chip.is-quiet { background: transparent; box-shadow: inset 0 0 0 1px var(--wo-line); }
+.wo-chip.is-ok { background: var(--color-fill-semantic-success-mildest); color: var(--wo-green); }
+
+/* ---- Hero: who it is, in a line and a bio. White, no tint, no numbers. -------------------- */
+.wo-hero { display: flex; align-items: center; gap: var(--spacing-200); padding: var(--spacing-150) var(--spacing-250); border: 1px solid var(--wo-line); border-radius: 12px; background: var(--color-fill-surface); }
+/* The one button sits at the right edge, level with the middle of the card. */
+.wo-hero-btn { flex: none; margin-left: auto; }
+/* The worker's icon in the flat style of the sidebar header: a 48px slot, the icon 24px high, no box around it. */
+.wo-hero-art { flex: none; display: grid; place-items: center; width: 48px; height: 48px; }
+.wo-hero-copy { min-width: 0; flex: 1 1 auto; }
+.wo-hero-h { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-050) 10px; font-size: 16px; font-weight: 650; line-height: 1.35; letter-spacing: -0.01em; }
+.wo-hero-p { margin-top: 2px; max-width: 64ch; font-size: 14px; line-height: 1.55; color: var(--wo-2); text-wrap: pretty; }
+
+/* ---- Progress ------------------------------------------------------------- */
+.wo-progress { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-200); margin-top: var(--spacing-150); }
+.wo-progress h2 { font-size: 16px; font-weight: var(--font-weight-semi-bold); letter-spacing: -0.005em; text-wrap: balance; }
+.wo-progress h2 em { font-style: normal; color: var(--color-text-semantic-highlight); }
+.wo-progress h2.is-ready em { color: var(--wo-green); }
+.wo-count { flex: none; display: inline-flex; align-items: center; gap: var(--spacing-150); font-size: 12px; color: var(--wo-mute); font-variant-numeric: tabular-nums; }
+.wo-count circle { fill: none; stroke: var(--color-boundary-border-mildest); stroke-width: 4; }
+.wo-count circle.is-bar { stroke: var(--wo-blue); stroke-linecap: round; transition: stroke-dasharray 0.6s var(--wo-ease); }
+.wo-count svg.is-ready circle.is-bar { stroke: var(--wo-green); }
+
+/* ---- The accordion cards -------------------------------------------------- */
+/* Dew's accordion sets its own small gap; the steps need room to breathe. */
+.wo .wo-acc { display: flex; flex-direction: column; gap: var(--spacing-200); }
+.wo-acc .wo-item { border: 1px solid var(--wo-line); border-radius: var(--border-radius-large); background: var(--color-fill-surface); box-shadow: none; overflow: hidden; transition: box-shadow 0.3s var(--wo-ease), border-color 0.3s var(--wo-ease); }
+.wo-acc .wo-item.is-open { border-color: var(--color-boundary-border-milder); box-shadow: var(--shadow-lg); }
+/* Dew's header row: our spacing, no hover fill, the chevron in a small square. */
+.wo-item > div:first-child { padding: var(--spacing-200); }
+.wo-item > div:first-child > button { gap: 14px; }
+.wo-item > div:first-child > button > span:last-child { width: 30px; height: 30px; border-radius: var(--border-radius-medium); box-shadow: inset 0 0 0 1px var(--wo-line); background: var(--color-fill-surface); transition: box-shadow 0.15s ease, background-color 0.15s ease; }
+.wo-item > div:first-child > button:focus-visible { outline: 2px solid var(--wo-blue); outline-offset: 4px; border-radius: var(--border-radius-small); }
+@media (hover: hover) and (pointer: fine) {
+  /* Dew fills the header on hover; the card border does that job here. */
+  .wo-item > div:first-child:hover { background: transparent; }
+  .wo-item:not(.is-open):hover { border-color: var(--color-boundary-border-milder); }
+  .wo-item > div:first-child > button:hover > span:last-child { background: var(--wo-soft); }
+}
+.wo-n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--border-radius-medium); box-shadow: inset 0 0 0 1px var(--wo-line); background: var(--color-fill-surface); color: var(--wo-ink); font-size: 12px; font-weight: var(--font-weight-semi-bold); font-variant-numeric: tabular-nums; transition: background-color 0.3s var(--wo-ease), color 0.3s var(--wo-ease); }
+.wo-n.is-done { box-shadow: none; border-radius: 50%; width: 24px; height: 24px; margin: 3px; background: var(--wo-green); color: var(--color-text-inverse); }
+.wo-item-h { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-050) 10px; min-width: 0; }
+.wo-item-h b { font-size: 16px; font-weight: var(--font-weight-semi-bold); letter-spacing: -0.005em; }
+.wo-item-h small { flex-basis: 100%; font-size: 12px; font-weight: 400; color: var(--wo-mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wo-item.is-done:not(.is-open) .wo-item-h b { font-weight: 550; }
+.wo-item > section { padding: 0 !important; }
+.wo-item > section[data-state='open'] { border-top: 1px solid var(--wo-line); }
+
+/* The open card: copy on the left, the picture on the right. */
+.wo-body { padding: var(--wo-body-pad) var(--spacing-300) var(--wo-body-pad) 68px; }
+/* The picture is as tall as the words beside it, never taller: it stretches to the copy, and its parts are small enough to fit two lines. */
+.wo-body-main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(200px, 32%, 280px); align-items: stretch; gap: var(--spacing-200) var(--spacing-300); }
+.wo-art { display: flex; }
+.wo-art > .wsa { flex: 1; }
+.wo-body-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--spacing-150); min-width: 0; }
+.wo-tip { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 560px; padding: 7px var(--spacing-150) 7px var(--spacing-100); border-radius: var(--border-radius-medium); background: var(--wo-tint); font-size: 14px; font-weight: var(--font-weight-semi-bold); line-height: 1.45; }
+.wo-tip > span { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--border-radius-small); background: var(--color-fill-surface); color: var(--color-text-semantic-highlight); }
+.wo-text { max-width: 60ch; font-size: 14px; line-height: 1.6; color: var(--wo-2); text-wrap: pretty; }
+.wo-text b { color: var(--wo-ink); font-weight: var(--font-weight-semi-bold); }
+.wo-acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-100) 10px; }
+.wo-golink { display: inline-flex; align-items: center; gap: var(--spacing-075); height: 28px; padding: 0 var(--spacing-150); border-radius: var(--border-radius-medium); background: var(--wo-green); color: var(--color-text-inverse); font-size: 13px; font-weight: var(--font-weight-semi-bold); text-decoration: none; }
+.wo-golink:focus-visible { outline: 2px solid var(--wo-blue); outline-offset: 2px; }
+
+/* ---- How it works: its own section, like Help and resources ---------------- */
+.wo-how { margin-top: var(--spacing-200); padding: var(--spacing-300) 28px; border: 1px solid var(--wo-line); border-radius: 12px; background: var(--color-fill-surface); }
+.wo-how-head h2 { font-size: 16px; font-weight: var(--font-weight-semi-bold); }
+.wo-how-head p { margin-top: var(--spacing-050); font-size: 14px; line-height: 1.5; color: var(--wo-mute); }
+/* ---- The pictures (WorkerSetupArt.tsx): the worker on the left, a branch to each pillar ---- */
+.wsa { --wsa-wire: var(--color-boundary-border-mild); display: flex; align-items: center; min-height: 0; padding: var(--spacing-100) 14px; box-sizing: border-box; border-radius: var(--border-radius-large); background: var(--wo-soft); background-image: radial-gradient(var(--color-fill-semantic-success-mildest) 1px, transparent 1px); background-size: 14px 14px; }
+.wsa-hub { position: relative; flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--border-radius-large); background: var(--color-fill-surface); box-shadow: var(--shadow-sm); }
+.wsa-hub::after { content: ''; position: absolute; left: 100%; top: 50%; width: 22px; border-top: 2px solid var(--wsa-wire); }
+.wsa-list { position: relative; min-width: 0; flex: 1; margin: 0 0 0 22px; padding: 0; list-style: none; }
+.wsa-list li { position: relative; display: flex; padding: var(--spacing-025) 0 var(--spacing-025) 18px; }
+/* The spine runs through every branch; the first and last stop at their own middle. */
+.wsa-list li::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--wsa-wire); }
+.wsa-list li:first-child::before { top: 50%; }
+.wsa-list li:last-child::before { bottom: 50%; }
+.wsa-list li:only-child::before { display: none; }
+.wsa-list li::after { content: ''; position: absolute; left: 0; top: 50%; width: 18px; border-top: 2px solid var(--wsa-wire); }
+.wsa-pill { display: inline-flex; align-items: center; gap: var(--spacing-100); max-width: 100%; min-width: 0; height: 22px; padding: 0 10px 0 var(--spacing-050); box-sizing: border-box; border: 1px solid var(--color-boundary-border-milder); border-radius: var(--border-radius-circular); background: var(--color-fill-surface); color: var(--wo-ink); font-size: 12px; text-decoration: none; }
+.wsa-pill:not(:has(.wsa-mark)) { padding-left: 10px; }
+.wsa-pill b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--font-weight-semi-bold); }
+.wsa-list li.is-dim .wsa-pill { border-style: dashed; color: var(--wo-mute); }
+.wsa-list li.is-dim .wsa-mark { opacity: 0.55; filter: grayscale(1); }
+.wsa-mark { flex: none; display: grid; place-items: center; width: 16px; height: 16px; }
+.wsa-mark .jb-mark { width: 16px; height: 16px; border-radius: 50%; }
+.wsa-mark .jb-mark.is-logo { background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder); }
+.wsa-mark .jb-mark.is-logo img { width: 12px; height: 12px; }
+.wsa-mark .jb-mark svg { width: 11px; height: 11px; }
+.wsa-logo { width: 28px; height: 28px; border-radius: var(--border-radius-medium); object-fit: cover; }
+.wsa-ic { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; }
+.wsa-ic.is-amber { background: var(--color-fill-semantic-error-mildest); color: var(--color-text-semantic-warning); }
+
+/* ---- Help and resources --------------------------------------------------- */
+.wo-help { margin-top: var(--spacing-150); }
+.wo-help h2 { font-size: 16px; font-weight: var(--font-weight-semi-bold); }
+.wo-help ul { margin-top: var(--spacing-150); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 14px; }
+.wo-help ul:not(.wo-help-two) button { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-075); width: 100%; height: 100%; padding: 18px 18px var(--spacing-250); border: 1px solid var(--wo-line); border-radius: var(--border-radius-large); background: var(--color-fill-surface); font: inherit; color: inherit; text-align: left; cursor: pointer; transition: border-color 0.2s var(--wo-ease), box-shadow 0.2s var(--wo-ease), transform 0.2s var(--wo-ease); }
+.wo-help ul:not(.wo-help-two) button:active { transform: scale(0.985); }
+.wo-help ul:not(.wo-help-two) button:focus-visible { outline: 2px solid var(--wo-blue); outline-offset: 2px; }
+.wo-help-ic { display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: var(--spacing-100); border-radius: var(--border-radius-medium); background: var(--wo-soft); color: var(--wo-2); }
+.wo-help b { font-size: 14px; font-weight: var(--font-weight-semi-bold); }
+.wo-help ul:not(.wo-help-two) button > span:last-child { font-size: 13px; line-height: 1.5; color: var(--wo-mute); }
+@media (hover: hover) and (pointer: fine) {
+  .wo-help ul:not(.wo-help-two) button:hover { border-color: var(--color-boundary-border-milder); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+}
+
+/* Two cards, side by side inside the container, one under the other when it is narrow. The first is only to read. */
+.wo-help .wo-help-two { margin-top: var(--spacing-150); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; list-style: none; padding: 0; }
+.wo-help-card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-075); min-width: 0; padding: 18px 18px var(--spacing-250); border: 1px solid var(--wo-line); border-radius: var(--border-radius-large); background: var(--color-fill-surface); }
+.wo-help-card > span:not(.wo-help-ic) { font-size: 13px; line-height: 1.5; color: var(--wo-mute); }
+.wo-help-card .fw-inline-flex, .wo-help-card button { margin-top: var(--spacing-075); }
+@media (max-width: 640px) { .wo-help .wo-help-two { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Motion: the page settles in; an opened card's content and picture arrive in order ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .wo > .r1, .wo > .r2, .wo > .r3, .wo > .r4, .wo > .r5 { animation: wo-in 0.5s var(--wo-ease) both; }
+  .wo > .r2 { animation-delay: 60ms; }
+  .wo > .r3 { animation-delay: 120ms; }
+  .wo > .r4 { animation-delay: 180ms; }
+  .wo > .r5 { animation-delay: 240ms; }
+  .wo-item > section[data-state='open'] .wo-body-copy { animation: wo-in 0.42s var(--wo-ease) 60ms both; }
+  .wo-item > section[data-state='open'] .wsa-list li { animation: wo-in 0.42s var(--wo-ease) both; animation-delay: calc(140ms + var(--i, 0) * 60ms); }
+}
+@keyframes wo-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .wo * { transition: none !important; } }
+
+@media (max-width: 960px) {
+  .wo-body-main { grid-template-columns: minmax(0, 1fr); }
+  .wo-art { max-width: 360px; }
+}
+@media (max-width: 640px) {
+  /* On a narrow screen the button drops under the text, still centred. */
+  .wo-hero { flex-wrap: wrap; padding: var(--spacing-200); }
+  .wo-hero-copy { flex-basis: calc(100% - 64px); }
+  .wo-hero-btn { margin: 0 auto; }
+  .wo-item > div:first-child { padding: var(--spacing-150) 14px; }
+  .wo-body { padding: var(--wo-body-pad) var(--spacing-200); }
+  .wo-how { padding: var(--spacing-250) var(--spacing-200); }
+  .wo-progress { flex-wrap: wrap; }
+}
+
+/* Identity: one quiet, read-only card under the steps. Nothing on it can be changed here. */
+.wo-identity { display: flex; align-items: flex-start; gap: 14px; margin-top: var(--spacing-200); padding: var(--spacing-200) 18px; border: 1px solid var(--color-boundary-border-milder); border-radius: 12px; background: var(--color-fill-surface); }
+.wo-identity-ic { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 8px; background: var(--color-fill-container); color: var(--color-icon-primary); }
+.wo-identity-body { flex: 1; min-width: 0; }
+.wo-identity-body h2 { margin: 0; font-size: 14px; line-height: 22px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.wo-identity-body p { margin: var(--spacing-025) 0 0; font-size: 13px; line-height: 20px; color: var(--color-text-secondary); }
+.wo-identity-chips { display: flex; flex-wrap: wrap; gap: var(--spacing-100); margin: var(--spacing-150) 0 0; padding: 0; list-style: none; }
+.wo-identity-chips li { display: grid; gap: 1px; padding: var(--spacing-075) var(--spacing-150); border-radius: 8px; background: var(--color-fill-container); font-size: 13px; line-height: 18px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.wo-identity-chips small { font-size: 12px; font-weight: var(--font-weight-medium); color: var(--color-text-secondary); }
+.wo-identity-chips code { font-family: inherit; }
+.wo-identity-link { flex: none; font-size: 13px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-link); text-decoration: none; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) {
+  .wo-identity-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+@media (max-width: 640px) { .wo-identity { flex-wrap: wrap; } }
+
+/* Identity step: two plain lines, nothing to configure. */
+.wo-idlist { display: grid; gap: var(--spacing-025); }
+
+/* The card that closes the list once every step is done. It is not a step, so it is not styled like one: a soft gradient, a rocket, and the primary button. */
+.wo-ready { position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: center; gap: var(--spacing-200); margin-top: var(--spacing-200); padding: var(--spacing-250) var(--spacing-300); border: 1px solid var(--color-boundary-border-milder); border-radius: var(--border-radius-large); background: linear-gradient(to bottom, var(--color-fill-surface) 0%, var(--color-fill-container) 50%, var(--color-fill-container) 100%); box-shadow: var(--shadow-sm); }
+.wo-ready-ic { flex: none; display: grid; place-items: center; width: var(--spacing-600); height: var(--spacing-600); border-radius: var(--border-radius-large); background: linear-gradient(145deg, var(--color-fill-surface) 0%, rgb(255 255 255 / 0.55) 100%); box-shadow: 0 0 0 1px var(--color-boundary-border-milder), 0 6px 16px -6px var(--color-shadow-20); font-size: 24px; line-height: 1; animation: wo-lift 3.2s ease-in-out infinite; }
+.wo-ready-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-050); }
+.wo-ready-t b { font-size: 16px; font-weight: var(--font-weight-semi-bold); letter-spacing: -0.01em; }
+.wo-ready-t small { font-size: 13px; line-height: 20px; font-weight: 400; color: var(--color-text-secondary); }
+.wo-ready > button { flex: none; }
+@keyframes wo-lift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .wo-ready-ic { animation: none; } }
+@media (max-width: 640px) { .wo-ready { flex-wrap: wrap; } .wo-ready > button { margin-left: calc(var(--spacing-600) + var(--spacing-200)); } }
+
+/* The progress ring beside "3 / 3 completed": small, and sitting on the text's own line. */
+.wo-count { gap: var(--spacing-100); line-height: 20px; }
+.wo-count svg { width: var(--spacing-250); height: var(--spacing-250); flex: none; }
+
+/* Ticket Resolver's "done configuring" card: the ask before it is marked done, and what changed after. */
+.wo-ready-wait { display: inline-flex; align-items: center; gap: var(--spacing-100); margin-top: var(--spacing-050); font-size: var(--fs-body-sm); color: var(--color-text-secondary); }
+
+/* ---- The two cards, in one blue family ------------------------------------------------------------------------------------------------ */
+/* Before "done": a pale blue card that asks. After: a deep card that celebrates, deep blue into indigo, with two soft lights drifting
+   slowly across it so it feels alive at rest. Dew's own blues (brand, selected, chart 13 and 16). Text on the deep card is white. */
+/* Dew spacing throughout: 20px padding all round, 16px between icon, words and button, a 48px icon tile, Dew's large radius. */
+.wo-ready.is-ask, .wo-ready.is-deep { gap: var(--spacing-200); padding: var(--spacing-250); border-radius: var(--border-radius-large); }
+.wo-ready.is-ask { border-color: color-mix(in srgb, var(--color-fill-brand) 24%, transparent); background: linear-gradient(135deg, color-mix(in srgb, var(--color-fill-brand) 10%, var(--color-fill-surface)) 0%, color-mix(in srgb, var(--color-chart-category-16) 8%, var(--color-fill-surface)) 100%); box-shadow: var(--shadow-sm); }
+.wo-ready.is-ask .wo-ready-ic { width: var(--spacing-600); height: var(--spacing-600); background: var(--color-fill-surface); animation: none; }
+.wo-ready.is-ask .wo-ready-t b, .wo-ready.is-deep .wo-ready-t b { font-size: var(--fs-section); line-height: var(--lh-section); letter-spacing: var(--ls-section); }
+.wo-ready.is-ask .wo-ready-t small, .wo-ready.is-deep .wo-ready-t small { font-size: var(--fs-body); line-height: var(--lh-body); }
+
+/* "Ready to deploy" wears the same soft blue as the question before it: one calm card that changes its words, not its colour. */
+.wo-ready.is-deep { border-color: color-mix(in srgb, var(--color-fill-brand) 24%, transparent); background: linear-gradient(135deg, color-mix(in srgb, var(--color-fill-brand) 10%, var(--color-fill-surface)) 0%, color-mix(in srgb, var(--color-chart-category-16) 8%, var(--color-fill-surface)) 100%); box-shadow: var(--shadow-sm); }
+.wo-ready.is-deep .wo-ready-ic { width: var(--spacing-600); height: var(--spacing-600); background: var(--color-fill-surface); }
+@media (max-width: 640px) { .wo-ready.is-ask, .wo-ready.is-deep { padding: var(--spacing-200); } }
+
+/* The tile stays put, so the spacing round it is even; only the rocket inside it floats. */
+.wo-ready.is-deep .wo-ready-ic, .wo-ready.is-ask .wo-ready-ic { animation-name: none; }
+.wo-ready-glyph { display: inline-block; animation: wo-lift 3.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .wo-ready-glyph { animation: none; } }
+
+/* The launch's confetti starts at the icon. */
+.wo-ready > .confetti { left: 44px; }
+
+
+
+/* Review (demo, Ticket Resolver): no card. One line says where things stand; Test and Deploy sit at its end. */
+.wo-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-150); padding: var(--spacing-150) var(--spacing-200); border: 1px solid var(--color-boundary-border-milder); border-radius: var(--border-radius-large); background: var(--color-fill-surface); }
+.wo-line-ic { flex: none; display: grid; place-items: center; width: var(--spacing-300); height: var(--spacing-300); border-radius: var(--border-radius-circular); background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); }
+.wo-line-t { flex: 1 1 320px; min-width: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-secondary); }
+.wo-line-t b { font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.wo-line-act { flex: none; display: inline-flex; align-items: center; gap: var(--spacing-100); }
+/* The ready card's action: the way to deploy. */
+
+.wo-ready-act { flex: none; display: inline-flex; align-items: center; gap: var(--spacing-100); }
+@media (max-width: 640px) { .wo-ready-act { margin-left: calc(var(--spacing-600) + var(--spacing-200)); } }
+
+/* ---- The first "Ready to deploy", in one take ------------------------------------------------------------------------------------------ */
+/* Apple's curve for things that arrive (fast out of the gate, a long soft landing) and a gentle spring for the ticks. Transform, opacity,
+   stroke and the slot's row height only. Times match TICK_START, TICK_GAP, CONFETTI_AT in WorkerSetupOverview. */
+.wo-ready-slot { --wo-arrive: cubic-bezier(0.32, 0.72, 0, 1); --wo-spring: cubic-bezier(0.34, 1.4, 0.64, 1); display: grid; grid-template-rows: 1fr; }
+.wo-ready-slot { margin-top: var(--spacing-200); }
+.wo-ready-slot > .wo-ready-room { min-height: 0; }
+.wo-ready-room > .wo-ready { margin-top: 0; }
+
+/* 1. The ticks land, one step after another: each badge springs in from a dot and its tick draws itself. The ring closes alongside. */
+.wo-acc.is-ticking .wo-n.is-done { animation: wo-tick-pop 460ms var(--wo-spring, cubic-bezier(0.34, 1.4, 0.64, 1)) calc(380ms + var(--i) * 170ms) both; }
+.wo-acc.is-ticking .wo-n.is-done path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: wo-draw 300ms cubic-bezier(0.65, 0, 0.35, 1) calc(500ms + var(--i) * 170ms) forwards; }
+@keyframes wo-tick-pop { 0% { opacity: 0; transform: scale(0.4); } 60% { opacity: 1; transform: scale(1.12); } 100% { opacity: 1; transform: none; } }
+@keyframes wo-draw { to { stroke-dashoffset: 0; } }
+.wo-progress.is-ticking .wo-count circle.is-bar { animation: wo-ring-close 900ms cubic-bezier(0.32, 0.72, 0, 1) 380ms both; }
+@keyframes wo-ring-close { from { stroke-dasharray: 0 113.1; } }
+
+/* 2. The card opens its own room: the slot grows from nothing (what is below slides down with it), the card settles in from a touch smaller. */
+.wo-ready-slot.is-enter { overflow: hidden; animation: wo-room 560ms var(--wo-arrive) both; }
+/* It starts at minus the page's own gap between sections, so the space below the steps grows from exactly nothing. */
+@keyframes wo-room { from { grid-template-rows: 0fr; margin-top: calc(-1 * var(--spacing-250)); } to { grid-template-rows: 1fr; margin-top: var(--spacing-200); } }
+.wo-ready.is-enter { animation: wo-arrive 620ms var(--wo-arrive) 60ms both; }
+@keyframes wo-arrive { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
+
+/* 3. In the tile, a success check draws itself on a pale green disc: the ring, then the tick. */
+.wo-ready.is-enter .wo-ready-ic { position: relative; background: color-mix(in srgb, var(--color-fill-semantic-success-mildest) 70%, var(--color-fill-surface)); transition: background-color 400ms ease; }
+.wo-success { position: absolute; inset: 0; margin: auto; fill: none; stroke: var(--color-icon-semantic-success); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; animation: wo-check-out 380ms var(--wo-arrive) 1100ms both; }
+.wo-success circle { stroke-dasharray: 1; stroke-dashoffset: 1; transform-origin: center; transform: rotate(-90deg); animation: wo-draw 420ms cubic-bezier(0.65, 0, 0.35, 1) 300ms forwards; }
+.wo-success path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: wo-draw 260ms cubic-bezier(0.65, 0, 0.35, 1) 640ms forwards; }
+@keyframes wo-check-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.6); } }
+
+/* 4. With the confetti (at 760ms), a soft light blooms from the tile; then the check gives way to the rocket, which lands with a small spring. */
+.wo-ready.is-enter::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle at 56px 50%, color-mix(in srgb, var(--color-icon-semantic-success) 16%, transparent) 0, transparent 62%); opacity: 0; transform-origin: 56px 50%; animation: wo-bloom 1300ms var(--wo-arrive) 740ms both; }
+@keyframes wo-bloom { 0% { opacity: 0; transform: scale(0.4); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.7); } }
+.wo-ready.is-enter .wo-ready-glyph { animation: wo-rocket-in 620ms var(--wo-spring) 1180ms both; }
+@keyframes wo-rocket-in { 0% { opacity: 0; transform: translateY(10px) rotate(-18deg) scale(0.5); } 100% { opacity: 1; transform: none; } }
+
+/* 5. The words rise in, then the button, each a beat after the last. */
+.wo-ready.is-enter .wo-ready-t > * { animation: wo-rise 560ms var(--wo-arrive) both; }
+.wo-ready.is-enter .wo-ready-t > :nth-child(1) { animation-delay: 1000ms; }
+.wo-ready.is-enter .wo-ready-t > :nth-child(2) { animation-delay: 1090ms; }
+.wo-ready.is-enter .wo-ready-act > * { animation: wo-rise 520ms var(--wo-arrive) 1200ms both; }
+@keyframes wo-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wo-acc.is-ticking .wo-n.is-done, .wo-acc.is-ticking .wo-n.is-done path, .wo-progress.is-ticking .wo-count circle.is-bar,
+  .wo-ready-slot.is-enter, .wo-ready.is-enter, .wo-ready.is-enter::before, .wo-ready.is-enter .wo-ready-glyph,
+  .wo-ready.is-enter .wo-ready-t > *, .wo-ready.is-enter .wo-ready-act > * { animation: none; stroke-dashoffset: 0; }
+  .wo-success { display: none; }
+}
+

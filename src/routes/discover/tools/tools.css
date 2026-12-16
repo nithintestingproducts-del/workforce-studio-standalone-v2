@@ -1,0 +1,313 @@
+/*
+  Tools (SPEC §6): an integration directory. Categories down the side, tools as cards in a grid,
+  after the ElevenLabs, Claude and ClickUp directories. The card face carries the mark, the name
+  and what the tool does, and nothing else: no status pill, no button row, no arrow. A live tool
+  wears a tick, one that is waiting wears a plus. Dew tokens only.
+*/
+.tl-page { margin: 0; display: grid; gap: var(--spacing-300); width: 100%; }
+.tl-head h1 { margin: 0; font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--fw-bold); letter-spacing: var(--ls-title); color: var(--color-text-primary); }
+.tl-head p { margin: var(--spacing-050) 0 0; color: var(--color-text-secondary); font-size: var(--fs-body); line-height: var(--lh-body); max-width: 64ch; }
+.tl-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Rail and tools, side by side. The rail keeps its width; the grid takes what is left. */
+.tl-shell { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-400); align-items: start; }
+
+.tl-rail { position: sticky; top: var(--spacing-200); display: grid; gap: var(--spacing-150); }
+.tl-rail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-025); }
+.tl-rail-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-100);
+  width: 100%;
+  padding: var(--spacing-100) var(--spacing-150);
+  border: 0;
+  border-radius: var(--border-radius-medium);
+  background: none;
+  font: var(--font-weight-medium) var(--fs-body-sm) / var(--lh-body-sm) var(--base-font-family);
+  color: var(--color-text-secondary);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out);
+}
+.tl-rail-item span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.tl-rail-item em { flex: none; font-style: normal; font-size: var(--fs-caption); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.tl-rail-item[aria-current='true'] { background: var(--color-fill-container); color: var(--color-text-primary); font-weight: var(--font-weight-semi-bold); }
+.tl-rail-item:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .tl-rail-item:hover { background: var(--color-fill-container); color: var(--color-text-primary); }
+}
+
+/* The heading of whatever the rail is showing, with the search beside it. */
+.tl-main { display: grid; gap: var(--spacing-250); min-width: 0; }
+.tl-main-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: var(--spacing-150); }
+.tl-main-head h2 { margin: 0; font-size: var(--fs-lead); line-height: var(--lh-lead); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.tl-search { flex: 0 1 280px; min-width: 0; }
+
+.tl-banner { padding: var(--spacing-150) var(--spacing-250); border-radius: var(--r-panel); background: var(--color-fill-semantic-warning-mildest); }
+.tl-banner p { margin: 0; color: var(--color-text-primary); font-size: var(--fs-body); }
+
+.tl-sec { display: grid; gap: var(--spacing-150); }
+.tl-sec-head { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-200); }
+.tl-sec-head-t { display: grid; gap: var(--spacing-025); min-width: 0; }
+.tl-sec-head h3 { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.tl-sec-head p, .tl-sec-only { margin: 0; color: var(--color-text-secondary); font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); }
+
+/* Cards, three across at full width and two in the worker shell. */
+.tl-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: var(--spacing-150); }
+
+.tl-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 0;
+  padding: 0;
+  overflow: clip;
+  border: 1px solid var(--color-boundary-border-mildest);
+  border-radius: var(--border-radius-large);
+  background: var(--color-fill-surface);
+  transition: border-color var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out);
+}
+
+/* The whole card opens the details; only the plus sits above it. */
+.tl-card-open { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; margin: 0; background: none; font: inherit; color: inherit; cursor: pointer; border-radius: var(--border-radius-large); }
+.tl-card:has(.tl-card-open) { cursor: pointer; }
+.tl-card-open:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: -1px; }
+
+.tl-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-100); margin-bottom: var(--spacing-150); }
+.tl-card-state { display: inline-flex; align-items: center; gap: var(--spacing-050); margin: -2px -6px 0 0; }
+.tl-card-more { position: relative; z-index: 1; display: inline-flex; }
+.tl-card-mark { display: grid; place-items: center; }
+.tl-card-mark .jb-mark { width: 40px; height: 40px; border-radius: var(--border-radius-medium); font-size: 12px; }
+.tl-card-mark .jb-mark.is-logo img { width: 24px; height: 24px; }
+
+/* Live: a tick in the corner, the one state worth showing on the face. */
+.tl-conn { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: var(--spacing-050); padding: 0; color: var(--color-text-semantic-success); font-size: var(--fs-caption); line-height: 20px; font-weight: var(--font-weight-medium); }
+.tl-conn svg { flex: none; width: 18px; height: 18px; padding: var(--spacing-050); box-sizing: border-box; border-radius: 50%; background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); }
+.tl-tick { position: relative; z-index: 1; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); }
+
+/* Waiting on you: the add button, the only control on the face. */
+.tl-add { position: relative; z-index: 1; display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--color-boundary-border-mildest); border-radius: 6px; background: var(--color-fill-surface); font: inherit; font-size: 14px; line-height: 1; color: var(--color-text-primary); cursor: pointer; transition: background-color var(--dur-hover) var(--ease-out), border-color var(--dur-hover) var(--ease-out); }
+.tl-add:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+
+.tl-card-name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-100); min-width: 0; }
+.tl-card-name b { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.tl-card-name em { font-style: normal; font-size: var(--fs-caption); line-height: 16px; font-weight: var(--font-weight-medium); color: var(--color-text-secondary); white-space: nowrap; }
+.tl-card-name em.is-warn { padding: 1px var(--spacing-100); border-radius: var(--border-radius-circular); background: var(--color-fill-semantic-warning-mildest); color: var(--color-text-semantic-warning); }
+.tl-card-about { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; color: var(--color-text-secondary); font-size: var(--fs-caption); line-height: 19px; }
+
+/* The card is a stack: the app and what it does, then a grey bar with the actions. */
+.tl-card-body { display: grid; align-content: start; gap: var(--spacing-050); padding: var(--spacing-200) var(--spacing-200) var(--spacing-150); }
+/* The foot carries the actions as a pill and the arrow, on one line, with no bar behind them. */
+.tl-card-end { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-100); min-height: 24px; padding: 0 var(--spacing-200) var(--spacing-200); }
+
+/* Nothing on the face moves on hover: the arrow fades in where it already sits, at the foot's right. */
+.tl-card-go { position: relative; z-index: 1; display: grid; place-items: center; width: 24px; height: 24px; margin-left: auto; color: var(--color-text-secondary); opacity: 0; transition: opacity var(--dur-hover) var(--ease-out); }
+.tl-card:focus-within .tl-card-go { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .tl-card:has(.tl-card-open):hover { border-color: var(--color-boundary-border-milder); box-shadow: var(--shadow-sm); }
+  .tl-card:has(.tl-card-open):hover .tl-card-go { opacity: 1; }
+  .tl-add:hover { background: var(--color-fill-container); border-color: var(--color-boundary-border-milder); }
+}
+@media (hover: none) { .tl-card-go { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tl-card-go { transition: none; } }
+
+/* Nothing matched the search. */
+.tl-empty { display: grid; justify-items: start; gap: var(--spacing-100); padding: var(--spacing-400) var(--spacing-250); border: 1px dashed var(--color-boundary-border-milder); border-radius: var(--border-radius-large); }
+.tl-empty p { margin: 0; color: var(--color-text-secondary); font-size: var(--fs-body); }
+.tl-empty b { color: var(--color-text-primary); }
+
+/* Narrow: the rail lies down above the grid and scrolls sideways, so no category is lost. */
+@media (max-width: 900px) {
+  .tl-shell { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-250); }
+  .tl-rail { position: static; }
+  .tl-rail ul { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; gap: var(--spacing-050); padding-bottom: var(--spacing-050); }
+  .tl-rail-item { border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--border-radius-circular); }
+  .tl-search { flex: 1 1 100%; }
+}
+
+/*
+  Side sheet. The slider's own heading wrapper already insets 32px on every side (and the body
+  wrapper matches it horizontally), so this header adds only the extra top room it needs: never
+  its own left/right padding, or the title sits further in than the tabs and tools below it.
+*/
+.tl-sheet-head { padding: var(--spacing-100) 0 0; }
+.tl-sheet-head-row { display: flex; align-items: center; gap: var(--spacing-150); }
+.tl-sheet-head-row .jb-mark { width: 32px; height: 32px; border-radius: var(--border-radius-medium); font-size: var(--fs-body-sm); }
+.tl-sheet-head-row .jb-mark.is-logo img { width: 20px; height: 20px; }
+.tl-sheet-head h3 { margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.tl-sheet-head-row .tl-pill { margin-left: auto; flex: none; }
+.tl-sheet-head p { margin: var(--spacing-050) 0 0; color: var(--color-text-secondary); font-size: var(--fs-body); }
+.tl-sheet-body { padding: var(--spacing-300) var(--spacing-300); display: grid; gap: var(--spacing-300); align-content: start; }
+.tl-sheet-body h4 { margin: 0 0 var(--spacing-150); font-size: var(--fs-body); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.tl-sheet-foot { display: flex; justify-content: flex-end; }
+.tl-opts, .tl-skills, .tl-actions { list-style: none; margin: 0; padding: 0; }
+.tl-opts { display: grid; gap: var(--spacing-100); }
+.tl-opt { display: grid; grid-template-columns: 22px minmax(0, 1fr) 20px; align-items: center; gap: var(--spacing-150); width: 100%; padding: var(--spacing-150) var(--spacing-200); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--r-panel); background: var(--color-fill-surface); text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.tl-opt.is-on { border-color: var(--color-fill-brand); }
+.tl-opt:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+.tl-opt b { display: flex; align-items: center; gap: var(--spacing-100); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.tl-opt b em { font-style: normal; font-weight: var(--font-weight-medium); font-size: 12px; padding: 1px var(--spacing-100); border-radius: var(--border-radius-circular); background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); }
+.tl-opt small { display: block; color: var(--color-text-secondary); font-size: var(--fs-caption); }
+.tl-opt > i { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--color-boundary-border-milder); }
+.tl-opt.is-on > i { box-shadow: inset 0 0 0 5px var(--color-fill-brand); }
+.tl-plus { color: var(--color-text-secondary); font-size: 18px; text-align: center; }
+.tl-note { margin: var(--spacing-150) 0 0; color: var(--color-text-secondary); font-size: var(--fs-body); }
+.tl-inc { display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: center; gap: var(--spacing-150); padding: var(--spacing-150) var(--spacing-200); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--r-panel); }
+.tl-inc small { display: block; color: var(--color-text-secondary); font-size: var(--fs-caption); }
+.tl-actions { display: flex; flex-wrap: wrap; gap: var(--spacing-100); }
+.tl-actions li { padding: var(--spacing-025) var(--spacing-150); border-radius: var(--border-radius-circular); background: var(--color-fill-container); font-size: var(--fs-caption); color: var(--color-text-primary); }
+.tl-who { margin: var(--spacing-150) 0 var(--spacing-050); font-size: var(--fs-caption); font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); }
+.tl-skills a { display: grid; grid-template-columns: 22px minmax(0, 1fr) 14px; align-items: center; gap: var(--spacing-150); padding: var(--spacing-150) 0; border-top: 1px solid var(--color-boundary-border-mildest); text-decoration: none; color: inherit; }
+.tl-skills a:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+.tl-skills b { display: block; font-weight: var(--font-weight-medium); color: var(--color-text-primary); font-size: var(--fs-body); }
+.tl-skills small { color: var(--color-text-secondary); font-size: var(--fs-caption); }
+.tl-skills a > i { width: 7px; height: 7px; border-top: 2px solid var(--color-text-secondary); border-right: 2px solid var(--color-text-secondary); transform: rotate(45deg); }
+
+/*
+  One app's detail, connected or not: a single grid child in the sheet body, so its own rhythm is
+  never added to the body's 24px row gap. Tight where two lines belong together (the status caption
+  above its tabs, the connect button under its one line of explanation); generous before the exit
+  action, which is a way out of the view, not part of what it just showed.
+*/
+.tl-app { display: flex; flex-direction: column; }
+.tl-app-pane { margin-top: var(--spacing-200); }
+.tl-app-exit { align-self: flex-start; margin-top: var(--spacing-300); }
+.tl-app-alt { align-self: flex-start; margin-top: var(--spacing-100); }
+.tl-caps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-100); }
+.tl-cap { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-150); padding: var(--spacing-150) var(--spacing-200); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--r-panel); }
+.tl-cap b { display: block; font-size: var(--fs-body); font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
+.tl-cap small { display: block; margin-top: var(--spacing-025); color: var(--color-text-secondary); font-size: var(--fs-caption); }
+.tl-cap .tl-pill { flex: none; margin-top: var(--spacing-025); }
+/* The small state pill: the action count on a card, and whether an app is connected in its sheet. */
+.tl-pill { display: inline-flex; align-items: center; gap: 5px; padding: var(--spacing-025) var(--spacing-150); border-radius: var(--border-radius-circular); background: var(--color-fill-container); color: var(--text-secondary, var(--color-text-secondary)); font-size: var(--fs-caption); line-height: 18px; font-weight: var(--font-weight-medium); white-space: nowrap; }
+.tl-inc { grid-template-columns: 22px minmax(0, 1fr) auto; }
+.tl-pill.is-warn { background: var(--color-fill-semantic-warning-mildest); color: var(--color-text-semantic-warning); }
+.tl-change { margin-top: var(--spacing-200); }
+
+.tl-sheet-empty { margin: 0; font-size: var(--fs-body-sm); color: var(--color-text-secondary); }
+
+/* A waiting tool's button: a secondary button at the bottom left, with room above it and the same margin as the rest of the card. */
+.tl-card-end:has(.tl-card-cta) { padding-top: var(--spacing-100); }
+.tl-card-cta { position: relative; z-index: 1; display: inline-flex; }
+
+/* Disconnect: the dialog says what it costs, in the skills that use the connector. */
+.tl-dc { display: grid; gap: var(--spacing-150); justify-items: start; }
+/* One row: the logo, then the name. Dew puts the close button at the end of this row, so it lands top right. */
+.tl-dc-title { display: flex; align-items: center; gap: var(--spacing-150); }
+.tl-dc-title .jb-mark { width: 32px; height: 32px; border-radius: var(--border-radius-medium); }
+/* The title and its description sit close: 8px, not the header's default 16px. */
+.tl-dc-head { gap: var(--spacing-100) !important; }
+/* The close button belongs to the corner, not to the title's row: pin it top right, as Dew does when a header has no row. */
+.tl-dc-head > div:first-child > div:last-child { position: absolute; top: var(--spacing-100); inset-inline-end: var(--spacing-100); }
+.tl-dc-head > div:first-child > h2 { padding-inline-end: var(--spacing-500); }
+.tl-dc-lead, .tl-dc-none { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-primary); }
+.tl-dc-none { color: var(--color-text-secondary); font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); }
+.tl-dc-uses { width: 100%; display: grid; gap: var(--spacing-100); padding: var(--spacing-150) var(--spacing-200); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--border-radius-large); background: var(--color-fill-container); }
+.tl-dc-uses small { color: var(--color-text-secondary); font-size: var(--fs-caption); font-weight: var(--font-weight-semi-bold); text-transform: uppercase; letter-spacing: var(--ls-label); }
+.tl-dc-uses ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--spacing-100); }
+.tl-dc-uses li { display: grid; gap: var(--spacing-025); font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); }
+.tl-dc-uses li b { color: var(--color-text-primary); font-weight: var(--font-weight-semi-bold); }
+.tl-dc-uses li span { color: var(--color-text-primary); font-weight: var(--font-weight-regular, 400); }
+
+/* Connector sheet: this worker's list of workflows or tools, one row each. */
+.cs-pane { display: grid; gap: var(--spacing-200); align-content: start; }
+.cs-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-150); }
+.cs-count { margin-right: auto; font-size: var(--fs-body); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.cs-search { flex: 0 1 200px; min-width: 0; }
+.cs-hint { margin: 0; }
+.cs-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-150); }
+.cs-list > .cs-row:not(#x) { width: 100%; flex-direction: row; align-items: center; gap: var(--spacing-150); border-color: var(--color-boundary-border-mildest); }
+.cs-row-text { flex: 1; min-width: 0; display: grid; gap: var(--spacing-025); }
+.cs-row-text b { font-size: var(--fs-body); font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
+.cs-row-text small { color: var(--color-text-secondary); font-size: var(--fs-caption); line-height: 18px; }
+.cs-row .tl-pill { flex: none; }
+.cs-view { flex: none; font-size: var(--fs-body-sm); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); text-decoration: none; padding: 3px 10px; border: 1px solid var(--color-boundary-border-mildest); border-radius: 6px; background: var(--color-fill-surface); }
+.cs-view:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .cs-view:hover { background: var(--color-fill-container); } }
+.cs-connect { display: grid; justify-items: start; gap: var(--spacing-150); }
+/* The first thing in the slider of an app that is not connected yet: one big statement, at the top, and the Connect button in the footer. */
+.cs-present { margin: 0; display: grid; gap: var(--spacing-150); }
+.cs-present b { font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: var(--ls-title); font-weight: var(--font-weight-bold, 700); color: var(--color-text-primary); }
+.cs-present span { font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--color-text-secondary); max-width: 40ch; }
+/* Once connected, its tools and skills slide in from the right: the same slider, no second tap. */
+@media (prefers-reduced-motion: no-preference) {
+  .cs-body.is-arriving > * { animation: cs-arrive 320ms var(--ease-out) both; }
+}
+@keyframes cs-arrive { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) { .cs-row { flex-wrap: wrap; } .cs-search { flex: 1 1 100%; } }
+/* Rows size to their content, so a long list scrolls instead of squeezing the tab bar to nothing. */
+.tl-sheet-body { grid-auto-rows: max-content; }
+
+/* The connector sheet: Dew already puts 16px under the header, so the body adds only a little, and the tabs sit close to their list. */
+.cs-body { padding-top: var(--spacing-100); gap: var(--spacing-200); }
+
+/*
+  The Dew search box draws a 2px border in the heavier `milder` colour, which sits badly beside the cards (1px, mildest). Here it
+  takes the same light 1px border as everything else; its focus state (brand border and ring) is Dew's own and is left alone.
+  The same rule covers the search boxes in Knowledge and in its sliders.
+*/
+:is(.tl-search, .kl-search, .ds-search) [class*="fw-border-solid"][class*="fw-border-2"]:not(:focus-within) { border-width: 1px; border-color: var(--color-boundary-border-mildest); }
+@media (hover: hover) and (pointer: fine) {
+  :is(.tl-search, .kl-search, .ds-search) [class*="fw-border-solid"][class*="fw-border-2"]:not(:focus-within):hover { border-color: var(--color-boundary-border-milder); }
+}
+
+/* The one destructive action sits at the start of the sheet's footer, away from Done. */
+.tl-foot-start { margin-right: auto; }
+.cs-count-2 { display: block; margin-top: var(--spacing-200); }
+
+/* Each tool says which jobs use it: one small dropdown at the end of its row. */
+.cs-scope { flex: none; }
+.cs-row .cs-scope { flex: none; margin-left: auto; }
+.cs-row .cs-row-text { flex: 1; min-width: 0; }
+
+/* ---- An out-of-the-box connector as the Marketplace lists it, and the configuration Install asks for ----------------------------------------- */
+/* Top to bottom: logo, name and the two tags on one row; the description; the published line, flush left like the overview below it. */
+.mp-head { display: grid; gap: var(--spacing-050); padding: 0; justify-items: start; }
+.mp-top { margin-bottom: var(--spacing-100); }
+/* The published line sits 16px above the overview (the sheet's own gap is 24px). */
+.mp-head { margin-bottom: calc(-1 * var(--spacing-100)); }
+.mp-top { display: flex; align-items: center; gap: var(--spacing-150); width: 100%; min-width: 0; }
+.mp-top > span:first-child { flex: none; width: 40px; height: 40px; }
+.mp-top h3 { margin: 0; min-width: 0; font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--font-weight-bold); letter-spacing: var(--ls-title); color: var(--color-text-primary); }
+.mp-tags { display: flex; align-items: center; gap: var(--spacing-100); margin-left: auto; flex: none; }
+.mp-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--color-icon-secondary, var(--color-text-secondary)); }
+.mp-tag { display: inline-flex; align-items: center; gap: var(--spacing-050); height: 24px; padding: 0 var(--spacing-100); border-radius: var(--border-radius-medium); background: var(--color-fill-container); font-size: var(--fs-caption); font-weight: var(--font-weight-medium); color: var(--color-text-primary); white-space: nowrap; }
+.mp-head .mp-line, .mp-head .mp-meta { margin: 0; }
+.mp-head .mp-line { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--font-weight-normal); color: var(--color-text-secondary); text-wrap: pretty; }
+.mp-head .mp-meta { font-size: var(--fs-caption); line-height: var(--lh-body-sm); font-weight: var(--font-weight-normal); color: var(--color-text-secondary); }
+.mp-meta b { font-weight: var(--font-weight-medium); color: var(--color-text-brand); }
+.mp-meta span { margin: 0 var(--spacing-100); }
+.mp-meta i { font-style: normal; white-space: nowrap; }
+@media (max-width: 640px) { .mp-top { flex-wrap: wrap; } .mp-tags { margin-left: 0; } }
+.mp-body { display: grid; gap: var(--spacing-100); justify-items: start; }
+.mp-overview { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-primary); }
+.mp-more { padding: 0; border: 0; background: none; font: inherit; font-size: var(--fs-body-sm); font-weight: var(--font-weight-medium); color: var(--color-text-brand); cursor: pointer; }
+.mp-more:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; border-radius: 2px; }
+@media (hover: hover) and (pointer: fine) { .mp-more:hover { text-decoration: underline; } }
+.mp-actions-head { margin-top: var(--spacing-100); display: flex; align-items: center; gap: var(--spacing-100); width: 100%; box-sizing: border-box; padding: var(--spacing-150) var(--spacing-150); border-radius: var(--border-radius-large); background: var(--color-fill-container); font-size: var(--fs-body); color: var(--color-text-primary); }
+.mp-actions { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-100); width: 100%; }
+.mp-actions li { display: grid; gap: var(--spacing-050); padding: var(--spacing-150) var(--spacing-200); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--border-radius-large); background: var(--color-fill-surface); }
+.mp-actions li b { font-size: var(--fs-body-sm); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.mp-actions li span { font-size: var(--fs-body-sm); line-height: var(--lh-body); color: var(--color-text-secondary); }
+.mp-config { display: grid; gap: var(--spacing-150); }
+.mp-config h3 { margin: 0; font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--font-weight-bold); letter-spacing: var(--ls-title); color: var(--color-text-primary); }
+.mp-back { justify-self: start; }
+/* The Figma puts Back about 40px from the top of the slider; the sheet's own padding put it near 56. */
+.mp-config { margin-top: calc(-1 * var(--spacing-200)); }
+.tl-sheet-head.is-bare { padding: 0; }
+.mp-fields { display: grid; gap: var(--spacing-300); padding-top: var(--spacing-150); }
+
+
+/* The header row's switch, at the right where the logo sits: one word for the state, then the toggle. */
+.tl-sheet-head-row { position: relative; }
+.cs-switch { margin-left: auto; display: inline-flex; align-items: center; gap: var(--spacing-100); }
+.cs-switch-state { font-size: var(--fs-body-sm); font-weight: var(--font-weight-medium); color: var(--color-text-secondary); }
+.tl-sheet-head p.cs-about { margin: var(--spacing-100) 0 0; font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--font-weight-normal); color: var(--color-text-secondary); text-wrap: pretty; }
+/* Off for this worker: a card in place of the tools, so the switch above reads as the way in. */
+/* Off for this worker: the switch above says it; one quiet line says what it unlocks. */
+.cs-off { margin: 0; font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--color-text-secondary); }
+/* The read-only jobs for a tool: plain words, with the full answer on hover. */
+.cs-jobs { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 24px; padding: 0 var(--spacing-150); border-radius: var(--border-radius-medium); background: var(--color-fill-container); font-size: var(--fs-caption); font-weight: var(--font-weight-medium); color: var(--color-text-primary); white-space: nowrap; cursor: default; }
+.cs-tip { display: grid; gap: 2px; }
+.cs-tip > span { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }

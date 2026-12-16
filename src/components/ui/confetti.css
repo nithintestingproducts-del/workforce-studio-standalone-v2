@@ -1,0 +1,7 @@
+/* A short burst of paper, inside whatever holds it (the holder clips it). The holder places where it starts; the pieces fly out to the right
+   and fall as they fade. Transform and opacity only, and nothing under reduced motion. */
+.confetti { position: absolute; left: 50%; top: 50%; z-index: 0; width: 0; height: 0; pointer-events: none; }
+.confetti i { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); border-radius: 1px; background: var(--c); opacity: 0; animation: confetti-paper var(--d) cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+.confetti i.is-round { width: 6px; height: 6px; border-radius: 50%; }
+@keyframes confetti-paper { 0% { opacity: 0; transform: translate(0, 0) rotate(0) scale(0.4); } 12% { opacity: 1; transform: translate(calc(var(--x) * 0.25), calc(var(--y) * 0.4)) rotate(calc(var(--r) * 0.2)) scale(1); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 46px)) rotate(var(--r)) scale(0.9); } }
+@media (prefers-reduced-motion: reduce) { .confetti { display: none; } }

@@ -1,0 +1,2634 @@
+{
+  "workers": [
+    {
+      "id": "wc",
+      "name": "Employee Concierge",
+      "initials": "WC",
+      "color": "#e5534b",
+      "role": "Front door",
+      "about": "Understands what employees need, gathers context, sends work to the right worker and keeps them informed.",
+      "sequential": true,
+      "setupSteps": [
+        "jobs",
+        "knowledge",
+        "tools",
+        "handover"
+      ],
+      "trigger": {
+        "title": "When an employee sends a message",
+        "detail": "Slack, Teams, the portal or email"
+      },
+      "handover": {
+        "team": "Service Desk",
+        "when": [
+          "It can’t answer or finish the request",
+          "The person asks for a human",
+          "The person seems frustrated",
+          "A request is marked urgent",
+          "Outside working hours"
+        ]
+      },
+      "comingSoon": [],
+      "jobs": [
+        {
+          "name": "Intent Understanding",
+          "short": "Works out what an employee wants, and asks only what it needs.",
+          "description": "Works out what the employee wants, in natural language on any channel, and asks only what it needs to route it.",
+          "startsWith": "Every message on any channel",
+          "addon": false,
+          "offByDefault": false,
+          "skills": [
+            {
+              "id": "wc1",
+              "name": "Identify intent and goal",
+              "does": "Reads the message, single or multi-turn, and turns it into the outcome the employee wants.",
+              "type": "decides",
+              "tool": null,
+              "exampleRuns": 3420,
+              "edit": "none"
+            },
+            {
+              "id": "wc3",
+              "name": "Tell new from follow-up",
+              "does": "Tells a new intent apart from a follow-up, status check, correction or cancellation on work already under way.",
+              "type": "decides",
+              "tool": null,
+              "exampleRuns": 1210,
+              "edit": "none"
+            },
+            {
+              "id": "wc4",
+              "name": "Rank Digits by confidence",
+              "does": "Scores each Digit against the goal using its card, and nominates more than one in descending order of confidence.",
+              "type": "decides",
+              "tool": null,
+              "exampleRuns": 3120,
+              "edit": "none"
+            },
+            {
+              "id": "wc5",
+              "name": "Check who it’s for",
+              "does": "Assumes the employee, and confirms when someone else is mentioned.",
+              "type": "talks to a person",
+              "tool": null,
+              "exampleRuns": 3420,
+              "edit": "none"
+            },
+            {
+              "id": "wc6",
+              "name": "Ask clarifying questions",
+              "does": "Asks only what it needs to pick the right Digit.",
+              "type": "talks to a person",
+              "tool": null,
+              "exampleRuns": 640,
+              "edit": "none"
+            }
+          ]
+        },
+        {
+          "name": "Context Retrieval",
+          "short": "Looks up who they are and what’s in progress, so nothing is asked twice.",
+          "description": "Gathers who the employee is, what they asked before and what is already in progress, so nothing is asked twice.",
+          "startsWith": "Every understood goal",
+          "addon": false,
+          "offByDefault": false,
+          "skills": [
+            {
+              "id": "wc9",
+              "name": "Resolve one identity",
+              "does": "Recognises the same employee on Slack, Teams and the portal as one person.",
+              "type": "acts in a tool",
+              "tool": null,
+              "exampleRuns": 3420,
+              "edit": "none"
+            },
+            {
+              "id": "wc10",
+              "name": "Remember past conversations",
+              "does": "Remembers earlier conversations, so a returning employee doesn’t start a duplicate goal or ticket.",
+              "type": "decides",
+              "tool": null,
+              "exampleRuns": 1180,
+              "edit": "none"
+            },
+            {
+              "id": "wc11",
+              "name": "Keep channels in sync",
+              "does": "Carries the conversation, goal and task state across a channel switch with no repeating.",
+              "type": "acts in a tool",
+              "tool": null,
+              "exampleRuns": 240,
+              "edit": "none"
+            },
+            {
+              "id": "wc12",
+              "name": "Pre-fill from context",
+              "does": "Collects only what the employee must supply, and fills in everything else from what it already knows.",
+              "type": "decides",
+              "tool": null,
+              "exampleRuns": 2690,
+              "edit": "none"
+            },
+            {
+              "id": "wc14",
+              "name": "Resume a suspended goal",
+              "does": "Picks a paused goal back up correctly, even in a different session or channel.",
+              "type": "decides",
+              "tool": null,
+              "exampleRuns": 180,
+              "edit": "none"
+            }
+          ]
+        },
+        {
+          "name": "Worker Orchestration",
+          "short": "Plans the work and hands each step to the right worker.",
+          "description": "Plans the work, hands each step to the right Digit with context, follows through, and re-plans when something changes.",
+          "startsWith": "Every goal with context",
+          "addon": false,
+          "offByDefault": false,
+          "skills": [
+            {
+              "id": "wc15",
+              "name": "Plan the work",
+              "does": "Builds a single- or multi-step plan: which Digits, and whether one after another, at once, or branching on an earlier result.",
+              "type": "decides",
+              "tool": null,
+              "exampleRuns": 2690,
+              "edit": "none"
+            },
+            {
+              "id": "wc16",
+              "name": "Find the right Digit",
+              "does": "Chooses between Ticket Resolver, Hardware Handler and Software Handler, best match first.",
+              "type": "decides",
+              "tool": null,
+              "exampleRuns": 2690,
+              "edit": "none"
+            },
+            {
+              "id": "wc17",
+              "name": "Hand over with context",
+              "does": "Passes the conversation so far, the employee’s email and the channel. The Digit collects anything else, such as asset details, itself.",
+              "type": "acts in a tool",
+              "tool": null,
+              "exampleRuns": 1186,
+              "edit": "none"
+            },
+            {
+              "id": "wc18",
+              "name": "Keep goal and task state",
+              "does": "Tracks every level: the goal, the Digit working on it and the step it is waiting on, so state is never lost.",
+              "type": "decides",
+              "tool": null,
+              "exampleRuns": 2690,
+              "edit": "none"
+            }
+          ]
+        },
+        {
+          "name": "Requester Engagement",
+          "short": "Keeps the employee informed and brings in a person when needed.",
+          "description": "Carries questions and answers between the employee and the Digits, keeps them informed, and brings in a person when needed.",
+          "startsWith": "Every conversation it starts",
+          "addon": false,
+          "offByDefault": false,
+          "skills": [
+            {
+              "id": "wc22",
+              "name": "Match replies to the right goal",
+              "does": "Matches each reply to the goal and task that asked for it when several are in progress, and returns the answer to the Digit.",
+              "type": "decides",
+              "tool": null,
+              "exampleRuns": 830,
+              "edit": "none"
+            },
+            {
+              "id": "wc23",
+              "name": "Explain the outcome",
+              "does": "Turns a Digit’s result into a clear message for the employee before sending it.",
+              "type": "talks to a person",
+              "tool": null,
+              "exampleRuns": 1186,
+              "edit": "none"
+            },
+            {
+              "id": "wc24",
+              "name": "Decide when to hand off",
+              "does": "Hands off only when no Digit can be chosen after clarifying. A Digit that can’t finish hands over by itself.",
+              "type": "brings in a person",
+              "tool": null,
+              "exampleRuns": 412,
+              "edit": "none"
+            },
+            {
+              "id": "wc25",
+              "name": "Create the ticket with full context",
+              "does": "Creates the ticket at hand-off, the only time Concierge creates one, and puts the whole conversation into it so the agent never asks the employee to repeat themselves.",
+              "type": "acts in a tool",
+              "tool": null,
+              "exampleRuns": 412,
+              "edit": "none"
+            }
+          ]
+        }
+      ],
+      "knowledge": [
+        {
+          "app": "Freshservice",
+          "name": "Freshservice knowledge base",
+          "unit": "articles",
+          "folders": [
+            {
+              "group": "Employee help",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Getting started",
+                  "count": 34,
+                  "selected": true
+                },
+                {
+                  "name": "Accounts and passwords",
+                  "count": 52,
+                  "selected": true
+                },
+                {
+                  "name": "VPN and network",
+                  "count": 40,
+                  "selected": true
+                },
+                {
+                  "name": "Devices",
+                  "count": 26,
+                  "selected": true
+                }
+              ]
+            },
+            {
+              "group": "Email and collaboration",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Email setup",
+                  "count": 31,
+                  "selected": false
+                },
+                {
+                  "name": "Calendar and meetings",
+                  "count": 24,
+                  "selected": false
+                },
+                {
+                  "name": "Chat and video calls",
+                  "count": 17,
+                  "selected": false
+                }
+              ]
+            },
+            {
+              "group": "Fixes and runbooks",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Known fixes",
+                  "count": 96,
+                  "selected": false
+                },
+                {
+                  "name": "Runbooks",
+                  "count": 61,
+                  "selected": false
+                },
+                {
+                  "name": "How-tos",
+                  "count": 70,
+                  "selected": false
+                }
+              ]
+            },
+            {
+              "group": "Software",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Approved apps list",
+                  "count": 142,
+                  "selected": false
+                },
+                {
+                  "name": "Install guides",
+                  "count": 22,
+                  "selected": false
+                }
+              ]
+            },
+            {
+              "group": "Hardware",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Device catalog",
+                  "count": 18,
+                  "selected": false
+                },
+                {
+                  "name": "Repair guides",
+                  "count": 14,
+                  "selected": false
+                }
+              ]
+            },
+            {
+              "group": "Security, HR, Finance",
+              "locked": true,
+              "items": [
+                {
+                  "name": "Sensitive articles",
+                  "count": 72,
+                  "selected": false
+                }
+              ]
+            }
+          ],
+          "contentTypes": [
+            {
+              "name": "Employee-facing articles",
+              "on": true
+            },
+            {
+              "name": "Agent-only articles",
+              "on": false
+            },
+            {
+              "name": "Drafts",
+              "on": false
+            }
+          ],
+          "readBy": [
+            "wc1",
+            "wc6",
+            "wc23"
+          ],
+          "respectPermissions": true,
+          "aiReady": 78
+        },
+        {
+          "app": "SharePoint",
+          "name": "SharePoint",
+          "unit": "documents",
+          "folders": [
+            {
+              "group": "IT Policies",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Software policy",
+                  "count": 1,
+                  "selected": true
+                },
+                {
+                  "name": "Hardware standards",
+                  "count": 1,
+                  "selected": true
+                },
+                {
+                  "name": "Acceptable use",
+                  "count": 1,
+                  "selected": true
+                },
+                {
+                  "name": "Shipping and returns policy",
+                  "count": 1,
+                  "selected": false
+                }
+              ]
+            },
+            {
+              "group": "New starters",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Onboarding",
+                  "count": 54,
+                  "selected": false
+                }
+              ]
+            }
+          ],
+          "contentTypes": [
+            {
+              "name": "Documents",
+              "on": true
+            },
+            {
+              "name": "Pages",
+              "on": true
+            },
+            {
+              "name": "Lists",
+              "on": false
+            }
+          ],
+          "readBy": [
+            "wc23"
+          ],
+          "respectPermissions": true,
+          "aiReady": 64
+        }
+      ],
+      "knowledgeSkillCandidates": [
+        "wc1",
+        "wc6",
+        "wc23"
+      ]
+    },
+    {
+      "id": "tr",
+      "name": "Ticket Resolver",
+      "initials": "TR",
+      "color": "#0f7b7b",
+      "role": "Specialist",
+      "about": "Diagnoses and resolves incidents and service requests on its own.",
+      "sequential": true,
+      "setupSteps": [
+        "jobs",
+        "knowledge",
+        "tools",
+        "approvals",
+        "handover"
+      ],
+      "trigger": {
+        "title": "When a new ticket comes in",
+        "detail": "VPN, password, MFA and access"
+      },
+      "handover": {
+        "team": "L1 Service Desk",
+        "when": [
+          "A fix fails",
+          "The ticket isn’t one of its types",
+          "It reaches the action limit",
+          "An approval is declined or expires",
+          "The person asks for a human"
+        ]
+      },
+      "comingSoon": [],
+      "jobs": [
+        {
+          "name": "Incident Deflection",
+          "short": "Answers from known fixes before a ticket is created.",
+          "description": "Answer employee questions from known fixes before an incident is created.",
+          "startsWith": "New VPN, password, MFA and access requests",
+          "addon": false,
+          "offByDefault": false,
+          "skills": [
+            {
+              "id": "tr2",
+              "name": "Match known resolution",
+              "does": "Finds a known fix for the issue in knowledge and the knowledge graph.",
+              "type": "knowledge",
+              "tool": {
+                "app": "Knowledge",
+                "action": "Search articles"
+              },
+              "exampleRuns": 1410,
+              "edit": "knowledge"
+            },
+            {
+              "id": "tr16",
+              "name": "Assess match confidence",
+              "does": "Scores how well the match fits before any steps are sent.",
+              "type": "decides",
+              "tool": null,
+              "exampleRuns": 1410,
+              "edit": "none"
+            },
+            {
+              "id": "tr19",
+              "name": "Create incident",
+              "does": "Creates an incident from the intent when deflection is not possible or fails.",
+              "type": "acts in a tool",
+              "tool": {
+                "app": "Freshservice",
+                "action": "Create ticket"
+              },
+              "exampleRuns": 420,
+              "edit": "none"
+            }
+          ]
+        },
+        {
+          "name": "Context Enrichment",
+          "short": "Sorts, prioritises and summarises each ticket.",
+          "description": "Classify, prioritise and summarise the incident.",
+          "startsWith": "Every ticket that wasn’t deflected",
+          "addon": false,
+          "offByDefault": false,
+          "skills": [
+            {
+              "id": "tr3",
+              "name": "Classify and prioritize ticket",
+              "does": "Sets category, sub-category, item, priority, impact and urgency.",
+              "type": "acts in a tool",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Suggest ticket fields"
+              },
+              "exampleRuns": 1180,
+              "edit": "none"
+            },
+            {
+              "id": "tr4",
+              "name": "Enrich ticket context",
+              "does": "Adds a summary to the ticket so diagnosis starts with context.",
+              "type": "talks to a person",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Summarise the ticket"
+              },
+              "exampleRuns": 1180,
+              "edit": "none"
+            }
+          ]
+        },
+        {
+          "name": "Incident Diagnosis",
+          "short": "Finds the likely cause from similar tickets and changes.",
+          "description": "Find the likely cause from similar tickets, changes and past fixes.",
+          "startsWith": "Enriched tickets",
+          "addon": false,
+          "offByDefault": false,
+          "skills": [
+            {
+              "id": "tr7",
+              "name": "Retrieve similar tickets",
+              "does": "Finds similar resolved tickets for the incident.",
+              "type": "decides",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Find similar tickets"
+              },
+              "exampleRuns": 1012,
+              "edit": "none"
+            },
+            {
+              "id": "tr8",
+              "name": "Correlate evidence",
+              "does": "Links recent changes and earlier findings to the incident.",
+              "type": "decides",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Find related changes"
+              },
+              "exampleRuns": 1012,
+              "edit": "none"
+            },
+            {
+              "id": "tr9",
+              "name": "Identify root cause",
+              "does": "Reasons over the evidence to name the likely cause.",
+              "type": "decides",
+              "tool": null,
+              "exampleRuns": 1012,
+              "edit": "none"
+            },
+            {
+              "id": "tr20",
+              "name": "Provide resolution insights",
+              "does": "Fetches Resolution insights for the incident",
+              "type": "decides",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Resolution insights"
+              },
+              "exampleRuns": 1012,
+              "edit": "none"
+            },
+            {
+              "id": "tr21",
+              "name": "Assess diagnosability",
+              "does": "Scores the diagnosis with a separate judge, or declares it inconclusive.",
+              "type": "decides",
+              "tool": null,
+              "exampleRuns": 1012,
+              "edit": "none"
+            }
+          ]
+        },
+        {
+          "name": "Incident Resolution",
+          "short": "Applies the fix through your connectors, within policy.",
+          "description": "Apply the fix through your connectors, within policy.",
+          "startsWith": "Tickets with a likely cause",
+          "addon": false,
+          "offByDefault": false,
+          "skills": [
+            {
+              "id": "tr10",
+              "name": "Select resolution path",
+              "does": "Finds possible resolution paths from WF Registry. Scores each path and chooses the highest scoring one",
+              "type": "decides",
+              "tool": {
+                "app": "Freshservice workflows",
+                "action": "Reset password"
+              },
+              "exampleRuns": 858,
+              "edit": "tools"
+            },
+            {
+              "id": "tr13",
+              "name": "Execute resolution path",
+              "does": "Runs the chosen fix through a pre-configured workflow by continuously collaborating with the reqester for additional information if required",
+              "type": "acts in a tool",
+              "tool": {
+                "app": "Freshservice workflows",
+                "action": "Reset password"
+              },
+              "exampleRuns": 715,
+              "edit": "tools"
+            },
+            {
+              "id": "tr14",
+              "name": "Update resolution notes",
+              "does": "Writes the resolution note back to the ticket.",
+              "type": "talks to a person",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Write resolution notes"
+              },
+              "exampleRuns": 802,
+              "edit": "none"
+            }
+          ]
+        },
+        {
+          "name": "Human Assistance",
+          "short": "Copilot help for your human agents. An add-on, off for now.",
+          "description": "AI help for your human agents. It is an add-on for Freshservice. Each capability is turned on in AI Agent Studio, under AI Copilot.",
+          "startsWith": "Human agents working tickets",
+          "addon": true,
+          "offByDefault": true,
+          "skills": [
+            {
+              "id": "trh1",
+              "name": "Ticket summariser",
+              "does": "Creates a concise summary of a ticket and its conversation, so an agent can pick it up quickly.",
+              "type": "talks to a person",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Ticket summariser"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "trh2",
+              "name": "Resolution notes generator",
+              "does": "Drafts internal resolution notes for auditability and handoffs.",
+              "type": "talks to a person",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Resolution notes generator"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "trh3",
+              "name": "Post incident report generator",
+              "does": "Produces a structured report after a major incident.",
+              "type": "talks to a person",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Post incident report generator"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "trh4",
+              "name": "Test case generator",
+              "does": "Generates test cases from the issue context.",
+              "type": "acts in a tool",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Test case generator"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "trh5",
+              "name": "Reply suggester",
+              "does": "Suggests replies drawn from your knowledge base articles, to speed up responses.",
+              "type": "knowledge",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Reply suggester"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "trh6",
+              "name": "Multilingual reply suggester",
+              "does": "Generates replies in several languages for global teams.",
+              "type": "talks to a person",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Multilingual reply suggester"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "trh7",
+              "name": "Writing assistant",
+              "does": "Improves the tone, clarity and grammar of an agent’s message.",
+              "type": "talks to a person",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Writing assistant"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "trh8",
+              "name": "Similar ticket suggester",
+              "does": "Surfaces earlier tickets with similar context, for faster resolution.",
+              "type": "decides",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Similar ticket suggester"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "trh9",
+              "name": "Resolution insights",
+              "does": "Reads similar resolved tickets, finds the likely root cause and outlines the steps other agents used to fix it.",
+              "type": "decides",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Resolution insights"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "trh10",
+              "name": "Intelligent related changes",
+              "does": "Highlights recent changes that may have caused an incident, and links related changes and incidents for root cause analysis.",
+              "type": "decides",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Intelligent related changes"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "trh11",
+              "name": "Field autofill suggester",
+              "does": "Recommends values for ticket fields, to cut manual updates.",
+              "type": "acts in a tool",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Field autofill suggester"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "trh12",
+              "name": "Translator",
+              "does": "Translates ticket content so agents can read it in their own language.",
+              "type": "talks to a person",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Translator"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "trh13",
+              "name": "Help article generator",
+              "does": "Creates draft knowledge articles from ticket context.",
+              "type": "knowledge",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Help article generator"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "trh14",
+              "name": "Knowledge content recommendations",
+              "does": "Suggests relevant knowledge content while troubleshooting.",
+              "type": "knowledge",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Knowledge content recommendations"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            }
+          ]
+        }
+      ],
+      "knowledge": [
+        {
+          "app": "Freshservice",
+          "name": "Freshservice knowledge base",
+          "unit": "articles",
+          "folders": [
+            {
+              "group": "Employee help",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Getting started",
+                  "count": 34,
+                  "selected": false
+                },
+                {
+                  "name": "Accounts and passwords",
+                  "count": 52,
+                  "selected": false
+                },
+                {
+                  "name": "VPN and network",
+                  "count": 40,
+                  "selected": false
+                },
+                {
+                  "name": "Devices",
+                  "count": 26,
+                  "selected": false
+                }
+              ]
+            },
+            {
+              "group": "Email and collaboration",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Email setup",
+                  "count": 31,
+                  "selected": false
+                },
+                {
+                  "name": "Calendar and meetings",
+                  "count": 24,
+                  "selected": false
+                },
+                {
+                  "name": "Chat and video calls",
+                  "count": 17,
+                  "selected": false
+                }
+              ]
+            },
+            {
+              "group": "Fixes and runbooks",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Known fixes",
+                  "count": 96,
+                  "selected": true
+                },
+                {
+                  "name": "Runbooks",
+                  "count": 61,
+                  "selected": true
+                },
+                {
+                  "name": "How-tos",
+                  "count": 70,
+                  "selected": false
+                }
+              ]
+            },
+            {
+              "group": "Software",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Approved apps list",
+                  "count": 142,
+                  "selected": false
+                },
+                {
+                  "name": "Install guides",
+                  "count": 22,
+                  "selected": false
+                }
+              ]
+            },
+            {
+              "group": "Hardware",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Device catalog",
+                  "count": 18,
+                  "selected": false
+                },
+                {
+                  "name": "Repair guides",
+                  "count": 14,
+                  "selected": false
+                }
+              ]
+            },
+            {
+              "group": "Security, HR, Finance",
+              "locked": true,
+              "items": [
+                {
+                  "name": "Sensitive articles",
+                  "count": 72,
+                  "selected": false
+                }
+              ]
+            }
+          ],
+          "contentTypes": [
+            {
+              "name": "Employee-facing articles",
+              "on": true
+            },
+            {
+              "name": "Agent-only articles",
+              "on": true
+            },
+            {
+              "name": "Drafts",
+              "on": false
+            }
+          ],
+          "readBy": [
+            "tr2",
+            "tr10"
+          ],
+          "respectPermissions": true,
+          "aiReady": 61
+        }
+      ],
+      "knowledgeSkillCandidates": [
+        "tr2",
+        "tr10",
+        "tr9"
+      ]
+    },
+    {
+      "id": "sh",
+      "name": "Software Handler",
+      "initials": "SH",
+      "color": "#6d4fc2",
+      "role": "Specialist",
+      "about": "Handles software requests: provisioning, installation and access, across the software lifecycle.",
+      "sequential": true,
+      "setupSteps": [
+        "jobs",
+        "knowledge",
+        "tools",
+        "approvals",
+        "handover"
+      ],
+      "trigger": {
+        "title": "When a software request comes in",
+        "detail": "From Concierge or the catalog"
+      },
+      "handover": {
+        "team": "App Support",
+        "when": [
+          "An install fails",
+          "There’s no install path for the app",
+          "An approval is declined or expires",
+          "The person asks for a human"
+        ]
+      },
+      "comingSoon": [
+        "Remove access and reclaim licences"
+      ],
+      "jobs": [
+        {
+          "name": "Request Validation",
+          "short": "Matches the software, checks policy and licences, creates the request.",
+          "description": "Match the software, check policy and licences, create the service request.",
+          "startsWith": "Software requests from Concierge or the catalog",
+          "addon": false,
+          "offByDefault": false,
+          "skills": [
+            {
+              "id": "sh1",
+              "name": "Extract request details",
+              "does": "Pulls software name, version, request type, device, reason and urgency and lists missing fields.",
+              "type": "decides",
+              "tool": null,
+              "exampleRuns": 540,
+              "edit": "none"
+            },
+            {
+              "id": "sh2",
+              "name": "Identify software model",
+              "does": "Infers the software model, checks it exists in ITAM and marks it installed or SaaS.",
+              "type": "acts in a tool",
+              "tool": {
+                "app": "Freshservice ITAM",
+                "action": "Identify software model"
+              },
+              "exampleRuns": 540,
+              "edit": "none"
+            },
+            {
+              "id": "sh4",
+              "name": "Check existing installation and duplicates",
+              "does": "Searches installation records and open requests for the same software and counts requests against the cap.",
+              "type": "decides",
+              "tool": {
+                "app": "Freshservice ITAM",
+                "action": "Check existing installs"
+              },
+              "exampleRuns": 540,
+              "edit": "none"
+            },
+            {
+              "id": "sh5",
+              "name": "Create service request",
+              "does": "Creates the service request with the employee as requester and the Digit as creator.",
+              "type": "acts in a tool",
+              "tool": {
+                "app": "FS Service Catalog",
+                "action": "Create service request"
+              },
+              "exampleRuns": 498,
+              "edit": "none"
+            },
+            {
+              "id": "sh6",
+              "name": "Check entitlement, policy and licences",
+              "does": "Reads the software policy and the licence model and count, and decides allowed, needs approval or not allowed.",
+              "type": "knowledge",
+              "tool": {
+                "app": "Knowledge",
+                "action": "Search articles"
+              },
+              "exampleRuns": 498,
+              "edit": "knowledge"
+            }
+          ]
+        },
+        {
+          "name": "Fulfillment Planning",
+          "short": "Picks a workflow that can do the work.",
+          "description": "Choose a workflow that can actually do the work.",
+          "startsWith": "Valid requests",
+          "addon": false,
+          "offByDefault": false,
+          "skills": [
+            {
+              "id": "sh7",
+              "name": "Find candidate workflows",
+              "does": "Searches the customer’s workflows and keeps the top three with their metadata.",
+              "type": "decides",
+              "tool": {
+                "app": "Freshservice workflows",
+                "action": "Licence request"
+              },
+              "exampleRuns": 498,
+              "edit": "none"
+            },
+            {
+              "id": "sh8",
+              "name": "Score and select route",
+              "does": "Scores each workflow and checks a route exists: MDM for installed, identity provider or app for SaaS.",
+              "type": "decides",
+              "tool": {
+                "app": "Freshservice workflows",
+                "action": "Score and select route"
+              },
+              "exampleRuns": 498,
+              "edit": "none"
+            }
+          ]
+        },
+        {
+          "name": "Fulfillment Execution",
+          "short": "Runs approval and install, and records it.",
+          "description": "Run approval and provisioning, create the installation record.",
+          "startsWith": "A chosen workflow",
+          "addon": false,
+          "offByDefault": false,
+          "skills": [
+            {
+              "id": "sh9",
+              "name": "Run workflow and track",
+              "does": "Calls the workflow with validated parameters, records the run ID, waits for approval and provisioning, and stops at the SLA guard.",
+              "type": "acts in a tool",
+              "tool": {
+                "app": "Freshservice workflows",
+                "action": "Licence request"
+              },
+              "exampleRuns": 461,
+              "edit": "none"
+            },
+            {
+              "id": "sh10",
+              "name": "Create installation record",
+              "does": "Re-reads the licence count and creates the installation record in ITAM in a pending state.",
+              "type": "acts in a tool",
+              "tool": {
+                "app": "Freshservice workflows",
+                "action": "Create installation record"
+              },
+              "exampleRuns": 400,
+              "edit": "none"
+            }
+          ]
+        },
+        {
+          "name": "Fulfillment Verification",
+          "short": "Checks it worked, then closes the request.",
+          "description": "Verify the result, set the install active, close.",
+          "startsWith": "Every fulfilled request",
+          "addon": false,
+          "offByDefault": false,
+          "skills": []
+        },
+        {
+          "name": "Human Assistance",
+          "short": "Copilot help for your human agents. An add-on, off for now.",
+          "description": "AI help for your human agents. It is an add-on for Freshservice. Each capability is turned on in AI Agent Studio, under AI Copilot.",
+          "startsWith": "Human agents working tickets",
+          "addon": true,
+          "offByDefault": true,
+          "skills": [
+            {
+              "id": "shh1",
+              "name": "Ticket summariser",
+              "does": "Creates a concise summary of a ticket and its conversation, so an agent can pick it up quickly.",
+              "type": "talks to a person",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Ticket summariser"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "shh2",
+              "name": "Resolution notes generator",
+              "does": "Drafts internal resolution notes for auditability and handoffs.",
+              "type": "talks to a person",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Resolution notes generator"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "shh3",
+              "name": "Reply suggester",
+              "does": "Suggests replies drawn from your knowledge base articles, to speed up responses.",
+              "type": "knowledge",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Reply suggester"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "shh4",
+              "name": "Multilingual reply suggester",
+              "does": "Generates replies in several languages for global teams.",
+              "type": "talks to a person",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Multilingual reply suggester"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "shh5",
+              "name": "Writing assistant",
+              "does": "Improves the tone, clarity and grammar of an agent’s message.",
+              "type": "talks to a person",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Writing assistant"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "shh6",
+              "name": "Similar ticket suggester",
+              "does": "Surfaces earlier tickets with similar context, for faster resolution.",
+              "type": "decides",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Similar ticket suggester"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "shh7",
+              "name": "Resolution insights",
+              "does": "Reads similar resolved tickets, finds the likely root cause and outlines the steps other agents used to fix it.",
+              "type": "decides",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Resolution insights"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "shh8",
+              "name": "Field autofill suggester",
+              "does": "Recommends values for ticket fields, to cut manual updates.",
+              "type": "acts in a tool",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Field autofill suggester"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "shh9",
+              "name": "Translator",
+              "does": "Translates ticket content so agents can read it in their own language.",
+              "type": "talks to a person",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Translator"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "shh10",
+              "name": "Help article generator",
+              "does": "Creates draft knowledge articles from ticket context.",
+              "type": "knowledge",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Help article generator"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "shh11",
+              "name": "Knowledge content recommendations",
+              "does": "Suggests relevant knowledge content while troubleshooting.",
+              "type": "knowledge",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Knowledge content recommendations"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            }
+          ]
+        }
+      ],
+      "knowledge": [
+        {
+          "app": "SharePoint",
+          "name": "SharePoint",
+          "unit": "documents",
+          "folders": [
+            {
+              "group": "IT Policies",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Software policy",
+                  "count": 1,
+                  "selected": true
+                },
+                {
+                  "name": "Hardware standards",
+                  "count": 1,
+                  "selected": false
+                },
+                {
+                  "name": "Acceptable use",
+                  "count": 1,
+                  "selected": false
+                },
+                {
+                  "name": "Shipping and returns policy",
+                  "count": 1,
+                  "selected": false
+                }
+              ]
+            },
+            {
+              "group": "New starters",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Onboarding",
+                  "count": 54,
+                  "selected": false
+                }
+              ]
+            }
+          ],
+          "contentTypes": [
+            {
+              "name": "Documents",
+              "on": true
+            },
+            {
+              "name": "Pages",
+              "on": true
+            },
+            {
+              "name": "Lists",
+              "on": false
+            }
+          ],
+          "readBy": [
+            "sh6"
+          ],
+          "respectPermissions": true,
+          "aiReady": 80
+        },
+        {
+          "app": "Freshservice",
+          "name": "Freshservice knowledge base",
+          "unit": "articles",
+          "folders": [
+            {
+              "group": "Employee help",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Getting started",
+                  "count": 34,
+                  "selected": false
+                },
+                {
+                  "name": "Accounts and passwords",
+                  "count": 52,
+                  "selected": false
+                },
+                {
+                  "name": "VPN and network",
+                  "count": 40,
+                  "selected": false
+                },
+                {
+                  "name": "Devices",
+                  "count": 26,
+                  "selected": false
+                }
+              ]
+            },
+            {
+              "group": "Email and collaboration",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Email setup",
+                  "count": 31,
+                  "selected": false
+                },
+                {
+                  "name": "Calendar and meetings",
+                  "count": 24,
+                  "selected": false
+                },
+                {
+                  "name": "Chat and video calls",
+                  "count": 17,
+                  "selected": false
+                }
+              ]
+            },
+            {
+              "group": "Fixes and runbooks",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Known fixes",
+                  "count": 96,
+                  "selected": false
+                },
+                {
+                  "name": "Runbooks",
+                  "count": 61,
+                  "selected": false
+                },
+                {
+                  "name": "How-tos",
+                  "count": 70,
+                  "selected": false
+                }
+              ]
+            },
+            {
+              "group": "Software",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Approved apps list",
+                  "count": 142,
+                  "selected": true
+                },
+                {
+                  "name": "Install guides",
+                  "count": 22,
+                  "selected": false
+                }
+              ]
+            },
+            {
+              "group": "Hardware",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Device catalog",
+                  "count": 18,
+                  "selected": false
+                },
+                {
+                  "name": "Repair guides",
+                  "count": 14,
+                  "selected": false
+                }
+              ]
+            },
+            {
+              "group": "Security, HR, Finance",
+              "locked": true,
+              "items": [
+                {
+                  "name": "Sensitive articles",
+                  "count": 72,
+                  "selected": false
+                }
+              ]
+            }
+          ],
+          "contentTypes": [
+            {
+              "name": "Employee-facing articles",
+              "on": true
+            },
+            {
+              "name": "Agent-only articles",
+              "on": false
+            },
+            {
+              "name": "Drafts",
+              "on": false
+            }
+          ],
+          "readBy": [
+            "sh6"
+          ],
+          "respectPermissions": true,
+          "aiReady": 88
+        }
+      ],
+      "knowledgeSkillCandidates": [
+        "sh6",
+        "sh1"
+      ]
+    },
+    {
+      "id": "hh",
+      "name": "Hardware Handler",
+      "initials": "HH",
+      "color": "#b45f06",
+      "role": "Specialist",
+      "about": "Handles hardware requests: provisioning, allocation, replacement and lifecycle management.",
+      "sequential": true,
+      "setupSteps": [
+        "jobs",
+        "knowledge",
+        "tools",
+        "approvals",
+        "handover"
+      ],
+      "trigger": {
+        "title": "When a device request comes in",
+        "detail": "From Concierge or the catalog"
+      },
+      "handover": {
+        "team": "Desktop Support",
+        "when": [
+          "A device is out of stock",
+          "A return is 30 days overdue",
+          "An approval is declined or expires",
+          "The person asks for a human"
+        ]
+      },
+      "comingSoon": [
+        "Recover returned assets"
+      ],
+      "jobs": [
+        {
+          "name": "Request Validation",
+          "short": "Checks the device request and entitlement, then creates the request.",
+          "description": "Understand the request, check entitlement, create the service request.",
+          "startsWith": "Device requests from Concierge or the catalog",
+          "addon": false,
+          "offByDefault": false,
+          "skills": [
+            {
+              "id": "hh1",
+              "name": "Extract request details",
+              "does": "Pulls item, quantity, type, location, reason and urgency from the request and lists missing fields.",
+              "type": "decides",
+              "tool": null,
+              "exampleRuns": 210,
+              "edit": "none"
+            },
+            {
+              "id": "hh2",
+              "name": "Identify asset class",
+              "does": "Matches the item to an ITAM asset type and maps it to Device, Asset, Part or Consumable.",
+              "type": "acts in a tool",
+              "tool": {
+                "app": "Freshservice ITAM",
+                "action": "Identify asset class"
+              },
+              "exampleRuns": 210,
+              "edit": "none"
+            },
+            {
+              "id": "hh4",
+              "name": "Check duplicate and request limits",
+              "does": "Searches open requests for the same item and counts requests against the cap.",
+              "type": "decides",
+              "tool": null,
+              "exampleRuns": 210,
+              "edit": "none"
+            },
+            {
+              "id": "hh5",
+              "name": "Create service request",
+              "does": "Creates the service request with the employee as requester and the Digit as creator.",
+              "type": "acts in a tool",
+              "tool": {
+                "app": "FS Service Catalog",
+                "action": "Create service request"
+              },
+              "exampleRuns": 196,
+              "edit": "none"
+            },
+            {
+              "id": "hh6",
+              "name": "Check entitlement and policy",
+              "does": "Reads the asset policy, the requester’s assets and open requests, and decides allowed, needs approval or not allowed.",
+              "type": "knowledge",
+              "tool": {
+                "app": "Freshservice ITAM",
+                "action": "Check entitlement"
+              },
+              "exampleRuns": 196,
+              "edit": "none"
+            }
+          ]
+        },
+        {
+          "name": "Fulfillment Planning",
+          "short": "Picks one of your workflows, or hands to a person.",
+          "description": "Choose one of your workflows, or hand to a person.",
+          "startsWith": "Entitled requests",
+          "addon": false,
+          "offByDefault": false,
+          "skills": [
+            {
+              "id": "hh7",
+              "name": "Find candidate workflows",
+              "does": "Searches the customer’s workflows and keeps the top three with their metadata.",
+              "type": "decides",
+              "tool": {
+                "app": "Freshservice workflows",
+                "action": "New laptop request"
+              },
+              "exampleRuns": 196,
+              "edit": "none"
+            },
+            {
+              "id": "hh8",
+              "name": "Score and select workflow",
+              "does": "Scores each candidate from 0 to 1 and picks one above the threshold, or builds a hand-off.",
+              "type": "decides",
+              "tool": {
+                "app": "Freshservice workflows",
+                "action": "Score and select workflow"
+              },
+              "exampleRuns": 196,
+              "edit": "none"
+            }
+          ]
+        },
+        {
+          "name": "Fulfillment Execution",
+          "short": "Runs approval, reserves the asset, prepares the handover.",
+          "description": "Run approval and stock, reserve the asset, prepare the handover.",
+          "startsWith": "A chosen workflow",
+          "addon": false,
+          "offByDefault": false,
+          "skills": [
+            {
+              "id": "hh9",
+              "name": "Run workflow and track",
+              "does": "Calls the workflow, records the run ID, waits for approval, sends reminders and stops at the SLA guard.",
+              "type": "acts in a tool",
+              "tool": {
+                "app": "Freshservice workflows",
+                "action": "New laptop request"
+              },
+              "exampleRuns": 181,
+              "edit": "none"
+            },
+            {
+              "id": "hh10",
+              "name": "Reserve asset",
+              "does": "Finds a matching asset in stock at the right location and reserves it for the requester.",
+              "type": "acts in a tool",
+              "tool": {
+                "app": "Freshservice ITAM",
+                "action": "Reserve asset"
+              },
+              "exampleRuns": 181,
+              "edit": "tools"
+            },
+            {
+              "id": "hh11",
+              "name": "Prepare fulfilment handover",
+              "does": "Builds the handover package, creates the fulfilment task for the agent group and sets Pending Physical Fulfilment.",
+              "type": "brings in a person",
+              "tool": null,
+              "exampleRuns": 181,
+              "edit": "none"
+            }
+          ]
+        },
+        {
+          "name": "Fulfillment Verification",
+          "short": "Matches delivery to the order, updates records, closes.",
+          "description": "Match delivery to the reservation, update records, close.",
+          "startsWith": "Every delivered device",
+          "addon": false,
+          "offByDefault": false,
+          "skills": []
+        },
+        {
+          "name": "Human Assistance",
+          "short": "Copilot help for your human agents. An add-on, off for now.",
+          "description": "AI help for your human agents. It is an add-on for Freshservice. Each capability is turned on in AI Agent Studio, under AI Copilot.",
+          "startsWith": "Human agents working tickets",
+          "addon": true,
+          "offByDefault": true,
+          "skills": [
+            {
+              "id": "hhh1",
+              "name": "Ticket summariser",
+              "does": "Creates a concise summary of a ticket and its conversation, so an agent can pick it up quickly.",
+              "type": "talks to a person",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Ticket summariser"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "hhh2",
+              "name": "Resolution notes generator",
+              "does": "Drafts internal resolution notes for auditability and handoffs.",
+              "type": "talks to a person",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Resolution notes generator"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "hhh3",
+              "name": "Reply suggester",
+              "does": "Suggests replies drawn from your knowledge base articles, to speed up responses.",
+              "type": "knowledge",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Reply suggester"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "hhh4",
+              "name": "Multilingual reply suggester",
+              "does": "Generates replies in several languages for global teams.",
+              "type": "talks to a person",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Multilingual reply suggester"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "hhh5",
+              "name": "Writing assistant",
+              "does": "Improves the tone, clarity and grammar of an agent’s message.",
+              "type": "talks to a person",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Writing assistant"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "hhh6",
+              "name": "Similar ticket suggester",
+              "does": "Surfaces earlier tickets with similar context, for faster resolution.",
+              "type": "decides",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Similar ticket suggester"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "hhh7",
+              "name": "Resolution insights",
+              "does": "Reads similar resolved tickets, finds the likely root cause and outlines the steps other agents used to fix it.",
+              "type": "decides",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Resolution insights"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "hhh8",
+              "name": "Field autofill suggester",
+              "does": "Recommends values for ticket fields, to cut manual updates.",
+              "type": "acts in a tool",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Field autofill suggester"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "hhh9",
+              "name": "Translator",
+              "does": "Translates ticket content so agents can read it in their own language.",
+              "type": "talks to a person",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Translator"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "hhh10",
+              "name": "Help article generator",
+              "does": "Creates draft knowledge articles from ticket context.",
+              "type": "knowledge",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Help article generator"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            },
+            {
+              "id": "hhh11",
+              "name": "Knowledge content recommendations",
+              "does": "Suggests relevant knowledge content while troubleshooting.",
+              "type": "knowledge",
+              "tool": {
+                "app": "Freshservice AI",
+                "action": "Knowledge content recommendations"
+              },
+              "exampleRuns": 0,
+              "edit": "none"
+            }
+          ]
+        }
+      ],
+      "knowledge": [
+        {
+          "app": "SharePoint",
+          "name": "SharePoint",
+          "unit": "documents",
+          "folders": [
+            {
+              "group": "IT Policies",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Software policy",
+                  "count": 1,
+                  "selected": false
+                },
+                {
+                  "name": "Hardware standards",
+                  "count": 1,
+                  "selected": true
+                },
+                {
+                  "name": "Acceptable use",
+                  "count": 1,
+                  "selected": false
+                },
+                {
+                  "name": "Shipping and returns policy",
+                  "count": 1,
+                  "selected": false
+                }
+              ]
+            },
+            {
+              "group": "New starters",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Onboarding",
+                  "count": 54,
+                  "selected": false
+                }
+              ]
+            }
+          ],
+          "contentTypes": [
+            {
+              "name": "Documents",
+              "on": true
+            },
+            {
+              "name": "Pages",
+              "on": true
+            },
+            {
+              "name": "Lists",
+              "on": false
+            }
+          ],
+          "readBy": [
+            "hh6"
+          ],
+          "respectPermissions": true,
+          "aiReady": 72
+        },
+        {
+          "app": "Freshservice",
+          "name": "Freshservice knowledge base",
+          "unit": "articles",
+          "folders": [
+            {
+              "group": "Employee help",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Getting started",
+                  "count": 34,
+                  "selected": false
+                },
+                {
+                  "name": "Accounts and passwords",
+                  "count": 52,
+                  "selected": false
+                },
+                {
+                  "name": "VPN and network",
+                  "count": 40,
+                  "selected": false
+                },
+                {
+                  "name": "Devices",
+                  "count": 26,
+                  "selected": false
+                }
+              ]
+            },
+            {
+              "group": "Email and collaboration",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Email setup",
+                  "count": 31,
+                  "selected": false
+                },
+                {
+                  "name": "Calendar and meetings",
+                  "count": 24,
+                  "selected": false
+                },
+                {
+                  "name": "Chat and video calls",
+                  "count": 17,
+                  "selected": false
+                }
+              ]
+            },
+            {
+              "group": "Fixes and runbooks",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Known fixes",
+                  "count": 96,
+                  "selected": false
+                },
+                {
+                  "name": "Runbooks",
+                  "count": 61,
+                  "selected": false
+                },
+                {
+                  "name": "How-tos",
+                  "count": 70,
+                  "selected": false
+                }
+              ]
+            },
+            {
+              "group": "Software",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Approved apps list",
+                  "count": 142,
+                  "selected": false
+                },
+                {
+                  "name": "Install guides",
+                  "count": 22,
+                  "selected": false
+                }
+              ]
+            },
+            {
+              "group": "Hardware",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Device catalog",
+                  "count": 18,
+                  "selected": true
+                },
+                {
+                  "name": "Repair guides",
+                  "count": 14,
+                  "selected": false
+                }
+              ]
+            },
+            {
+              "group": "Security, HR, Finance",
+              "locked": true,
+              "items": [
+                {
+                  "name": "Sensitive articles",
+                  "count": 72,
+                  "selected": false
+                }
+              ]
+            }
+          ],
+          "contentTypes": [
+            {
+              "name": "Employee-facing articles",
+              "on": true
+            },
+            {
+              "name": "Agent-only articles",
+              "on": false
+            },
+            {
+              "name": "Drafts",
+              "on": false
+            }
+          ],
+          "readBy": [
+            "hh6"
+          ],
+          "respectPermissions": true,
+          "aiReady": 84
+        }
+      ],
+      "knowledgeSkillCandidates": [
+        "hh6",
+        "hh1"
+      ]
+    },
+    {
+      "id": "kc",
+      "name": "Knowledge Curator",
+      "initials": "KC",
+      "color": "#2f7d3b",
+      "role": "Background",
+      "about": "Creates, improves, validates and maintains knowledge from resolved tickets and other trusted sources.",
+      "sequential": false,
+      "setupSteps": [
+        "jobs",
+        "knowledge",
+        "approvals"
+      ],
+      "trigger": {
+        "title": "When you turn it on, on a schedule, or when an article is created or published",
+        "detail": "Only in the folders you choose."
+      },
+      "handover": null,
+      "comingSoon": [],
+      "jobs": [
+        {
+          "name": "Knowledge Creation",
+          "short": "Drafts new articles from resolved tickets. You review and approve before anything is published.",
+          "description": "Drafts new articles from resolved tickets: bootstraps thin areas and finds recurring issues with no article. Every draft is for you to approve.",
+          "startsWith": "Resolved tickets in the folders it covers",
+          "addon": false,
+          "offByDefault": false,
+          "skills": [
+            {
+              "id": "kc1",
+              "name": "Detect thin knowledge",
+              "does": "Compares articles per category with ticket volume to find where knowledge is missing.",
+              "type": "decides",
+              "tool": {
+                "app": "Freshservice",
+                "action": "Read articles"
+              },
+              "exampleRuns": 12,
+              "edit": "none"
+            },
+            {
+              "id": "kc2",
+              "name": "Read resolved tickets",
+              "does": "Reads closed or resolved tickets in your lookback period. Leaves out spam, duplicates and tickets with too little to go on.",
+              "type": "acts in a tool",
+              "tool": {
+                "app": "Freshservice",
+                "action": "Read tickets"
+              },
+              "exampleRuns": 1180,
+              "edit": "none"
+            },
+            {
+              "id": "kc25",
+              "name": "Remove personal data",
+              "does": "Removes personal identifiers and secrets from ticket content before anything is drafted.",
+              "type": "decides",
+              "tool": null,
+              "edit": "none",
+              "exampleRuns": 12
+            },
+            {
+              "id": "kc3",
+              "name": "Group tickets into topics",
+              "does": "Groups tickets by meaning, not keywords. Only drafts topics above your minimum ticket count.",
+              "type": "decides",
+              "tool": null,
+              "exampleRuns": 64,
+              "edit": "none"
+            },
+            {
+              "id": "kc4",
+              "name": "Draft categorised articles",
+              "does": "Writes one consolidated article per topic. Every step links to the tickets it came from, and it never invents a step.",
+              "type": "knowledge",
+              "tool": null,
+              "exampleRuns": 18,
+              "edit": "none"
+            },
+            {
+              "id": "kc5",
+              "name": "Create drafts in the knowledge base",
+              "does": "Saves each article as a draft with a proposed category. AI Agents can’t use a draft until a person publishes it.",
+              "type": "acts in a tool",
+              "tool": {
+                "app": "Freshservice",
+                "action": "Create draft"
+              },
+              "exampleRuns": 26,
+              "edit": "none"
+            },
+            {
+              "id": "kc6",
+              "name": "Find recurring issues without an article",
+              "does": "Looks for repeated resolutions that existing knowledge doesn’t cover.",
+              "type": "decides",
+              "tool": null,
+              "exampleRuns": 8,
+              "edit": "none"
+            },
+            {
+              "id": "kc7",
+              "name": "Rank by frequency and impact",
+              "does": "Orders the recommendations by ticket volume and expected effect.",
+              "type": "decides",
+              "tool": null,
+              "exampleRuns": 8,
+              "edit": "none"
+            },
+            {
+              "id": "kc8",
+              "name": "Check for overlap first",
+              "does": "If a close match exists, it recommends an edit instead of a new article.",
+              "type": "decides",
+              "tool": {
+                "app": "Freshservice",
+                "action": "Read articles"
+              },
+              "exampleRuns": 8,
+              "edit": "none"
+            },
+            {
+              "id": "kc9",
+              "name": "Draft a cited article",
+              "does": "Needs two verified resolutions, or one strong outcome with the owner’s approval.",
+              "type": "knowledge",
+              "tool": null,
+              "exampleRuns": 8,
+              "edit": "none"
+            },
+            {
+              "id": "kc10",
+              "name": "Send for review",
+              "does": "Sends the draft through your knowledge approval workflow. Knowledge Curator never approves its own work.",
+              "type": "brings in a person",
+              "tool": {
+                "app": "Freshservice",
+                "action": "Start approval"
+              },
+              "exampleRuns": 26,
+              "edit": "none"
+            }
+          ]
+        },
+        {
+          "name": "Knowledge Validation",
+          "short": "Finds duplicates and contradictions, and recommends one fix each.",
+          "description": "Checks existing knowledge for contradictions, duplicates and overlap, and recommends one action for each group.",
+          "startsWith": "Every article it covers",
+          "addon": false,
+          "offByDefault": false,
+          "skills": [
+            {
+              "id": "kc11",
+              "name": "Find overlapping articles",
+              "does": "Groups articles that contradict or duplicate each other into one finding, not pairs.",
+              "type": "decides",
+              "tool": {
+                "app": "Freshservice",
+                "action": "Read articles"
+              },
+              "exampleRuns": 3,
+              "edit": "none"
+            },
+            {
+              "id": "kc12",
+              "name": "Recommend one action",
+              "does": "Merge, Split, Update or Retire. Retire means archive. Knowledge Curator never deletes.",
+              "type": "decides",
+              "tool": null,
+              "exampleRuns": 3,
+              "edit": "none"
+            },
+            {
+              "id": "kc13",
+              "name": "Prepare the change drafts",
+              "does": "Drafts the changes for each recommendation, ready for your review.",
+              "type": "acts in a tool",
+              "tool": {
+                "app": "Freshservice",
+                "action": "Create draft"
+              },
+              "exampleRuns": 3,
+              "edit": "none"
+            },
+            {
+              "id": "kc14",
+              "name": "Stop new duplicates",
+              "does": "Checks every new or drafted article against existing ones before it is published.",
+              "type": "decides",
+              "tool": null,
+              "exampleRuns": 26,
+              "edit": "none"
+            }
+          ]
+        },
+        {
+          "name": "Knowledge Maintenance",
+          "short": "Spots outdated content and proposes edits with a visible diff.",
+          "description": "Finds missing, incomplete or outdated content and proposes targeted edits, with a visible diff.",
+          "startsWith": "Articles linked to recent tickets",
+          "addon": false,
+          "offByDefault": false,
+          "skills": [
+            {
+              "id": "kc15",
+              "name": "Compare resolutions with articles",
+              "does": "Checks real resolutions against what the article says today.",
+              "type": "decides",
+              "tool": {
+                "app": "Freshservice",
+                "action": "Read tickets"
+              },
+              "exampleRuns": 79,
+              "edit": "none"
+            },
+            {
+              "id": "kc16",
+              "name": "Find the sections that change",
+              "does": "Keeps accurate content and only proposes the parts that need to change.",
+              "type": "decides",
+              "tool": null,
+              "exampleRuns": 5,
+              "edit": "none"
+            },
+            {
+              "id": "kc17",
+              "name": "Draft a revised version with a visible diff",
+              "does": "Never edits a published article in place. Each change is a new version you can revert.",
+              "type": "acts in a tool",
+              "tool": {
+                "app": "Freshservice",
+                "action": "Create draft"
+              },
+              "exampleRuns": 5,
+              "edit": "none"
+            },
+            {
+              "id": "kc18",
+              "name": "Add evidence to an open proposal",
+              "does": "An article has at most one open proposal. New evidence goes into that one.",
+              "type": "decides",
+              "tool": null,
+              "exampleRuns": 4,
+              "edit": "none"
+            }
+          ]
+        }
+      ],
+      "knowledge": [
+        {
+          "app": "Freshservice",
+          "name": "Freshservice knowledge base",
+          "unit": "articles",
+          "folders": [
+            {
+              "group": "Employee help",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Getting started",
+                  "count": 34,
+                  "selected": true
+                },
+                {
+                  "name": "Accounts and passwords",
+                  "count": 52,
+                  "selected": true
+                },
+                {
+                  "name": "VPN and network",
+                  "count": 40,
+                  "selected": true
+                },
+                {
+                  "name": "Devices",
+                  "count": 26,
+                  "selected": true
+                }
+              ]
+            },
+            {
+              "group": "Email and collaboration",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Email setup",
+                  "count": 31,
+                  "selected": true
+                },
+                {
+                  "name": "Calendar and meetings",
+                  "count": 24,
+                  "selected": true
+                },
+                {
+                  "name": "Chat and video calls",
+                  "count": 17,
+                  "selected": true
+                }
+              ]
+            },
+            {
+              "group": "Fixes and runbooks",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Known fixes",
+                  "count": 96,
+                  "selected": true
+                },
+                {
+                  "name": "Runbooks",
+                  "count": 61,
+                  "selected": true
+                },
+                {
+                  "name": "How-tos",
+                  "count": 70,
+                  "selected": true
+                }
+              ]
+            },
+            {
+              "group": "Software",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Approved apps list",
+                  "count": 142,
+                  "selected": true
+                },
+                {
+                  "name": "Install guides",
+                  "count": 22,
+                  "selected": true
+                }
+              ]
+            },
+            {
+              "group": "Hardware",
+              "locked": false,
+              "items": [
+                {
+                  "name": "Device catalog",
+                  "count": 18,
+                  "selected": true
+                },
+                {
+                  "name": "Repair guides",
+                  "count": 14,
+                  "selected": true
+                }
+              ]
+            },
+            {
+              "group": "Security, HR, Finance",
+              "locked": true,
+              "items": [
+                {
+                  "name": "Sensitive articles",
+                  "count": 72,
+                  "selected": true
+                }
+              ]
+            }
+          ],
+          "contentTypes": [
+            {
+              "name": "Employee-facing articles",
+              "on": true
+            },
+            {
+              "name": "Agent-only articles",
+              "on": true
+            },
+            {
+              "name": "Drafts",
+              "on": false
+            }
+          ],
+          "readBy": [
+            "kc1",
+            "kc2",
+            "kc8",
+            "kc11",
+            "kc15"
+          ],
+          "respectPermissions": true
+        }
+      ],
+      "knowledgeSkillCandidates": [
+        "kc1",
+        "kc2",
+        "kc8",
+        "kc11",
+        "kc15"
+      ]
+    }
+  ],
+  "needs": [
+    {
+      "id": "desk",
+      "name": "Service desk",
+      "meaning": "Tickets, notes and articles in Freshservice.",
+      "included": "Freshservice",
+      "options": null,
+      "managedOn": null,
+      "placeholderApp": null
+    },
+    {
+      "id": "req",
+      "name": "Service requests",
+      "meaning": "Creates catalog requests for software and devices.",
+      "included": "FS Service Catalog",
+      "options": null,
+      "managedOn": null,
+      "placeholderApp": null
+    },
+    {
+      "id": "asset",
+      "name": "Assets and software",
+      "meaning": "Finds models, reserves devices and keeps install records.",
+      "included": "Freshservice ITAM",
+      "options": null,
+      "managedOn": null,
+      "placeholderApp": null
+    },
+    {
+      "id": "flow",
+      "name": "Freshservice workflows",
+      "meaning": "Runs your approval and provisioning workflows.",
+      "included": "Freshservice workflows",
+      "options": null,
+      "managedOn": null,
+      "placeholderApp": null
+    },
+    {
+      "id": "ai",
+      "name": "Freshservice AI",
+      "meaning": "Summaries, similar tickets and likely causes.",
+      "included": "Freshservice AI",
+      "options": null,
+      "managedOn": null,
+      "placeholderApp": null
+    },
+    {
+      "id": "dev",
+      "name": "Device management",
+      "meaning": "Checks a device, or whether an install worked.",
+      "included": null,
+      "options": [
+        {
+          "app": "Intune",
+          "recommended": true,
+          "note": "Best for Windows and mixed fleets"
+        },
+        {
+          "app": "Jamf",
+          "recommended": false,
+          "note": "Best for Mac fleets"
+        },
+        {
+          "app": "Kandji",
+          "recommended": false,
+          "note": ""
+        }
+      ],
+      "managedOn": null,
+      "placeholderApp": "Device management"
+    },
+    {
+      "id": "kb",
+      "name": "Knowledge",
+      "meaning": "Articles and runbooks it reads.",
+      "included": null,
+      "options": null,
+      "managedOn": "Knowledge page",
+      "placeholderApp": null
+    }
+  ],
+  "appGroups": [
+    {
+      "name": "Freshservice",
+      "meaning": "Included with your plan. Nothing to connect.",
+      "kind": "fs",
+      "apps": [
+        "Freshservice",
+        "Freshservice ITAM",
+        "FS Service Catalog",
+        "Freshservice workflows",
+        "Freshservice AI",
+        "Freshservice Knowledge Graph"
+      ],
+      "onlyFor": null,
+      "catalogExtras": []
+    },
+    {
+      "name": "Devices",
+      "meaning": "Checks a device, or whether an install worked.",
+      "kind": "need",
+      "apps": [
+        "Intune",
+        "Jamf",
+        "Kandji"
+      ],
+      "onlyFor": null,
+      "catalogExtras": [
+        "Workspace ONE",
+        "Hexnode",
+        "Microsoft SCCM"
+      ]
+    },
+    {
+      "name": "Chat",
+      "meaning": "Where employees talk to Concierge.",
+      "kind": "chat",
+      "apps": [
+        "Slack",
+        "Microsoft Teams"
+      ],
+      "onlyFor": "wc",
+      "catalogExtras": [
+        "Google Chat",
+        "Zoom Team Chat"
+      ]
+    },
+    {
+      "name": "Connectors",
+      "meaning": "Apps your workers can reach out of the box.",
+      "kind": "connector",
+      "apps": [
+        "Asana",
+        "Atlassian",
+        "Box",
+        "Calendly",
+        "Github",
+        "Gmail",
+        "Google Calendar",
+        "Google Drive",
+        "Slack",
+        "Zoom",
+        "Datadog",
+        "Azure DevOps",
+        "Jamf Pro",
+        "Okta",
+        "Jira",
+        "Microsoft Teams",
+        "Exchange Online",
+        "Microsoft Entra ID"
+      ],
+      "onlyFor": null,
+      "catalogExtras": []
+    },
+    {
+      "name": "Custom MCP servers",
+      "meaning": "Your own teams’ connectors, reviewed by IT security.",
+      "kind": "mcp",
+      "apps": [
+        "Acme Ops MCP",
+        "Software catalog MCP",
+        "Procurement MCP"
+      ],
+      "onlyFor": null,
+      "catalogExtras": []
+    }
+  ],
+  "customMcp": [
+    {
+      "name": "Acme Ops MCP",
+      "address": "mcp.acme.internal/ops",
+      "owner": "Your platform team",
+      "review": "Reviewed by IT security · 12 Oct"
+    },
+    {
+      "name": "Software catalog MCP",
+      "address": "mcp.acme.internal/catalog",
+      "owner": "Your IT engineering team",
+      "review": "Reviewed by IT security · 3 Oct"
+    },
+    {
+      "name": "Procurement MCP",
+      "address": "mcp.acme.internal/procure",
+      "owner": "Your finance systems team",
+      "review": "Waiting for security review"
+    }
+  ]
+}

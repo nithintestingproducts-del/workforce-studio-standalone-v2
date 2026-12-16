@@ -1,0 +1,53 @@
+/* Compare the articles in a conflict or a duplicate. Follows the Figma slider: a grey list on the left, the article on the right. */
+.kx { padding: 0 !important; }
+.kx-pane { display: grid; grid-template-columns: 320px minmax(0, 1fr); min-height: 100%; }
+.kx-rail { background: var(--color-fill-container); padding: 24px 20px; display: flex; flex-direction: column; gap: 16px; border-radius: 12px 0 0 12px; }
+.kx-rail-h { display: flex; flex-direction: column; gap: 4px; }
+.kx-rail-h h3 { margin: 0; font-size: 16px; font-weight: var(--font-weight-bold, 700); line-height: 24px; letter-spacing: 0.02px; color: var(--color-text-primary); }
+.kx-rail-h p { margin: 0; font-size: 12px; line-height: 20px; letter-spacing: 0.06px; color: var(--color-text-disabled, var(--color-text-disabled)); }
+.kx-docs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.kx-doc { background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-mildest); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 20px; transition: border-color 0.15s, box-shadow 0.15s; }
+.kx-doc.is-on { border-color: var(--color-boundary-brand); box-shadow: 0 4px 8px var(--color-shadow-10); }
+.kx-doc-hit { all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 8px; border-radius: 8px; }
+.kx-doc-hit:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 4px; }
+.kx-doc-hit b { font-size: 16px; font-weight: var(--font-weight-semi-bold); line-height: 24px; letter-spacing: -0.32px; color: var(--color-text-primary); }
+.kx-tag { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 6px; border-radius: 4px; font-size: 12px; font-weight: var(--font-weight-medium); letter-spacing: 0.06px; background: var(--color-fill-base); color: var(--color-text-secondary); }
+.kx-tag.is-truth, .kx-tag.is-keep { background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); }
+.kx-tag.is-conflict { background: var(--color-fill-semantic-warning-mildest); color: var(--color-text-semantic-warning); }
+.kx-cat { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 20px; letter-spacing: 0.07px; color: var(--color-text-secondary); }
+.kx-snip { margin: 0; font-size: 14px; line-height: 20px; letter-spacing: -0.08px; color: var(--color-text-secondary); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+.kx-snip.is-open { display: block; }
+.kx-more { all: unset; cursor: pointer; margin-inline-start: 4px; color: #2c5cc5; }
+.kx-more:focus-visible { outline: 2px solid var(--color-fill-brand); border-radius: 2px; }
+.kx-view { padding: 24px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.kx-h { margin: 0; font-size: 24px; font-weight: 800; line-height: 32px; color: var(--color-text-primary); }
+.kx-meta { margin: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; line-height: 20px; letter-spacing: 0.07px; color: var(--color-text-secondary); }
+.kx-meta i { width: 1px; height: 12px; background: var(--color-boundary-border-mild); }
+.kx-src { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: var(--font-weight-semi-bold); letter-spacing: 0.06px; color: var(--color-text-brand); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .kx-src:hover { background: var(--color-fill-semantic-info-mildest); } }
+.kx-src:focus-visible { outline: 2px solid var(--color-fill-brand); }
+.kx-intro { margin: 0; font-size: 14px; line-height: 20px; color: var(--color-text-primary); }
+.kx-sec { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+.kx-sec h4 { margin: 0; font-size: 16px; font-weight: var(--font-weight-bold, 700); line-height: 20px; color: var(--color-text-primary); }
+.kx-sec p { margin: 0; font-size: 14px; line-height: 20px; color: var(--color-text-primary); }
+.kx-hit { position: relative; }
+.kx-mark { padding: 0 4px; cursor: help; border-radius: 2px; }
+.kx-hit.is-good .kx-mark { background: var(--color-fill-semantic-success-mildest); }
+.kx-hit.is-bad .kx-mark { background: var(--color-fill-semantic-warning-mildest); }
+.kx-mark:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+/* The reasoning shows when you hover or focus the marked part, nowhere else. */
+.kx-pop { position: absolute; z-index: 3; inset-inline-start: 12%; top: calc(100% + 8px); width: 320px; max-width: 100%; background: var(--color-fill-surface); border-radius: 12px; box-shadow: 0 2px 9px var(--color-shadow-20), 0 2px 2px var(--color-shadow-5); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 0.15s, transform 0.15s, visibility 0.15s; }
+.kx-hit:hover .kx-pop, .kx-hit:focus-within .kx-pop { opacity: 1; visibility: visible; transform: none; }
+.kx-pop-b { padding: 16px; display: flex; flex-direction: column; gap: 20px; }
+.kx-pop-b b { font-size: 16px; font-weight: var(--font-weight-semi-bold); line-height: 24px; letter-spacing: -0.32px; color: var(--color-text-primary); }
+.kx-sec .kx-pop-b p { font-size: 14px; color: var(--color-text-secondary); margin-top: 8px; }
+.kx-pop-n { display: flex; flex-direction: column; gap: 4px; }
+.kx-pop-n small { font-size: 12px; line-height: 16px; color: var(--color-text-primary); }
+.kx-pop-n b { font-size: 14px; line-height: 20px; letter-spacing: 0; color: #2c5cc5; }
+.kx-pop-f { border-top: 1px solid var(--color-boundary-semantic-highlight-mildest); padding: 8px 16px; border-radius: 0 0 12px 12px; }
+.kx-btn { display: inline-flex; align-items: center; gap: 8px; }
+@media (max-width: 900px) { .kx-pane { grid-template-columns: 1fr; } .kx-rail { border-radius: 12px 12px 0 0; } }
+@media (prefers-reduced-motion: reduce) { .kx-pop, .kx-doc { transition: none; } }
+
+.kx-decide { margin-top: 8px !important; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--color-boundary-border-milder); background: linear-gradient(to bottom, var(--color-fill-surface) 0%, var(--color-fill-container) 50%, var(--color-fill-container) 100%); font-size: 12px !important; line-height: 18px !important; color: var(--color-text-secondary) !important; }
+.kx-decide b { display: block; font-size: 12px; font-weight: var(--font-weight-semi-bold); letter-spacing: 0.4px; text-transform: uppercase; color: var(--color-text-primary); margin-bottom: 2px; }

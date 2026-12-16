@@ -1,0 +1,68 @@
+/* A worker Overview as one trend with a live rail. Colours come from the Monitor page's ramp. */
+.rv {
+  --rv-c1: color-mix(in srgb, var(--color-fill-brand) 80%, var(--text-strong));
+  --rv-c3: color-mix(in srgb, var(--color-fill-semantic-highlight-bold) 62%, var(--color-fill-surface));
+  --rv-rest: var(--line-strong);
+  display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-4); align-items: start;
+}
+.rv-main, .rv-rail { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+.rv-card { min-width: 0; border-radius: 16px; }
+.rv-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.rv-svg text { font-size: 12px; fill: var(--text-muted); }
+.rv-grid { stroke: var(--line); }
+.rv-line { fill: none; stroke: var(--color-fill-brand); stroke-width: 2.5; stroke-linecap: round; }
+.rv-prev { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-dasharray: 5 5; }
+.rv-pt { fill: var(--surface-card); stroke: var(--color-fill-brand); stroke-width: 2; }
+.rv-tip { fill: var(--text-strong); }
+.rv-svg text.rv-tiptx { fill: var(--surface-card); font-weight: var(--fw-semibold); }
+.rv-cell { transition: opacity 150ms; }
+@media (hover: hover) and (pointer: fine) { .rv-cell:hover, .rv-pt:hover { opacity: 0.75; } }
+
+.rv-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: var(--sp-3); }
+.rv-metric { display: flex; flex-direction: column; gap: 2px; padding: 2px var(--sp-4); border-left: 1px solid var(--line); min-width: 0; }
+.rv-metric:first-child { padding-left: 0; border-left: 0; }
+.rv-eyebrow { font-size: var(--fs-caption); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
+.rv-metric:first-child .rv-eyebrow { color: var(--pf-brand-text, var(--color-text-brand)); }
+.rv-metric b { font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; color: var(--text-strong); font-weight: var(--fw-bold); }
+.rv-metric b small { font-size: 13px; font-weight: var(--fw-medium); color: var(--text-muted); letter-spacing: 0; }
+.rv-delta { font-size: var(--fs-caption); font-weight: var(--fw-semibold); color: var(--status-success-fg); }
+
+.rv-legend { display: flex; gap: var(--sp-4); flex-wrap: wrap; font-size: var(--fs-caption); color: var(--text-muted); }
+.rv-key { display: inline-block; width: 14px; height: 3px; border-radius: 2px; background: var(--color-fill-brand); vertical-align: middle; margin-right: 6px; }
+.rv-key.is-prev { background: none; border-top: 2px dashed var(--line-strong); height: 0; }
+
+.rv-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+.rv-stack { display: flex; gap: 2px; height: 30px; border-radius: 9px; overflow: hidden; }
+.rv-stack > div { min-width: 4px; }
+.rv-leg { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; gap: 7px; }
+.rv-leg li { display: flex; align-items: center; gap: 8px; font-size: var(--fs-body-sm); color: var(--text-strong); }
+.rv-leg i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.rv-leg b { margin-left: auto; font-variant-numeric: tabular-nums; }
+.rv-leg span { min-width: 44px; text-align: right; font-size: var(--fs-caption); color: var(--text-muted); }
+.rv-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.rv-bars li { display: grid; grid-template-columns: 96px minmax(0, 1fr) 44px; gap: 10px; align-items: center; font-size: var(--fs-body-sm); color: var(--text-strong); }
+.rv-track { height: 8px; border-radius: 99px; background: var(--surface-sunken); overflow: hidden; }
+.rv-track i { display: block; height: 100%; border-radius: 99px; background: var(--color-fill-brand); }
+.rv-bars b { text-align: right; font-variant-numeric: tabular-nums; }
+
+.rv-now { display: inline-flex; align-items: center; gap: 8px; }
+.rv-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--status-success-fg); animation: rv-pulse 2s infinite; }
+@keyframes rv-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--status-success-fg) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 8px transparent; } }
+.rv-counts { display: flex; gap: var(--sp-2); margin-bottom: var(--sp-3); }
+.rv-counts > div { flex: 1; padding: 10px 12px; border-radius: 12px; background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line); min-width: 0; }
+.rv-counts b { display: block; font-size: 20px; letter-spacing: -0.02em; color: var(--text-strong); }
+.rv-counts b.is-bad { color: var(--status-danger-fg, #cd2629); }
+.rv-counts span { font-size: 12px; color: var(--text-muted); }
+.rv-feed { list-style: none; margin: 0; padding: 0; }
+.rv-feed li { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); font-size: 13px; color: var(--text-strong); }
+.rv-feed li:first-child { border-top: 0; }
+.rv-feed time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.rv-feed em { font-style: normal; font-size: 12px; font-weight: var(--fw-semibold); padding: 2px 8px; border-radius: 99px; background: color-mix(in srgb, var(--color-fill-brand) 10%, var(--surface-card)); color: var(--pf-brand-text, var(--color-text-brand)); white-space: nowrap; }
+.rv-feed em.is-person { background: var(--status-warning-bg); color: var(--status-warning-fg); }
+.rv-rail .eco-recs-card { padding: var(--sp-4); }
+.rv-rail .dsc-im4-card.is-compact .dsc-im4-main { grid-template-columns: 32px minmax(0, 1fr); row-gap: var(--sp-2); }
+.rv-rail .dsc-im4-card.is-compact .dsc-im4-value { grid-column: 2; text-align: left; align-items: flex-start; }
+
+@media (max-width: 1100px) { .rv { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .rv-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--sp-3); } .rv-metric:nth-child(3) { padding-left: 0; border-left: 0; } .rv-pair { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .rv-dot { animation: none; } .rv-cell { transition: none; } }

@@ -1,0 +1,46 @@
+{
+	"name": "fw-dew-starter",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Starter kit with vendored Freshworks Dew packages for use without GitHub Enterprise registry access",
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"prebuild": "vitest run src/routes/discover/worker/page/kcLive.test.ts",
+		"build": "tsc && vite build",
+		"build:deploy": "tsc && vite build --mode deploy --outDir dist-deploy",
+		"preview": "vite preview",
+		"test": "vitest run"
+	},
+	"dependencies": {
+		"@freshworks/dew-components": "file:./vendor/@freshworks/dew-components",
+		"@freshworks/dew-mcp-server": "file:./vendor/@freshworks/dew-mcp",
+		"@freshworks/dew-styles": "file:./vendor/@freshworks/dew-styles",
+		"@freshworks/dew-theme-generator": "file:./vendor/@freshworks/dew-theme-generator",
+		"motion": "^14.0.0",
+		"react": "^18.3.1",
+		"react-dom": "^18.3.1",
+		"react-router-dom": "^7.17.0",
+		"three": "0.149.0"
+	},
+	"overrides": {
+		"@freshworks/dew-styles": "file:./vendor/@freshworks/dew-styles"
+	},
+	"pnpm": {
+		"overrides": {
+			"@freshworks/dew-styles": "file:./vendor/@freshworks/dew-styles"
+		}
+	},
+	"devDependencies": {
+		"@tailwindcss/vite": "^4.3.1",
+		"@types/node": "^25.9.3",
+		"@types/react": "^18.3.31",
+		"@types/react-dom": "^18.3.7",
+		"@types/three": "0.149.0",
+		"@vitejs/plugin-react": "^4.7.0",
+		"tailwindcss": "^4.3.1",
+		"typescript": "^5.9.3",
+		"vite": "^6.4.3",
+		"vitest": "^4.1.11"
+	}
+}

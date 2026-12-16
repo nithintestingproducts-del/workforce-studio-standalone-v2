@@ -1,0 +1,245 @@
+/* Knowledge library: one list for everything a worker answers from, with the sources above it as filters. */
+
+.kl { display: grid; gap: var(--spacing-300); width: 100%; }
+
+/* The sources as Dew tabs, and the one action at the end. */
+.kl-top { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-200); }
+.kl-tabs { flex: 1; min-width: 0; }
+/* The tabs sit together at the left with an even gap, and are never stretched across the row. A long row scrolls sideways. */
+.kl-tabs [role='tablist'] { justify-content: flex-start; gap: var(--spacing-300); overflow-x: auto; scrollbar-width: none; }
+.kl-tabs [role='tablist']::-webkit-scrollbar { display: none; }
+.kl-tabs [role='tab'] { flex: 0 0 auto; }
+/* The count is information, not a call to action: the same light pill the other tabs carry (soft fill, muted text), not Dew's solid brand badge. */
+.kl-tabs [role='tab'] span[data-dew='true'] {
+  min-width: 0; padding: 0 var(--spacing-100); background: var(--color-fill-container) !important; color: var(--color-text-secondary) !important;
+  border-radius: var(--border-radius-circular, 999px); font-size: var(--fs-caption); line-height: var(--lh-caption); height: auto; font-weight: var(--font-weight-medium); font-variant-numeric: tabular-nums;
+}
+.kl-tabs [role='tab'] span[data-dew='true'] * { color: inherit !important; }
+.kl-tabs [role='tab'][aria-selected='true'] span[data-dew='true'] { color: var(--color-text-primary) !important; }
+
+/* The library, from the Dew Table design (Figma 343:9206): a white card, 1px hairline, 12px radius, 12px inside (20px under the last row).
+   A title with its count and the search, then a grey header band, then rows of at least 60px with no lines between them. */
+.kn-page, .kl, .kn-sheet-body, .ds-body, .ak-body { --kn-radius: 12px; --kn-tile: 8px; }
+.kl-lib { padding: var(--spacing-150) var(--spacing-150) var(--spacing-250); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--kn-radius); background: var(--color-fill-surface); overflow: clip; }
+.kl-bar { display: flex; align-items: center; gap: var(--spacing-100); padding: var(--spacing-050) 0 var(--spacing-200) var(--spacing-150); }
+.kl-bar h2 { margin: 0; margin-right: auto; display: inline-flex; align-items: center; gap: var(--spacing-100); font-size: 18px; line-height: 24px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.kl-bar h2 span { padding: 0 var(--spacing-100); border-radius: var(--border-radius-circular); background: var(--color-fill-container); font-size: 12px; line-height: 20px; font-weight: var(--font-weight-medium); letter-spacing: 0.06px; color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.kl-search { flex: 0 1 240px; min-width: 0; margin-left: auto; }
+
+.kl-table { display: grid; }
+.kl-tr { display: grid; grid-template-columns: minmax(0, 1fr) 160px 180px 96px 40px; align-items: center; min-height: 60px; padding: var(--spacing-100) 0; }
+.kl-tr > * { padding-inline: var(--spacing-150); min-width: 0; }
+.kl-tr.is-head { min-height: 40px; padding-block: 0; background: var(--color-fill-container); border-radius: var(--border-radius-medium); font-size: var(--fs-body); line-height: 20px; font-weight: var(--font-weight-semi-bold); letter-spacing: 0.04px; color: var(--color-text-primary); }
+/* The header cells are divided by a hairline, as in the design; the rows are not. */
+.kl-tr.is-head > * + *:not(:last-child) { align-self: stretch; display: flex; align-items: center; border-left: 1px solid var(--color-boundary-border-mildest); }
+.kl-name { display: flex; align-items: center; gap: var(--spacing-150); min-width: 0; }
+.kl-name .jb-mark { width: 32px; height: 32px; border-radius: var(--kn-tile); font-size: 12px; flex: none; }
+.kl-name .jb-mark.is-logo img { width: 20px; height: 20px; }
+.kl-name-text { min-width: 0; display: grid; gap: var(--spacing-025); }
+.kl-name-text b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-body); line-height: 20px; font-weight: var(--font-weight-semi-bold); letter-spacing: 0.04px; color: var(--color-text-primary); }
+.kl-name-text small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 20px; letter-spacing: 0.06px; color: var(--color-text-secondary); }
+.kl-cell { font-size: var(--fs-body); line-height: 20px; letter-spacing: 0.04px; color: var(--text-secondary, var(--color-text-secondary)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.kl-act { display: flex; justify-content: flex-end; }
+
+.kl-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* A file you just added settles in, and reads for a moment before it is ready. */
+  .kl-tr.is-reading { animation: kl-in 360ms var(--ease-out) both; }
+}
+@keyframes kl-in { from { opacity: 0; transform: translateY(-6px); background: var(--color-fill-container); } }
+
+.kl-empty { margin: 0; padding: var(--spacing-400) var(--spacing-150); text-align: center; font-size: var(--fs-body); color: var(--color-text-secondary); }
+.kl-prompt { display: grid; justify-items: center; gap: var(--spacing-150); padding: var(--spacing-500, var(--spacing-600)) var(--spacing-250); text-align: center; }
+.kl-prompt p { margin: 0; max-width: 44ch; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-secondary); }
+
+/* Narrow: the size and updated columns step aside; the name and the menu stay. */
+@media (max-width: 760px) {
+  .kl-tr { grid-template-columns: minmax(0, 1fr) 96px 40px; }
+  .kl-tr > :nth-child(2), .kl-tr > :nth-child(3) { display: none; }
+  .kl-search { flex-basis: 100%; order: 3; }
+  .kl-bar { flex-wrap: wrap; }
+}
+
+/* ---- Add knowledge ------------------------------------------------------- */
+.ak-body { display: grid; gap: var(--spacing-250); }
+.ak-lede { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-secondary); }
+.ak-drop {
+  position: relative; display: grid; justify-items: center; gap: var(--spacing-100); padding: var(--spacing-400) var(--spacing-250); text-align: center; cursor: pointer;
+  border: 1.5px dashed var(--color-boundary-border-mild); border-radius: 12px; background: var(--color-fill-container);
+  transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out), transform 140ms var(--ease-out);
+}
+.ak-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.ak-drop-ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--kn-radius, 12px); background: var(--color-fill-surface); box-shadow: var(--shadow-sm); color: var(--color-text-primary); }
+.ak-drop b { font-size: 14px; line-height: 22px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.ak-drop u { text-underline-offset: 3px; color: var(--color-fill-brand); }
+.ak-drop small { font-size: 12px; line-height: 18px; color: var(--color-text-secondary); }
+.ak-drop.is-over { border-color: var(--color-fill-brand); background: var(--color-fill-container); transform: scale(1.005); }
+.ak-drop:focus-within { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .ak-drop:hover { border-color: var(--color-boundary-border); } }
+
+.ak-or { display: flex; align-items: center; gap: var(--spacing-150); font-size: 12px; line-height: 16px; color: var(--color-text-secondary); }
+.ak-or::before, .ak-or::after { content: ''; flex: 1; height: 1px; background: var(--color-boundary-border-mildest); }
+.ak-sources { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-150); }
+.ak-src { display: flex; align-items: center; gap: var(--spacing-150); width: 100%; padding: var(--spacing-150) var(--spacing-200); text-align: left; font: inherit; color: inherit; border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--border-radius-large); background: var(--color-fill-surface); cursor: pointer; transition: border-color 140ms var(--ease-out); }
+.ak-src-mark { flex: none; display: grid; place-items: center; }
+.ak-src-mark .jb-mark { width: 32px; height: 32px; border-radius: var(--kn-tile, 8px); font-size: 12px; }
+.ak-src-mark .jb-mark.is-logo img { width: 20px; height: 20px; }
+.ak-web { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--kn-tile, 8px); background: var(--color-fill-container); color: var(--color-text-secondary); }
+.ak-src-text { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.ak-src b { font-size: var(--fs-body); line-height: 20px; font-weight: var(--font-weight-medium); color: var(--color-text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ak-state { font-size: 12px; line-height: 16px; color: var(--color-text-secondary); }
+.ak-state.is-off { color: var(--color-fill-brand); font-weight: var(--font-weight-semi-bold); }
+.ak-src.is-soon { cursor: default; opacity: 0.55; }
+.ak-src:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .ak-src:not(:disabled):hover { border-color: var(--color-boundary-border-milder); } }
+@media (max-width: 560px) { .ak-sources { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- A connected app's documents ------------------------------------------ */
+.ds-body { align-content: start; grid-auto-rows: max-content; }
+.ds-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-150); }
+.ds-bar b { font-size: var(--fs-body); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.ds-search { flex: 0 1 220px; min-width: 0; }
+.ds-place { border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--kn-radius, 12px); background: var(--color-fill-surface); overflow: hidden; }
+.ds-place-head { display: flex; align-items: center; gap: var(--spacing-150); width: 100%; padding: var(--spacing-150) var(--spacing-200); border: 0; background: var(--color-fill-container); text-align: left; font: inherit; cursor: pointer; }
+.ds-place-head span { display: grid; gap: 1px; }
+.ds-place-head b { font-size: var(--fs-body); line-height: 20px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.ds-place-head small { font-size: 12px; line-height: 16px; color: var(--color-text-secondary); }
+.ds-docs { list-style: none; margin: 0; padding: 0; }
+
+.ds-doc { display: flex; align-items: center; gap: var(--spacing-150); width: 100%; padding: 10px var(--spacing-200) 10px 28px; border: 0; background: none; text-align: left; font: inherit; cursor: pointer; }
+.ds-doc-text { display: grid; gap: 1px; min-width: 0; }
+.ds-doc-text b { font-size: var(--fs-body); line-height: 20px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.ds-doc-text small { font-size: 12px; line-height: 16px; color: var(--color-text-secondary); }
+.ds-place-head:focus-visible, .ds-doc:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { .ds-doc:hover { background: var(--color-fill-container); } }
+.ds-foot { display: flex; justify-content: flex-end; gap: var(--spacing-100); }
+
+/* Add knowledge, in a slider: the drop zone, then every place as a card. */
+.ak-head h3 { margin: 0; }
+.ak-head p { margin: 2px 0 0; font-size: var(--fs-body-sm); color: var(--color-text-secondary); }
+.ak-src > :last-child:not(.ak-src-text) { flex: none; color: var(--color-text-secondary); }
+.ak-app { display: grid; gap: var(--spacing-150); padding: var(--spacing-200); border-radius: var(--kn-radius, 12px); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); }
+.ak-app header { display: flex; align-items: center; gap: var(--spacing-150); }
+.ak-app header b { font-size: var(--fs-body); line-height: 20px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); margin-right: auto; }
+.ak-app .ak-src-mark .jb-mark { width: 28px; height: 28px; }
+.ak-places { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-150); }
+.ak-place { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-150); width: 100%; padding: var(--spacing-150) var(--spacing-200); text-align: left; font: inherit; border: 0; border-radius: 8px; background: var(--color-fill-container); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); cursor: pointer; color: var(--color-text-secondary); }
+.ak-place-text { min-width: 0; display: grid; gap: 1px; }
+.ak-place-text b { font-size: var(--fs-body); line-height: 20px; font-weight: var(--font-weight-medium); color: var(--color-text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ak-place-text small { font-size: 12px; line-height: 16px; color: var(--color-text-secondary); }
+.ak-place:active { transform: scale(0.98); }
+.ak-place:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .ak-place:hover { box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder); background: var(--color-fill-surface); } }
+@media (max-width: 560px) { .ak-places { grid-template-columns: minmax(0, 1fr); } }
+.ak-body > .ak-sources { grid-template-columns: minmax(0, 1fr); }
+
+/* Add knowledge: every place as one Dew Card. The card owns its surface and focus ring; this is only its inside. */
+.ak-card.ak-card { display: flex; flex-direction: row; align-items: center; gap: var(--spacing-150); width: 100%; text-align: left; font: inherit; color: var(--color-text-secondary); }
+.ak-card .ak-src-mark { flex: none; }
+.ak-card > :last-child:not(.ak-src-text):not(.ak-src-mark) { flex: none; margin-left: auto; color: var(--color-text-secondary); }
+.ak-card.ak-card.is-soon { opacity: 0.55; }
+
+/* The Files section of the slider (kept for the file list): the names the worker already reads. */
+.ak-files { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-100); }
+.ak-files li { padding: var(--spacing-150) var(--spacing-200); border-radius: 8px; background: var(--color-fill-container); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); }
+.ak-file-text { display: grid; gap: 1px; min-width: 0; }
+.ak-file-text b { font-size: var(--fs-body); line-height: 20px; font-weight: var(--font-weight-medium); color: var(--color-text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ak-file-text small, .ak-none { margin: 0; font-size: 12px; line-height: 16px; color: var(--color-text-secondary); }
+
+/* Back, above the title of a source opened from Add knowledge: a Dew link button on its own line. */
+.kn-sheet-top { display: grid; gap: var(--spacing-100); justify-items: start; width: 100%; }
+
+/* A light Dew border on the cards, in place of the darker default of the outlined card. */
+.ak-card.ak-card { border-color: var(--color-boundary-border-mildest); }
+.ak-body > .ak-sources { align-content: start; } .ak-body { align-content: start; }
+
+/* Search and its action are one pair: the same white, the same height, close together. */
+.ds-tools { display: flex; align-items: center; gap: var(--spacing-100); min-width: 0; }
+.ds-tools .ds-search { flex: 0 1 200px; }
+.ds-tools button { flex: none; }
+/* A file's own icon (PDF, Word, Excel, PowerPoint) keeps its colours in the soft tile. */
+.kn-filemark { color: inherit; }
+.kn-filemark > span { width: 24px !important; height: 24px !important; }
+/* Add a website: an address field that opens under the bar. */
+.kn-addsite { display: grid; gap: var(--spacing-150); padding: var(--spacing-200); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--kn-radius, 12px); background: var(--color-fill-surface); }
+.kn-addsite-act { display: flex; justify-content: flex-end; gap: var(--spacing-100); }
+.kn-sheet-body .ds-bar { margin-bottom: var(--spacing-150); }
+
+/* Add websites, in the same slider: the fields one under another, Add more under them, a short note. */
+.kn-addsites { display: grid; gap: var(--spacing-200); }
+.kn-addsites-more { justify-self: start; }
+.kn-addsites-note { margin: 0; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+.kn-group-row b .fw-inline-flex, .kn-group-row b [class*="tag"] { margin-left: var(--spacing-100); }
+
+/* Add files: a drop zone with Browse, then the files other workers read. */
+.kn-drop { display: grid; justify-items: center; gap: var(--spacing-100); padding: var(--spacing-400) var(--spacing-250); border: 1px dashed var(--color-boundary-border-milder); border-radius: var(--kn-radius, 12px); background: var(--color-fill-container); text-align: center; transition: background-color 0.15s var(--ease-out), border-color 0.15s var(--ease-out); }
+.kn-drop.is-over { background: var(--color-fill-semantic-info-mildest); border-color: var(--color-fill-brand); }
+.kn-drop-ic { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: var(--kn-radius, 12px); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); color: var(--color-icon-primary); }
+.kn-drop b { font-size: var(--fs-body); line-height: 20px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.kn-drop small { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+.kn-addfiles-h { margin: 0; display: flex; align-items: baseline; justify-content: space-between; gap: var(--spacing-150); padding: var(--spacing-150) var(--spacing-200); background: var(--color-fill-container); }
+.kn-addfiles-h b { font-size: var(--fs-body); line-height: 20px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.kn-addfiles-h small { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+.ds-doc.is-static { cursor: default; }
+.ds-doc-text b .fw-inline-flex, .ds-doc-text b [class*="tag"] { margin-left: var(--spacing-100); }
+
+/* ---- Connected apps: a card for each app --------------------------------------------------------------------------- */
+.kl-appsview { display: grid; gap: var(--spacing-200); }
+.kl-appsbar { padding: 0; }
+.kl-appcards { display: grid; gap: var(--spacing-200); }
+/* Each app is its own card, the same card as the rest of Knowledge: hairline, 12px radius, 12px inside. */
+.kl-appcard { display: grid; gap: var(--spacing-050); padding: var(--spacing-150) var(--spacing-150) var(--spacing-100); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--kn-radius); background: var(--color-fill-surface); overflow: clip; }
+.kl-app-h { display: flex; align-items: center; gap: var(--spacing-200); padding: var(--spacing-050) var(--spacing-100) var(--spacing-150); }
+/* The app's logo is the first thing on the card, so it is 40px, with the mark itself at 24px. */
+.kl-app-h .jb-mark { width: 40px; height: 40px; border-radius: var(--kn-tile); flex: none; font-size: 13px; }
+.kl-app-h .jb-mark.is-logo img { width: 24px; height: 24px; }
+.kl-app-t { flex: 1; min-width: 0; display: grid; gap: var(--spacing-025); }
+.kl-app-t b { font-size: var(--fs-body); line-height: 20px; letter-spacing: 0.04px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.kl-app-t small { font-size: var(--fs-caption); line-height: 20px; letter-spacing: 0.06px; color: var(--color-text-secondary); }
+.kl-empty.is-app { padding: var(--spacing-200) var(--spacing-150); text-align: left; }
+.kl-app-f { display: flex; align-items: center; justify-content: flex-start; gap: var(--spacing-200); padding: var(--spacing-100) var(--spacing-150) var(--spacing-050); font-size: var(--fs-caption); line-height: 20px; color: var(--color-text-secondary); }
+
+/* View all opens the list in place and lets it flow with the page: no height limit, no scroll inside the card. The column header stays in view while the page scrolls. */
+.kl-appscroll .kl-tr.is-head { position: sticky; top: 0; z-index: 1; }
+.kl-app-f > span { font-size: var(--fs-caption); line-height: 20px; color: var(--color-text-secondary); }
+
+/* ---- The chip version of Connected apps (Figma 509:37028): a pill for each app, all in view ------------------------------- */
+.kl-chips { display: flex; flex-wrap: wrap; gap: var(--spacing-150); }
+.kl-chip { display: inline-flex; align-items: center; gap: var(--spacing-050); min-height: 32px; padding: var(--spacing-050) var(--spacing-100) var(--spacing-050) var(--spacing-150); border: 1px solid var(--color-boundary-border-milder); border-radius: var(--border-radius-circular, 999px); background: var(--color-fill-surface); font: inherit; font-size: var(--fs-body); line-height: 20px; letter-spacing: 0.04px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); cursor: pointer; transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out); }
+.kl-chip > span { padding-inline: var(--spacing-100); white-space: nowrap; }
+.kl-chip .jb-mark { width: 20px; height: 20px; padding: 0; overflow: visible; border-radius: var(--border-radius-xsmall); font-size: 10px; flex: none; place-items: center; }
+.kl-chip .jb-mark.is-logo img { width: 18px; height: 18px; }
+/* Chosen: Dew's selected state, the pale info fill with the label in brand blue. */
+.kl-chip.is-on { background: var(--color-fill-semantic-info-mildest); border-color: var(--color-boundary-brand, var(--color-fill-brand)); color: var(--color-text-brand); }
+.kl-chip:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .kl-chip:not(.is-on):hover { border-color: var(--color-boundary-border-mild); background: var(--color-fill-container); } }
+.kl-chip:active { transform: scale(0.98); }
+@media (prefers-reduced-motion: reduce) { .kl-chip { transition: none; } .kl-chip:active { transform: none; } }
+
+/* Chips and search on one row: the chips are the filter and the search belongs with them, not above them. */
+.kl-chiprow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-200); }
+.kl-chiprow .kl-chips { flex: 1 1 360px; min-width: 0; }
+.kl-chiprow .kl-search { flex: 0 1 240px; margin-left: auto; }
+
+/* The three-dot menu of a file or website: the same Dew dropdown, kept narrow, with Show as references as an on/off switch. */
+.kl-menu { width: 248px !important; min-width: 0 !important; max-width: 248px !important; }
+.kl-menu [role="menuitem"] > span:last-child { white-space: normal; }
+.kl-menu [role="menuitem"] > span:last-child > span:first-child { white-space: nowrap; }
+.kl-menu [role="menuitem"] > span:last-child > span:nth-child(2) { white-space: normal; text-wrap: pretty; }
+.kl-menu [data-testid="menu-item-references"] { position: relative; align-items: flex-start; padding-right: 52px; }
+.kl-menu [data-testid="menu-item-references"] > span:first-child { margin-top: 2px; }
+.kl-menu [data-testid="menu-item-references"]::after { content: ''; position: absolute; right: 12px; top: 10px; width: 32px; height: 18px; border-radius: 9px; background: color-mix(in oklab, var(--color-text-secondary) 35%, var(--color-fill-surface)); transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.kl-menu [data-testid="menu-item-references"]::before { content: ''; position: absolute; z-index: 1; right: 28px; top: 12px; width: 14px; height: 14px; border-radius: 50%; background: var(--color-fill-surface); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.kl-menu.is-refs-on [data-testid="menu-item-references"]::after { background: var(--color-fill-brand); }
+.kl-menu.is-refs-on [data-testid="menu-item-references"]::before { transform: translateX(14px); }
+@media (prefers-reduced-motion: reduce) { .kl-menu [data-testid="menu-item-references"]::after, .kl-menu [data-testid="menu-item-references"]::before { transition: none; } }
+
+/* A connector's table has no Size column. A row with no size elsewhere shows a quiet dash. */
+.kl-table.is-nosize .kl-tr { grid-template-columns: minmax(0, 1fr) 180px 96px 40px; }
+@media (max-width: 760px) { .kl-table.is-nosize .kl-tr { grid-template-columns: minmax(0, 1fr) 96px 40px; } .kl-table.is-nosize .kl-tr > :nth-child(2) { display: none; } .kl-table.is-nosize .kl-tr > :nth-child(3) { display: block; } }
+.kl-dash { color: var(--color-text-secondary); }
+
+/* Knowledge Curator's IT workspace: built in, so a lock stands where Remove would be. */
+.kl-locked { display: inline-flex; align-items: center; gap: var(--spacing-100); }
+.kl-lock { display: inline-grid; place-items: center; width: var(--spacing-300); height: var(--spacing-300); color: var(--color-icon-secondary); }

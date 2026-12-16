@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" role="img" aria-label="Microsoft Entra ID">
+  <!-- Microsoft Entra ID product mark: teal identity glyph on brand blue tile -->
+  <rect width="32" height="32" rx="6" fill="#0078D4"/>
+  <path
+    fill="#FFFFFF"
+    d="M16 6.5c-2.6 0-4.7 2.1-4.7 4.7 0 2.6 2.1 4.7 4.7 4.7s4.7-2.1 4.7-4.7c0-2.6-2.1-4.7-4.7-4.7zm0 10.8c-4.4 0-8 2.2-8 5v1.2c0 .6.5 1.1 1.1 1.1h13.8c.6 0 1.1-.5 1.1-1.1v-1.2c0-2.8-3.6-5-8-5z"
+  />
+  <circle cx="23.2" cy="10.2" r="3.2" fill="#50E6FF"/>
+  <path
+    fill="#0078D4"
+    d="M23.2 8.4c-.4.5-.6 1.1-.6 1.8 0 1.5 1.2 2.7 2.7 2.7.3 0 .6 0 .9-.1-.5 1.1-1.6 1.8-2.9 1.8-1.8 0-3.2-1.4-3.2-3.2 0-1.4.9-2.6 2.1-3z"
+  />
+</svg>

@@ -1,0 +1,132 @@
+import type { FlowConfig } from '../flowTypes';
+
+/*
+  a device request reaching Hardware Handler (from Concierge, Catalog or New starter), Hardware Handler checking, planning, reserving and matching it, and the request ending delivered or with Desktop Support.
+  Where it goes in the Studio: Hardware Handler > Overview > How it works. The words, shapes and colours below are the designer's (4-hardware-handler.html); every wait is in beat.ts.
+*/
+export const hardwareHandlerFlow: FlowConfig = {
+  id: 'hardware-handler',
+  worker: 'hh',
+  title: 'Hardware Handler How It Works',
+  label: 'Animated diagram: a device request arrives, Hardware Handler checks, plans, reserves and matches it, and it ends delivered or with Desktop Support.',
+  theme: {
+    digit: '#A85DE5',
+    lc: '#c39bf0',
+    cc: '#9b4fe0',
+    rt: '#7a3fc4',
+    rb: '#f2e9fd',
+    pat: '#A85DE5',
+  },
+  copy: {
+    heading: 'How it works',
+    sub: 'Follow one request from where it arrives to how it ends. Tap one to watch it run.',
+    idle: 'Tap a request to watch it run.',
+    take: 'Hardware Handler takes it.',
+  },
+  digit: {
+    x: 496.06,
+    y: 204.89,
+    w: 55,
+    h: 45.06,
+    shape: [
+      {
+        tag: 'path',
+        d: 'M14.23 0H40.76C44.92 0 48.29 3.37 48.29 7.53V36.32H6.70V7.53C6.70 3.37 10.07 0 14.23 0Z',
+      },
+      {
+        tag: 'path',
+        d: 'M3.76 34.79H51.23C53.31 34.79 55 36.48 55 38.56C55 42.14 52.09 45.05 48.50 45.05H6.49C2.90 45.05 0 42.14 0 38.56C0 36.48 1.68 34.79 3.76 34.79Z',
+      },
+    ],
+    eyes: { x: 15, y: 15.86, w: 8.22, h: 9.89, gap: 8.55, r: 2.46 },
+  },
+  pattern: {
+    transform: 'translate(0 46.59)',
+    opacity: 0.2,
+    paths: [
+      'M510.0 144.2L550.4 150.5C556.6 151.5 560.9 157.3 559.9 163.5L553.4 205.3L558.1 206.0C561.2 206.5 563.2 209.3 562.8 212.4C561.9 217.7 556.9 221.3 551.6 220.5L487.6 210.5C482.3 209.7 478.6 204.7 479.5 199.4L479.5 199.1C480.1 196.2 482.9 194.3 485.8 194.8L490.5 195.5L497.0 153.7C498.0 147.7 503.4 143.5 509.4 144.2L510.0 144.2Z',
+      'M511.0 124.1L568.5 141.7C577.3 144.4 582.4 153.8 579.6 162.6L561.6 221.9L568.1 224.0C572.5 225.3 575.0 229.9 573.7 234.3C571.3 241.9 563.2 246.2 555.6 243.9L464.6 216.1C456.9 213.8 452.6 205.7 455.0 198.1L455.1 197.7C456.6 193.6 461.1 191.3 465.3 192.6L471.9 194.6L490.0 135.3C492.7 126.6 501.8 121.6 510.6 124.0L511.0 124.1Z',
+      'M515.4 101.5L590.3 134.6C602.0 139.7 607.2 153.3 602.1 164.9L568.1 242.1L576.6 245.9C582.3 248.4 584.9 255.1 582.4 260.9C578.0 270.9 566.3 275.4 556.3 271.0L437.6 218.7C427.6 214.3 423.1 202.6 427.5 192.6L427.7 192.1C430.4 186.7 436.9 184.3 442.5 186.8L451.0 190.5L485.1 113.3C490.2 101.7 503.8 96.4 515.4 101.5Z',
+      'M537.9 70.7L628.2 139.3C642.2 150.0 644.9 170.0 634.3 184.1L563.6 277.0L573.8 284.8C580.7 290.1 582.1 300.0 576.8 307.0C567.6 319.1 550.4 321.4 538.3 312.2L395.3 203.6C383.2 194.4 380.9 177.1 390.1 165.0L390.3 164.7C395.7 158.0 405.4 156.8 412.3 162.0L422.5 169.7L493.1 76.8C503.8 62.7 523.9 60.0 537.9 70.7Z',
+      'M560.4 40.0L665.8 144.1C682.3 160.3 682.4 186.8 666.2 203.2L559.1 311.8L571.0 323.5C579.1 331.5 579.2 344.7 571.2 352.9C557.2 367.0 534.4 367.2 520.2 353.2L353.2 188.5C339.1 174.5 338.9 151.7 352.9 137.5L353.3 137.1C361.3 129.4 374.2 129.4 382.3 137.3L394.1 149.0L501.2 40.4C517.2 24.3 543.1 23.8 559.6 39.3L560.4 40.0Z',
+      'M593.4 6.5L711.2 156.8C729.6 180.2 725.4 214.1 702.0 232.5L547.4 353.7L560.6 370.5C569.7 382.1 567.6 399.0 556.0 408.2C535.8 424.0 506.6 420.5 490.7 400.2L304.3 162.3C288.5 142.1 292.0 112.9 312.2 97.1L312.8 96.6C324.4 88.0 340.9 90.1 349.9 101.6L363.1 118.4L517.7 -2.6C540.9 -20.8 574.5 -16.9 593.0 5.9L593.4 6.5Z',
+      'M622.2 -28.8L756.1 164.8C777.0 195.0 769.4 236.5 739.1 257.4L539.9 395.1L554.9 416.7C565.3 431.8 561.5 452.5 546.5 462.9C520.4 480.9 484.7 474.3 466.7 448.3L254.7 141.6C236.7 115.6 243.2 79.8 269.3 61.8L270.0 61.3C285.0 51.5 305.2 55.4 315.4 70.3L330.4 91.9L529.6 -45.7C559.6 -66.4 600.7 -59.1 621.7 -29.5L622.2 -28.8Z',
+      'M655.5 -67.6L806.2 175.0C829.7 213.0 818.0 262.9 780.1 286.4L530.4 441.4L547.2 468.4C558.9 487.3 553.1 512.2 534.2 523.9C501.5 544.2 458.5 534.2 438.3 501.5L199.7 117.0C179.4 84.3 189.5 41.4 222.2 21.1L223.0 20.5C241.8 9.5 266.1 15.5 277.7 34.1L294.5 61.1L544.1 -93.7C581.8 -117.1 631.2 -105.7 655.0 -68.5L655.5 -67.6Z',
+      'M699.5 -107.4L862.3 194.2C887.8 241.4 870.1 300.4 822.9 325.8L512.6 493.2L530.8 526.8C543.4 550.3 534.7 579.7 511.1 592.4C470.5 614.3 419.7 599.1 397.8 558.5L140.0 80.6C118.1 40.0 133.3 -10.7 173.9 -32.6L174.5 -32.9C197.9 -45.2 227.0 -36.3 239.6 -13.0L257.7 20.5L568.0 -146.8C614.8 -172.0 673.2 -154.9 698.9 -108.5L699.5 -107.4Z',
+      'M739.2 -149.5L918.3 208.6C946.3 264.6 923.6 332.8 867.6 360.8L499.4 544.9L519.3 584.7C533.3 612.7 521.9 646.7 494.0 660.7C445.7 684.8 387.0 665.2 362.8 616.9L79.2 49.9C55.1 1.6 74.7 -57.1 123.0 -81.2L123.6 -81.5C151.4 -95.0 185.0 -83.6 198.9 -55.9L218.8 -16.1L587.0 -200.2C642.6 -228.0 710.2 -205.8 738.6 -150.8L739.2 -149.5Z',
+      'M788.7 -193.9L981.2 230.3C1011.3 296.7 981.8 375.0 915.5 405.1L479.2 602.9L500.6 650.1C515.6 683.2 501.0 722.3 467.8 737.3C410.6 763.2 343.2 737.9 317.2 680.7L12.5 8.8C-13.3 -48.3 11.9 -115.7 69.1 -141.7L69.9 -142.0C102.9 -156.5 141.5 -141.8 156.4 -108.9L177.7 -61.8L614.0 -259.6C679.8 -289.5 757.4 -260.7 788.0 -195.4L788.7 -193.9Z',
+      'M834.0 -243.4L1046.4 245.9C1079.7 322.5 1044.5 411.6 967.9 444.8L464.8 663.2L488.4 717.5C505.0 755.8 487.4 800.2 449.2 816.8C383.2 845.5 306.4 815.2 277.8 749.2L-58.5 -25.7C-87.1 -91.7 -56.8 -168.4 9.1 -197.1L10.0 -197.5C48.0 -213.4 91.9 -195.8 108.4 -157.9L132.0 -103.5L635.1 -321.9C711.1 -354.9 799.4 -320.5 833.2 -245.2L834.0 -243.4Z',
+      'M876.5 -301.8L1118.1 254.7C1156 341.9 1115.9 443.2 1028.8 481.1L456.6 729.4L483.4 791.2C502.3 834.7 482.3 885.3 438.8 904.2C363.7 936.8 276.4 902.3 243.8 827.2L-138.7 -54.1C-171.3 -129.2 -136.8 -216.6 -61.7 -249.2L-60.7 -249.6C-17.4 -267.7 32.5 -247.7 51.2 -204.6L78.0 -142.8L650.2 -391.1C736.6 -428.6 837.1 -389.5 875.6 -303.9L876.5 -301.8Z',
+    ],
+  },
+  steps: ['Checks', 'Plans', 'Reserves', 'Matches'],
+  sources: [
+    { key: 'concierge', label: 'Employee Concierge', icon: 'concierge' },
+    { key: 'catalog', label: 'Catalog', icon: 'catalog' },
+    { key: 'newstarter', label: 'New starter', icon: 'newstarter' },
+  ],
+  endings: [
+    { key: 'delivered', kind: 'done', icon: 'check', title: 'Delivered', sub: 'And matched' },
+    {
+      key: 'desk',
+      kind: 'person',
+      icon: 'person',
+      title: 'Desktop Support',
+      sub: 'With a summary',
+    },
+  ],
+  scenes: [
+    {
+      key: 'my-laptop-battery-dies-in-an',
+      tab: 'My laptop battery dies in an hour',
+      source: 'concierge',
+      ending: 'delivered',
+      header: '#4850 · Engineering',
+      initials: 'PR',
+      name: 'Priya Raman',
+      text: '“My laptop battery dies in an hour”',
+      arrive: 'Priya asks in Concierge, and a ticket is opened for her.',
+      steps: [
+        'Checks: Due a refresh, so entitled.',
+        'Plans: Picks the replacement workflow.',
+        'Reserves: Reserves a laptop from stock.',
+        'Matches: Matches the delivery, then closes.',
+      ],
+      end: 'Delivered by Hardware Handler.',
+      back: 'The result goes back to Concierge, which resolves the request and tells Priya.',
+    },
+    {
+      key: 'new-starter-on-monday',
+      tab: 'New starter on Monday',
+      source: 'newstarter',
+      ending: 'delivered',
+      header: '#4852 · Operations',
+      initials: 'AS',
+      name: 'Ana Souza',
+      text: '“New starter on Monday”',
+      arrive: 'Ana asks in New starter, and a ticket is opened for her.',
+      steps: [
+        'Checks: Standard kit for her role.',
+        'Plans: Uses the joiner workflow.',
+        'Reserves: Reserves a laptop and a headset.',
+        'Matches: Ready at her desk on Monday.',
+      ],
+      end: 'Delivered by Hardware Handler.',
+      back: 'The result goes back to Concierge, which resolves the request and tells Ana.',
+    },
+    {
+      key: 'a-second-monitor-for-home',
+      tab: 'A second monitor for home',
+      source: 'catalog',
+      ending: 'desk',
+      header: '#4855 · Sales',
+      initials: 'SL',
+      name: 'Sam Lee',
+      text: '“A second monitor for home”',
+      arrive: 'Sam asks in Catalog, and a ticket is opened for him.',
+      steps: ['Checks: No policy for home equipment.'],
+      skip: [1, 2, 3],
+      end: 'Handed to Desktop Support.',
+    },
+  ],
+};

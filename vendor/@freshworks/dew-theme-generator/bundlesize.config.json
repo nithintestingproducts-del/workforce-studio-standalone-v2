@@ -1,0 +1,14 @@
+{
+	"files": [
+		{
+			"path": "dist/index.js",
+			"maxSize": "20 kB",
+			"compression": "brotli"
+		},
+		{
+			"path": "dist/index.umd.cjs",
+			"maxSize": "20 kB",
+			"compression": "brotli"
+		}
+	]
+}

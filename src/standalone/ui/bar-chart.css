@@ -1,0 +1,20 @@
+.bc { margin: 0; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--spacing-100); height: 240px; }
+.bc-axis { display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 22px; font-size: var(--fs-caption); line-height: 1; color: var(--color-text-secondary); text-align: right; font-variant-numeric: tabular-nums; }
+.bc-plot { position: relative; min-width: 0; }
+.bc-grid { position: absolute; inset: 0 0 22px; display: flex; flex-direction: column; justify-content: space-between; }
+.bc-grid i { display: block; height: 1px; background: var(--color-boundary-divider-mildest); }
+.bc-bars { position: absolute; inset: 0 0 0; list-style: none; margin: 0; padding: 0 var(--spacing-050); display: flex; align-items: flex-end; gap: 6px; }
+.bc-col { position: relative; flex: 1; min-width: 0; height: calc(100% - 22px); display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.bc-bar { display: block; width: min(16px, 100%); border-radius: 3px 3px 0 0; background: var(--color-fill-brand); transform-origin: bottom; animation: bc-grow 400ms ease-out both; }
+.bc-val { margin-bottom: 2px; font-size: 10px; line-height: 12px; color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.bc-x { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: var(--fs-caption); color: var(--color-text-secondary); white-space: nowrap; }
+.bc-x.is-hidden { visibility: hidden; }
+@keyframes bc-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .bc-bar { animation: none; } }
+.bc-share { display: inline-flex; align-items: center; gap: var(--spacing-150); font-variant-numeric: tabular-nums; }
+.bc-share-n { width: 36px; }
+.bc-share-track { display: block; width: 120px; height: 6px; border-radius: 3px; background: var(--color-fill-container); overflow: hidden; }
+.bc-share-track span { display: block; height: 100%; border-radius: 3px; background: var(--color-fill-brand); }
+.bc-delta { font-variant-numeric: tabular-nums; }
+.bc-delta.is-good { color: var(--color-text-semantic-success); }
+.bc-delta.is-bad { color: var(--color-text-semantic-warning); }

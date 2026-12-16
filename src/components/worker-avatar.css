@@ -1,0 +1,159 @@
+/* A worker's Digit character (inline SVG). Motion is transform-only; the shadow is static. */
+.wa {
+  --wa-size: 32px;
+  --wa-delay: 0s;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--wa-size);
+  height: var(--wa-size);
+  overflow: visible;
+  vertical-align: middle;
+  /* Never animate this property; only transforms below move. */
+  filter: drop-shadow(0 calc(var(--wa-size) * 0.12) calc(var(--wa-size) * 0.16) color-mix(in srgb, var(--color-text-primary) 16%, transparent));
+}
+
+.wa.is-xs {
+  --wa-size: 20px;
+}
+
+.wa.is-sm {
+  --wa-size: 24px;
+}
+
+.wa.is-md {
+  --wa-size: 32px;
+}
+
+.wa.is-lg {
+  --wa-size: 44px;
+}
+
+.wa.is-xl {
+  --wa-size: 64px;
+}
+
+.wa.is-hero {
+  --wa-size: 120px;
+}
+
+/* No shadow below 24px, where it would only smudge. */
+.wa.is-xs,
+.wa.is-sm,
+.wa.is-flat {
+  filter: none;
+}
+
+.wa svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.wa img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* The icon art already carries its own soft shadow; the Digit drop-shadow would double it. */
+.wa.is-icon {
+  filter: none;
+}
+
+.wa .wa-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.wa:where(.is-bob) {
+  animation: wa-bob 2.6s ease-in-out infinite;
+  animation-delay: var(--wa-delay);
+}
+
+.wa:where(.is-bob) .wa-eye {
+  animation: wa-blink 5s infinite;
+  animation-delay: var(--wa-delay);
+}
+
+/* Fallback: a Dew icon in a soft tile, since there is no character to draw. */
+.wa.is-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 25%;
+  background: var(--color-fill-container);
+  filter: none;
+  animation: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wa:where(.is-bob, .is-hover):hover {
+    animation: wa-cheer 0.7s ease-out 2;
+  }
+}
+
+@keyframes wa-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes wa-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes wa-cheer {
+  0% {
+    transform: translateY(0) rotate(0);
+  }
+  40% {
+    transform: translateY(-10px) rotate(-8deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa,
+  .wa .wa-eye,
+  .wa:hover {
+    animation: none;
+  }
+}
+
+/* A name label: icon, then the name, on one line. */
+.wl {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-100, var(--spacing-100));
+  min-width: 0;
+  vertical-align: middle;
+}
+
+/* The flat worker icon (WorkerGlyph): sized by height, with a drop shadow that follows the icon. */
+.wg { display: inline-grid; place-items: center; flex: none; }
+.wg .wa { width: auto; height: var(--wg-h, 24px); filter: drop-shadow(0 calc(var(--wg-h, 24px) * 0.17) calc(var(--wg-h, 24px) * 0.33) var(--color-shadow-10)); }
+.wg .wa img { width: auto; height: 100%; max-width: none; }
+
+/* The Digits engine draws its own soft margin round the character (14% of the art), so it is sized up to match the icon art it replaces. */
+.wa.is-engine { filter: none; }
+.wa.is-engine > svg { width: 128% !important; height: 128% !important; margin: -14%; max-width: none !important; }
+/* The engine is the only thing that moves an engine Digit: the old bob and hover hop are off for it. */
+.wa.is-engine, .wa.is-engine:hover, .wa.is-engine > svg { animation: none !important; transition: none; }

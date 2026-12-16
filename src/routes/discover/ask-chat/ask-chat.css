@@ -1,0 +1,42 @@
+/* The Overview with its Conversations panel. The panel is a column of the layout, so opening it pushes the page over.
+   Dew tokens only; motion is transform and opacity (the page slides by its position, see OverviewLive). */
+.ovl-frame { display: flex; align-items: flex-start; min-height: 100%; }
+.ovl-frame > .ovl-stage { flex: 1; min-width: 0; align-self: stretch; }
+
+.chats {
+  position: sticky; top: 0; flex: none; box-sizing: border-box; width: 272px;
+  height: calc(100dvh - var(--fs-top, 0px) - 64px); overflow-y: auto;
+  display: grid; gap: var(--spacing-150); align-content: start; padding: var(--spacing-200) var(--spacing-150);
+  border-right: 1px solid var(--color-boundary-border-mildest);
+  background: color-mix(in srgb, var(--color-fill-container) 40%, var(--color-fill-surface));
+}
+.chats-head h2 { margin: 0; padding: 0 var(--spacing-050); font-size: 14px; line-height: 20px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.chats > .chats-head + * { justify-self: stretch; }
+.chats-empty { margin: 0; padding: 0 var(--spacing-050); font-size: 13px; line-height: 1.5; color: var(--color-text-secondary); }
+.chats-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.chats-item {
+  box-sizing: border-box; width: 100%; display: grid; gap: 2px; padding: var(--spacing-100) var(--spacing-150); border: 0; border-radius: 10px;
+  background: none; font: inherit; text-align: left; color: var(--color-text-primary); cursor: pointer;
+  transition: background-color 0.15s var(--ease-out, ease-out), transform 0.12s var(--ease-out, ease-out);
+}
+.chats-item span { font-size: 13px; line-height: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chats-item small { font-size: 12px; color: var(--color-text-secondary); }
+.chats-item[aria-current='true'] { background: color-mix(in srgb, var(--color-fill-brand) 10%, var(--color-fill-surface)); }
+.chats-item[aria-current='true'] span { color: var(--color-text-brand); font-weight: var(--font-weight-semi-bold); }
+.chats-item:focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: -2px; }
+.chats-item:active { transform: scale(0.99); }
+
+/* The toggle sits at the top left of the page, above the greeting or the thread. */
+/* It is pinned, so it stays in reach however far the thread scrolls. A zero-height row, so it takes no room from the page. */
+.ovl-tools { position: sticky; top: var(--spacing-400); z-index: 3; height: 0; padding-left: var(--spacing-150); }
+.ovl-tools > * { background: var(--color-fill-surface); border-radius: 8px; box-shadow: var(--shadow-sm); /* Sits a little below the tab bar. A transform, so the page under it does not move. */ transform: translateY(var(--spacing-150)); }
+.ovl-stage { position: relative; }
+/* The thread's Back link moves over to clear the toggle. */
+.ovl-stage .ovl.is-asking .ask-topbar { padding-left: var(--spacing-500); }
+
+@media (hover: hover) and (pointer: fine) {
+  .chats-item:not([aria-current='true']):hover { background: var(--color-fill-container); }
+}
+@media (prefers-reduced-motion: reduce) { .chats-item { transition: none; } .chats-item:active { transform: none; } }
+@media (max-width: 860px) { .chats { width: 220px; } }
+@media (max-width: 640px) { .chats { width: 180px; } }

@@ -1,0 +1,100 @@
+/*
+  The identity card. Compact, with depth from two shadows: the card floats on the layered drop
+  shadow the worker card uses in the left nav (frame 373:10007), and the block inside it sits on the
+  lighter shadow-xs the Identity button uses (frame 395:9255). Two blocks, two buttons. Dew tokens only.
+*/
+/*
+  Dew wraps the content in its own surface (white, 8px padding, 8px corners, its own shadow). The
+  card is the only surface here, so the wrapper is stripped. The class is doubled to outrank
+  Dew's single-class utilities, which otherwise leave a second layer showing behind the card.
+*/
+.nhi-pop.nhi-pop { padding: 0; background: transparent; border-radius: 12px; box-shadow: none; }
+
+.nhi-card {
+  width: 320px;
+  max-width: calc(100vw - var(--spacing-400));
+  display: grid;
+  gap: var(--spacing-150);
+  padding: var(--spacing-200);
+  border: 1px solid var(--color-boundary-border-mildest);
+  border-radius: 12px;
+  background: var(--color-fill-surface);
+  /* Shadow one: the card itself, lifted off the page. */
+  box-shadow: 0 1px 0.75px var(--color-shadow-10), 0 1px 0.5px var(--color-shadow-5), 0 12px 28px -8px color-mix(in srgb, var(--color-shadow-100) 18%, transparent);
+}
+
+.nhi-head { display: flex; align-items: flex-start; gap: var(--spacing-150); }
+.nhi-mark { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; background: var(--color-fill-container); color: var(--color-text-primary); }
+.nhi-head-text { flex: 1; min-width: 0; display: grid; gap: var(--spacing-025); }
+.nhi-head-text b { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.nhi-head-text small { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+
+.nhi-state { flex: none; padding: 1px var(--spacing-100); border-radius: var(--border-radius-circular); background: var(--color-fill-container); font-size: 12px; line-height: 16px; font-weight: var(--font-weight-medium); color: var(--color-text-secondary); white-space: nowrap; }
+.nhi-state.is-on { background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); }
+
+/* First block: label on the left, value on the right, so the eye runs down one column of answers. */
+.nhi-rows { display: grid; gap: var(--spacing-100); margin: 0; padding: var(--spacing-150) 0 0; border-top: 1px solid var(--color-boundary-border-mildest); }
+.nhi-row { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: var(--spacing-150); align-items: baseline; }
+.nhi-row dt { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+.nhi-row dd { margin: 0; min-width: 0; font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--color-text-primary); }
+.nhi-row dd small { display: block; margin-top: var(--spacing-025); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+
+/* The role is an identifier, so it is set in the mono face and may break anywhere. */
+.nhi-row code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  overflow-wrap: anywhere;
+  color: var(--color-text-primary);
+}
+
+/*
+  Motion: the card settles in from the button it belongs to. On the way out it takes the app's shared
+  `.is-closing` fade (motion.css), so it leaves the way every other popover does.
+  Only opacity and transform change, so it stays on the compositor. Reduced motion gets no travel.
+*/
+.nhi-card { transform-origin: top right; animation: nhi-in 190ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.nhi-card.is-icon { transform-origin: top left; }
+
+@keyframes nhi-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nhi-card { animation: nhi-fade 120ms linear both; }
+}
+
+@keyframes nhi-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Second block: what that identity lets it touch. Tinted, with the lighter shadow of shadow two. */
+.nhi-reach {
+  display: grid;
+  gap: var(--spacing-025);
+  padding: var(--spacing-150);
+  border-radius: 8px;
+  background: var(--color-fill-container);
+  /* Shadow two: shadow-xs, the same 1px 1px 2px at 5% as the Identity button. */
+  box-shadow: 1px 1px 2px var(--color-shadow-5);
+}
+.nhi-reach b { font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.nhi-reach span { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+.nhi-reach small { margin-top: var(--spacing-025); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+
+/* Two buttons, side by side, sharing the width. */
+.nhi-foot { display: grid; grid-template-columns: 1fr; gap: var(--spacing-100); }
+.nhi-foot > * { width: 100%; justify-content: center; }
+.nhi-note { margin: 0; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); text-align: center; }
+
+@media (max-width: 640px) {
+  .nhi-row { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-025); }
+}
+
+/* The access check line: a green tick, one sentence, and the way to the admin app. */
+.nhi-check { display: flex; align-items: flex-start; gap: var(--spacing-100); margin-top: 10px; font-size: 13px; line-height: 20px; color: var(--color-text-primary); }
+.nhi-check > svg, .nhi-check > span:first-child { flex: none; margin-top: var(--spacing-025); color: var(--color-icon-semantic-success); }
+.nhi-check code { font-family: inherit; font-weight: var(--font-weight-semi-bold); }
+.nhi-check a { color: var(--color-text-link); text-decoration: none; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) {
+  .nhi-check a:hover { text-decoration: underline; text-underline-offset: 3px; }
+}

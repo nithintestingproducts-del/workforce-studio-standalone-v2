@@ -1,0 +1,309 @@
+/* Knowledge Curator Recommendations: curated insights on top, every available insight below. Dew tokens only. */
+.kr-page { display: flex; flex-direction: column; gap: var(--spacing-400); }
+.kr-cur { background: color-mix(in oklab, var(--color-fill-brand) 5%, var(--color-fill-surface)); border: 1px solid color-mix(in oklab, var(--color-fill-brand) 10%, var(--color-fill-surface)); border-radius: var(--dsc-card-radius, var(--border-radius-large)); padding: var(--spacing-250) var(--spacing-300); display: flex; flex-direction: column; gap: var(--spacing-200); }
+.kr-avail { display: flex; flex-direction: column; gap: var(--spacing-200); }
+.kr-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--spacing-200); }
+.kr-h { margin: 0; font-size: var(--fs-section); line-height: var(--lh-section); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); display: flex; align-items: center; gap: var(--spacing-100); }
+.kr-n { font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--font-weight-medium); background: var(--color-fill-container); border-radius: 999px; padding: 0 var(--spacing-100); }
+.kr-lead { margin: 2px 0 0; color: var(--color-text-secondary); font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); }
+.kr-tools { display: flex; align-items: center; gap: var(--spacing-150); }
+.kr-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--spacing-200); }
+/* The card: Dew's hairline (border milder), the shared 12px radius, 20px inside and 16px between its parts, all as tokens. */
+/* One padding for all four sides of an insight card: the tag, the title, the numbers and the button all sit this far from the edge. Change it here. */
+.kr-card { --kr-pad: var(--spacing-200); }
+.kr-card { position: relative; background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder); border-radius: var(--dsc-card-radius, var(--border-radius-large)); padding: var(--kr-pad); display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+.kr-tag { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 6px; border-radius: var(--border-radius-xsmall, 4px); font-size: var(--fs-caption); font-weight: var(--font-weight-medium); line-height: var(--lh-caption); }
+.kr-tag.is-new { background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); }
+.kr-tag.is-edit { background: var(--color-fill-semantic-info-mildest); color: var(--color-text-semantic-info); }
+.kr-tag.is-conflict { background: var(--color-fill-semantic-warning-mildest); color: var(--color-text-semantic-warning); }
+.kr-tag.is-duplicate { background: var(--color-fill-base); color: var(--color-text-secondary); }
+.kr-src { position: absolute; inset-inline-end: var(--kr-pad); top: var(--kr-pad); width: 20px; height: 20px; }
+/* On a card the source is a 36px tile at the top left, like the mark on the Overview's recommendation cards, with the kind on the far right. */
+.kr-card-top { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-100); width: 100%; }
+.kr-card .kr-src { position: static; flex: none; width: 36px; height: 36px; box-sizing: border-box; padding: var(--spacing-100); border-radius: var(--border-radius-medium); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); }
+.kr-card .kr-src.is-app { padding: 0; }
+.kr-src.is-app { display: inline-grid; place-items: center; }
+.kr-card-t { margin: var(--spacing-150) 0 0; font-size: var(--fs-body); font-weight: var(--font-weight-semi-bold); line-height: var(--lh-body); color: var(--color-text-primary); }
+.kr-card-m { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--spacing-100); margin-top: auto; }
+.kr-card-m p + p::before { content: '·'; margin-inline-end: var(--spacing-100); }
+.kr-card-m p { margin: 0; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+.kr-evid { all: unset; cursor: pointer; font-weight: var(--font-weight-semi-bold); color: var(--color-text-semantic-info); }
+.kr-evid:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; border-radius: 2px; }
+@media (hover: hover) and (pointer: fine) { .kr-evid:hover { text-decoration: underline; text-underline-offset: 2px; } }
+.kr-card-a { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-100); width: 100%; padding-top: var(--spacing-200); }
+/* On a narrow card there is no room for the button, Reasoning and the assign circle in one row, so Reasoning steps aside (it is still one tap away on the "N requests" link). */
+.kr-card { container-type: inline-size; }
+@container (max-width: 270px) { .kr-card .kr-why { display: none; } }
+.kr-card-b { display: flex; gap: var(--spacing-050); align-items: center; }
+.kr-assign { flex: none; margin-block: -4px; width: 32px; height: 32px; border-radius: 999px; display: inline-grid; place-items: center; background: var(--color-fill-surface); border: 1px dashed var(--color-boundary-border-milder); box-shadow: 1px 1px 1px var(--color-shadow-5); cursor: pointer; padding: 0; }
+.kr-assign:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .kr-assign:hover { background: var(--color-fill-container); } }
+.kr-assign:active { transform: scale(0.97); }
+.kr-empty { margin: 0; color: var(--color-text-secondary); }
+.kr-ring { position: relative; width: 48px; height: 48px; flex: none; display: inline-grid; place-items: center; }
+.kr-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.kr-ring circle { fill: none; stroke-width: 4; }
+.kr-ring-track { stroke: var(--color-boundary-border-mildest); }
+.kr-ring-fill { stroke: var(--color-fill-brand); stroke-linecap: round; transition: stroke-dashoffset 0.4s cubic-bezier(0.23, 1, 0.32, 1); }
+.kr-ring b { font-size: var(--fs-caption); line-height: var(--lh-caption); }
+.kr-scroll { overflow-x: auto; background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--spacing-150); }
+.kr-table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
+.kr-table th, .kr-table td { text-align: left; padding: var(--spacing-150) var(--spacing-200); border-bottom: 1px solid var(--color-boundary-border-mildest); }
+.kr-act { display: flex; gap: var(--spacing-100); justify-content: flex-end; }
+.kr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.kr-sl { display: flex; flex-direction: column; gap: var(--spacing-100); }
+.kr-sl-h { font-size: var(--fs-section); }
+.kr-sl-t { margin: 0 0 var(--spacing-100); font-size: var(--fs-section); line-height: var(--lh-section); font-weight: var(--font-weight-semi-bold); }
+.kr-sl h4 { margin: var(--spacing-200) 0 0; font-size: var(--fs-body); font-weight: var(--font-weight-semi-bold); }
+.kr-sl p, .kr-sl li { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-secondary); }
+.kr-sl ul { margin: 0; padding-left: var(--spacing-250); }
+.kr-rm { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-100); }
+.kr-rm li { display: flex; flex-direction: column; }
+.kr-rm del { color: var(--color-text-semantic-error); }
+.kr-sl-f { display: flex; justify-content: flex-end; gap: var(--spacing-100); }
+@media (prefers-reduced-motion: reduce) { .kr-ring-fill { transition: none; } }
+
+/* The count on each filter tab is a quiet hint, not a call to act: a light tint instead of Dew's solid brand fill. */
+.kr-avail [role="tab"] > span > span[data-dew] { background: var(--color-fill-semantic-info-mildest); color: var(--color-text-semantic-info); font-weight: var(--font-weight-medium); }
+
+/* The curated three stay on one row, the same size. */
+.kr-cur .kr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .kr-cur .kr-grid { grid-template-columns: 1fr; } }
+/* Only the main button shows at rest. Why this? comes in when the card is hovered or has focus; the space stays reserved so nothing jumps. */
+.kr-why, .kr-assign:not(.is-done) { opacity: 0; transition: opacity 0.15s; }
+.kr-card:hover .kr-why, .kr-card:focus-within .kr-why, .kr-card:hover .kr-assign, .kr-card:focus-within .kr-assign { opacity: 1; }
+@media (hover: none) { .kr-why, .kr-assign { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .kr-why, .kr-assign { transition: none; } }
+
+/* The whole card lifts a little on hover. */
+.kr-card { transition: box-shadow 0.2s; }
+@media (hover: hover) and (pointer: fine) { .kr-card:hover { box-shadow: inset 0 0 0 1px var(--color-boundary-border-mild); } }
+@media (prefers-reduced-motion: reduce) { .kr-card { transition: none; } }
+
+/* Every card is the same height. The title holds two lines and no more, and the actions always sit at the bottom. */
+.kr-grid { }
+.kr-card { height: 100%; }
+.kr-card-t { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+/* Anchoring (try-out): the title stays at the top and may vary; the numbers and the button sit together at the bottom, so they line up across a row.
+   To fall back to "only the button pinned", set .kr-card-m margin-top to var(--spacing-050) and .kr-card-a margin-top to auto, and drop the title's bottom margin. */
+.kr-card-t { margin-bottom: var(--spacing-050); }
+.kr-card-a { margin-top: 0; }
+.kr-search { width: 220px; flex: none; }
+
+/* See reasoning: each reason is its own card with its own icon. */
+.kr-sl { gap: var(--spacing-150); background: var(--color-fill-container); }
+.kr-why-card { display: flex; gap: var(--spacing-150); align-items: flex-start; background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-milder); border-radius: var(--dsc-card-radius, 12px); padding: var(--spacing-200); box-shadow: var(--shadow-xs); }
+.kr-why-ic { flex: none; width: 36px; height: 36px; border-radius: 8px; display: inline-grid; place-items: center; }
+.kr-why-ic.is-brand { background: var(--color-fill-semantic-info-mildest); color: var(--color-text-semantic-info); }
+.kr-why-ic.is-warning { background: var(--color-fill-semantic-warning-mildest); color: var(--color-text-semantic-warning); }
+.kr-why-ic.is-success { background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); }
+.kr-why-ic.is-danger { background: var(--color-fill-semantic-error-mildest); color: var(--color-text-semantic-error); }
+.kr-why-ic.is-neutral { background: var(--color-fill-base); color: var(--color-text-secondary); }
+.kr-why-b { min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-50); }
+.kr-sl .kr-why-b h4 { margin: 0; font-size: var(--fs-body); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.kr-why-b ul { margin: 0; padding-left: var(--spacing-200); }
+
+/* The source is the icon alone: no frame, no background. */
+.kr-src.is-app .jb-mark, .kx .kr-src.is-app .jb-mark { background: none; box-shadow: none; width: 20px; height: 20px; }
+.kr-src.is-app .jb-mark img { width: 20px; height: 20px; }
+
+/* Where it conflicts: the articles in the group, with the part that matters marked. */
+.kr-where { list-style: none; margin: 0 !important; padding: 0 !important; display: flex; flex-direction: column; gap: var(--spacing-100); }
+.kr-where-i { display: flex; flex-direction: column; gap: 4px; padding: var(--spacing-150); border: 1px solid var(--color-boundary-border-mildest); border-radius: 12px; background: var(--color-fill-surface); }
+.kr-where-i.is-good { border-color: var(--color-boundary-brand); }
+.kr-where-h { display: flex; align-items: center; gap: var(--spacing-100); }
+.kr-where-i b { font-size: var(--fs-body); color: var(--color-text-primary); }
+.kr-where-i small { font-size: var(--fs-caption); color: var(--color-text-secondary); }
+.kr-where-m { padding: 2px 6px; border-radius: 4px; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-primary); }
+.kr-where-i.is-good .kr-where-m { background: var(--color-fill-semantic-success-mildest); }
+.kr-where-i.is-bad .kr-where-m { background: var(--color-fill-semantic-warning-mildest); }
+
+/* Search, then the Table/Card switch, last on the right of the title row. */
+.kr-avail .kr-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--spacing-200); }
+.kr-avail .kr-tools { grid-column: 2; justify-self: end; display: flex; flex-direction: row; align-items: center; flex-wrap: nowrap; gap: var(--spacing-150); margin: 0; }
+.kr-avail .kr-tools > * { flex: none; margin: 0; }
+.kr-avail .kr-tools .kr-search { order: 1; width: 220px; }
+.kr-avail .kr-tools [role="tablist"], .kr-avail .kr-tools > :last-child { order: 2; }
+@media (max-width: 720px) { .kr-avail .kr-head { grid-template-columns: 1fr; } .kr-avail .kr-tools { grid-column: 1; justify-self: stretch; flex-wrap: wrap; } }
+
+/* See reasoning: white, quiet, read top to bottom. */
+.kw { background: var(--color-fill-surface); padding: var(--spacing-300) var(--spacing-300) var(--spacing-400) !important; padding-top: var(--spacing-300) !important; display: flex; flex-direction: column; gap: 0; }
+.kw-top { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-100); padding-bottom: var(--spacing-250); }
+.kw-t { margin: var(--spacing-50) 0 0; font-size: var(--fs-lead); font-weight: var(--font-weight-semi-bold); line-height: var(--lh-lead); color: var(--color-text-primary); }
+.kw-meta { margin: 0; display: flex; align-items: center; gap: var(--spacing-100); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+.kw-meta i { width: 1px; height: 12px; background: var(--color-boundary-border-mild); }
+.kw-meta .kr-src { position: static; }
+.kw-blurb { margin: var(--spacing-100) 0 0; padding-left: var(--spacing-200); border-left: 3px solid var(--color-boundary-border-milder); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-secondary); }
+.kw-stats { margin: 0 0 var(--spacing-100); display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--color-boundary-border-mildest); border-radius: 12px; overflow: hidden; }
+.kw-stats > div { padding: var(--spacing-150) var(--spacing-200); display: flex; flex-direction: column; gap: 2px; }
+.kw-stats > div + div { border-left: 1px solid var(--color-boundary-border-mildest); }
+.kw-stats dt { font-size: var(--fs-caption); color: var(--color-text-secondary); }
+.kw-stats dd { margin: 0; font-size: var(--fs-lead); font-weight: var(--font-weight-semi-bold); line-height: var(--lh-lead); color: var(--color-text-primary); }
+.kw-part { display: flex; gap: var(--spacing-200); align-items: flex-start; padding: var(--spacing-250) 0; border-bottom: 1px solid var(--color-boundary-border-mildest); }
+.kw-ic { flex: none; width: 32px; height: 32px; border-radius: 8px; display: inline-grid; place-items: center; background: var(--color-fill-surface); box-shadow: 0 0 0 1px var(--color-boundary-border-mildest), 1px 1px 2px var(--color-shadow-5); }
+.kw-ic.is-brand { color: var(--color-text-semantic-info); }
+.kw-ic.is-warning { color: var(--color-text-semantic-warning); }
+.kw-ic.is-success { color: var(--color-text-semantic-success); }
+.kw-ic.is-danger { color: var(--color-text-semantic-error); }
+.kw-b { min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-75, 6px); }
+.kw-b h4 { margin: 0; font-size: var(--fs-body); font-weight: var(--font-weight-semi-bold); line-height: var(--lh-body); color: var(--color-text-primary); }
+.kw-b p { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-secondary); }
+.kw-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-100); }
+.kw-list li { display: flex; gap: var(--spacing-100); align-items: flex-start; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-secondary); }
+.kw-list li > :first-child { flex: none; margin-top: 3px; color: var(--color-text-semantic-success); }
+.kw-list.is-plain li { display: list-item; list-style: disc; margin-left: var(--spacing-250); }
+.kw-b .kr-rm { margin: 0; }
+.kw-control { margin-top: var(--spacing-250); display: flex; align-items: center; gap: var(--spacing-150); padding: var(--spacing-150) var(--spacing-200); border-radius: 12px; background: var(--color-fill-container); color: var(--color-text-secondary); }
+.kw-control p { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); }
+.kw-control b { color: var(--color-text-primary); font-weight: var(--font-weight-semi-bold); }
+
+/* The article's own summary, labelled so it is clear what it is and why it is here. */
+.kw-about { align-self: stretch; margin-top: var(--spacing-100); display: flex; gap: var(--spacing-150); padding: var(--spacing-200); border-radius: 12px; border: 1px solid var(--color-boundary-border-milder); background: linear-gradient(to bottom, var(--color-fill-surface) 0%, var(--color-fill-container) 50%, var(--color-fill-container) 100%); }
+.kw-about-ic { flex: none; width: 32px; height: 32px; border-radius: 8px; display: inline-grid; place-items: center; background: var(--color-fill-surface); box-shadow: 0 0 0 1px var(--color-boundary-border-mildest); color: var(--color-text-semantic-info); }
+.kw-about small { display: block; font-size: var(--fs-caption); font-weight: var(--font-weight-semi-bold); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--color-text-semantic-info); }
+.kw-about p { margin: 2px 0 var(--spacing-50); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-primary); }
+.kw-about em { display: block; font-style: normal; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+
+/* An edit in one place: which of the two kinds it is, then one card per change with its reason. */
+.kw-edit { display: flex; flex-direction: column; gap: var(--spacing-150); margin-top: var(--spacing-50); }
+.kw-kind { display: flex; align-items: center; gap: var(--spacing-100); padding: 0 0 var(--spacing-50); color: var(--color-text-secondary); }
+.kw-kind-ic { flex: none; display: inline-grid; place-items: center; color: var(--color-text-secondary); }
+.kw-kind b { display: inline; font-size: var(--fs-body-sm); font-weight: var(--font-weight-semi-bold); line-height: var(--lh-body-sm); color: var(--color-text-primary); }
+.kw-kind p { display: inline; margin: 0 0 0 6px !important; font-size: var(--fs-body-sm) !important; line-height: var(--lh-body-sm) !important; color: var(--color-text-secondary); }
+.kw-kind > div { min-width: 0; }
+.kw-kind-n { margin-inline-start: auto; display: inline-flex; gap: 6px; flex: none; }
+.kw-kind-n em { font-style: normal; font-size: var(--fs-caption); font-weight: var(--font-weight-semi-bold); padding: 0 6px; border-radius: 999px; background: var(--color-fill-container); }
+.kw-kind-n .is-out { color: var(--color-text-semantic-error); }
+.kw-kind-n .is-in { color: var(--color-text-semantic-success); }
+.kw-cards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-100); }
+.kw-chg { display: flex; gap: var(--spacing-150); align-items: flex-start; padding: var(--spacing-150) var(--spacing-200); border-radius: 12px; background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-milder); box-shadow: 1px 1px 2px var(--color-shadow-5); }
+.kw-chg-ic { flex: none; width: 32px; height: 32px; border-radius: 8px; display: inline-grid; place-items: center; background: var(--color-fill-surface); box-shadow: 0 0 0 1px var(--color-boundary-border-mildest), 1px 1px 2px var(--color-shadow-5); }
+.kw-chg.is-out .kw-chg-ic { color: var(--color-text-semantic-error); }
+.kw-chg.is-in .kw-chg-ic { color: var(--color-text-semantic-success); }
+.kw-chg.is-tidy .kw-chg-ic { color: var(--color-text-semantic-info); }
+.kw-chg > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kw-chg small { font-size: var(--fs-caption); font-weight: var(--font-weight-semi-bold); letter-spacing: var(--ls-label); text-transform: uppercase; }
+.kw-chg.is-out small { color: var(--color-text-semantic-error); }
+.kw-chg.is-in small { color: var(--color-text-semantic-success); }
+.kw-chg.is-tidy small { color: var(--color-text-semantic-info); }
+.kw-chg b { font-size: var(--fs-body); font-weight: var(--font-weight-semi-bold); line-height: var(--lh-body); color: var(--color-text-primary); }
+.kw-chg.is-out b { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--color-text-semantic-error) 55%, transparent); }
+.kw-chg span:not(.kw-chg-ic) { font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--color-text-secondary); }
+
+.kw-about em b { font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+
+/* The slider body scrolls, so nothing in it may shrink to fit. Without this the stats strip collapsed to a bare line. */
+.kw > * { flex-shrink: 0; }
+
+/* Assigned: the person icon turns blue, and a card says which ticket it is. */
+.kr-asg { position: relative; display: inline-flex; }
+.kr-assign.is-done { background: var(--color-fill-semantic-info-mildest); border: 1px solid var(--color-boundary-semantic-info-mild, var(--color-boundary-semantic-info-mild)); opacity: 1; }
+.kr-asg-pop { position: absolute; z-index: 4; inset-inline-end: 0; top: calc(100% + 8px); width: 300px; padding: 12px; border-radius: 12px; background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-mild); box-shadow: 0 4px 16px var(--color-shadow-10); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 0.15s, transform 0.15s, visibility 0.15s; }
+.kr-asg:hover .kr-asg-pop, .kr-asg:focus-within .kr-asg-pop { opacity: 1; visibility: visible; transform: none; }
+.kr-asg-pop button { all: unset; cursor: pointer; font-size: var(--fs-body); font-weight: var(--font-weight-semi-bold); line-height: var(--lh-body); color: var(--color-text-brand); }
+.kr-asg-pop button b { font-weight: var(--font-weight-bold, 700); }
+.kr-asg-pop button svg { vertical-align: -3px; margin-left: 4px; }
+.kr-asg-pop button:focus-visible { outline: 2px solid var(--color-fill-brand); border-radius: 4px; }
+.kr-asg-pop small { font-size: var(--fs-caption); color: var(--color-text-secondary); }
+@media (prefers-reduced-motion: reduce) { .kr-asg-pop { transition: none; } }
+
+/* ---- The card, in Automation Architect's structure: one line of numbers, a hairline, then Review with the assign button beside it. ---- */
+.kr-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.kr-card { gap: 0; }
+.kr-card-t { margin: var(--spacing-150) 0 0; font-size: var(--fs-section); line-height: var(--lh-section); font-weight: var(--font-weight-medium); }
+.kr-card-m { margin: var(--spacing-100) 0 0; display: flex; flex-wrap: wrap; align-items: center; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+.kr-card-m span { font-size: inherit; line-height: inherit; color: inherit; }
+.kr-pipe { width: 1px; height: 14px; margin: 0 var(--spacing-150); background: var(--color-boundary-border-mild); }
+.kr-card-a { margin-top: var(--spacing-150); padding-top: var(--spacing-150); border-top: 1px solid var(--color-boundary-border-mildest); justify-content: space-between; }
+.kr-card-b { display: none; }
+.kr-assign { margin-block: 0; border-radius: var(--border-radius-medium); border: 1px solid var(--color-boundary-border-milder); box-shadow: var(--shadow-xs); }
+.kr-card:hover, .kr-card:focus-within { box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder), var(--shadow-md); }
+
+/* ---- One card for the digits' recommendations: readable type, 24 px icon buttons, a footer that stays at the bottom. ---- */
+.kr-card-t { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--font-weight-semi-bold); margin-top: var(--spacing-150); margin-bottom: 0; }
+.kr-card-m { margin-top: var(--spacing-100); margin-bottom: var(--spacing-150); }
+.kr-card-a { margin-top: auto; padding-top: var(--spacing-150); }
+.kr-card-b { display: inline-flex; align-items: center; gap: var(--spacing-100); }
+.kr-assign { width: var(--spacing-300); height: var(--spacing-300); }
+.kr-assign img { width: 14px; height: 14px; }
+.kr-why { opacity: 0; transition: opacity 0.15s; }
+.kr-card:hover .kr-why, .kr-card:focus-within .kr-why { opacity: 1; }
+@media (hover: none) { .kr-why { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .kr-why { transition: none; } }
+
+/* The line of proof: a few pixels either side of the pipe, not a gap. */
+.kr-basis { display: inline-flex; align-items: center; gap: var(--spacing-050); }
+.kr-pipe { margin: 0 var(--spacing-050); }
+/* Reasoning is always shown, so it is one tap away on every card. */
+.kr-why, .kr-card:hover .kr-why { opacity: 1; }
+/* Room between the levels of the card: the icon row, the headline, the proof, then the buttons. */
+.kr-card { --kr-pad: var(--spacing-250); }
+.kr-card-t { margin-top: var(--spacing-200); }
+.kr-card-m { margin-top: var(--spacing-150); margin-bottom: var(--spacing-250); }
+.kr-card-a { padding-top: var(--spacing-200); }
+.kr-card-m { column-gap: 0; }
+/* Reasoning stays on narrow cards too: the footer wraps its buttons instead of dropping one. */
+@container (max-width: 270px) { .kr-card .kr-why { display: inline-flex; } }
+.kr-card-a { flex-wrap: wrap; row-gap: var(--spacing-100); }
+
+/* ---- Figma spec (My Work area, KB card): 16 px sides, 12 px top and bottom, 12 px between parts. 32 px source tile, 14/20 semi-bold title, 13/20 meta,
+   footer = 1 px hairline + 8 px + 24 px controls. At rest only Review shows; hover or focus reveals dismiss, a divider, Reasoning and assign. ---- */
+.kr-card { --kr-pad: var(--spacing-200); padding: var(--spacing-150) var(--spacing-200); gap: var(--spacing-150); }
+.kr-card .kr-src { width: 32px; height: 32px; }
+.kr-card-top { min-height: 32px; }
+.kr-card-t { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--font-weight-semi-bold); }
+.kr-card-m { margin: 0; font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); }
+.kr-card-a { margin-top: auto; padding-top: var(--spacing-100); flex-wrap: nowrap; }
+.kr-card-b { display: inline-flex; align-items: center; gap: var(--spacing-100); }
+.kr-more { display: inline-flex; align-items: center; gap: var(--spacing-100); }
+.kr-div { width: 1px; height: 24px; background: var(--color-boundary-border-mild); }
+.kr-dismiss { width: var(--spacing-300); height: var(--spacing-300); }
+.kr-why { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .kr-more, .kr-assign:not(.is-done) { opacity: 0; transition: opacity 0.15s; }
+  .kr-card:hover .kr-more, .kr-card:focus-within .kr-more, .kr-card:hover .kr-assign, .kr-card:focus-within .kr-assign { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .kr-more, .kr-assign { transition: none; } }
+@container (max-width: 270px) { .kr-card .kr-more { display: inline-flex; } }
+.kr-reason { width: var(--spacing-300); height: var(--spacing-300); }
+/* "9 requests" is plain text in the line, only slightly stronger: semi-bold in the primary text colour. */
+.kr-basis { display: inline; }
+.wp .kr-card .kr-card-m button.kr-req { all: unset; cursor: pointer; font-weight: var(--font-weight-regular, 400); color: var(--color-text-semantic-info); text-decoration: none; }
+.wp .kr-card .kr-card-m button.kr-req:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; border-radius: 2px; }
+/* The three icon buttons (Reasoning, dismiss, assign) are Dew's mini IconButton with background: 24 px, nothing custom. */
+@media (hover: hover) and (pointer: fine) {
+  .kr-assign-btn { opacity: 0; transition: opacity 0.15s; }
+  .kr-card:hover .kr-assign-btn, .kr-card:focus-within .kr-assign-btn { opacity: 1; }
+}
+.kr-div { width: 1px; height: var(--spacing-200); background: var(--color-boundary-border-milder); }
+
+/* Figma: 8 px of room either side of the divider in the meta line. */
+.kr-card .kr-pipe { margin: 0 var(--spacing-100); }
+
+/* Rows: the same insight laid out in one line, like Improve's row cards. */
+.kr-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-150); }
+.kr-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: var(--spacing-200); padding: var(--spacing-150) var(--spacing-200); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder); border-radius: var(--border-radius-large); transition: box-shadow 0.2s; }
+.kr-row .kr-src { width: 32px; height: 32px; }
+.kr-row-main { min-width: 0; display: grid; gap: var(--spacing-050); }
+.kr-row .kr-card-t, .kr-row .kr-card-m { margin: 0; }
+.kr-row .kr-card-a { width: auto; margin: 0; padding: 0; border: 0; gap: var(--spacing-200); flex-wrap: nowrap; justify-content: flex-end; }
+@media (hover: hover) and (pointer: fine) { .kr-row:hover, .kr-row:focus-within { box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder), var(--shadow-md); } }
+@media (max-width: 760px) { .kr-row { grid-template-columns: auto minmax(0, 1fr); } .kr-row .kr-tag { display: none; } .kr-row .kr-card-a { grid-column: 1 / -1; justify-content: flex-start; } }
+.kr-row .kr-src { position: static; flex: none; width: 32px; height: 32px; box-sizing: border-box; padding: var(--spacing-100); border-radius: var(--border-radius-medium); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); }
+.kr-row .kr-src.is-app { padding: 0; }
+.kr-row .kr-tag { justify-self: start; align-self: center; }
+
+/* The row: the insight on the left, and on the right its kind, then Review with Reasoning, dismiss and assign. */
+.kr-row { grid-template-columns: auto minmax(0, 1fr) auto; }
+.kr-row-end { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--spacing-200); }
+@media (max-width: 760px) { .kr-row { grid-template-columns: auto minmax(0, 1fr); } .kr-row-end { grid-column: 1 / -1; justify-content: flex-start; flex-wrap: wrap; } .kr-row .kr-tag { display: inline-flex; } }
+@media (hover: hover) and (pointer: fine) {
+  .kr-row:hover .kr-more, .kr-row:focus-within .kr-more, .kr-row:hover .kr-assign-btn, .kr-row:focus-within .kr-assign-btn { opacity: 1; }
+}
+
+/* On a row the secondary actions sit left of Review and show on hover; assigned stays visible. */
+.kr-row .kr-card-a { gap: var(--spacing-100); }
+@media (hover: hover) and (pointer: fine) {
+  .kr-row .kr-hov { opacity: 0; transition: opacity 0.15s; }
+  .kr-row:hover .kr-hov, .kr-row:focus-within .kr-hov { opacity: 1; }
+}

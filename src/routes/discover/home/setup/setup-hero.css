@@ -1,0 +1,166 @@
+/* Hero: what a digital worker is. Type: 12 / 14 / 16 / 36 only. The entry fade is the page's (.ps-reveal). */
+
+.ps-hero {
+  padding: var(--ps-sp-5) var(--ps-sp-5) var(--ps-sp-4);
+  margin-bottom: var(--ps-chapter-gap);
+}
+
+.ps .ps-hero__title {
+  max-width: 700px;
+  margin-top: var(--ps-sp-2);
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-title);
+}
+
+.ps-hero__lead {
+  max-width: 640px;
+  margin-top: var(--ps-sp-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ps-ink2);
+}
+
+/* ---- Demo strip ---------------------------------------------------------------------- */
+
+.ps-demo {
+  display: grid;
+  grid-template-columns: 1fr 56px 1.2fr 56px 1fr;
+  align-items: center;
+  margin-top: var(--ps-sp-4);
+  padding: var(--ps-sp-3);
+  border-radius: 12px;
+  background: var(--ps-wash);
+}
+
+.ps-bub {
+  padding: var(--ps-sp-2);
+  border-radius: 12px;
+  background: var(--ps-surface);
+  box-shadow: var(--ps-shadow);
+  font-size: var(--ps-fs-14);
+  line-height: var(--ps-lh-14);
+}
+
+.ps-bub small {
+  display: block;
+  margin-bottom: var(--ps-sp-half);
+  font-size: var(--ps-fs-12);
+  line-height: var(--ps-lh-12);
+  color: var(--ps-muted);
+}
+
+/* The worker's colour is the 2px border (the reference teal for Ticket Resolver). */
+.ps-bub--worker {
+  border: 2px solid var(--ps-bub-accent, var(--ps-ink2));
+}
+
+.ps-bub__who {
+  display: flex;
+  align-items: center;
+  gap: var(--ps-sp-1);
+  margin-bottom: var(--ps-sp-1);
+  font-weight: var(--ps-fw-semibold);
+}
+
+.ps-bub__steps {
+  list-style: decimal;
+  margin: 0;
+  padding-left: var(--ps-sp-3);
+  color: var(--ps-ink2);
+}
+
+.ps-bub--done b {
+  display: block;
+  font-size: var(--ps-fs-16);
+  line-height: var(--ps-lh-16);
+  color: var(--ps-ok);
+}
+
+.ps-bub__alt {
+  margin-top: var(--ps-sp-1);
+  padding-top: var(--ps-sp-1);
+  border-top: 1px dashed var(--ps-faint-deco);
+  font-size: var(--ps-fs-12);
+  line-height: var(--ps-lh-12);
+  color: var(--ps-muted);
+}
+
+/* Dashed connector with a small arrow head. Decorative. */
+.ps-arrow {
+  --ps-arrow-c: var(--ps-arrow);
+  position: relative;
+  height: 2px;
+  margin: 0 var(--ps-sp-1);
+  background: repeating-linear-gradient(90deg, var(--ps-arrow-c) 0 6px, transparent 6px 11px);
+}
+
+.ps-arrow::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: -2px;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 7px solid var(--ps-arrow-c);
+}
+
+/* ---- Facts --------------------------------------------------------------------------- */
+
+.ps-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--ps-sp-3);
+  margin: var(--ps-sp-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ps-fact__icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: var(--ps-sp-1);
+  border-radius: var(--border-radius-large);
+  background: var(--ps-blue-s);
+  color: var(--ps-blue);
+}
+
+.ps-fact__title {
+  display: block;
+  margin-bottom: var(--ps-sp-half);
+  font-size: var(--ps-fs-16);
+  line-height: var(--ps-lh-16);
+}
+
+.ps-fact__body {
+  font-size: var(--ps-fs-14);
+  line-height: var(--ps-lh-14);
+  color: var(--ps-muted);
+}
+
+/* ---- Small screens: demo stacks, arrows go ------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .ps-demo {
+    grid-template-columns: 1fr;
+    gap: var(--ps-sp-1);
+  }
+
+  .ps-arrow {
+    display: none;
+  }
+
+  .ps-facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .ps-hero {
+    padding: var(--ps-sp-3) var(--ps-sp-2);
+  }
+
+}

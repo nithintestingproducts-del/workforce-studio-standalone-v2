@@ -1,0 +1,125 @@
+import type { FlowConfig } from '../flowTypes';
+
+/*
+  a software request reaching Software Handler (from Concierge, Catalog or Portal), Software Handler checking, planning, installing and verifying it, and the request ending installed or with App Support.
+  Where it goes in the Studio: Software Handler > Overview > How it works. The words, shapes and colours below are the designer's (3-software-handler.html); every wait is in beat.ts.
+*/
+export const softwareHandlerFlow: FlowConfig = {
+  id: 'software-handler',
+  worker: 'sh',
+  title: 'Software Handler How It Works',
+  label: 'Animated diagram: a software request arrives, Software Handler checks, plans, installs and verifies it, and it ends installed or with App Support.',
+  theme: {
+    digit: '#A85DE5',
+    lc: '#c39bf0',
+    cc: '#9b4fe0',
+    rt: '#7a3fc4',
+    rb: '#f2e9fd',
+    pat: '#A85DE5',
+  },
+  copy: {
+    heading: 'How it works',
+    sub: 'Follow one request from where it arrives to how it ends. Tap one to watch it run.',
+    idle: 'Tap a request to watch it run.',
+    take: 'Software Handler takes it.',
+  },
+  digit: {
+    x: 496.06,
+    y: 203.37,
+    w: 55,
+    h: 48.1,
+    shape: [
+      {
+        tag: 'path',
+        d: 'M17.24 0H37.74C47.26 0 55 7.72 55 17.25V33.04C55 41.35 48.25 48.09 39.94 48.09H15.05C6.74 48.09 0 41.35 0 33.04V17.25C0 7.73 7.72 0 17.25 0H17.24Z',
+      },
+    ],
+    eyes: { x: 15.73, y: 16.99, w: 8.22, h: 9.88, gap: 8.54, r: 2.46 },
+  },
+  pattern: {
+    transform: 'translate(4 46.59)',
+    opacity: 0.2,
+    paths: [
+      'M535.8 142.1C551.1 142.1 563.5 154.5 563.5 169.8V195.4C563.5 208.7 552.7 219.5 539.4 219.5H499.0C485.7 219.5 474.9 208.7 474.9 195.4V169.8C474.9 154.7 486.9 142.4 501.9 142.1L502.6 142.1H535.8Z',
+      'M544.7 121.2C568.2 121.2 587.4 140.3 587.4 163.9V203.2C587.4 223.7 570.7 240.4 550.2 240.4H488.2C467.7 240.4 451.0 223.7 451.0 203.2V163.9C451.0 140.3 470.1 121.2 493.7 121.2H544.7Z',
+      'M554.2 98.7C586.7 98.7 613.0 125.1 613.0 157.5V211.6C613.0 239.9 590.1 262.8 561.8 262.8H476.6C448.3 262.8 425.4 239.9 425.4 211.6V157.5C425.4 125.4 451.3 99.2 483.4 98.8L484.2 98.7H554.2Z',
+      'M564.7 74.3C606.8 74.3 641.0 108.5 641.0 150.6V220.7C641.0 257.5 611.2 287.3 574.5 287.3H463.9C427.2 287.3 397.4 257.5 397.4 220.7V150.6C397.4 108.5 431.6 74.3 473.7 74.3H564.7Z',
+      'M577.0 45.4C630.5 45.4 674.1 88.9 674.1 142.5V231.5C674.1 278.3 636.1 316.2 589.4 316.2H449.0C402.2 316.2 364.3 278.3 364.3 231.5V142.5C364.3 88.9 407.8 45.4 461.4 45.4H577.0Z',
+      'M589.1 16.9C653.9 16.9 706.6 69.6 706.6 134.4V242.2C706.6 298.7 660.7 344.6 604.1 344.6H434.3C377.7 344.6 331.8 298.7 331.8 242.2V134.4C331.8 69.6 384.4 16.9 449.3 16.9H589.1Z',
+      'M603.4 -16.6C681.5 -16.6 745.0 46.7 745.0 124.9V254.8C745.0 322.9 689.7 378.3 621.5 378.3H416.9C348.7 378.3 293.4 322.9 293.4 254.8V124.9C293.4 47.4 355.8 -15.6 433.2 -16.6L435.0 -16.6H603.4Z',
+      'M618.1 -51.2C710.0 -51.2 784.6 23.3 784.6 115.2V267.7C784.6 347.8 719.6 412.8 639.4 412.8H399.0C318.8 412.8 253.8 347.8 253.8 267.7V115.2C253.8 23.3 328.4 -51.2 420.3 -51.2H618.1Z',
+      'M633.9 -88.1C740.3 -88.1 826.8 -1.7 826.8 104.7V281.5C826.8 374.4 751.5 449.8 658.6 449.8H379.8C286.9 449.8 211.6 374.4 211.6 281.5V104.7C211.6 -1.2 297.3 -87.5 403.3 -88.1L404.5 -88.1H633.9Z',
+      'M650.0 -126.0C771.5 -126.0 870.2 -27.4 870.2 94.0V295.7C870.2 401.7 784.2 487.7 678.2 487.7H360.2C254.2 487.7 168.2 401.7 168.2 295.7V94.0C168.2 -26.9 266.1 -125.3 387.0 -126.0L388.4 -126.0H650.0Z',
+      'M664.3 -159.7C799.1 -159.7 908.6 -50.3 908.6 84.5V308.3C908.6 425.9 813.2 521.3 695.6 521.3H342.8C225.2 521.3 129.8 425.9 129.8 308.3V84.5C129.8 -50.1 239.2 -159.7 374.0 -159.7H664.3Z',
+      'M680.9 -198.6C831.1 -198.6 953.1 -76.6 953.1 73.5V322.8C953.1 453.9 846.8 560.2 715.7 560.2H322.7C191.6 560.2 85.3 453.9 85.3 322.8V73.5C85.3 -75.9 206.3 -197.6 355.7 -198.6L357.5 -198.6H680.9Z',
+      'M697.0 -236.3C862.1 -236.3 996.2 -102.2 996.2 62.9V336.9C996.2 481.0 879.3 597.9 735.2 597.9H303.2C159.1 597.9 42.2 481.0 42.2 336.9V62.9C42.2 -102.1 176.2 -236.3 341.4 -236.3H697.0Z',
+      'M712.6 -273.0C892.2 -273.0 1038.2 -127.1 1038.2 52.5V350.7C1038.2 507.4 911.0 634.6 754.2 634.6H284.2C127.4 634.6 0.2 507.4 0.2 350.7V52.5C0.2 -126.3 144.9 -271.8 323.7 -273.0L325.8 -273.0H712.6Z',
+    ],
+  },
+  steps: ['Checks', 'Plans', 'Installs', 'Verifies'],
+  sources: [
+    { key: 'concierge', label: 'Employee Concierge', icon: 'concierge' },
+    { key: 'catalog', label: 'Catalog', icon: 'catalog' },
+    { key: 'portal', label: 'Portal', icon: 'portal' },
+  ],
+  endings: [
+    { key: 'installed', kind: 'done', icon: 'check', title: 'Installed', sub: 'And checked' },
+    { key: 'app', kind: 'person', icon: 'person', title: 'App Support', sub: 'With a summary' },
+  ],
+  scenes: [
+    {
+      key: 'can-i-get-figma',
+      tab: 'Can I get Figma?',
+      source: 'concierge',
+      ending: 'installed',
+      header: '#4822 · Design',
+      initials: 'DO',
+      name: 'Daniel Okafor',
+      text: '“Can I get Figma?”',
+      arrive: 'Daniel asks in Concierge, and a ticket is opened for him.',
+      steps: [
+        'Checks: Figma, and a seat is free.',
+        'Plans: Picks your install workflow.',
+        'Installs: Manager approves, then it installs.',
+        'Verifies: Checks it opens, then closes.',
+      ],
+      end: 'Installed by Software Handler.',
+      back: 'The result goes back to Concierge, which resolves the request and tells Daniel.',
+    },
+    {
+      key: 'install-slack-on-my-new-mac',
+      tab: 'Install Slack on my new Mac',
+      source: 'catalog',
+      ending: 'installed',
+      header: '#4840 · Finance',
+      initials: 'MC',
+      name: 'Mei Chen',
+      text: '“Install Slack on my new Mac”',
+      arrive: 'Mei asks in Catalog, and a ticket is opened for her.',
+      steps: [
+        'Checks: Free app, allowed for everyone.',
+        'Plans: Uses the Mac install workflow.',
+        'Installs: Pushes the install.',
+        'Verifies: Confirms it is running.',
+      ],
+      end: 'Installed by Software Handler.',
+      back: 'The result goes back to Concierge, which resolves the request and tells Mei.',
+    },
+    {
+      key: 'i-need-adobe-premiere',
+      tab: 'I need Adobe Premiere',
+      source: 'portal',
+      ending: 'app',
+      header: '#4843 · Marketing',
+      initials: 'TB',
+      name: 'Tom Baker',
+      text: '“I need Adobe Premiere”',
+      arrive: 'Tom asks in Portal, and a ticket is opened for him.',
+      steps: [
+        'Checks: A paid licence over your $500 limit.',
+      ],
+      skip: [1, 2, 3],
+      end: 'Handed to App Support.',
+    },
+  ],
+};

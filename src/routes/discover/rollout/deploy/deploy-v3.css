@@ -1,0 +1,140 @@
+/* Deploy V3: the deployment as one sentence. A single card, the sentence in large type, chips for every decision. Dew tokens. */
+.lc.d3 { max-width: 1240px; margin: 0; padding: var(--spacing-100) 0 var(--spacing-500); container-type: inline-size; container-name: d3; }
+.d3-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--spacing-250); align-items: start; }
+/* The page reacts to its own width, so a docked panel beside it never squeezes the sentence. */
+@container d3 (max-width: 1040px) { .d3-grid { grid-template-columns: minmax(0, 1fr); } .d3-preview { position: static; } }
+
+.d3-hero { padding: var(--spacing-400) var(--spacing-400) var(--spacing-300); border: 1px solid var(--color-boundary-border-milder); border-radius: 24px; background: var(--color-fill-surface); box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow-100) 4%, transparent), 0 24px 48px -36px color-mix(in srgb, var(--color-shadow-100) 28%, transparent); }
+@media (max-width: 640px) { .d3-hero { padding: var(--spacing-250) var(--spacing-200); } }
+
+.d3-top { display: flex; align-items: center; flex-wrap: wrap; gap: var(--spacing-100) var(--spacing-150); }
+.d3-top small { font-size: 12px; color: var(--color-text-secondary); }
+.d3-pill { display: inline-flex; align-items: center; gap: var(--spacing-075); padding: 3px var(--spacing-100); border-radius: var(--border-radius-circular); background: var(--color-fill-container); color: var(--color-text-secondary); font-size: 12px; font-weight: var(--font-weight-semi-bold); line-height: 18px; }
+.d3-pill i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.d3-pill.is-live { background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); }
+.d3-pill.is-draft { background: var(--color-fill-semantic-info-mildest); color: var(--color-text-semantic-info); }
+
+/* The sentence: large, calm, and the chips sit in its flow. */
+.d3-sentence { margin-top: var(--spacing-250); display: flex; flex-direction: column; gap: var(--spacing-150); }
+.d3-sentence p { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: var(--spacing-100); font-size: 20px; line-height: 36px; letter-spacing: -0.01em; color: var(--color-text-secondary); }
+.d3-sentence b { font-weight: 650; color: var(--color-text-primary); }
+.d3-lead { display: inline-flex; align-items: center; gap: var(--spacing-075); }
+.d3-chips { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--spacing-100); }
+.d3-sentence p.d3-hand { font-size: 14px; line-height: 24px; }
+
+/* A chip: one button. Click it and a small card opens beside it. */
+.lc.d3 button.d3-chip:not(#d3) { display: inline-flex; align-items: center; gap: var(--spacing-075); height: 36px; padding: 0 var(--spacing-150) 0 6px; border: 1px solid var(--color-boundary-border-milder); border-radius: var(--border-radius-circular); background: var(--color-fill-surface); box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow-100) 6%, transparent); font-size: 14px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); cursor: pointer; transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease; }
+.d3-chip-m { display: inline-grid; place-items: center; width: 24px; height: 24px; }
+.d3-chip-m .jb-mark { width: 24px; height: 24px; border-radius: 6px; }
+.d3-chip-m .jb-mark img { width: 15px; height: 15px; }
+.d3-chip em { font-style: normal; margin-left: var(--spacing-025); padding: 0 6px; border-radius: var(--border-radius-circular); font-size: 12px; font-weight: var(--font-weight-semi-bold); line-height: 18px; }
+.lc.d3 button.d3-chip:not(#d3).is-open { border-color: var(--color-boundary-brand); box-shadow: 0 0 0 1px var(--color-boundary-brand); }
+.lc.d3 button.d3-chip:not(#d3).is-new { border-color: #88BEFF; background: var(--color-fill-semantic-info-mildest); }
+.d3-chip.is-new em { background: var(--color-fill-surface); color: var(--color-text-semantic-info); }
+.lc.d3 button.d3-chip:not(#d3).is-todo { border-style: dashed; border-color: #E0B46B; background: var(--color-fill-container); }
+.d3-chip.is-todo em { background: var(--color-fill-surface); color: var(--lc-amberink); }
+.lc.d3 button.d3-chip:not(#d3).is-gone { border-style: dashed; background: var(--color-fill-container); box-shadow: none; }
+.d3-chip.is-gone .d3-chip-l { text-decoration: line-through; color: var(--color-text-secondary); }
+.d3-chip.is-gone .d3-chip-m { opacity: 0.5; filter: grayscale(1); }
+.d3-team { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--color-fill-semantic-warning-mildest); color: var(--color-text-semantic-warning); font-size: 10px; font-weight: var(--font-weight-bold, 700); }
+.d3-team.is-lg { width: 32px; height: 32px; border-radius: 8px; font-size: 12px; }
+
+/* "+ Add" and "+ 4 more": the same height as a chip, lighter. */
+.lc.d3 button.d3-add:not(#d3) { display: inline-flex; align-items: center; gap: var(--spacing-075); height: 36px; padding: 0 var(--spacing-150); border: 1px dashed var(--color-boundary-border-mild); border-radius: var(--border-radius-circular); background: transparent; font-size: 14px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-semantic-info); cursor: pointer; }
+.lc.d3 button.d3-add.is-more:not(#d3) { border-style: solid; border-color: var(--color-boundary-border-milder); color: var(--color-text-primary); }
+.lc.d3 button.d3-add:not(#d3)[aria-expanded="true"] { border-style: solid; border-color: var(--color-boundary-brand); }
+
+.d3 :is(.d3-chip, .d3-add, .d3-card-list button, .d3-preview-tabs button):focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: 2px; }
+.d3 :is(.d3-chip, .d3-add):not(:disabled):active { transform: scale(0.98); }
+
+/* The detail under the sentence: one channel's setup, or all the channels. */
+.d3-detail { margin-top: var(--spacing-250); padding: var(--spacing-200); border-radius: 12px; background: var(--color-fill-container); }
+.d3-detail-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--spacing-150); font-size: 14px; color: var(--color-text-primary); }
+.d3-detail .lc-chcards { margin-top: 0; }
+
+/* What stands in the way, once, with the way through. */
+.d3-notes { list-style: none; margin: var(--spacing-250) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-075); }
+.d3-notes li { display: flex; align-items: center; flex-wrap: wrap; gap: var(--spacing-050) var(--spacing-150); font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
+.d3-notes li::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #E0B46B; }
+.d3-notes li.is-block { color: var(--lc-amberink); }
+
+/* The one transaction. */
+.d3-go { display: flex; align-items: center; flex-wrap: wrap; gap: var(--spacing-150); margin-top: var(--spacing-300); padding-top: var(--spacing-250); border-top: 1px solid var(--color-boundary-border-mildest); }
+.d3-uptodate { display: inline-flex; align-items: center; min-height: 32px; font-size: 14px; color: var(--color-text-secondary); }
+.d3-pick-note { margin: 0; font-size: 12px; line-height: 1.5; color: var(--color-text-secondary); }
+
+@media (hover: hover) and (pointer: fine) {
+  .lc.d3 button.d3-chip:not(#d3):hover { border-color: var(--color-boundary-border-mild); box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--color-shadow-100) 16%, transparent); }
+  .lc.d3 button.d3-add:not(#d3):hover { background: var(--color-fill-semantic-info-mildest); }
+}
+@media (prefers-reduced-motion: reduce) { .lc.d3 button.d3-chip:not(#d3) { transition: none; } .d3 :is(.d3-chip, .d3-add):active { transform: none; } }
+@media (max-width: 640px) { .d3-sentence p { font-size: 16px; line-height: 32px; } }
+
+.d3-hint { margin-left: auto; font-size: 12px; color: var(--color-text-secondary); }
+@media (max-width: 640px) { .d3-hint { margin-left: 0; flex-basis: 100%; } }
+
+/* The card a chip opens: what it is, where it stands, what you can do. */
+.d3-pop { z-index: 60; }
+.d3-card { width: 300px; padding: var(--spacing-200); border: 1px solid var(--color-boundary-border-milder); border-radius: 12px; background: var(--color-fill-surface); box-shadow: 0 16px 40px -16px color-mix(in srgb, var(--color-shadow-100) 35%, transparent); font-size: 13px; color: var(--color-text-primary); }
+.d3-card-h { display: flex; align-items: flex-start; gap: var(--spacing-150); }
+.d3-card-h > span:last-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.d3-card-h b { font-size: 14px; font-weight: 650; }
+.d3-card-h small { font-size: 12px; line-height: 1.4; color: var(--color-text-secondary); }
+.d3-card-m { flex: none; display: inline-grid; place-items: center; width: 32px; height: 32px; }
+.d3-card-m .jb-mark { width: 32px; height: 32px; border-radius: 8px; }
+.d3-card-s { display: flex; align-items: center; gap: var(--spacing-075); margin: var(--spacing-150) 0 0; font-size: 12px; color: var(--color-text-secondary); }
+.d3-card-s i { width: 7px; height: 7px; border-radius: 50%; background: #A1A1AA; }
+.d3-card-s.is-live i { background: var(--color-text-semantic-success); }
+.d3-card-s.is-new i { background: var(--color-text-semantic-info); }
+.d3-card-s.is-gone i, .d3-card-s.is-todo i { background: #E0B46B; }
+.d3-card-f { display: flex; align-items: center; flex-wrap: wrap; gap: var(--spacing-100); margin-top: var(--spacing-150); padding-top: var(--spacing-150); border-top: 1px solid var(--color-boundary-border-mildest); }
+.d3-card-list { display: flex; flex-direction: column; gap: 2px; margin-top: var(--spacing-150); }
+.d3-card .d3-card-list button:not(#d3) { display: flex; align-items: center; gap: var(--spacing-150); width: 100%; padding: var(--spacing-100); border: 0; border-radius: 8px; background: transparent; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.d3-card-list button > span:last-child { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.d3-card-list b { font-size: 14px; font-weight: var(--font-weight-semi-bold); }
+.d3-card-list small { font-size: 12px; color: var(--color-text-secondary); }
+.d3-card .d3-card-list button:not(#d3).is-on, .d3-card .d3-card-list button:not(#d3)[aria-checked="true"] { background: var(--color-fill-semantic-info-mildest); }
+
+/* What employees see: a small, quiet thread built from the sentence. */
+.d3-preview { position: sticky; top: var(--spacing-200); display: flex; flex-direction: column; gap: var(--spacing-150); padding: var(--spacing-250); border: 1px solid var(--color-boundary-border-milder); border-radius: 24px; background: var(--color-fill-container); }
+.d3-preview-h { display: flex; align-items: center; justify-content: space-between; }
+.d3-preview-h h2 { margin: 0; font-size: 14px; font-weight: 650; color: var(--color-text-primary); }
+.d3-tag { padding: 1px 8px; border-radius: var(--border-radius-circular); background: var(--color-fill-surface); font-size: 12px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); }
+.d3-preview-tabs { display: flex; gap: var(--spacing-075); }
+.d3-preview-tabs button:not(#d3) { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 var(--spacing-100) 0 4px; border: 1px solid transparent; border-radius: var(--border-radius-circular); background: transparent; font-size: 12px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); cursor: pointer; }
+.d3-preview-tabs button .jb-mark { width: 22px; height: 22px; border-radius: 6px; }
+.d3-preview-tabs button:not(#d3).is-on { border-color: var(--color-boundary-border-milder); background: var(--color-fill-surface); color: var(--color-text-primary); }
+.d3-thread { display: flex; flex-direction: column; gap: var(--spacing-150); padding: var(--spacing-150); border: 1px solid var(--color-boundary-border-mildest); border-radius: 12px; background: var(--color-fill-surface); }
+.d3-thread-h { display: flex; align-items: center; gap: var(--spacing-075); padding-bottom: var(--spacing-100); border-bottom: 1px solid var(--color-boundary-border-mildest); font-size: 13px; }
+.d3-thread-h .jb-mark { width: 22px; height: 22px; border-radius: 6px; }
+.d3-thread-h small { color: var(--color-text-secondary); font-size: 12px; }
+.d3-ex { display: flex; flex-direction: column; gap: var(--spacing-075); }
+.d3-me { align-self: flex-end; max-width: 85%; margin: 0; padding: 6px 10px; border-radius: 12px 12px 4px 12px; background: var(--color-fill-container); font-size: 12px; line-height: 1.4; color: var(--color-text-primary); }
+.d3-bot { display: flex; align-items: flex-start; gap: 6px; max-width: 92%; margin: 0; font-size: 12px; line-height: 1.45; color: var(--color-text-primary); }
+.d3-bot > span:last-child { padding: 6px 10px; border-radius: 4px 12px 12px 12px; background: var(--color-fill-semantic-info-mildest); }
+.d3-bot.is-hand > span:last-child { background: var(--color-fill-semantic-warning-mildest); }
+.d3-bot-m { flex: none; margin-top: 2px; }
+.d3-empty { margin: 0; font-size: 12px; color: var(--color-text-secondary); }
+@media (hover: hover) and (pointer: fine) {
+  .d3-card .d3-card-list button:not(#d3):hover { background: var(--color-fill-container); }
+  .d3-preview-tabs button:not(#d3):hover { color: var(--color-text-primary); }
+}
+
+/* One channel's setup, compact, in the sentence's own style. */
+.ce { display: flex; flex-direction: column; gap: var(--spacing-150); }
+.ce-h { display: flex; align-items: center; gap: var(--spacing-100); }
+.ce-h h3 { flex: 1; margin: 0; font-size: 14px; font-weight: 650; color: var(--color-text-primary); outline: none; }
+.ce-h h3:focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: 2px; border-radius: 4px; }
+.ce-m .jb-mark { width: 28px; height: 28px; border-radius: 8px; }
+.ce-row { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-075); min-width: 0; }
+.ce-row > :last-child { max-width: 100%; overflow-x: auto; }
+.ce-l { font-size: 13px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); }
+.ce-v { font-size: 14px; color: var(--color-text-primary); }
+.ce-people { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--spacing-100); padding: var(--spacing-100) var(--spacing-150); border-radius: 12px; background: var(--color-fill-surface); font-size: 14px; color: var(--color-text-secondary); }
+.ce-people b { color: var(--color-text-primary); font-weight: var(--font-weight-semi-bold); }
+.ce-connect { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--spacing-150); font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
+.ce-connect p { margin: 0; flex: 1 1 280px; }
+.ce-f { display: flex; align-items: center; gap: var(--spacing-150); }
+.ce-note { font-size: 12px; color: var(--color-text-secondary); }
+
+.d3-card-s.is-new { font-weight: var(--font-weight-medium); color: var(--color-text-semantic-info); }

@@ -1,0 +1,107 @@
+/*
+  RoiCalculator. Dew tokens only (styles/system.css). Light cards, the same soft wash as Home's
+  value strip. One 1100px breakpoint: below it the results strip goes to 2 columns.
+  Hover under (hover: hover). No motion here; AnimatedNumber handles reduced motion.
+*/
+
+.rc {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-200);
+  min-width: 0;
+  width: 100%;
+}
+
+.rc-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-150);
+  min-width: 0;
+  width: 100%;
+}
+
+.rc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Results ------------------------------------------------------------------ */
+
+.rc-uc {
+  display: flex;
+  gap: var(--spacing-150);
+  margin: 0;
+}
+
+.rc-uc > div {
+  flex: 1;
+  min-width: 0;
+  padding: var(--spacing-150);
+  background: var(--color-fill-container);
+  border-radius: var(--border-radius-large);
+}
+
+.rc-uc dt {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--color-text-secondary);
+}
+
+.rc-uc dd {
+  margin: 0;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-title);
+  color: var(--color-text-primary);
+}
+
+.rc-uc dd.is-good {
+  color: var(--color-text-semantic-success);
+}
+
+.rc-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-150);
+  padding: var(--spacing-150) var(--spacing-200);
+  border-radius: var(--border-radius-large);
+  background: var(--color-fill-semantic-info-mildest);
+  border: 1px solid var(--color-boundary-semantic-info-mild);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--color-text-primary);
+}
+
+.rc-note > div {
+  flex: 1;
+  min-width: 220px;
+}
+
+.rc-note > div > b,
+.rc-note > div > span {
+  display: block;
+}
+
+/* Direct children of the copy block only, so the Dew button label keeps its own colour. */
+.rc-note > div > span {
+  color: var(--color-text-secondary);
+}
+
+/* ---- Narrow ------------------------------------------------------------------- */
+
+@media (max-width: 520px) {
+  .rc-uc {
+    flex-direction: column;
+  }
+}

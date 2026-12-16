@@ -1,0 +1,377 @@
+/* Crew tab v1 and v2 (metric spec). Dew tokens only; subtle tints of the Economics gradient stops. */
+
+/* Who finished it: blue for Digit Workers alone, a quiet slate for Human involved, so the eye stays on Digit Workers, each with a lighter tint for its second path.
+   Scoped to the tile so the shared worker tones elsewhere are untouched. The donut, legend dots and MTTR all read from --eco-dw / --eco-hu. */
+.eco-worktile .is-deflected { --eco-c: color-mix(in srgb, var(--eco-dw) 62%, var(--surface-card)); }
+.eco-worktile .is-auto { --eco-c: var(--eco-dw-deep); }
+.eco-worktile .is-handover { --eco-c: var(--eco-hu); }
+.eco-worktile .is-routed { --eco-c: color-mix(in srgb, var(--eco-hu) 62%, var(--surface-card)); }
+.eco-bar-seg { fill: color-mix(in srgb, var(--eco-c) 72%, var(--surface-card)); cursor: default; }
+/* Worker segments and arcs use their slot at full strength, like the legend dots. */
+.eco-bar-seg.is-w1, .eco-bar-seg.is-w2, .eco-bar-seg.is-w2b, .eco-bar-seg.is-w3 { fill: var(--eco-c); }
+.eco-donut-seg.is-w1, .eco-donut-seg.is-w2, .eco-donut-seg.is-w2b, .eco-donut-seg.is-w3 { stroke: var(--eco-c); }
+.eco-bar-seg.is-rest { fill: var(--line-strong); }
+.eco-push { margin-top: auto; }
+
+/* Summary: the KPI cards in two sentences, above them */
+.eco-summary.ui-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-4); align-items: center; padding-block: var(--sp-6); min-height: 120px; background: linear-gradient(115deg, color-mix(in srgb, var(--color-fill-semantic-highlight-bold) 5%, var(--color-fill-surface)) 0%, color-mix(in srgb, var(--color-fill-brand) 5%, var(--color-fill-surface)) 100%); box-shadow: none; border: 0; }
+.eco-summary-mark { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; color: var(--color-text-brand); background: color-mix(in srgb, var(--color-fill-brand) 12%, var(--color-fill-surface)); }
+.eco-summary-copy { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
+.eco-summary .eco-kpi-label { color: var(--color-text-secondary); }
+.eco-summary-text { margin: 0; max-width: none; font-size: var(--fs-body); line-height: 1.55; color: var(--color-text-secondary); text-wrap: pretty; }
+.eco-summary-text b { font-weight: var(--fw-bold); color: var(--text-strong); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.eco-summary-text.is-lead { font-size: 19px; line-height: 1.4; font-weight: var(--fw-semibold); color: var(--text-strong); }
+.eco-summary-text.is-lead b { color: var(--eco-accent-ink); }
+@media (max-width: 640px) { .eco-summary.ui-card { grid-template-columns: minmax(0, 1fr); } }
+
+
+/* Filters */
+.eco-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.eco-filters-range { margin-left: auto; }
+.eco-select { position: relative; display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-caption); color: var(--text-muted); }
+/* The pill box and ▾ arrow belong to a native <select>; a Dew Select draws its own. */
+.eco-select:has(> select) { gap: var(--sp-1); padding: 0 var(--sp-2) 0 var(--sp-3); border-radius: var(--r-control); background: var(--surface-card); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.eco-select select { appearance: none; border: 0; background: none; padding: 7px 18px 7px 2px; font: inherit; font-weight: var(--fw-semibold); color: var(--text-strong); cursor: pointer; }
+.eco-select:has(> select)::after { content: "▾"; position: absolute; right: 10px; pointer-events: none; font-size: 12px; }
+
+/* v2 hero: capacity created leads, two supporting cards */
+.eco-hero2 { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: var(--sp-4); }
+.eco-hcard { display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-6) var(--sp-8); border-radius: var(--r-panel); background: var(--eco-soft); box-shadow: inset 0 0 0 1px var(--eco-soft-line), var(--elev-raised); min-width: 0; }
+.eco-hv { margin: 0; font-size: clamp(52px, 5.6vw, 72px); line-height: 1; font-weight: var(--fw-bold); letter-spacing: -0.035em; color: var(--eco-accent-ink); }
+.eco-hv .eco-hv-unit { margin-left: 8px; font-size: 20px; font-weight: var(--fw-semibold); letter-spacing: 0; color: var(--text-muted); }
+.eco-hs { margin: 0; max-width: 56ch; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-secondary); }
+.eco-hs .eco-kpi-delta { display: inline-block; margin-left: var(--sp-2); }
+.eco-hcard .eco-split { margin-top: auto; height: 10px; }
+.eco-hcard .eco-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.eco-hside { display: grid; grid-template-rows: 1fr 1fr; gap: var(--sp-4); }
+
+/* v1 five tiles */
+.eco-kpis.is-v1 { grid-template-columns: minmax(0, 1.1fr) minmax(0, 2.6fr) minmax(0, 1.2fr); }
+.eco-kpis.is-v1 .eco-kpi-value { font-size: 24px; line-height: 1; letter-spacing: -0.03em; }
+.eco-kpis.is-v1 .eco-kpi-unit { margin-left: var(--sp-2); font-size: 14px; font-weight: var(--fw-medium); letter-spacing: 0; color: var(--text-muted); }
+/* Every card's heading sits on the same line: top-aligned, one 20px row (the height of the info button), whatever the card carries beside it. */
+.eco-kpis.is-v1 .eco-kpi-head { align-items: flex-start; }
+.eco-kpis.is-v1 .eco-kpi-label { line-height: 20px; }
+/* MTTR: a larger figure, and the comparison bars sit at the foot of the card as Capacity's FTE line does. */
+.eco-kpis.is-v1 .eco-kpi-mttr .eco-kpi-value { font-size: 24px; }
+.eco-kpis.is-v1 .eco-kpi-mttr .eco-cmp { margin-top: auto; padding-top: var(--sp-4); border-top: 1px solid var(--line); gap: var(--sp-4); }
+.eco-kpis.is-v1 .eco-kpi-mttr .eco-cmp-label, .eco-kpis.is-v1 .eco-kpi-mttr .eco-cmp-amt { font-size: var(--fs-body-sm); }
+.eco-kpis.is-v1 .eco-kpi-mttr .eco-cmp-track { height: 8px; }
+.eco-kpis.is-v1 .eco-kpi-mttr .eco-cmp-ico { display: none; }
+.eco-kpis.is-v1 .eco-kpi-mttr .eco-cmp-row { grid-template-columns: 104px minmax(0, 1fr) auto; }
+.eco-kpis.is-v1 .eco-kpi-mttr .eco-cmp-amt { font-weight: var(--fw-semibold); color: var(--text-strong); }
+.eco-kpis.is-v1 .eco-kpi.is-hero .eco-kpi-value { font-size: 24px; }
+
+/* Work handled + flow */
+.eco-fbar { display: flex; gap: 3px; height: 34px; overflow: hidden; border-radius: var(--r-control); }
+.eco-fbar span { display: flex; align-items: center; flex-basis: 0; min-width: 0; padding: 0 var(--sp-3); overflow: hidden; white-space: nowrap; font-size: var(--fs-caption); font-weight: var(--fw-semibold); color: var(--text-strong); background: color-mix(in srgb, var(--eco-c) 32%, var(--surface-card)); }
+.eco-panel .eco-fbar:only-of-type { height: 14px; }
+.eco-work-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--sp-6); }
+.eco-work-total { display: flex; flex-direction: column; gap: var(--sp-2); padding-right: var(--sp-6); border-right: 1px solid var(--line); }
+.eco-work-big { font-size: 24px; line-height: 1; font-weight: var(--fw-bold); letter-spacing: -0.03em; color: var(--text-strong); }
+.eco-work-total .eco-kpi-delta { align-self: flex-start; }
+.eco-work-types { display: flex; flex-direction: column; margin: var(--sp-2) 0 0; padding: 0; list-style: none; }
+.eco-work-types li { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: var(--sp-2) 0; border-top: 1px solid var(--line); font-size: var(--fs-body-sm); color: var(--text-strong); }
+.eco-work-types small { grid-column: 1 / -1; font-size: var(--fs-caption); color: var(--text-muted); }
+.eco-work-flow { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+.eco-fcols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
+.eco-fcols > div { display: flex; flex-direction: column; gap: 2px; }
+.eco-fcols b { font-size: 24px; font-weight: var(--fw-bold); letter-spacing: -0.02em; color: var(--text-strong); }
+.eco-fcols small, .eco-mrow small { font-size: var(--fs-caption); color: var(--text-muted); }
+.eco-fk { font-size: var(--fs-caption); font-weight: var(--fw-semibold); color: var(--color-text-secondary); }
+.eco-matrix { display: flex; flex-direction: column; gap: var(--sp-2); padding-top: var(--sp-3); border-top: 1px dashed var(--line-strong); }
+.eco-mrow { display: grid; grid-template-columns: 120px minmax(0, 1fr) 240px; gap: var(--sp-3); align-items: center; font-size: var(--fs-body-sm); }
+.eco-mbar { display: flex; gap: 2px; height: 10px; overflow: hidden; border-radius: var(--r-pill); background: var(--surface-sunken); }
+.eco-mbar i { flex-basis: 0; height: 100%; background: color-mix(in srgb, var(--eco-c) 55%, var(--surface-card)); }
+.eco-frows { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.eco-frows li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto 40px; gap: 0 var(--sp-2); align-items: baseline; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); font-size: var(--fs-body-sm); }
+.eco-frows li:last-child { border-bottom: 0; }
+.eco-frows b { font-size: var(--fs-section); }
+.eco-frows small { grid-column: 2 / -1; font-size: var(--fs-caption); color: var(--text-muted); }
+.eco-frows span.val-muted { text-align: right; font-size: var(--fs-caption); }
+
+/* Leaderboard capacity cell */
+.eco-lb-cap { display: inline-grid; grid-template-columns: auto 70px; gap: var(--sp-2); align-items: center; }
+.eco-lb-cap .eco-track { height: 6px; }
+
+/* Channels */
+.eco-chan { display: flex; flex-direction: column; gap: var(--sp-4); margin: 0; padding: 0; list-style: none; }
+.eco-chan li { display: grid; grid-template-columns: 64px minmax(0, 1fr) 56px auto; gap: var(--sp-3); align-items: center; font-size: var(--fs-body-sm); }
+.eco-chan b { text-align: right; color: var(--text-strong); }
+.eco-chan-delta { font-size: var(--fs-caption); font-weight: var(--fw-semibold); white-space: nowrap; color: var(--status-success-fg); }
+.eco-chan-delta.is-down { color: var(--status-danger-fg); }
+
+/* Topics treemap */
+.eco-tree { display: flex; gap: 4px; height: 260px; overflow: hidden; border-radius: var(--r-control); }
+.eco-tree-col { display: flex; flex-direction: column; flex-basis: 0; gap: 4px; min-width: 0; }
+.eco-tree-tile { position: relative; display: flex; flex-direction: column; justify-content: space-between; flex-basis: 0; min-height: 0; padding: var(--sp-3); overflow: hidden; border-radius: 8px; color: var(--text-strong); }
+.eco-tree-tile b { font-size: var(--fs-body-sm); line-height: 1.25; }
+.eco-tree-tile > span { font-size: var(--fs-caption); color: var(--color-text-secondary); }
+/* One hue, five steps, light to dark by value: a sequential scale, not seven categories. The hue is
+   the page's own brand step, so nothing in the palette changes, only what a tint means. The darkest
+   step stays light enough for --text-strong to clear 4.5:1 on it. */
+.eco-tree-tile.is-s1 { background: color-mix(in srgb, var(--eco-grad-a) 8%, var(--surface-card)); }
+.eco-tree-tile.is-s2 { background: color-mix(in srgb, var(--eco-grad-a) 14%, var(--surface-card)); }
+.eco-tree-tile.is-s3 { background: color-mix(in srgb, var(--eco-grad-a) 20%, var(--surface-card)); }
+.eco-tree-tile.is-s4 { background: color-mix(in srgb, var(--eco-grad-a) 27%, var(--surface-card)); }
+.eco-tree-tile.is-s5 { background: color-mix(in srgb, var(--eco-grad-a) 34%, var(--surface-card)); }
+/* The same five steps as the legend swatches. */
+.eco-dot.is-s1 { background: color-mix(in srgb, var(--eco-grad-a) 8%, var(--surface-card)); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.eco-dot.is-s2 { background: color-mix(in srgb, var(--eco-grad-a) 14%, var(--surface-card)); }
+.eco-dot.is-s3 { background: color-mix(in srgb, var(--eco-grad-a) 20%, var(--surface-card)); }
+.eco-dot.is-s4 { background: color-mix(in srgb, var(--eco-grad-a) 27%, var(--surface-card)); }
+.eco-dot.is-s5 { background: color-mix(in srgb, var(--eco-grad-a) 34%, var(--surface-card)); }
+/* A scale key reads as one run of swatches, so they sit tight together between the two end labels. */
+.eco-scale { align-items: center; gap: var(--sp-2); }
+.eco-scale .eco-dot { margin-right: 0; }
+
+/* Requesters group */
+.eco-req { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--sp-6); align-items: center; }
+.eco-req-tile { display: flex; flex-direction: column; gap: var(--sp-1); padding-right: var(--sp-6); border-right: 1px solid var(--line); }
+.eco-req-tile small { font-size: var(--fs-caption); color: var(--text-muted); }
+.eco-req-tile .eco-kpi-delta { align-self: flex-start; margin-top: var(--sp-1); }
+.eco-req-chart { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
+.eco-req-legend { display: flex; gap: var(--sp-4); font-size: var(--fs-caption); color: var(--text-muted); }
+.eco-req-legend span { display: inline-flex; align-items: center; }
+
+@media (hover: hover) and (pointer: fine) {
+}
+@media (max-width: 1180px) {
+  .eco-kpis.is-v1 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eco-kpis.is-v1 .eco-worktile { grid-column: 1 / -1; order: 4; }
+  .eco-hero2 { grid-template-columns: minmax(0, 1fr); }
+  .eco-hside { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+}
+@media (max-width: 860px) {
+  .eco-work-grid, .eco-req { grid-template-columns: minmax(0, 1fr); }
+  .eco-work-total, .eco-req-tile { padding-right: 0; border-right: 0; }
+  .eco-mrow { grid-template-columns: 100px minmax(0, 1fr); }
+  .eco-mrow small { grid-column: 2; }
+}
+@media (max-width: 640px) {
+  .eco-kpis.is-v1, .eco-hside, .eco-fcols { grid-template-columns: minmax(0, 1fr); }
+  .eco-hcard { padding: var(--sp-5); }
+}
+
+/* Crew v1 option 5: Work handled tile with a by-flow / by-type switch */
+.eco-worktile { gap: var(--sp-2); }
+.eco-worktile .eco-kpi-head { flex-wrap: wrap; }
+.eco-worktile-seg { font-size: var(--fs-caption); }
+.eco-worktile .eco-kpi-delta { align-self: flex-start; }
+.eco-fbar.is-tile { height: 30px; margin-top: auto; }
+.eco-fbar.is-w1 span, .eco-fbar span.is-w1, .eco-fbar span.is-w2, .eco-fbar span.is-w3 { background: color-mix(in srgb, var(--eco-c) 30%, var(--surface-card)); }
+.eco-worktile-legend { margin: 0; }
+.eco-worktile-legend .is-off { color: var(--text-muted); font-style: italic; }
+.eco-fbar.is-tile span { justify-content: center; padding: 0 var(--sp-2); }
+
+/* Crew v1 option C: FTEs inside capacity; flow numbers above the bar */
+.eco-eq { display: flex; flex-direction: column; gap: var(--sp-2); margin: auto 0 0; padding: var(--sp-3); border-radius: var(--r-card); background: color-mix(in srgb, var(--surface-card) 60%, transparent); box-shadow: inset 0 0 0 1px var(--eco-soft-line); font-size: var(--fs-body-sm); color: var(--color-text-secondary); }
+.eco-eq-row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-2); margin: 0; }
+.eco-eq b { font-size: var(--fs-section); color: var(--text-strong); }
+.eco-worktile-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--sp-3); margin: var(--sp-1) 0 0; padding: 0; list-style: none; }
+.eco-worktile-nums li { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.eco-worktile-nums b { font-size: 20px; font-weight: var(--fw-bold); color: var(--text-strong); }
+.eco-worktile-nums span { display: inline-flex; align-items: center; font-size: var(--fs-caption); color: var(--text-muted); }
+
+/* Work handled is the widest tile, but its numbers stay smaller than Capacity created (34px) */
+.eco-kpis.is-v1 .eco-worktile .eco-kpi-value { font-size: 24px; }
+.eco-kpis.is-v1 .eco-worktile .eco-fbar.is-tile { height: 40px; }
+.eco-kpis.is-v1 .eco-worktile-nums b { font-size: 16px; }
+.eco-eq span { white-space: nowrap; }
+
+/* Crew v1: Work handled donut. Total sits inside and stays smaller than Capacity created (34px). */
+.eco-donut-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: var(--sp-5); align-items: center; flex: 1; }
+.eco-donut { position: relative; width: 150px; height: 150px; }
+.eco-donut svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.eco-donut-track { fill: none; stroke: var(--surface-sunken); stroke-width: 18; }
+.eco-donut-seg { fill: none; stroke-width: 18; stroke: color-mix(in srgb, var(--eco-c) 52%, var(--surface-card)); transition: stroke-dasharray 400ms var(--ease-out, ease-out), stroke-dashoffset 400ms var(--ease-out, ease-out), opacity 150ms var(--ease-out, ease-out); }
+.eco-donut-seg.is-dim { opacity: 0.3; }
+/* The pointed-at arc takes the shared brand ring, like every other mark. It used to thicken from
+   18 to 21, which was the only mark in the product that changed size on hover. */
+.eco-donut-seg.is-hot { stroke: var(--color-fill-brand); paint-order: stroke; }
+.eco-donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.eco-donut-center b { font-size: 24px; line-height: 1; font-weight: var(--fw-bold); letter-spacing: -0.02em; color: var(--text-strong); }
+.eco-donut-center span { margin-top: 2px; font-size: var(--fs-caption); color: var(--text-muted); }
+.eco-donut-legend { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.eco-donut-legend li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto 44px; gap: var(--sp-2); align-items: baseline; padding: var(--sp-2) 0; border-top: 1px solid var(--line); font-size: var(--fs-body-sm); color: var(--text-strong); transition: opacity 150ms var(--ease-out, ease-out); }
+.eco-donut-legend li:first-child { border-top: 0; }
+.eco-donut-legend b { font-size: var(--fs-section); }
+.eco-donut-legend li.is-dim { opacity: 0.45; }
+.eco-donut-pct { text-align: right; font-size: var(--fs-caption); color: var(--text-muted); }
+.eco-worktile .eco-kpi-delta { align-self: flex-start; }
+@media (max-width: 640px) { .eco-donut-row { grid-template-columns: minmax(0, 1fr); justify-items: center; } .eco-donut-legend { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .eco-donut-seg { transition: none; } }
+
+/* Digit FTEs as people */
+.eco-people { display: flex; flex-wrap: wrap; gap: 6px; }
+.eco-person { width: 26px; height: 33px; flex: none; }
+.eco-person-bg { fill: var(--surface-sunken); stroke: var(--eco-soft-line); stroke-width: 1; }
+.eco-person-fg { fill: var(--eco-accent-ink); }
+
+/* Digit FTEs inside Capacity created: "Equal to", icon + figure, plain-words line */
+.eco-badge { display: flex; align-items: center; gap: var(--sp-4); margin-top: auto; padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+.eco-badge-ppl { display: inline-flex; align-items: flex-end; gap: var(--sp-1); flex: none; color: var(--eco-dw-deep); }
+.eco-badge-ppl svg { width: 26px; height: 36px; display: block; }
+.eco-badge-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.eco-badge-v { font-size: var(--fs-body); font-weight: var(--fw-medium); color: var(--text-strong); white-space: nowrap; }
+.eco-badge-v b { margin-right: 4px; font-size: 20px; line-height: 1.1; font-weight: var(--fw-bold); letter-spacing: -0.02em; }
+.eco-badge-sub { font-size: var(--fs-body-sm); line-height: 1.35; color: var(--text-muted); }
+
+/* Crew page: each worker's green metrics, minimal, linking to its Worker value tab */
+.eco-ws-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
+.eco-ws-grid.is-off { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.eco-ws { display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-4) var(--sp-5); border-radius: var(--r-panel); background: var(--surface-card); box-shadow: inset 0 0 0 1px var(--line); min-width: 0; }
+.eco-ws.is-off { padding: var(--sp-3) var(--sp-5); box-shadow: inset 0 0 0 1px var(--line); background: transparent; border: 1px dashed var(--line-strong); }
+.eco-ws-head { display: flex; align-items: center; gap: var(--sp-2); }
+.eco-ws-head b { font-size: var(--fs-body); font-weight: var(--fw-semibold); color: var(--text-strong); }
+.eco-ws-head .eco-off-tag { margin-left: auto; }
+.eco-ws-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3) var(--sp-4); margin: 0; padding: 0; list-style: none; }
+.eco-ws-m { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.eco-ws-m.is-wide { grid-column: 1 / -1; }
+.eco-ws-k { font-size: var(--fs-caption); color: var(--text-muted); }
+.eco-ws-m b { font-size: 20px; line-height: 1.15; font-weight: var(--fw-bold); color: var(--text-strong); }
+.eco-ws-m b.is-hero { color: var(--eco-accent-ink); }
+.eco-ws-m b small { margin-left: 4px; font-size: var(--fs-caption); font-weight: var(--fw-medium); color: var(--text-muted); }
+.eco-ws-bar { display: flex; gap: 2px; height: 8px; margin-top: 4px; overflow: hidden; border-radius: var(--r-pill); }
+.eco-ws-bar i { flex-basis: 0; height: 100%; background: color-mix(in srgb, var(--eco-c) 55%, var(--surface-card)); }
+.eco-ws-sub { font-size: var(--fs-caption); color: var(--text-muted); }
+.eco-ws-trend { display: flex; align-items: center; gap: var(--sp-2); }
+.eco-ws-trend svg { width: 80px; height: 24px; }
+.eco-ws-trend path { fill: none; stroke: var(--color-fill-brand); stroke-width: 2; stroke-linecap: round; }
+.eco-ws-go { display: inline-flex; align-items: center; gap: 2px; align-self: flex-start; margin-top: auto; font-size: var(--fs-body-sm); font-weight: var(--fw-semibold); color: var(--color-text-brand); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .eco-ws:not(.is-off):hover { box-shadow: inset 0 0 0 1px var(--tint-line), var(--elev-raised); } .eco-ws-go:hover { text-decoration: underline; } }
+@media (max-width: 1100px) { .eco-ws-grid, .eco-ws-grid.is-off { grid-template-columns: minmax(0, 1fr); } }
+
+/* Worker Overview: headline (green) metrics band */
+.eco-green { display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-6) var(--sp-8); }
+.eco-green-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--sp-4) var(--sp-6); margin: 0; padding: 0; list-style: none; }
+.eco-green-list .eco-ws-m b { font-size: 24px; }
+.eco-green-list .eco-ws-m.is-wide { grid-column: span 2; }
+.eco-green-foot { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-caption); color: var(--text-muted); }
+/* Small topics keep a readable tile */
+.eco-tree-tile { min-height: 46px; }
+
+/* Work handled, By who finished it: a full-size donut, with the two groups beside it. Each group wears its family colour. */
+.eco-donut-row.is-who { grid-template-columns: 124px minmax(0, 1fr); gap: var(--sp-5); align-items: center; }
+.eco-donut-row.is-who .eco-donut { width: 124px; height: 124px; }
+.eco-donut-row.is-who .eco-donut-center b { font-size: 16px; }
+.eco-wgroups { display: flex; flex-direction: column; justify-content: center; gap: var(--sp-3); min-width: 0; }
+.eco-wgroup { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.eco-wgroup + .eco-wgroup { padding-top: var(--sp-3); border-top: 1px solid var(--line); }
+.eco-wgroup-cap { font-size: 12px; font-weight: var(--fw-semibold); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-strong); }
+.eco-wgroup-n { font-size: 20px; line-height: 1.15; font-weight: var(--fw-bold); letter-spacing: -0.02em; color: var(--text-strong); }
+.eco-wgroup-n small { margin-left: var(--sp-2); font-size: var(--fs-caption); font-weight: var(--fw-medium); letter-spacing: 0; color: var(--text-muted); }
+.eco-wgroup-paths { display: flex; flex-wrap: wrap; gap: 0 var(--sp-4); font-size: var(--fs-caption); color: var(--text-muted); }
+.eco-wpath { display: inline-flex; align-items: center; gap: 6px; transition: opacity 150ms var(--ease-out, ease-out); }
+.eco-wpath b { font-weight: var(--fw-semibold); color: var(--text-strong); }
+.eco-wpath.is-dim { opacity: 0.4; }
+@media (max-width: 640px) { .eco-donut-row.is-who { grid-template-columns: minmax(0, 1fr); justify-items: center; } .eco-wgroups { width: 100%; } }
+
+/* Summary sentences stay on one line when the card is wide enough; they wrap on narrow screens */
+@media (min-width: 1100px) { .eco-summary-text:not(.is-lead) { white-space: nowrap; } }
+
+/* Human involved stays quiet: the Digit Workers group carries the colour and the weight */
+.eco-wgroup.is-human .eco-wgroup-n { color: var(--color-text-secondary); font-weight: var(--fw-semibold); }
+.eco-wgroup.is-dw .eco-wgroup-n { color: var(--eco-accent-ink); }
+
+/* Work handled breathing room: roomier padding, a larger gap between the donut and the groups and between the two groups, paths set apart from the count */
+.eco-worktile { padding: var(--sp-5); gap: var(--sp-3); }
+.eco-donut-row.is-who { grid-template-columns: 124px minmax(0, 1fr); gap: var(--sp-6); }
+.eco-donut-row.is-who .eco-donut { width: 124px; height: 124px; }
+.eco-wgroups { gap: var(--sp-5); }
+.eco-wgroup { gap: var(--sp-1); padding-block: 2px; }
+.eco-wgroup-paths { margin-top: var(--sp-2); gap: var(--sp-1) var(--sp-5); }
+
+/* Legend beside the count, not under it: each group is its title, then one row with the count on the left and its two paths stacked on the right. Saves a line per group. */
+.eco-wgroup { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--sp-5); align-items: center; }
+.eco-wgroup-cap { grid-column: 1 / -1; }
+.eco-wgroup-paths { flex-direction: column; flex-wrap: nowrap; gap: 2px; margin-top: 0; align-self: center; }
+.eco-wgroups { gap: var(--sp-4); }
+@media (max-width: 640px) { .eco-wgroup { grid-template-columns: minmax(0, 1fr); } .eco-wgroup-paths { flex-direction: row; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); } }
+
+/* Paths sit further right, in one column that lines up across both groups */
+.eco-wgroup { grid-template-columns: 170px minmax(0, 1fr); column-gap: var(--sp-6); }
+@media (max-width: 640px) { .eco-wgroup { grid-template-columns: minmax(0, 1fr); } }
+
+/* Work handled, By who finished it: two slices, a number and one quiet line per group. Overrides the earlier layered layouts. */
+.eco-donut-row.is-who { grid-template-columns: 160px minmax(0, 1fr); gap: var(--sp-6); }
+.eco-donut-row.is-who .eco-donut { width: 160px; height: 160px; }
+.eco-donut-row.is-who .eco-donut-center b { font-size: 24px; }
+.eco-donut-row.is-who .eco-donut-center span { max-width: 84px; line-height: 1.2; }
+.eco-wgroups { gap: var(--sp-5); }
+.eco-wgroup, .eco-wgroup + .eco-wgroup { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px; padding: 0; border: 0; transition: opacity 150ms var(--ease-out, ease-out); }
+.eco-wgroup.is-dim { opacity: 0.45; }
+.eco-wgroup-head { display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-body-sm); color: var(--color-text-secondary); }
+.eco-wgroup-n { font-size: 24px; line-height: 1.1; }
+.eco-wgroup-paths { display: block; margin: 0; font-size: var(--fs-caption); color: var(--text-muted); }
+@media (max-width: 640px) { .eco-donut-row.is-who { grid-template-columns: minmax(0, 1fr); } }
+/* Tidy pass: left-align the whole group, keep the dot beside its title, fit the centre label inside the ring. */
+.eco-wgroup-head { gap: 8px; }
+.eco-wgroup-head .eco-dot { margin: 0; flex: none; }
+.eco-wgroup .eco-wgroup-paths { align-self: flex-start; text-align: left; margin: 0; }
+.eco-donut-row.is-who .eco-donut-center b { font-size: 24px; }
+.eco-donut-row.is-who .eco-donut-center span { max-width: 66px; font-size: 12px; line-height: 1.2; }
+/* Number on the left, a pipe, then the path detail on the right. */
+.eco-wgroup, .eco-wgroup + .eco-wgroup { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--sp-4); row-gap: 2px; align-items: center; }
+.eco-wgroup-head { grid-column: 1 / -1; }
+.eco-wgroup .eco-wgroup-paths { align-self: center; padding-left: var(--sp-4); border-left: 1px solid var(--line); line-height: 1.4; }
+.eco-wgroup-paths span { display: block; }
+/* More room: a larger donut, wider gaps around the number and pipe, and air between the two groups. */
+.eco-donut-row.is-who { grid-template-columns: 184px minmax(0, 1fr); gap: var(--sp-8, 40px); }
+.eco-donut-row.is-who .eco-donut { width: 184px; height: 184px; }
+.eco-donut-row.is-who .eco-donut-center b { font-size: 24px; }
+.eco-donut-row.is-who .eco-donut-center span { max-width: 78px; font-size: 12px; }
+.eco-wgroups { gap: var(--sp-8, 36px); }
+.eco-wgroup, .eco-wgroup + .eco-wgroup { column-gap: var(--sp-6); row-gap: var(--sp-2); }
+.eco-wgroup .eco-wgroup-paths { padding-left: var(--sp-6); line-height: 1.7; }
+.eco-wgroup-head { font-size: var(--fs-body); }
+@media (max-width: 640px) { .eco-donut-row.is-who { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } }
+/* Keep each path on one line; balance the extra room against the narrow card. */
+.eco-donut-row.is-who { grid-template-columns: 168px minmax(0, 1fr); gap: var(--sp-6); }
+.eco-donut-row.is-who .eco-donut { width: 168px; height: 168px; }
+.eco-donut-row.is-who .eco-donut-center b { font-size: 24px; }
+.eco-wgroup, .eco-wgroup + .eco-wgroup { column-gap: var(--sp-4); }
+.eco-wgroup .eco-wgroup-paths { padding-left: var(--sp-4); }
+.eco-wgroup-paths span { white-space: nowrap; }
+.eco-wgroups { gap: var(--sp-7, 32px); }
+
+/* The treemap needs a positioning context for the shared tooltip, and must not clip it: the tip is
+   anchored under the hovered tile, so for a tile at the bottom it hangs past the tree's own edge. */
+.eco-tree-wrap { position: relative; overflow: visible; }
+
+/* Work handled, headline + bar + expandable rows. Replaces the donut; the type legend below keeps its own rules. */
+.eco-whero { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); }
+.eco-whero > b { font-size: 24px; line-height: 1; font-weight: var(--fw-bold); letter-spacing: -0.02em; color: var(--text-strong); }
+.eco-whero > span { font-size: var(--fs-body-sm); color: var(--text-muted); }
+.eco-whero .eco-kpi-delta { margin-left: auto; align-self: center; }
+.eco-wbar { display: flex; gap: 2px; height: 14px; border-radius: 7px; overflow: hidden; margin-block: var(--sp-1); }
+.eco-wbar-seg { display: block; min-width: 3px; height: 100%; background: color-mix(in srgb, var(--eco-c) 52%, var(--surface-card)); transition: opacity 150ms var(--ease-out, ease-out); }
+.eco-wbar-seg.is-w1, .eco-wbar-seg.is-w2, .eco-wbar-seg.is-w2b, .eco-wbar-seg.is-w3 { background: var(--eco-c); }
+.eco-wbar-seg.is-dim { opacity: 0.3; }
+.eco-wbar-seg.eco-drillable { cursor: pointer; }
+.eco-worktile .eco-donut-legend { margin-top: var(--sp-2); }
+
+.eco-wrows { display: flex; flex-direction: column; margin-top: var(--sp-2); }
+.eco-wrow { border-top: 1px solid var(--line); transition: opacity 150ms var(--ease-out, ease-out); }
+.eco-wrow.is-dim { opacity: 0.55; }
+.eco-wrow summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 12px minmax(0, 1fr) auto 40px; gap: var(--sp-3); align-items: center; padding-block: var(--sp-3); }
+.eco-wrow summary::-webkit-details-marker { display: none; }
+.eco-wrow-chev { width: 7px; height: 7px; border-right: 2px solid var(--text-muted); border-bottom: 2px solid var(--text-muted); transform: rotate(-45deg); transition: transform 150ms var(--ease-out, ease-out); }
+.eco-wrow[open] .eco-wrow-chev { transform: rotate(45deg); }
+.eco-wrow-name { display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-body); font-weight: var(--fw-semibold); color: var(--text-strong); min-width: 0; }
+.eco-wrow-name .eco-dot { margin: 0; flex: none; }
+.eco-wrow-n { min-width: 56px; text-align: right; font-size: 24px; line-height: 1; font-weight: var(--fw-bold); letter-spacing: -0.02em; color: var(--text-strong); }
+.eco-wrow-unit { font-size: var(--fs-body-sm); color: var(--text-muted); }
+.eco-wrow.is-dw .eco-wrow-n { color: var(--eco-accent-ink); }
+.eco-wrow.is-human .eco-wrow-n { color: var(--color-text-secondary); }
+.eco-wrow-paths { display: grid; gap: var(--sp-2); margin: 0; padding: 0 0 var(--sp-3) calc(12px + var(--sp-3)); list-style: none; }
+.eco-wrow-paths li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-body-sm); color: var(--text-muted); }
+.eco-wrow-paths li > span { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.eco-wrow-paths .eco-dot { margin: 0; width: 8px; height: 8px; border-radius: 2px; }
+.eco-wrow-paths b { font-weight: var(--fw-semibold); color: var(--text-strong); }
+@media (max-width: 520px) {
+  .eco-whero > b { font-size: 24px; }
+  .eco-whero .eco-kpi-delta { margin-left: 0; }
+  .eco-wrow summary { grid-template-columns: 12px minmax(0, 1fr) auto; }
+  }
+@media (prefers-reduced-motion: reduce) { .eco-wbar-seg, .eco-wrow, .eco-wrow-chev { transition: none; } }

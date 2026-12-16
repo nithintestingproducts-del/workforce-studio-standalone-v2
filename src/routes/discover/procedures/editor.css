@@ -1,0 +1,203 @@
+/*
+  The procedure editor. Dew tokens only: the 12 / 13 / 14 / 16 / 20 / 24 type scale from styles/system.css, Dew colours and spacing.
+
+  Reading rules, after Intercom and Notion:
+  - Steps are the content, so they get the reading size: 16px on a 24px line, in a column no wider than 720px (about 80 characters).
+  - Everything around them is quieter and smaller: 14px for the trigger, 13px for chips, tokens and controls, 12px for numbers and labels.
+  - Space separates, lines rarely do: 12px between steps, 40px between the trigger and the steps, controls show on hover.
+*/
+
+/* ---- Frame: two cards on the grey ground, 8px apart, like the shell's other panes ---- */
+.pr-crumbs { padding: var(--spacing-050) var(--spacing-100) 0; }
+.pr-edit { display: flex; flex-direction: column; min-width: 0; height: 100%; min-height: 0; padding: 0; gap: var(--spacing-100); }
+.pr-edit-grid { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-100); }
+/* The grip on the assistant's edge is placed inside the grid, from its corner (the dock's own is fixed to the window). */
+.dsc-grip.pr-grip { position: absolute; }
+/* The assistant's width is set by the grip on its edge (PaneGrip): 360px until it is dragged, double-clicked or widened with its button. */
+.pr-edit-grid.has-panel { grid-template-columns: minmax(0, 1fr) var(--pr-assist, 360px); }
+@media (max-width: 900px) { .pr-edit-grid.has-panel { grid-template-columns: minmax(0, 1fr); } }
+.pr-doc-card { position: relative; display: flex; flex-direction: column; min-height: 0; background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--border-radius-large); overflow: hidden; }
+
+/* ---- Header ---- */
+.pr-doc-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-200); height: 64px; padding: 0 var(--spacing-200); border-bottom: 1px solid var(--color-boundary-border-mildest); }
+.pr-doc-title { display: flex; align-items: center; gap: var(--spacing-100); min-width: 0; }
+.pr-doc-actions { flex: none; display: flex; align-items: center; gap: var(--spacing-100); }
+.pr-title { all: unset; box-sizing: border-box; field-sizing: content; min-width: 8ch; max-width: 440px; padding: 2px var(--spacing-075); border-radius: var(--border-radius-medium); font-size: var(--fs-lead); line-height: var(--lh-lead); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); text-overflow: ellipsis; white-space: nowrap; overflow: hidden; transition: background-color 150ms var(--ease-out); }
+.pr-title::placeholder { color: var(--color-text-placeholder); }
+.pr-title:focus-visible { box-shadow: inset 0 0 0 1px var(--color-fill-brand); }
+@media (hover: hover) and (pointer: fine) { .pr-title:not([readonly]):hover { background: var(--color-fill-container); } }
+.pr-saving { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); white-space: nowrap; }
+
+/* ---- The reading column ---- */
+.pr-doc-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: var(--spacing-500) var(--spacing-600) 128px; scroll-padding-bottom: 96px; }
+.pr-doc-col { max-width: 720px; margin: 0 auto; display: grid; gap: var(--spacing-500); }
+.pr-note { margin: 0; font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--color-text-secondary); }
+.pr-note.is-info { padding: var(--spacing-100) var(--spacing-200); border-radius: var(--border-radius-medium); background: var(--color-fill-semantic-info-mildest); color: var(--color-text-semantic-info); }
+.pr-note.is-ok { color: var(--color-text-semantic-success); }
+
+/* ---- When to use this procedure ---- */
+.pr-when { display: grid; gap: var(--spacing-150); }
+.pr-when h2 { margin: 0; font-size: var(--fs-section); line-height: var(--lh-section); font-weight: var(--font-weight-semi-bold); letter-spacing: var(--ls-section); color: var(--color-text-primary); }
+.pr-when-box { all: unset; box-sizing: border-box; display: block; width: 100%; min-height: 48px; resize: none; overflow: hidden; padding: var(--spacing-150) var(--spacing-200); border-radius: var(--border-radius-large); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mild); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-primary); white-space: pre-wrap; overflow-wrap: anywhere; transition: box-shadow 150ms var(--ease-out); }
+.pr-when-box::placeholder { color: var(--color-text-placeholder); }
+.pr-when-box:focus { box-shadow: inset 0 0 0 1px var(--color-fill-brand), 0 0 0 3px color-mix(in srgb, var(--color-fill-brand) 14%, transparent); }
+@media (hover: hover) and (pointer: fine) { .pr-when-box:not(:focus):not([readonly]):hover { box-shadow: inset 0 0 0 1px var(--color-boundary-border); } }
+.pr-when-meta { display: flex; flex-wrap: wrap; gap: var(--spacing-100); }
+.pr-chip-meta { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: var(--spacing-075); height: 28px; padding: 0 var(--spacing-100); border-radius: var(--border-radius-medium); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--color-text-secondary); white-space: nowrap; }
+.pr-chip-meta svg { flex: none; color: var(--color-text-secondary); }
+button.pr-chip-meta { cursor: pointer; transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out); }
+button.pr-chip-meta:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { button.pr-chip-meta:hover { background: var(--color-fill-container); color: var(--color-text-primary); } }
+
+/* ---- Steps ---- */
+.pr-doc { display: grid; gap: var(--spacing-150); }
+.pr-block { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: start; border-radius: var(--border-radius-medium); transition: background-color 600ms var(--ease-out); }
+.pr-block.is-sub { margin-left: 28px; }
+.pr-block.is-fresh, .pr-brow.is-fresh { background: var(--tint); }
+.pr-num { padding-top: 2px; font-size: var(--fs-caption); line-height: var(--lh-section); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; user-select: none; }
+.pr-line { min-width: 0; margin-left: calc(var(--spacing-050) * -1); padding: 2px var(--spacing-050); border-radius: var(--border-radius-small); font-size: var(--fs-section); line-height: var(--lh-section); color: var(--color-text-primary); caret-color: var(--color-fill-brand); outline: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pr-line:empty::before { content: attr(data-placeholder); color: var(--color-text-placeholder); pointer-events: none; }
+.pr-line b, .pr-line strong { font-weight: var(--font-weight-semi-bold); }
+.pr-line.pr-h1 { font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--font-weight-semi-bold); }
+.pr-line.pr-h2 { font-size: var(--fs-lead); line-height: var(--lh-lead); font-weight: var(--font-weight-semi-bold); }
+.pr-block.is-heading { display: block; margin-top: var(--spacing-200); }
+
+/* The quiet "+" in the margin that adds a step below, as in Intercom and Notion. */
+.pr-gutter-add { all: unset; box-sizing: border-box; position: absolute; left: -32px; top: 2px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--border-radius-medium); color: var(--color-text-secondary); cursor: pointer; opacity: 0; transition: opacity 150ms var(--ease-out), background-color 150ms var(--ease-out); }
+.pr-block:hover > .pr-gutter-add, .pr-brow.is-lead:hover > .pr-gutter-add, .pr-gutter-add:focus-visible { opacity: 1; }
+.pr-gutter-add:focus-visible { outline: 2px solid var(--color-fill-brand); }
+@media (hover: hover) and (pointer: fine) { .pr-gutter-add:hover { background: var(--color-fill-container); color: var(--color-text-primary); } }
+@media (hover: none) { .pr-gutter-add { display: none; } }
+
+.pr-addstep { all: unset; box-sizing: border-box; justify-self: start; display: inline-flex; align-items: center; gap: var(--spacing-075); margin: var(--spacing-050) 0 0 20px; padding: var(--spacing-050) var(--spacing-100); border-radius: var(--border-radius-medium); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-secondary); cursor: pointer; transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out); }
+.pr-addstep:focus-visible { outline: 2px solid var(--color-fill-brand); }
+@media (hover: hover) and (pointer: fine) { .pr-addstep:hover { background: var(--color-fill-container); color: var(--color-text-primary); } }
+
+/* ---- Inline tokens: a value it reads, an API it calls, a team it hands to. Smaller than the text, so the sentence still reads. ---- */
+.pr-tok { position: relative; top: -1px; display: inline-flex; align-items: center; gap: var(--spacing-050); height: 22px; margin: 0 2px; padding: 0 var(--spacing-075); border-radius: var(--border-radius-medium); font-size: var(--fs-body-sm); line-height: 20px; vertical-align: baseline; white-space: nowrap; user-select: all; cursor: pointer; transition: box-shadow 150ms var(--ease-out); }
+.pr-tok i { display: inline-flex; }
+.pr-tok svg { width: 12px; height: 12px; }
+.pr-tok b { font-weight: var(--font-weight-medium); }
+@media (hover: hover) and (pointer: fine) { .pr-tok:hover { box-shadow: inset 0 0 0 1px currentColor; } }
+
+/* ---- If / else, carved out: the branch sits on a rail, its number in the margin, its condition in a box, its steps below. ---- */
+.pr-block.is-branch { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-150); }
+.pr-brow { border-radius: var(--border-radius-medium); transition: background-color 600ms var(--ease-out); }
+.pr-brow.is-lead { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: start; }
+.pr-brow.is-sub { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: start; margin-left: -12px; }
+.pr-num.is-mono { padding-top: 0; text-align: left; letter-spacing: var(--ls-label); }
+.pr-branch { position: relative; display: grid; gap: var(--spacing-100); padding-bottom: var(--spacing-050); }
+.pr-branch::before { content: ""; position: absolute; left: 11px; top: 32px; bottom: 0; width: 1px; background: var(--color-boundary-border-mild); }
+.pr-bhead { display: flex; align-items: center; gap: var(--spacing-100); height: 24px; }
+.pr-bchip { display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--border-radius-medium); background: var(--color-fill-semantic-highlight-mildest); color: var(--color-text-semantic-highlight); }
+.pr-bhead b { font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--font-weight-semi-bold); letter-spacing: var(--ls-label); color: var(--color-text-primary); }
+.pr-bcond, .pr-bsteps { margin-left: 32px; }
+.pr-bcond { padding: var(--spacing-150) var(--spacing-200); border-radius: var(--border-radius-large); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); }
+.pr-bsteps { list-style: none; margin-top: var(--spacing-050); margin-bottom: 0; padding: 0; display: grid; gap: var(--spacing-100); }
+.pr-bsteps li { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: start; }
+.pr-bsteps .pr-num.is-mono { padding-top: 2px; line-height: var(--lh-section); }
+
+.pr-end { all: unset; box-sizing: border-box; justify-self: start; display: inline-flex; align-items: center; gap: var(--spacing-075); height: 28px; font-size: var(--fs-section); line-height: var(--lh-section); color: var(--color-text-primary); text-decoration: underline dotted; text-decoration-color: var(--color-text-secondary); text-underline-offset: 4px; cursor: pointer; }
+.pr-end span { display: grid; place-items: center; width: 20px; height: 20px; border-radius: var(--border-radius-medium); background: var(--color-fill-semantic-error-mildest); color: var(--color-text-semantic-error); }
+.pr-end:disabled { cursor: default; }
+.pr-end:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; border-radius: var(--border-radius-small); }
+.pr-endadd { all: unset; padding: 2px var(--spacing-100); border-radius: var(--border-radius-medium); font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--color-text-secondary); cursor: pointer; opacity: 0; transition: opacity 150ms var(--ease-out), background-color 150ms var(--ease-out); }
+.pr-bhead:hover .pr-endadd, .pr-endadd:focus-visible { opacity: 1; }
+.pr-endadd:focus-visible { outline: 2px solid var(--color-fill-brand); }
+@media (hover: hover) and (pointer: fine) { .pr-endadd:hover { background: var(--color-fill-container); color: var(--color-text-primary); } }
+@media (hover: none) { .pr-endadd { opacity: 1; } }
+
+.pr-bx { all: unset; display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--border-radius-medium); font-size: var(--fs-section); color: var(--color-text-secondary); cursor: pointer; opacity: 0; transition: opacity 150ms var(--ease-out); }
+.pr-bhead:hover .pr-bx, .pr-bx:focus-visible { opacity: 1; }
+.pr-bx:focus-visible { outline: 2px solid var(--color-fill-brand); }
+@media (hover: hover) and (pointer: fine) { .pr-bx:hover { background: var(--color-fill-container); color: var(--color-text-primary); } }
+@media (hover: none) { .pr-bx { opacity: 1; } }
+
+.pr-badd { display: flex; gap: var(--spacing-050); margin-left: 20px; }
+.pr-badd button { all: unset; display: inline-flex; align-items: center; gap: var(--spacing-075); padding: var(--spacing-050) var(--spacing-100); border-radius: var(--border-radius-medium); font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--color-text-secondary); cursor: pointer; transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out); }
+.pr-badd button:focus-visible { outline: 2px solid var(--color-fill-brand); }
+@media (hover: hover) and (pointer: fine) { .pr-badd button:hover { background: var(--color-fill-container); color: var(--color-text-primary); } }
+
+/* Condition pills inside the box */
+.pr-cond { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-050); }
+.pr-pill, .pr-pill-input { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: var(--spacing-050); height: 28px; padding: 0 var(--spacing-100); border-radius: var(--border-radius-medium); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mild); font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--color-text-primary); cursor: pointer; transition: background-color 150ms var(--ease-out); }
+.pr-pill svg { color: var(--color-text-secondary); }
+.pr-pill-input { cursor: text; }
+.pr-pill.is-off { cursor: default; }
+.pr-pill:focus-visible, .pr-pill-input:focus-visible { outline: 2px solid var(--color-fill-brand); }
+@media (hover: hover) and (pointer: fine) { .pr-pill:not(.is-off):hover { background: var(--color-fill-container); } }
+
+/* ---- Insert / Formatting: the Figma bar (node 4157:18047), floating at the bottom centre ---- */
+.pr-toolbar { position: absolute; left: 50%; bottom: var(--spacing-200); z-index: 2; transform: translateX(-50%); display: inline-flex; align-items: center; gap: var(--spacing-150); padding: var(--spacing-100); border-radius: var(--border-radius-medium); background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-mildest); box-shadow: 0 4px 8px var(--color-shadow-10, rgb(18 51 76 / 0.1)); }
+.pr-fmt { position: absolute; left: 50%; bottom: calc(100% + var(--spacing-100)); transform: translateX(-50%); display: inline-flex; align-items: center; gap: 2px; padding: var(--spacing-050); border-radius: var(--border-radius-medium); background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-mildest); box-shadow: 0 4px 8px var(--color-shadow-10, rgb(18 51 76 / 0.1)); white-space: nowrap; }
+.pr-fmt > i { width: 1px; height: 18px; margin: 0 var(--spacing-050); background: var(--color-boundary-border-mildest); }
+.pr-fmt-b { all: unset; box-sizing: border-box; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--border-radius-medium); color: var(--color-text-primary); font-size: var(--fs-body); cursor: pointer; }
+.pr-fmt-b:focus-visible { outline: 2px solid var(--color-fill-brand); }
+.pr-fmt-b:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .pr-fmt-b:hover { background: var(--color-fill-container); } }
+span.pr-h { font-size: var(--fs-body-sm); font-weight: var(--font-weight-semi-bold); }
+span.pr-h sub { font-size: 9px; }
+
+@media (prefers-reduced-motion: reduce) { .pr-block, .pr-brow, .pr-gutter-add, .pr-tok, .pr-when-box { transition: none; } }
+@media (max-width: 760px) { .pr-doc-scroll { padding: var(--spacing-300) var(--spacing-250) 128px; } .pr-gutter-add { display: none; } }
+.pr-bhead > b { margin-right: auto; }
+
+/* ---- Tags that carry a mark: a tool, a piece of knowledge, a Freshservice value. A white chip with a small tile in front: the logo says whose it is, the tint says what kind of thing it is. ---- */
+.pr-tok.is-refer, .pr-tok.is-api, .pr-tok.is-handoff, .pr-tok.is-knowledge, .pr-tok.is-connector, .pr-tok.is-fs { gap: var(--spacing-075); height: 24px; padding: 0 var(--spacing-100) 0 var(--spacing-050); background: var(--color-fill-surface); color: var(--color-text-primary); box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder); }
+.pr-tok-ic { flex: none; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: var(--border-radius-small); }
+.pr-tok-ic svg { width: 12px; height: 12px; }
+.pr-tok-ic img { width: 14px; height: 14px; object-fit: contain; display: block; }
+.pr-tok.is-knowledge .pr-tok-ic { background: var(--color-fill-semantic-info-mildest); color: var(--color-text-semantic-info); }
+.pr-tok.is-refer .pr-tok-ic, .pr-tok.is-fs .pr-tok-ic { background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); }
+.pr-tok.is-api .pr-tok-ic, .pr-tok.is-connector .pr-tok-ic { background: var(--color-fill-semantic-highlight-mildest); color: var(--color-text-semantic-highlight); }
+.pr-tok-ic.has-logo { background: var(--color-fill-surface); }
+@media (hover: hover) and (pointer: fine) { .pr-tok:hover { box-shadow: inset 0 0 0 1px var(--color-boundary-border-mild), var(--shadow-xs); } }
+/* The writing space: wider, so a step reads as a line of the procedure and not a narrow column. */
+.pr-doc-col { max-width: 920px; }
+.pr-doc-scroll { padding-inline: var(--spacing-400); }
+.pr-tok.is-handoff .pr-tok-ic { background: var(--color-fill-semantic-warning-mildest); color: var(--color-text-semantic-warning); }
+
+/* The tag, as a highlighted chip: the whole chip is tinted by what kind of thing it is, with its mark in a white tile inside. */
+.pr-tok.is-knowledge, .pr-tok.is-connector, .pr-tok.is-fs { box-shadow: none; color: var(--color-text-primary); }
+.pr-tok.is-knowledge { background: var(--color-fill-semantic-info-mildest); }
+.pr-tok.is-connector { background: var(--color-fill-semantic-highlight-mildest); }
+.pr-tok.is-fs { background: var(--color-fill-semantic-success-mildest); }
+.pr-tok .pr-tok-ic, .pr-tok .pr-tok-ic.has-logo { background: var(--color-fill-surface); box-shadow: var(--shadow-xs); }
+.pr-tok.is-knowledge .pr-tok-ic { color: var(--color-text-semantic-info); }
+.pr-tok.is-connector .pr-tok-ic { color: var(--color-text-semantic-highlight); }
+.pr-tok.is-fs .pr-tok-ic { color: var(--color-text-semantic-success); }
+@media (hover: hover) and (pointer: fine) { .pr-tok.is-knowledge:hover, .pr-tok.is-connector:hover, .pr-tok.is-fs:hover { box-shadow: inset 0 0 0 1px currentColor; } }
+.pr-detail-name { display: flex; align-items: center; gap: var(--spacing-100); }
+
+/* IF / ELSE IF: the condition is a box you write in, and one straight line runs from IF through ELSE IF to ELSE. */
+.pr-branch::before { display: block; left: 11px; top: 24px; bottom: 0; }
+.pr-brow.is-sub:has(+ .pr-brow.is-sub) .pr-branch::before { bottom: calc(var(--spacing-150) * -1); }
+.pr-cbox { margin-left: 32px; padding: var(--spacing-150) var(--spacing-200); border-radius: var(--border-radius-large); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder); transition: box-shadow 150ms var(--ease-out); }
+.pr-cbox:focus-within { box-shadow: inset 0 0 0 2px var(--color-boundary-brand); }
+.pr-cbox .pr-cbox-text { min-height: var(--lh-section); font-size: var(--fs-section); line-height: var(--lh-section); }
+.pr-bsteps { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { .pr-cbox { transition: none; } }
+
+/* ---- The tag browser: a chain at the top, one scrolling list, Save pinned at the foot. ---- */
+.pr-chain { position: fixed; z-index: 70; display: flex; flex-direction: column; min-height: 0; overflow: hidden; background: var(--color-fill-surface); border-radius: var(--border-radius-large); box-shadow: 0 8px 28px rgb(18 51 76 / 0.22), inset 0 0 0 1px var(--color-boundary-border-milder); font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); }
+.pr-chain-head { flex: none; padding: var(--spacing-200) var(--spacing-200) var(--spacing-100); }
+.pr-chain-head .pr-detail-k { margin: 0; font-size: var(--fs-caption); font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); }
+.pr-chain-name { margin: var(--spacing-050) 0 0; display: flex; align-items: center; gap: var(--spacing-100); font-size: var(--fs-section); line-height: var(--lh-section); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.pr-chain-name span { min-width: 0; overflow-wrap: anywhere; }
+.pr-chain-trail { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-025); padding: 0 var(--spacing-150) var(--spacing-100); }
+.pr-chain-seg { display: inline-flex; align-items: center; gap: var(--spacing-025); }
+.pr-chain-crumb { all: unset; box-sizing: border-box; padding: var(--spacing-025) var(--spacing-075); border-radius: var(--border-radius-medium); color: var(--color-text-secondary); cursor: pointer; }
+.pr-chain-crumb[aria-current='location'] { color: var(--color-text-primary); font-weight: var(--font-weight-semi-bold); cursor: default; }
+.pr-chain-crumb:focus-visible { outline: 2px solid var(--color-boundary-brand); }
+@media (hover: hover) and (pointer: fine) { .pr-chain-crumb:not([aria-current]):hover { background: var(--color-fill-container); color: var(--color-text-primary); } }
+.pr-chain-find { flex: none; padding: 0 var(--spacing-150) var(--spacing-100); }
+.pr-chain-list { flex: 1 1 auto; min-height: 96px; overflow-y: auto; list-style: none; margin: 0; padding: var(--spacing-050) var(--spacing-100); border-top: 1px solid var(--color-boundary-border-mildest); }
+.pr-chain-row { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: var(--spacing-100); padding: var(--spacing-100); border-radius: var(--border-radius-medium); color: var(--color-text-primary); cursor: pointer; }
+.pr-chain-row.is-on { background: var(--color-fill-semantic-info-mildest); color: var(--color-text-semantic-info); font-weight: var(--font-weight-semi-bold); }
+.pr-chain-row:focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { .pr-chain-row:not(.is-on):hover { background: var(--color-fill-container); } }
+.pr-chain-l { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pr-chain-l small { display: block; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); font-weight: var(--font-weight-regular, 400); }
+.pr-chain-n { font-size: var(--fs-caption); color: var(--color-text-secondary); }
+.pr-chain-none { padding: var(--spacing-150) var(--spacing-100); color: var(--color-text-secondary); }
+.pr-chain-foot { flex: none; display: flex; justify-content: flex-end; gap: var(--spacing-100); padding: var(--spacing-150) var(--spacing-200); border-top: 1px solid var(--color-boundary-border-mildest); background: var(--color-fill-surface); }

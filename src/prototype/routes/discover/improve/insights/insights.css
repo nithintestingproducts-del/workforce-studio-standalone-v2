@@ -1,0 +1,1105 @@
+/*
+  Improve insights. One type size (--fs-body) inside an opened card and the review sheet;
+  hierarchy comes from weight and colour. Who held the request is the only colour code:
+  neutral for people and systems, amber for waiting and agent work, ink for a human
+  decision that stays, green for the worker once the fix is on.
+*/
+
+.dsc-in-muted {
+  color: var(--text-muted);
+}
+
+.dsc-in-note {
+  margin: 0 0 var(--sp-4);
+  color: var(--text-muted);
+}
+
+/* ---- Card ---- */
+.dsc-in-list {
+  display: grid;
+  gap: var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dsc-in-card {
+  position: relative;
+  border-radius: var(--r-panel);
+  background: var(--surface-card);
+  box-shadow: inset 0 0 0 1px var(--line), var(--elev-raised);
+}
+.dsc-in-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--sp-6);
+  width: 3px;
+  height: 44px;
+  border-radius: 0 3px 3px 0;
+  background: var(--color-fill-brand);
+}
+.dsc-in-card.is-running::before {
+  background: var(--status-success-fg);
+}
+.dsc-in-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: var(--sp-6);
+  align-items: center;
+  padding: var(--sp-5) var(--sp-6);
+  cursor: pointer;
+}
+.dsc-in-copy {
+  min-width: 0;
+}
+.dsc-in-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-body-sm);
+  color: var(--text-muted);
+}
+.dsc-in-copy h3 {
+  margin: 0;
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-section);
+  color: var(--text-strong);
+}
+.dsc-in-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.dsc-in-card:has(.dsc-in-open:focus-visible) {
+  outline: 2px solid var(--color-fill-brand);
+  outline-offset: 2px;
+}
+.dsc-in-open:focus-visible {
+  outline: none;
+}
+.dsc-in-line {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-body);
+  color: var(--text-muted);
+}
+
+/* The value: time to get access before and after, then what it frees. */
+.dsc-in-value {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  text-align: right;
+}
+.dsc-in-value p {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+}
+.dsc-in-time {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  font-size: var(--fs-body) !important;
+  color: var(--text-muted);
+}
+.dsc-in-time strong {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  font-weight: var(--fw-semibold);
+  color: var(--status-success-fg);
+}
+.dsc-in-roi {
+  color: var(--text-muted);
+}
+.dsc-in-roi strong {
+  color: var(--text-strong);
+}
+
+/* ---- Opened card: one type size throughout ---- */
+.dsc-in-body {
+  overflow: hidden;
+}
+.dsc-in-body-inner {
+  display: grid;
+  gap: var(--sp-5);
+  margin: 0 var(--sp-5) var(--sp-5);
+  padding: var(--sp-5);
+  border-radius: var(--r-control);
+  background: var(--surface-sunken);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+
+.dsc-in-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+/* ---- Review sheet ---- */
+.onb-sheet:has(.dsc-in-fix) {
+  width: min(880px, 100%);
+}
+.dsc-in-fix {
+  display: grid;
+  gap: var(--sp-5);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-strong);
+}
+.dsc-in-fix-title {
+  margin: 0;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  font-weight: var(--fw-semibold);
+  text-wrap: balance;
+}
+.dsc-in-phases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-muted);
+}
+.dsc-in-phases li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 4px var(--sp-3) 4px 4px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.dsc-in-phases li span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface-sunken);
+}
+.dsc-in-phases li.is-now {
+  color: var(--text-strong);
+  font-weight: var(--fw-semibold);
+  box-shadow: inset 0 0 0 1.5px var(--color-fill-brand);
+}
+.dsc-in-phases li.is-now span {
+  background: var(--color-fill-brand);
+  color: var(--color-text-on-brand);
+}
+.dsc-in-phases li.is-done span {
+  background: var(--status-success-fg);
+  color: var(--color-text-on-brand);
+}
+.dsc-in-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dsc-in-chips li {
+  padding: 2px var(--sp-3);
+  border-radius: 999px;
+  font-weight: var(--fw-semibold);
+}
+.dsc-in-chips .is-removed {
+  background: var(--status-danger-bg);
+  color: var(--status-danger-fg);
+}
+.dsc-in-chips .is-new {
+  background: var(--status-success-bg);
+  color: var(--status-success-fg);
+}
+.dsc-in-chips .is-kept {
+  background: var(--surface-sunken);
+  color: var(--text-strong);
+}
+
+/* Workflow canvas: steps on a dotted ground. */
+.dsc-in-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+.dsc-in-canvas {
+  overflow: hidden;
+  border-radius: var(--r-panel);
+  background-color: var(--surface-sunken);
+  background-image: radial-gradient(var(--line-strong) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.dsc-in-canvas header {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface-card) 88%, transparent);
+  font-weight: var(--fw-semibold);
+}
+.dsc-in-version {
+  color: var(--text-muted);
+  font-weight: var(--fw-regular);
+}
+.dsc-in-canvas ol {
+  display: grid;
+  gap: var(--sp-5);
+  margin: 0;
+  padding: var(--sp-5);
+  list-style: none;
+}
+.dsc-in-canvas li {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-control);
+  background: var(--surface-card);
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+}
+.dsc-in-canvas li + li::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(var(--sp-5) * -1);
+  height: var(--sp-5);
+  border-left: 2px solid var(--line-strong);
+}
+.dsc-in-node-title {
+  font-weight: var(--fw-semibold);
+}
+.dsc-in-node-tool {
+  color: var(--text-muted);
+}
+.dsc-in-node-tag {
+  position: absolute;
+  top: var(--sp-3);
+  right: var(--sp-3);
+  padding: 0 var(--sp-2);
+  border-radius: 4px;
+  font-weight: var(--fw-semibold);
+}
+.dsc-in-canvas li.is-new {
+  background: var(--status-success-bg);
+  box-shadow: inset 0 0 0 2px var(--status-success-fg);
+}
+.dsc-in-canvas li.is-new .dsc-in-node-tag {
+  background: var(--status-success-fg);
+  color: var(--color-text-on-brand);
+}
+.dsc-in-canvas li.is-removed {
+  background: var(--status-danger-bg);
+  box-shadow: inset 0 0 0 2px var(--status-danger-fg);
+  opacity: 0.85;
+}
+.dsc-in-canvas li.is-removed .dsc-in-node-title {
+  text-decoration: line-through;
+}
+.dsc-in-canvas li.is-removed .dsc-in-node-tag {
+  background: var(--status-danger-fg);
+  color: var(--color-text-on-brand);
+}
+.dsc-in-canvas li.is-kept .dsc-in-node-tag {
+  background: var(--text-strong);
+  color: var(--surface-card);
+}
+
+.dsc-in-checks {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dsc-in-checks li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-control);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.dsc-in-checks li > span:last-child {
+  display: grid;
+}
+.dsc-in-mark {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+  color: var(--color-text-on-brand);
+  font-weight: var(--fw-bold);
+}
+.dsc-in-checks .is-pass .dsc-in-mark {
+  background: var(--status-success-fg);
+  box-shadow: none;
+}
+.dsc-in-checks .is-run .dsc-in-mark {
+  border: 2px solid var(--color-fill-brand);
+  border-right-color: transparent;
+  box-shadow: none;
+  animation: dsc-in-spin 0.8s linear infinite;
+}
+@keyframes dsc-in-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.dsc-in-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+.dsc-in-modes button {
+  position: relative;
+  display: grid;
+  gap: var(--sp-1);
+  padding: var(--sp-4);
+  border: 0;
+  border-radius: var(--r-control);
+  background: var(--surface-card);
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+  font: inherit;
+  text-align: left;
+  color: var(--text-strong);
+  cursor: pointer;
+}
+.dsc-in-modes button[aria-checked='true'] {
+  background: color-mix(in srgb, var(--color-fill-brand) 7%, var(--surface-card));
+  box-shadow: inset 0 0 0 2px var(--color-fill-brand);
+}
+.dsc-in-tagline {
+  justify-self: start;
+  padding: 0 var(--sp-2);
+  border-radius: 4px;
+  background: var(--status-success-bg);
+  color: var(--status-success-fg);
+  font-weight: var(--fw-semibold);
+}
+.dsc-in-fix-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dsc-in-card:not(.is-open):hover {
+    box-shadow: inset 0 0 0 1px var(--line-strong), var(--elev-raised-hover);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dsc-in-checks .is-run .dsc-in-mark {
+    animation: none;
+  }
+}
+@media (max-width: 800px) {
+  .dsc-in-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-3);
+    padding: var(--sp-4);
+  }
+  .dsc-in-value {
+    justify-items: start;
+    text-align: left;
+  }
+  .dsc-in-compare,
+  .dsc-in-modes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dsc-in-body-inner {
+    margin: 0 var(--sp-3) var(--sp-3);
+    padding: var(--sp-4);
+  }
+}
+.dsc-in-fix .onb-sheet-close {
+  justify-self: start;
+  margin-bottom: 0;
+}
+
+/* Opened card: today and with the fix as two bars on one scale. */
+.dsc-in-bars {
+  display: grid;
+  gap: var(--sp-3);
+}
+.dsc-in-barrow {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 96px;
+  gap: var(--sp-3);
+  align-items: center;
+}
+.dsc-in-barlabel {
+  font-weight: var(--fw-semibold);
+  color: var(--text-strong);
+}
+.dsc-in-bartotal {
+  color: var(--text-strong);
+}
+.dsc-in-bartotal.is-fix {
+  font-weight: var(--fw-semibold);
+  color: var(--status-success-fg);
+}
+.dsc-in-track {
+  display: flex;
+  gap: 2px;
+  height: 32px;
+  overflow: hidden;
+  border-radius: var(--r-control);
+}
+.dsc-in-track span {
+  display: flex;
+  align-items: center;
+  min-width: 4px;
+  padding: 0 var(--sp-3);
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: var(--fw-semibold);
+}
+.dsc-in-track .is-decision {
+  background: var(--text-strong);
+  color: var(--surface-card);
+}
+.dsc-in-track .is-wait {
+  background: var(--status-warning-bg);
+  color: var(--text-strong);
+}
+.dsc-in-track .is-work {
+  background: var(--status-warning-fg);
+  color: var(--surface-card);
+}
+.dsc-in-track .is-fix {
+  padding: 0;
+  background: var(--status-success-fg);
+}
+.dsc-in-track .is-gap {
+  padding: 0;
+  background: none;
+}
+.dsc-in-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-6);
+  margin: 0;
+}
+.dsc-in-facts dt {
+  font-weight: var(--fw-semibold);
+  color: var(--text-strong);
+}
+.dsc-in-facts dd {
+  margin: 0;
+}
+@media (max-width: 800px) {
+  .dsc-in-barrow {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .dsc-in-barrow .dsc-in-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* Visual balance for the opened card: the panel lines up with the card text, label and
+   total columns match, the key sits under the bars, and facts and actions share one row. */
+.dsc-in-body-inner {
+  gap: var(--sp-5);
+  margin: 0 var(--sp-6) var(--sp-6);
+  padding: var(--sp-5) var(--sp-5) var(--sp-4);
+}
+.dsc-in-bars {
+  gap: var(--sp-3);
+}
+.dsc-in-barrow {
+  grid-template-columns: 104px minmax(0, 1fr) 104px;
+  gap: var(--sp-4);
+}
+.dsc-in-bartotal {
+  text-align: right;
+}
+.dsc-in-track {
+  height: 36px;
+}
+.dsc-in-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-5);
+  margin: 0;
+  padding: 0 0 0 calc(104px + var(--sp-4));
+  list-style: none;
+  color: var(--text-muted);
+}
+.dsc-in-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.dsc-in-key li::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.dsc-in-key .is-decision::before {
+  background: var(--text-strong);
+}
+.dsc-in-key .is-wait::before {
+  background: var(--status-warning-bg);
+  box-shadow: inset 0 0 0 1px var(--status-warning-line);
+}
+.dsc-in-key .is-work::before {
+  background: var(--status-warning-fg);
+}
+.dsc-in-key .is-fix::before {
+  background: var(--status-success-fg);
+}
+.dsc-in-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4) var(--sp-6);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line);
+}
+.dsc-in-foot .dsc-in-facts {
+  gap: var(--sp-8);
+}
+.dsc-in-foot .dsc-in-actions {
+  margin-left: auto;
+}
+@media (max-width: 800px) {
+  .dsc-in-body-inner {
+    margin: 0 var(--sp-3) var(--sp-3);
+    padding: var(--sp-4);
+  }
+  .dsc-in-key {
+    padding-left: 0;
+  }
+  .dsc-in-foot .dsc-in-actions {
+    margin-left: 0;
+  }
+}
+.dsc-in-actions .dsc-card-link {
+  font-size: var(--fs-body);
+}
+
+.dsc-in-empty {
+  padding: var(--sp-6);
+  border-radius: var(--r-panel);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ---- Summary: one figure, one bar, the worker tabs underneath ---- */
+.dsc-in-summary {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  margin-bottom: var(--sp-6);
+  overflow: hidden;
+  border-radius: var(--r-panel);
+  background: var(--surface-card);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.dsc-in-kpis {
+  padding: var(--sp-6);
+  background: var(--surface-sunken);
+  border-right: 1px solid var(--line);
+}
+.dsc-in-hero {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+}
+.dsc-in-hero > span:first-child {
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-medium);
+}
+.dsc-in-hero b {
+  font-size: 24px;
+  line-height: 1.05;
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.02em;
+  color: var(--text-strong);
+}
+.dsc-in-hero-attn {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--status-danger-fg);
+}
+.dsc-in-chart {
+  display: grid;
+  align-content: center;
+  gap: var(--sp-3);
+  min-width: 0;
+  padding: var(--sp-5) var(--sp-6);
+}
+.dsc-in-chart h2 {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  color: var(--text-strong);
+}
+.dsc-in-one {
+  display: flex;
+  gap: 2px;
+  height: 30px;
+  overflow: hidden;
+  border-radius: var(--r-control);
+}
+.dsc-in-one button {
+  min-width: 4px;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  transition: opacity var(--dur-hover) var(--ease-out);
+}
+.dsc-in-one .is-kc,
+.dsc-in-onekey .is-kc {
+  background: var(--color-fill-brand);
+}
+.dsc-in-one .is-if,
+.dsc-in-onekey .is-if {
+  background: var(--status-highlight-fg);
+}
+.dsc-in-one .is-aa,
+.dsc-in-onekey .is-aa {
+  background: var(--status-success-fg);
+}
+.dsc-in-one .is-dim {
+  opacity: 0.28;
+}
+.dsc-in-onekey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dsc-in-onekey button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-body-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.dsc-in-onekey i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.dsc-in-onekey b {
+  color: var(--text-strong);
+}
+.dsc-in-summary > .dsc-in-tabs {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line);
+  background: var(--surface-sunken);
+}
+@media (max-width: 860px) {
+  .dsc-in-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dsc-in-kpis {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+/* Worker tabs: directly under the bar. */
+.dsc-in-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0 var(--sp-3);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.dsc-in-tabs::-webkit-scrollbar {
+  display: none;
+}
+.dsc-in-tabs button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font: inherit;
+  white-space: nowrap;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.dsc-in-tabs button[aria-selected='true'] {
+  border-bottom-color: var(--color-fill-brand);
+  font-weight: var(--fw-semibold);
+  color: var(--text-strong);
+}
+.dsc-in-tabcount {
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  color: var(--text-muted);
+}
+.dsc-in-tabwarn {
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+  color: var(--status-danger-fg);
+}
+
+/* Filter: one small menu, closed by default. */
+.dsc-in-listtools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-4);
+}
+.dsc-in-filterbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 4px var(--sp-4);
+  border: 0;
+  border-radius: var(--r-control);
+  background: var(--surface-card);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  font: inherit;
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--text-strong);
+  cursor: pointer;
+}
+.dsc-in-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-control);
+  background: var(--surface-sunken);
+}
+.dsc-in-filters label {
+  display: grid;
+  gap: 2px;
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  color: var(--text-muted);
+}
+.dsc-in-filters select {
+  min-width: 160px;
+  padding: 6px var(--sp-3);
+  border: 0;
+  border-radius: var(--r-control);
+  background: var(--surface-card);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  font: inherit;
+  font-size: var(--fs-body-sm);
+  color: var(--text-strong);
+}
+.dsc-in-more,
+.dsc-in-empty {
+  padding: var(--sp-3);
+  list-style: none;
+  color: var(--text-muted);
+  text-align: center;
+}
+.dsc-in-empty {
+  border-radius: var(--r-panel);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* Broken connections as cards at the top of the list. */
+.dsc-in-head.is-static {
+  cursor: default;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.dsc-in-card.is-attn {
+  background: color-mix(in srgb, var(--status-danger-fg) 4%, var(--surface-card));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-danger-fg) 30%, var(--line));
+}
+.dsc-in-card.is-attn::before {
+  background: var(--status-danger-fg);
+}
+.dsc-in-card.is-ok::before {
+  background: var(--status-success-fg);
+}
+.dsc-in-ok {
+  color: var(--status-success-fg) !important;
+  font-weight: var(--fw-semibold);
+}
+@media (max-width: 860px) {
+  .dsc-in-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dsc-in-kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .dsc-in-kpi {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .dsc-in-hero b {
+    font-size: 24px;
+  }
+}
+@media (max-width: 560px) {
+  .dsc-in-kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* On the first row the tip opens below, so it never covers the chart key. */
+.dsc-in-tip.is-below {
+  transform: translate(-50%, 40px);
+}
+
+/* ---- Worker marks, worker cards and the list heading ---- */
+.dsc-in-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: var(--fw-bold);
+}
+.dsc-in-mark.is-lg {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.dsc-in-mark.is-kc {
+  background: color-mix(in srgb, var(--color-fill-brand) 14%, var(--surface-card));
+  color: var(--color-fill-brand);
+}
+.dsc-in-mark.is-if {
+  background: var(--status-highlight-bg);
+  color: var(--status-highlight-fg);
+}
+.dsc-in-mark.is-aa {
+  background: var(--status-success-bg);
+  color: var(--status-success-fg);
+}
+.dsc-in-who {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-weight: var(--fw-semibold);
+  color: var(--text-strong);
+}
+.dsc-in-crew {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-6);
+}
+.dsc-in-wc {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  border: 0;
+  border-radius: var(--r-panel);
+  background: var(--surface-card);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font: inherit;
+  text-align: left;
+  color: var(--text-strong);
+  cursor: pointer;
+}
+.dsc-in-wc[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--color-fill-brand);
+}
+.dsc-in-wc-top {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.dsc-in-wc-top b {
+  display: block;
+  font-weight: var(--fw-semibold);
+}
+.dsc-in-wc-top small {
+  display: block;
+  color: var(--text-muted);
+  font-size: var(--fs-body-sm);
+}
+.dsc-in-wc-fte {
+  font-size: 24px;
+  line-height: 1.1;
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.01em;
+}
+.dsc-in-wc-fte small {
+  margin-left: var(--sp-1);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-regular);
+  color: var(--text-muted);
+}
+.dsc-in-wc-bar {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--surface-sunken);
+}
+.dsc-in-wc-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+}
+.dsc-in-wc-bar .is-kc {
+  background: var(--color-fill-brand);
+}
+.dsc-in-wc-bar .is-if {
+  background: var(--status-highlight-fg);
+}
+.dsc-in-wc-bar .is-aa {
+  background: var(--status-success-fg);
+}
+.dsc-in-wc-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  font-size: var(--fs-body-sm);
+  color: var(--text-muted);
+}
+.dsc-in-wc-meta .is-warn {
+  font-weight: var(--fw-semibold);
+  color: var(--status-danger-fg);
+}
+.dsc-in-listhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+}
+.dsc-in-listhead h2 {
+  margin: 0;
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+  color: var(--text-strong);
+}
+.dsc-in-listhead .dsc-in-note {
+  margin: 0;
+}
+@media (max-width: 860px) {
+  .dsc-in-crew {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.dsc-in-listhead {
+  margin-bottom: var(--sp-4);
+}
+.dsc-in-listhead h2 {
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-section);
+}
+.dsc-in-tabs button {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+.dsc-in-listhead h2 {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  font-weight: var(--fw-semibold);
+}
+.dsc-in-listhead h2 .dsc-in-muted {
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-regular);
+}
+
+/* ---- Closed card: the fix and its FTE lead; everything else is quiet ---- */
+.dsc-in-copy h3 {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  letter-spacing: var(--ls-section);
+}
+.dsc-in-tags {
+  margin-bottom: var(--sp-1);
+}
+.dsc-in-line {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-body-sm);
+}
+.dsc-in-fte {
+  margin: 0;
+  font-size: var(--fs-body);
+  color: var(--text-muted);
+}
+.dsc-in-fte strong {
+  font-size: 24px;
+  line-height: 1.1;
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.02em;
+  color: var(--text-strong);
+}
+.dsc-in-value .dsc-in-muted {
+  font-size: var(--fs-body-sm);
+}
+
+/* ---- Opened card: both bars use the same colour for the same thing ---- */
+.dsc-in-track .is-decision {
+  background: var(--color-fill-brand);
+  color: var(--color-text-on-brand);
+}
+.dsc-in-track .is-work {
+  background: color-mix(in srgb, var(--color-fill-brand) 55%, var(--surface-card));
+  color: var(--color-text-on-brand);
+}
+.dsc-in-track .is-wait {
+  background: color-mix(in srgb, var(--color-fill-brand) 20%, var(--surface-card));
+  color: var(--text-strong);
+}
+.dsc-in-track .is-fix {
+  background: var(--text-strong);
+}
+.dsc-in-bartotal.is-fix {
+  color: var(--text-strong);
+}
+.dsc-in-key .is-decision::before {
+  background: var(--color-fill-brand);
+}
+.dsc-in-key .is-wait::before {
+  background: color-mix(in srgb, var(--color-fill-brand) 20%, var(--surface-card));
+  box-shadow: none;
+}
+.dsc-in-key .is-work::before {
+  background: color-mix(in srgb, var(--color-fill-brand) 55%, var(--surface-card));
+}
+.dsc-in-key .is-fix::before {
+  background: var(--text-strong);
+}
+.dsc-in-card.is-attn .dsc-in-copy h3,
+.dsc-in-card.is-ok .dsc-in-copy h3 {
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+}

@@ -1,0 +1,26 @@
+/* Drill-down modal and clickable chart items. The modal is portalled, so it uses Dew globals and fixed sizes. */
+
+.eco-drillable { cursor: pointer; }
+.eco-drillable:focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: 2px; border-radius: 6px; }
+/* One hover appearance for every mark, the same as Monitor: a 2px surface ring then a brand ring
+   outside it. A brightness filter or an opacity drop reads as the mark being disabled, not aimed at. */
+@media (hover: hover) and (pointer: fine) {
+  .eco-drillable:hover { box-shadow: inset 0 0 0 2px var(--surface-card), inset 0 0 0 3px var(--color-fill-brand); }
+  li.eco-drillable:hover { box-shadow: none; background-color: color-mix(in srgb, var(--color-fill-brand) 6%, transparent); }
+  g.eco-drillable:hover rect, rect.eco-drillable:hover, circle.eco-drillable:hover { stroke: var(--color-fill-brand); stroke-width: 2; paint-order: stroke; }
+}
+
+.eco-drill { width: min(1080px, calc(100vw - 32px)) !important; max-width: none !important; }
+.eco-drill-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; font-family: var(--base-font-family); }
+.eco-drill-search input { width: 220px; padding: 7px 10px; border: 1px solid var(--color-boundary-border-mild); border-radius: 9px; font: inherit; font-size: 13px; color: var(--color-text-primary); background: var(--color-fill-surface, #fff); }
+.eco-drill-sel { position: relative; display: inline-flex; align-items: center; gap: 4px; padding: 0 8px 0 10px; border-radius: 9px; box-shadow: inset 0 0 0 1px var(--color-boundary-border-mild); font-size: 12px; color: var(--color-text-secondary); }
+.eco-drill-sel select { appearance: none; border: 0; background: none; padding: 7px 18px 7px 2px; font: inherit; font-weight: 600; color: var(--color-text-primary); cursor: pointer; }
+.eco-drill-sel::after { content: "▾"; position: absolute; right: 9px; pointer-events: none; font-size: 12px; }
+.eco-drill-table { max-height: 52vh; overflow: auto; border: 1px solid var(--color-boundary-border-mildest); border-radius: 10px; }
+.eco-drill-table table { min-width: 860px; font-size: 13px; }
+.eco-drill-table thead th { position: sticky; top: 0; z-index: 1; background: var(--color-fill-container, #f5f7f9); }
+.eco-drill-id { font-variant-numeric: tabular-nums; color: var(--color-text-brand); font-weight: 600; white-space: nowrap; }
+.eco-drill-sort { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; }
+.eco-drill-empty { padding: 28px !important; text-align: center !important; color: var(--color-text-secondary); }
+.eco-drill-count { margin-right: auto; font-size: 13px; color: var(--color-text-secondary); font-family: var(--base-font-family); }
+.eco-donut-center { pointer-events: none; }

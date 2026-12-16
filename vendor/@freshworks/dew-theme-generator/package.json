@@ -1,0 +1,50 @@
+{
+	"name": "@freshworks/dew-theme-generator",
+	"description": "Freshworks Dew:Theme Generator Library",
+	"version": "0.0.8",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/freshworks/fw-dew/packages/dew-theme-generator"
+	},
+	"type": "module",
+	"main": "./dist/index.umd.cjs",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"import": "./dist/index.js",
+			"types": "./dist/index.d.ts"
+		},
+		"./*": "./dist/*"
+	},
+	"files": [
+		"dist",
+		"!**/*.tsbuildinfo"
+	],
+	"scripts": {
+		"dev": "vite",
+		"prebuild": "rm -rf dist",
+		"build": "vite build",
+		"prepublishOnly": "pnpm run build",
+		"format": "prettier --ignore-unknown --write \"src/**/*.+(json|ts|js)\"",
+		"lint": "eslint \"src/**/*.+(json|ts|js)\"",
+		"test": "vitest run",
+		"docs-build": "./scripts/build-docs.sh",
+		"docs-serve": "./scripts/serve-docs.sh",
+		"docs-dev": "./scripts/serve-docs.sh"
+	},
+	"nx": {
+		"tags": [
+			"npm:private",
+			"scope:dew",
+			"type:library",
+			"category:utilities"
+		]
+	},
+	"dependencies": {
+		"chroma-js": "3.1.2"
+	},
+	"devDependencies": {
+		"@types/chroma-js": "3.1.1"
+	}
+}

@@ -1,0 +1,3 @@
+.cp-present { margin: 0; display: grid; gap: var(--spacing-150); }
+.cp-present b { font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: var(--ls-title); font-weight: var(--font-weight-bold, 700); color: var(--color-text-primary); }
+.cp-present span { max-width: 40ch; font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--color-text-secondary); }

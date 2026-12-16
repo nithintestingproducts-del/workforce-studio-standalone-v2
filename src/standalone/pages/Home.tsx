@@ -1,0 +1,210 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { TextButton } from '@freshworks/dew-components';
+import WorkerAvatar from '../../components/WorkerAvatar';
+import { ChannelDemo } from '../../routes/discover/rollout/launch/LaunchHome';
+import { LaunchMap } from '../../routes/discover/rollout/launch/LaunchMap';
+import { HEADLINE, INTRO } from '../../routes/discover/rollout/launch/setupCopy';
+import { ARTICLE_COUNT, digits, helpdeskById, helpdesks, sampleArticles, user, type DigitId, type HelpdeskId } from '../data';
+import { useChatDock } from '../chat';
+import { COMING_SOON, REQUIRED, STEP_ORDER, currentStep, doneCount, isDone, lockedReason, useSetup, type StepId } from '../store';
+
+/** Long enough to read as "working", short enough not to make anyone wait. */
+const CONNECT_MS = 700;
+
+export function greeting(hour: number): string {
+  if (hour < 12) return 'Good morning';
+  if (hour < 17) return 'Good afternoon';
+  return 'Good evening';
+}
+
+function joinNames(names: string[]): string {
+  if (names.length <= 1) return names.join('');
+  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+}
+
+/* The same tick and lock the Studio checklist draws. */
+const Tick = () => <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>;
+const Lock = () => <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>;
+
+const TITLES: Record<StepId, string> = {
+  helpdesk: 'Set up helpdesk',
+  knowledge: 'Connect knowledge sources',
+  digits: 'Hire Digital workers',
+  test: 'Test run',
+};
+
+export default function Home() {
+  const { state, actions } = useSetup();
+  const chat = useChatDock();
+  /** The step the person opened. null follows the current step; 'none' means they closed everything. */
+  const [openId, setOpenId] = useState<StepId | 'none' | null>(null);
+  const [pickHelpdesk, setPickHelpdesk] = useState<HelpdeskId>(state.helpdesk ?? 'freshservice');
+  const [pickDigits, setPickDigits] = useState<DigitId[]>(state.digits.length ? state.digits : ['concierge']);
+  const [showAll, setShowAll] = useState(false);
+  const [busy, setBusy] = useState<StepId | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const after = (id: StepId, run: () => void) => {
+    setBusy(id);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => { run(); setBusy(null); setOpenId(null); }, CONNECT_MS);
+  };
+
+  const count = doneCount(state);
+  const current = currentStep(state);
+  const opened: StepId | null = openId === 'none' ? null : openId ?? current;
+  const helpdeskName = helpdeskById(state.helpdesk ?? pickHelpdesk).name;
+  const hired = digits.filter((d) => state.digits.includes(d.id)).map((d) => d.name);
+  const toHow = () => document.getElementById('how')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const doneLine: Record<StepId, string> = {
+    helpdesk: `${helpdeskName} connected.`,
+    knowledge: `${ARTICLE_COUNT} articles connected, read only.`,
+    digits: `${joinNames(hired)} hired.`,
+    test: '',
+  };
+
+  const body = (id: StepId) => {
+    if (id === 'helpdesk') {
+      return (
+        <>
+          <p>Tickets stay where your team works.</p>
+          <div role="radiogroup" aria-label="Your helpdesk" className="ss-seg">
+            {helpdesks.map((h) => (
+              <button key={h.id} type="button" role="radio" aria-checked={pickHelpdesk === h.id} className={pickHelpdesk === h.id ? 'is-on' : undefined} onClick={() => setPickHelpdesk(h.id)}>{h.name}</button>
+            ))}
+          </div>
+          <div className="ss-step-act">
+            <TextButton variant="primary" type="button" loading={busy === id} onClick={() => after(id, () => actions.connectHelpdesk(pickHelpdesk))}>Connect {helpdeskById(pickHelpdesk).name}</TextButton>
+          </div>
+        </>
+      );
+    }
+    if (id === 'knowledge') {
+      return (
+        <>
+          <p>We found {ARTICLE_COUNT} articles in {helpdeskName}. Let your Digits read them?</p>
+          {state.knowledge === 'declined' ? <p className="ss-step-nudge">Not connected yet. Your Digits have nothing to answer from.</p> : null}
+          <div className="sa-articles">
+            <button type="button" className="sa-link" aria-expanded={showAll} onClick={() => setShowAll((v) => !v)}>{showAll ? 'Hide articles' : `See the ${ARTICLE_COUNT} articles`}</button>
+            {showAll ? (
+              <ul>
+                {sampleArticles.map((t) => <li key={t}>{t}</li>)}
+                <li className="sa-more">and {ARTICLE_COUNT - sampleArticles.length} more. Example articles.</li>
+              </ul>
+            ) : null}
+          </div>
+          <div className="ss-step-act">
+            <TextButton variant="primary" type="button" loading={busy === id} onClick={() => after(id, actions.allowKnowledge)}>Allow and connect</TextButton>
+            {state.knowledge !== 'declined' ? <TextButton variant="secondary" type="button" onClick={() => { actions.declineKnowledge(); setOpenId(null); }}>Not now</TextButton> : null}
+          </div>
+        </>
+      );
+    }
+    return (
+      <>
+        <p>Pick who starts. They ask before they act.</p>
+        <ul className="sa-digits" role="group" aria-label="Digits to hire">
+          {digits.map((d) => {
+            const on = pickDigits.includes(d.id);
+            return (
+              <li key={d.id} className={`sa-digit${on ? ' is-on' : ''}`}>
+                <label className="sa-digit-pick">
+                  <input type="checkbox" checked={on} onChange={() => setPickDigits((p) => (on ? p.filter((x) => x !== d.id) : [...p, d.id]))} />
+                  <WorkerAvatar worker={d.id} size="md" motion="none" />
+                  <span className="sa-digit-copy"><b>{d.name}</b><span>{d.description}</span></span>
+                </label>
+                {d.id === 'concierge' ? (
+                  <TextButton variant="secondary" size="mini" type="button" prefixIcon="Ai" onClick={() => chat.open('wc')}>Chat with it</TextButton>
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
+        <div className="ss-step-act">
+          <TextButton variant="primary" type="button" disabled={pickDigits.length === 0} loading={busy === id} onClick={() => after(id, () => actions.hire(pickDigits))}>
+            {pickDigits.length > 1 ? `Hire ${pickDigits.length} Digits` : 'Hire Digit'}
+          </TextButton>
+        </div>
+      </>
+    );
+  };
+
+  return (
+    <div className="lc sa-home">
+      <header className="sa-hello">
+        <div>
+          <h1 className="sa-hello-title">{greeting(new Date().getHours())}, {user.name}</h1>
+          <p className="sa-hello-sub">Let's get your Digits ready for {user.org}.</p>
+        </div>
+        <TextButton variant="secondary" type="button" prefixIcon="BookGuide" onClick={toHow}>How Digits work</TextButton>
+      </header>
+
+      <section aria-labelledby="ss-check-h" className="lc-card ss-check">
+        <div className="ss-check-main">
+          <div className="ss-check-head">
+            <h2 id="ss-check-h" className="lc-h2">Before your Digits start: {count} of {REQUIRED.length} ready</h2>
+            <div className="ss-check-bar" role="progressbar" aria-valuemin={0} aria-valuemax={REQUIRED.length} aria-valuenow={count} aria-label="Setup progress"><i style={{ width: `${(count / REQUIRED.length) * 100}%` }} /></div>
+          </div>
+          <ol className="ss-steps">
+            {STEP_ORDER.map((id, i) => {
+              if (COMING_SOON.includes(id)) {
+                return (
+                  <li key={id} className="ss-step is-locked">
+                    <button type="button" className="ss-step-h" disabled>
+                      <span className="ss-step-n" aria-hidden="true">{i + 1}</span>
+                      <span className="ss-step-t">Step {i + 1}: {TITLES[id]}</span>
+                      <span className="ss-step-s">Coming soon</span>
+                    </button>
+                    <p className="ss-step-note">Try your Digits on your latest {ARTICLE_COUNT} articles.</p>
+                  </li>
+                );
+              }
+              const done = isDone(state, id);
+              const reason = lockedReason(state, id);
+              const locked = reason !== null;
+              const isOpen = opened === id && !locked && !done;
+              return (
+                <li key={id} className={`ss-step${done ? ' is-done' : ''}${isOpen ? ' is-open' : ''}${locked ? ' is-locked' : ''}`}>
+                  <button type="button" className="ss-step-h" aria-expanded={isOpen} disabled={locked} onClick={() => setOpenId(isOpen ? 'none' : id)}>
+                    <span className="ss-step-n" aria-hidden="true">{done ? <Tick /> : locked ? <Lock /> : i + 1}</span>
+                    <span className="ss-step-t">Step {i + 1}: {TITLES[id]}</span>
+                    {done ? <span className="ss-step-s">Done</span> : locked ? <span className="ss-step-s">Locked</span> : null}
+                  </button>
+                  {done ? (
+                    <p className="ss-step-done">
+                      {doneLine[id]}{' '}
+                      <button type="button" className="sa-link" onClick={() => { actions.undo(id); setOpenId(id); }}>Change</button>
+                    </p>
+                  ) : null}
+                  {locked ? <p className="ss-step-note">{reason}</p> : null}
+                  {isOpen ? <div className="ss-step-b">{body(id)}</div> : null}
+                </li>
+              );
+            })}
+          </ol>
+          {count === REQUIRED.length ? (
+            <div className="ss-step-act">
+              <Link to="/standalone/digits" className="sa-cta">Open Digits</Link>
+            </div>
+          ) : null}
+        </div>
+      </section>
+
+      {/* How Digits work: the Studio's own explainer, the channel demo and the round-trip map, at the bottom of Home. */}
+      <section id="how" aria-labelledby="lc-goal-h" className="lc-card lc-goal sa-how">
+        <div className="lc-goal-main">
+          <h2 id="lc-goal-h" className="lc-h1">{HEADLINE}</h2>
+          <p className="lc-sub">{INTRO(helpdeskName)}</p>
+          <TextButton variant="secondary" type="button" prefixIcon="Ai" onClick={() => chat.open('wc')}>Chat with Employee Concierge</TextButton>
+        </div>
+        <ChannelDemo />
+      </section>
+      <section aria-labelledby="lc-how-h" className="lc-sec"><LaunchMap hand={null} /></section>
+
+      <p className="sa-reset"><button type="button" className="sa-link" onClick={() => { actions.reset(); setOpenId(null); setShowAll(false); }}>Reset this demo</button></p>
+    </div>
+  );
+}

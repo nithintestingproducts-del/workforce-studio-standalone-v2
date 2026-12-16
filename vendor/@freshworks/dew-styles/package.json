@@ -1,0 +1,48 @@
+{
+	"name": "@freshworks/dew-styles",
+	"description": "Freshworks Dew:Styles Library",
+	"version": "0.8.1",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/freshworks/fw-dew/packages/dew-styles"
+	},
+	"type": "module",
+	"exports": {
+		"./*": "./dist/*"
+	},
+	"scripts": {
+		"dev": "vite",
+		"prebuild": "rm -rf dist",
+		"build": "vite build",
+		"prepublishOnly": "pnpm run build",
+		"format": "prettier --ignore-unknown --write \"src/**/*.+(js|json|scss)\" --ignore-path ../.prettierignore",
+		"lint": "pnpm lint:styles",
+		"lint:styles": "stylelint \"src/styles/**/*.scss\" --ignore-path ../.stylelintignore",
+		"test": "echo \"No tests yet\" && exit 0",
+		"docs-build": "./scripts/build-docs.sh",
+		"docs-serve": "./scripts/serve-docs.sh",
+		"docs-dev": "./scripts/serve-docs.sh"
+	},
+	"files": [
+		"dist",
+		"!**/*.tsbuildinfo"
+	],
+	"nx": {
+		"tags": [
+			"npm:private",
+			"scope:dew",
+			"type:library",
+			"category:styles"
+		]
+	},
+	"engines": {},
+	"devDependencies": {
+		"jsonc-eslint-parser": "2.4.0",
+		"prettier": "3.5.3",
+		"stylelint": "16.18.0",
+		"stylelint-config-standard": "38.0.0",
+		"stylelint-config-standard-scss": "14.0.0",
+		"stylelint-order": "6.0.4",
+		"stylelint-prettier": "5.0.3"
+	}
+}

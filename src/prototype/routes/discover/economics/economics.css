@@ -1,0 +1,342 @@
+/*
+  Economics (/discover/economics/:tab). Dew tokens only, no raw colours.
+  The intro uses the page's one --wash; the capacity card is the single brand gradient per tab.
+  Bars grow with transform only, and motion is off under reduced motion.
+*/
+
+/* The dialog and sheet are portalled outside .eco-page, so they carry the gradient stops too. */
+.eco-page, .eco-dialog, .eco-sheet { --eco-dw: var(--color-fill-brand); --eco-dw-deep: var(--color-fill-semantic-info-bold); --eco-hu: color-mix(in srgb, var(--color-text-secondary) 38%, var(--surface-card)); --eco-hu-ink: var(--color-text-secondary); --eco-grad-a: var(--dv-grad-a); --eco-grad-b: var(--dv-grad-b); --eco-grad-c: var(--dv-grad-c); }
+
+/* Value gets the same wider content column as Improve (1180px, vs. the shell default 1040px). */
+.dsc-center-inner:has(.eco-page) { max-width: 1180px; }
+
+.eco-intro { padding: var(--sp-6) var(--sp-8); }
+/* Actions drop under the title when the assistant narrows the page, instead of squeezing it. */
+.eco-intro .ui-page-head { flex-wrap: wrap; }
+.eco-intro .ui-page-copy { flex: 1 1 380px; }
+.eco-intro .ui-page-actions { flex: 0 1 auto; flex-wrap: wrap; }
+.eco-intro .val-actions button { gap: 6px; }
+.eco-tab { display: flex; flex-direction: column; gap: var(--sp-5); min-width: 0; }
+.eco-section { display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; }
+.eco-section h3, .eco-worker-head h2 { margin: 0; font-size: var(--fs-section); line-height: var(--lh-section); font-weight: var(--fw-semibold); color: var(--text-strong); }
+.eco-cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--sp-4); align-items: stretch; }
+.eco-panel { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+.eco-worker-head { display: flex; align-items: center; gap: var(--sp-3); }
+.eco-note { margin: 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-card); background: var(--surface-sunken); color: var(--color-text-secondary); font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); }
+.eco-note a { color: var(--color-text-brand); font-weight: var(--fw-semibold); }
+
+/* ---- KPI cards ----------------------------------------------------------------- */
+.eco-kpis { display: grid; gap: var(--sp-4); }
+.eco-kpis.is-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.eco-kpis.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.eco-kpi {
+  position: relative; display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; overflow: hidden;
+  padding: var(--sp-5); border-radius: var(--r-panel);
+  background: var(--surface-card); box-shadow: inset 0 0 0 1px var(--line), var(--elev-raised);
+}
+.eco-kpi-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.eco-kpi-label { font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label); color: var(--color-text-secondary); }
+.eco-kpi-value { margin: 0; font-size: clamp(28px, 2.4vw, 34px); line-height: 1.1; font-weight: var(--fw-bold); letter-spacing: var(--ls-title); color: var(--text-strong); white-space: nowrap; }
+.eco-kpi-unit { margin-left: 6px; font-size: var(--fs-body); font-weight: var(--fw-medium); color: var(--color-text-secondary); }
+.eco-kpi-delta { align-self: flex-start; padding: 2px var(--sp-2); border-radius: var(--r-pill); font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--fw-semibold); color: var(--status-success-fg); background: var(--status-success-bg); }
+.eco-kpi-note { margin: 0; font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--color-text-secondary); }
+.eco-kpi-foot { margin-top: auto; padding-top: var(--sp-2); border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-2); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--text-muted); }
+
+.eco-kpi.is-tint { background: linear-gradient(165deg, color-mix(in srgb, var(--color-fill-semantic-info-mildest) 80%, var(--surface-card)) 0%, var(--surface-card) 70%); }
+.eco-kpi.is-pending { background: linear-gradient(165deg, var(--color-fill-semantic-warning-mildest) 0%, var(--surface-card) 72%); }
+.eco-kpi.is-pending .eco-kpi-value { color: var(--status-warning-fg); }
+
+.eco-kpi.is-hero {
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--color-text-on-brand) 22%, transparent), transparent 46%),
+    linear-gradient(135deg, var(--eco-grad-a) 0%, var(--eco-grad-b) 62%, var(--eco-grad-c) 100%);
+  box-shadow: 0 14px 32px -18px var(--color-fill-brand);
+}
+.eco-kpi.is-hero, .eco-kpi.is-hero .eco-kpi-value { color: var(--color-text-on-brand); }
+.eco-kpi.is-hero .eco-kpi-value { font-size: clamp(34px, 3vw, 42px); }
+.eco-kpi.is-hero .eco-kpi-label, .eco-kpi.is-hero .eco-kpi-unit, .eco-kpi.is-hero .eco-kpi-note, .eco-kpi.is-hero .eco-kpi-foot { color: color-mix(in srgb, var(--color-text-on-brand) 88%, transparent); }
+.eco-kpi.is-hero .eco-kpi-delta { color: var(--color-text-on-brand); background: color-mix(in srgb, var(--color-text-on-brand) 18%, transparent); }
+.eco-kpi.is-hero .eco-kpi-foot { border-top-color: color-mix(in srgb, var(--color-text-on-brand) 35%, transparent); }
+
+.eco-info { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text-muted, #5a7185); cursor: pointer; transition: background-color 120ms ease, color 120ms ease; }
+.eco-info:hover, .eco-info[aria-expanded='true'] { background: var(--surface-sunken, #f3f4f6); color: var(--text-strong, #12334c); }
+.eco-info:focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: 1px; }
+.eco-info svg { display: block; }
+.eco-foot-btn { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-semibold); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+
+/* ---- Bars, split and meter ------------------------------------------------------- */
+.eco-split { display: flex; gap: 2px; height: 10px; overflow: hidden; border-radius: var(--r-pill); background: var(--surface-sunken); }
+.eco-split-seg { flex-basis: 0; height: 100%; }
+.is-auto, .is-brand { --eco-c: var(--color-fill-brand); }
+.is-handover { --eco-c: var(--eco-grad-b); }
+.is-assist { --eco-c: var(--eco-grad-c); }
+/* Workers take the STEPPED slots, not the gradient's own stops, and the same slots as Monitor: the
+   Employee Concierge, the Ticket Resolver and the Knowledge Curator are one colour across both
+   pages. The stops themselves sat dE 4.9 apart to normal vision, so w2 and w3 were one colour. */
+.is-w1 { --eco-c: var(--dv-c1); --eco-ink: var(--dv-c1-ink); }
+.is-w2 { --eco-c: var(--dv-c2); --eco-ink: var(--dv-c2-ink); }
+.is-w2b { --eco-c: var(--dv-c3); --eco-ink: var(--dv-c3-ink); }
+.is-w3 { --eco-c: var(--dv-c5); --eco-ink: var(--dv-c5-ink); }
+/* The two Handlers take the slots between the Resolver and the Curator. */
+.is-w4 { --eco-c: var(--dv-c3); --eco-ink: var(--dv-c3-ink); }
+.is-w4b { --eco-c: color-mix(in srgb, var(--dv-c3) 60%, var(--surface-card)); --eco-ink: var(--dv-c4-ink); }
+.is-w5 { --eco-c: var(--dv-c4); --eco-ink: var(--dv-c4-ink); }
+.is-w5b { --eco-c: color-mix(in srgb, var(--dv-c4) 60%, var(--surface-card)); --eco-ink: var(--dv-c4-ink); }
+/* Those slots are tuned for use as they are, so they skip the wash the flow tones take. */
+.eco-dot.is-w1, .eco-dot.is-w2, .eco-dot.is-w2b, .eco-dot.is-w3, .eco-dot.is-w4, .eco-dot.is-w4b, .eco-dot.is-w5, .eco-dot.is-w5b,
+.eco-split-seg.is-w1, .eco-split-seg.is-w2, .eco-split-seg.is-w2b, .eco-split-seg.is-w3, .eco-split-seg.is-w4, .eco-split-seg.is-w4b, .eco-split-seg.is-w5, .eco-split-seg.is-w5b { background: var(--eco-c); }
+.is-rest { --eco-c: var(--surface-sunken); }
+/* The worker pages use these three tones too, and they were only ever defined inside the work tile,
+   so a Deflection or Routed segment outside it drew with no fill at all. Same values, page level. */
+.is-deflected { --eco-c: color-mix(in srgb, var(--eco-dw) 62%, var(--surface-card)); }
+.is-routed { --eco-c: color-mix(in srgb, var(--eco-hu) 62%, var(--surface-card)); }
+.is-human { --eco-c: var(--eco-hu); }
+.is-success { --eco-c: var(--color-fill-semantic-success-bold); }
+.is-warning { --eco-c: var(--color-fill-semantic-warning-bold); }
+.is-danger, .is-unrealized { --eco-c: var(--color-fill-semantic-error-bold); }
+.eco-split-seg, .eco-dot { background: color-mix(in srgb, var(--eco-c) 52%, var(--surface-card)); }
+.eco-dot { display: inline-block; width: 10px; height: 10px; margin-right: var(--sp-2); border-radius: 3px; vertical-align: -1px; }
+
+.eco-meter, .eco-track { position: relative; display: block; height: 10px; overflow: hidden; border-radius: var(--r-pill); background: var(--surface-sunken); }
+.eco-meter i, .eco-track i { position: absolute; inset: 0 auto 0 0; width: 100%; border-radius: inherit; transform-origin: left center; animation: eco-grow 700ms var(--ease-out, ease-out) both; }
+.eco-meter i.is-brand, .eco-track i.is-brand { background: linear-gradient(90deg, var(--eco-grad-a), var(--eco-grad-b) 60%, var(--eco-grad-c)); }
+.eco-meter i.is-success { background: var(--color-fill-semantic-success-bold); }
+.eco-track i.is-unrealized { background: repeating-linear-gradient(45deg, var(--color-fill-semantic-error-bold) 0 4px, transparent 4px 7px); opacity: 0.8; }
+.eco-kpi.is-hero .eco-meter { background: color-mix(in srgb, var(--color-text-on-brand) 25%, transparent); }
+
+/* MTTR-style comparison: digit worker vs humans, each its own labelled bar */
+.eco-cmp { display: flex; flex-direction: column; gap: var(--sp-2); margin-top: var(--sp-1); }
+.eco-cmp-row { display: grid; grid-template-columns: 14px auto minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2); }
+.eco-cmp-ico { width: 10px; height: 10px; border-radius: 3px; }
+.eco-cmp-ico.is-dw { background: var(--eco-dw); }
+.eco-cmp-ico.is-human { background: color-mix(in srgb, var(--eco-hu) 70%, var(--surface-card)); }
+.eco-cmp-label { font-size: var(--fs-caption); color: var(--text-muted); white-space: nowrap; }
+.eco-cmp-track { position: relative; height: 8px; border-radius: var(--r-pill); background: var(--surface-sunken); overflow: hidden; }
+.eco-cmp-track i { display: block; height: 100%; border-radius: inherit; }
+.eco-cmp-track i.is-dw { background: var(--eco-dw); }
+.eco-cmp-track i.is-human { background: color-mix(in srgb, var(--eco-hu) 70%, var(--surface-card)); }
+.eco-cmp-amt { font-size: var(--fs-caption); font-weight: var(--fw-semibold); color: var(--text-strong); white-space: nowrap; }
+
+/* MTTR card: a little more air than the other KPI tiles, since it carries a two-row comparison. */
+.eco-kpi-mttr { gap: var(--sp-3); }
+.eco-kpi-mttr .eco-cmp { gap: var(--sp-3); margin-top: var(--sp-2); }
+
+
+.eco-bars { display: flex; flex-direction: column; gap: var(--sp-1); margin: 0; padding: 0; list-style: none; }
+.eco-bar { display: grid; grid-template-columns: minmax(150px, 210px) minmax(0, 1fr) 72px; align-items: center; gap: var(--sp-3); padding: var(--sp-2); border-radius: var(--r-control); color: inherit; text-decoration: none; }
+.eco-bar .eco-track { height: 14px; }
+.eco-bar-name { display: inline-flex; align-items: center; gap: var(--sp-2); min-width: 0; font-size: var(--fs-body-sm); font-weight: var(--fw-semibold); color: var(--text-strong); }
+.eco-bar-value { text-align: right; font-size: var(--fs-body-sm); color: var(--text-strong); }
+.eco-bar:active:not(.is-static) { transform: scale(0.99); }
+.eco-legend { display: flex; flex-wrap: wrap; gap: var(--sp-4); margin: 0; font-size: var(--fs-caption); color: var(--text-muted); }
+
+.eco-cell-bar { display: grid; grid-template-columns: minmax(80px, 1fr) 64px; align-items: center; gap: var(--sp-3); }
+.eco-cell-bar .num { text-align: right; }
+.eco-col-bar { width: 28%; }
+
+/* ---- Paths ----------------------------------------------------------------------- */
+.eco-paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); margin: 0; padding: 0; list-style: none; }
+.eco-path { display: flex; flex-direction: column; gap: var(--sp-1); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-card); background: var(--surface-sunken); }
+.eco-path-name { font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--fw-semibold); color: var(--color-text-secondary); }
+.eco-path-value { font-size: var(--fs-section); line-height: var(--lh-section); color: var(--text-strong); }
+.eco-path-value span { margin-left: 4px; font-size: var(--fs-caption); font-weight: var(--fw-medium); color: var(--text-muted); }
+.eco-path-note { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--text-muted); }
+
+/* ---- Trend chart ----------------------------------------------------------------- */
+.eco-trend { width: 100%; height: auto; display: block; }
+/* Chart type is set once, here, and inherited by every label inside. Nothing sets its own size:
+   the axis and callout sizes used to be 11px and 12px, set per class. */
+/* The plot wrapper is what gets measured, so it must be allowed to shrink inside its panel and to
+   scroll rather than push the card wider. */
+/* position: relative, because the shared tooltip is positioned against this wrapper. Without it the
+   tip anchors to whatever is positioned further up and lands over the card title. */
+.eco-plot { position: relative; min-width: 0; max-width: 100%; overflow-x: auto; }
+.eco-trend { display: block; font-family: var(--base-font-family); font-size: var(--fs-caption); font-variant-numeric: tabular-nums; }
+.eco-trend-grid { stroke: var(--line); stroke-width: 1; }
+.eco-trend-axis { fill: var(--text-muted); }
+.eco-trend-callout { fill: var(--text-strong); font-size: var(--fs-body-sm); font-weight: var(--fw-semibold); }
+.eco-trend-line { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.eco-trend-dot { fill: var(--surface-card); stroke: var(--color-fill-brand); stroke-width: 2; }
+.eco-trend-stop-top { stop-color: var(--color-fill-brand); stop-opacity: 0.28; }
+.eco-trend-stop-bottom { stop-color: var(--color-fill-brand); stop-opacity: 0; }
+.eco-trend-line-a { stop-color: var(--eco-grad-a); }
+.eco-trend-line-b { stop-color: var(--eco-grad-c); }
+
+/* ---- Method sheet and summary ------------------------------------------------------ */
+.eco-sheet { display: flex; flex-direction: column; gap: var(--sp-4); font-size: var(--fs-body); line-height: var(--lh-body); }
+.eco-sheet h2 { margin: 0; font-size: var(--fs-title); line-height: var(--lh-title); }
+.eco-sheet h3 { margin: var(--sp-2) 0 0; font-size: var(--fs-section); line-height: var(--lh-section); }
+.eco-sheet p { margin: 0; }
+.eco-steps { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; border-radius: var(--r-card); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.eco-steps li { display: grid; grid-template-columns: 28px 1fr; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); font-size: var(--fs-body-sm); color: var(--color-text-secondary); }
+.eco-steps li b { color: var(--text-strong); }
+.eco-steps li:last-child { border-bottom: 0; }
+.eco-steps li.is-done { background: var(--status-success-bg); }
+.eco-step-n { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--status-info-bg); color: var(--status-info-fg); font-size: var(--fs-caption); font-weight: var(--fw-semibold); }
+.eco-sheet .val-table th, .eco-sheet .val-table td { padding: var(--sp-2) var(--sp-3); white-space: normal; }
+.eco-never { margin: 0; padding-left: var(--sp-5); color: var(--color-text-secondary); }
+
+.eco-paper { display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-6); border-radius: var(--r-card); box-shadow: inset 0 0 0 1px var(--line); background: var(--surface-card); }
+.eco-paper h2 { margin: 0; font-size: var(--fs-title); line-height: var(--lh-title); color: var(--text-strong); }
+.eco-paper-eyebrow { margin: 0; font-size: var(--fs-caption); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
+.eco-paper .eco-kpi { padding: var(--sp-4); }
+.eco-paper .eco-kpi-value, .eco-paper .eco-kpi.is-hero .eco-kpi-value { font-size: 24px; }
+
+@keyframes eco-grow { from { transform: scaleX(0); } }
+
+@media (hover: hover) and (pointer: fine) {
+  .eco-bar:not(.is-static):hover { background: var(--tint); }
+  .eco-foot-btn:hover { opacity: 1; }
+}
+
+@media (max-width: 1180px) {
+  .eco-kpis.is-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eco-cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .eco-kpis.is-3, .eco-kpis.is-4, .eco-paths { grid-template-columns: minmax(0, 1fr); }
+  .eco-intro { padding: var(--sp-5); }
+  .eco-bar { grid-template-columns: minmax(110px, 150px) minmax(0, 1fr) 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eco-meter i, .eco-track i { animation: none; }
+}
+
+.eco-row-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-2); flex-wrap: wrap; }
+.eco-inline-link { padding: 0; border: 0; background: none; font: inherit; color: var(--color-text-brand); font-weight: var(--fw-semibold); cursor: pointer; }
+
+/* Disclosure (Dew accordion) */
+.eco-disclosure { border-radius: var(--r-panel); background: var(--surface-card); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.eco-disc-title { font-weight: var(--fw-semibold); color: var(--text-strong); }
+.eco-disc-meta { margin-left: var(--sp-3); font-size: var(--fs-caption); color: var(--text-muted); font-weight: var(--fw-regular); }
+.eco-disc-body { padding-bottom: var(--sp-2); }
+.eco-disc-body .ui-card { box-shadow: none; padding: 0; background: none; }
+
+/* Detail inside a disclosure: no box in a box, and the header already names it. */
+.eco-disc-body .ui-card.ui-card { box-shadow: none; padding: 0; background: none; border-radius: 0; }
+.eco-disc-body .ui-card-head-copy { display: none; }
+.eco-disc-body .ui-card-head { justify-content: flex-end; }
+/* Room under the last section so the floating switcher never covers it. */
+.eco-page { padding-bottom: 88px; }
+.eco-stage-bar { height: 48px; }
+.eco-stage-drop { align-self: flex-start; padding: 1px var(--sp-2); border-radius: var(--r-pill); font-size: var(--fs-caption); font-weight: var(--fw-semibold); color: var(--status-danger-fg); background: var(--status-danger-bg); }
+.eco-stage-drop.is-warn { color: var(--status-warning-fg); background: var(--status-warning-bg); }
+
+/* ---- Header option A: one compact title bar ---- */
+.eco-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-5); }
+.eco-bar-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.eco-bar-copy h1 { margin: 0; font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--fw-bold); letter-spacing: var(--ls-title); color: var(--text-strong); }
+.eco-bar-sub { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--text-muted); }
+.eco-bar .val-actions button { gap: 6px; }
+.eco-bar .val-actions button svg { margin-right: 6px; flex: none; }
+
+/* =================================================================================
+   Subtle gradients. The hero surfaces use a light tint of each layout's gradient stops
+   on the card surface, with strong text, instead of a saturated fill with white text.
+   ================================================================================= */
+.eco-page, .eco-dialog, .eco-sheet {
+  --eco-soft: linear-gradient(135deg,
+    color-mix(in srgb, var(--eco-grad-a) 11%, var(--surface-card)) 0%,
+    color-mix(in srgb, var(--eco-grad-b) 8%, var(--surface-card)) 55%,
+    color-mix(in srgb, var(--eco-grad-c) 10%, var(--surface-card)) 100%);
+  --eco-soft-line: color-mix(in srgb, var(--eco-grad-b) 22%, var(--line));
+  --eco-accent-ink: color-mix(in srgb, var(--eco-grad-a) 80%, var(--text-strong));
+}
+
+/* Capacity KPI card */
+.eco-kpi.is-hero { background: var(--eco-soft); box-shadow: inset 0 0 0 1px var(--eco-soft-line), var(--elev-raised); }
+.eco-kpi.is-hero, .eco-kpi.is-hero .eco-kpi-value { color: var(--text-strong); }
+.eco-kpi.is-hero .eco-kpi-value { color: var(--eco-accent-ink); }
+.eco-kpi.is-hero .eco-kpi-label, .eco-kpi.is-hero .eco-kpi-unit, .eco-kpi.is-hero .eco-kpi-note, .eco-kpi.is-hero .eco-kpi-foot { color: var(--color-text-secondary); }
+.eco-kpi.is-hero .eco-kpi-delta { color: var(--status-success-fg); background: var(--status-success-bg); }
+.eco-kpi.is-hero .eco-kpi-foot { border-top-color: var(--eco-soft-line); }
+.eco-kpi.is-hero .eco-meter { background: var(--surface-sunken); }
+
+/* Answer band */
+.eco-answer { color: var(--text-strong); background: var(--eco-soft); box-shadow: inset 0 0 0 1px var(--eco-soft-line), var(--elev-raised); }
+.eco-answer-q { color: var(--text-muted); opacity: 1; }
+.eco-answer-h b { color: var(--eco-accent-ink); }
+.eco-answer-base { color: var(--color-text-brand); opacity: 1; }
+.eco-proof li { background: color-mix(in srgb, var(--surface-card) 72%, transparent); box-shadow: inset 0 0 0 1px var(--eco-soft-line); color: var(--color-text-secondary); }
+.eco-proof li b { color: var(--text-strong); }
+
+/* Proof funnel: the counted stage */
+.eco-stage.is-final { color: var(--text-strong); background: var(--eco-soft); }
+.eco-stage.is-final .eco-stage-k, .eco-stage.is-final .eco-stage-note { color: var(--color-text-secondary); }
+.eco-stage.is-final .eco-stage-v { color: var(--eco-accent-ink); }
+.eco-stage.is-final .eco-stage-bar i { background: color-mix(in srgb, var(--eco-grad-a) 22%, var(--surface-card)); box-shadow: inset 0 0 0 1px var(--eco-soft-line); }
+
+/* Worker cards and crew strip */
+.eco-wcard.is-lead { box-shadow: inset 0 0 0 1px var(--eco-soft-line), var(--elev-raised); background: var(--eco-soft); }
+.eco-strip { background: var(--eco-soft); box-shadow: inset 0 0 0 1px var(--eco-soft-line); }
+.eco-strip-big { background: none; color: var(--eco-accent-ink); -webkit-background-clip: border-box; background-clip: border-box; }
+
+/* Bars and splits: lighter fills */
+.eco-meter i.is-brand, .eco-track i.is-brand { background: linear-gradient(90deg, color-mix(in srgb, var(--eco-grad-a) 70%, var(--surface-card)), color-mix(in srgb, var(--eco-grad-c) 70%, var(--surface-card))); }
+.eco-split-seg { background: color-mix(in srgb, var(--eco-c) 72%, var(--surface-card)); }
+
+/* Layout preview dropdown */
+.eco-switcher-select { position: relative; display: inline-flex; }
+.eco-switcher-select::after { content: "▾"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--text-muted); pointer-events: none; }
+.eco-switcher-select select { appearance: none; min-width: 150px; padding: 8px 32px 8px 14px; border: 0; border-radius: var(--r-pill); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line-strong); font: inherit; font-size: var(--fs-body-sm); font-weight: var(--fw-semibold); color: var(--text-strong); cursor: pointer; }
+.eco-switcher-select select:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+
+/* Header with merged filter bar (no tabs) */
+.eco-head { display: flex; flex-direction: column; gap: var(--sp-3); }
+.eco-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); }
+.eco-toolbar-range { margin-left: auto; }
+.eco-row-cta { display: inline-flex; align-items: center; gap: 2px; font-size: var(--fs-caption); font-weight: var(--fw-semibold); color: var(--color-text-brand); }
+
+/* Workspace: fixed to IT, shown read-only rather than as a choice. */
+.eco-scope-ro { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: var(--r-control); background: var(--surface-sunken); font-size: var(--fs-caption); color: var(--text-muted); }
+.eco-scope-ro-label::after { content: ":"; }
+.eco-scope-ro-value { font-weight: var(--fw-semibold); color: var(--text-strong); }
+
+/* Info popover (Dew Popover). It is portalled to <body>, outside the app shell, so it uses Dew's global
+   tokens and fixed sizes rather than the shell's spacing tokens. */
+.eco-pop { box-sizing: border-box; width: min(320px, calc(100vw - 32px)); padding: 16px; border-radius: 12px; background: var(--color-fill-surface, #fff); border: 1px solid var(--color-boundary-border-mildest); box-shadow: 0 12px 32px -12px color-mix(in srgb, var(--color-text-primary) 28%, transparent); font-family: var(--base-font-family); color: var(--color-text-primary); z-index: 40; }
+.eco-pop-title { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--color-text-primary); }
+.eco-pop-body { display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 19px; color: var(--color-text-secondary); }
+.eco-pop-body p { margin: 0; }
+.eco-pop-body ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.eco-pop-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--color-text-brand); text-decoration: none; }
+.eco-info { color: var(--text-muted); }
+
+/* Export at the right end of the filter bar */
+.eco-toolbar-actions { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+
+/* Worker page back link */
+.eco-back { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; font-size: var(--fs-body-sm); font-weight: var(--fw-semibold); color: var(--color-text-brand); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .eco-pop-link:hover, .eco-back:hover { text-decoration: underline; } }
+
+/* Period picker: presets + Custom with a date-range panel */
+.eco-period { position: relative; display: inline-flex; align-items: center; gap: var(--sp-2); }
+.eco-period-edit { padding: 0; border: 0; background: none; font: inherit; font-size: var(--fs-caption); font-weight: var(--fw-semibold); color: var(--color-text-brand); cursor: pointer; }
+.eco-period-panel { position: absolute; top: calc(100% + 8px); left: 0; z-index: 25; width: 340px; display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-4); border-radius: var(--r-card); background: var(--surface-card); box-shadow: inset 0 0 0 1px var(--line), var(--elev-overlay); }
+.eco-period-title { margin: 0; font-size: var(--fs-body); font-weight: var(--fw-semibold); color: var(--text-strong); }
+.eco-period-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.eco-period-quick button { padding: 4px 10px; border: 0; border-radius: var(--r-pill); background: var(--surface-sunken); font: inherit; font-size: var(--fs-caption); color: var(--color-text-secondary); cursor: pointer; }
+.eco-period-fields { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+.eco-period-fields label { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-caption); color: var(--text-muted); }
+.eco-period-fields input { padding: 7px 8px; border: 0; border-radius: var(--r-control); box-shadow: inset 0 0 0 1px var(--line-strong); font: inherit; font-size: var(--fs-body-sm); color: var(--text-strong); background: var(--surface-card); }
+.eco-period-msg { margin: 0; font-size: var(--fs-caption); color: var(--text-muted); }
+.eco-period-msg.is-err { color: var(--status-danger-fg); }
+.eco-period-actions { display: flex; justify-content: flex-end; gap: var(--sp-2); }
+@media (hover: hover) and (pointer: fine) { .eco-period-quick button:hover { color: var(--color-text-brand); } }
+.eco-toolbar { flex-wrap: nowrap; }
+.eco-toolbar > * { flex-shrink: 0; }
+.eco-scope-ro { flex-shrink: 1; min-width: 0; overflow: hidden; }
+@media (max-width: 1200px) { .eco-toolbar { flex-wrap: wrap; } }
+
+/* Work handled: the label and its info button sit on one line. */
+.eco-worktile .eco-kpi-label { display: inline-flex; align-items: center; gap: var(--sp-2); }
+
+/* The filter bar stays at the top while the page scrolls. .eco-head drops its own box so the bar's container is the whole page. */
+.eco-page > .eco-head, .eco-page > * > .eco-head { display: contents; }
+.eco-head > .eco-bar { margin-bottom: calc(var(--sp-3) - var(--sp-6)); } /* the page's own row gap is sp-6 */
+.eco-toolbar { position: sticky; top: 0; z-index: 6; padding-top: var(--sp-2); background: var(--surface-card, #fff); }
+
+/* Worker Overview: just the date filter, at the same size as the Value page. */
+.eco-head.is-bare .eco-toolbar { padding-bottom: var(--sp-4); }
+.eco-head.is-bare .eco-toolbar .ui-seg .ui-seg-option { font-size: 13px; line-height: 20px; }

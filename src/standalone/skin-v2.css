@@ -1,0 +1,141 @@
+/* v2 skin: after the AI Agent Studio 2026 reference (Figma H2 · AI Agent Studio, "Multi agent orchestration").
+   One white frame on the container grey, a white 240px sidebar split from the page by one divider,
+   20px semibold page titles, 12px-radius cards with a mildest border and a 1px shadow. Dew tokens only. */
+
+.dsc.sa {
+  --dsc-sidebar: 240px;
+  --v2-line: var(--color-boundary-border-mildest);
+  --v2-line-strong: var(--color-boundary-border-milder);
+  --v2-shadow: 1px 1px 1px var(--color-shadow-5, rgba(18, 51, 76, 0.05));
+  --v2-shadow-lift: 0 2px 8px var(--color-shadow-10, rgba(18, 51, 76, 0.1));
+  --v2-radius: var(--border-radius-large);
+  --v2-ink: var(--color-text-primary);
+  --v2-ink-2: var(--color-text-secondary);
+  box-sizing: border-box;
+  padding: var(--spacing-100);
+  background: var(--color-fill-container);
+}
+
+/* The frame: sidebar and page share one white card. */
+.dsc.sa .dsc-shell {
+  padding: 0;
+  gap: 0;
+  background: var(--color-fill-surface);
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius);
+  box-shadow: var(--v2-shadow);
+  overflow: hidden;
+}
+.dsc.sa .dsc-sidebar {
+  background: linear-gradient(180deg, var(--color-fill-container) 0, var(--color-fill-surface) 160px);
+  border: 0;
+  border-right: 1px solid var(--v2-line);
+  border-radius: 0;
+  box-shadow: none;
+}
+.dsc.sa .dsc-center,
+.dsc.sa .dsc-assistant {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.dsc.sa .dsc-assistant,
+.dsc.sa .dsc-shell > :nth-child(3) { border-left: 1px solid var(--v2-line); }
+
+/* Sidebar: brand, quiet divider, 36px rows, the pale info fill on the selected row. */
+.dsc.sa .dsc-sidebar-brand { padding: var(--spacing-250) var(--spacing-250) 0; }
+.dsc.sa .dsc-sidebar-brand img { width: 36px; height: 36px; }
+.dsc.sa .dsc-sidebar-brand-title { font-weight: var(--font-weight-semi-bold); }
+.dsc.sa .dsc-sidebar-divider { margin: var(--spacing-200) var(--spacing-250) 0; }
+.dsc.sa .dsc-sidebar-scroll { padding: var(--spacing-100) var(--spacing-150) var(--spacing-150); gap: var(--spacing-150); }
+.dsc.sa .dsc-nav-list { gap: var(--spacing-025); }
+.dsc.sa .dsc-nav-link { min-height: 36px; padding: 0 var(--spacing-150); border-radius: var(--border-radius-medium); font-size: var(--fs-body); }
+.dsc.sa .dsc-nav-link.is-active { background: var(--color-fill-semantic-info-mildest); }
+.dsc.sa .sa-newchat { padding: var(--spacing-100) 0 var(--spacing-050); }
+.dsc.sa .sa-usage { margin: 0 0 var(--spacing-100); border: 1px solid var(--v2-line); box-shadow: var(--v2-shadow); }
+
+/* Page: left-aligned, 1000px column, 24px top. */
+.dsc.sa .dsc-center-inner {
+  --page-pad-x: 28px;
+  max-width: calc(1000px + 2 * var(--page-pad-x));
+  margin: 0;
+  padding: var(--spacing-300) var(--page-pad-x) var(--spacing-600);
+  gap: var(--spacing-250);
+}
+.dsc.sa .dsc-center-inner h1,
+.dsc.sa .sa-hello-title,
+.dsc.sa .dsc-page-title {
+  margin-top: 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: var(--font-weight-semi-bold, 600);
+  letter-spacing: 0;
+  color: var(--v2-ink);
+}
+.dsc.sa .sa-hello { margin-bottom: var(--spacing-100); }
+.dsc.sa .sa-hello-sub,
+.dsc.sa .dsc-page-lede { font-size: var(--fs-body); line-height: 20px; color: var(--v2-ink-2); }
+
+/* Cards: 12px radius, mildest border, 1px shadow. */
+.dsc.sa .lc-card,
+.dsc.sa .an-card {
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius);
+  box-shadow: var(--v2-shadow);
+}
+.dsc.sa .mc-grid { gap: var(--spacing-200); }
+.dsc.sa .mc-card {
+  gap: var(--spacing-150);
+  padding: var(--spacing-200);
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius);
+  box-shadow: var(--v2-shadow);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dsc.sa .mc-card:hover { border-color: var(--v2-line-strong); box-shadow: var(--v2-shadow-lift); }
+}
+.dsc.sa .mc-title { font-size: var(--fs-body); line-height: 20px; }
+
+/* Home setup: each step is its own card, as in the reference's quick-steps accordion. */
+.dsc.sa .ss-check { margin-top: 0; overflow: visible; background: none; border: 0; box-shadow: none; }
+.dsc.sa .ss-check-main { padding: 0; gap: var(--spacing-200); }
+.dsc.sa .ss-check-head { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--spacing-200); }
+.dsc.sa .ss-check-head > :first-child { font-size: 18px; line-height: 24px; font-weight: var(--font-weight-semi-bold); color: var(--v2-ink); margin: 0; }
+.dsc.sa .ss-check-bar { flex: 0 0 120px; height: 6px; }
+.dsc.sa .ss-check-bar i { background: var(--color-fill-brand); }
+.dsc.sa .ss-steps { gap: var(--spacing-200); }
+.dsc.sa .ss-step {
+  padding: 0;
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius);
+  background: var(--color-fill-surface);
+  box-shadow: var(--v2-shadow);
+  transition: border-color 160ms ease-out, box-shadow 160ms ease-out;
+}
+.dsc.sa .ss-step:first-child { border-top: 1px solid var(--v2-line); }
+.dsc.sa .ss-step.is-open { border-color: var(--color-boundary-semantic-info-mild, var(--v2-line-strong)); box-shadow: var(--v2-shadow-lift); }
+.dsc.sa .ss-step-h { min-height: 56px; padding: var(--spacing-150) var(--spacing-200); gap: var(--spacing-200); }
+.dsc.sa .ss-step.is-open .ss-step-h { border-bottom: 1px solid var(--v2-line); }
+.dsc.sa .ss-step-n {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--v2-line-strong);
+  font-size: var(--fs-caption);
+  font-weight: var(--font-weight-medium);
+  color: var(--v2-ink);
+}
+.dsc.sa .ss-step.is-done .ss-step-n { border-color: var(--color-boundary-semantic-success-mild, var(--v2-line-strong)); color: var(--color-icon-semantic-success, var(--v2-ink)); }
+.dsc.sa .ss-step-t { font-size: var(--fs-body); line-height: 20px; font-weight: var(--font-weight-semi-bold); }
+.dsc.sa .ss-step-b,
+.dsc.sa .ss-step-done,
+.dsc.sa .ss-step-note { margin: 0; padding: 0 var(--spacing-200) var(--spacing-200) calc(var(--spacing-200) + 28px + var(--spacing-200)); }
+.dsc.sa .ss-step.is-open .ss-step-b { padding-top: var(--spacing-200); padding-left: var(--spacing-200); gap: var(--spacing-150); }
+.dsc.sa .ss-step-act { padding-top: var(--spacing-100); }
+
+/* Tables and section heads keep one hairline, no grey boxes in grey boxes. */
+.dsc.sa .an-table th { font-weight: var(--font-weight-medium); color: var(--v2-ink-2); }
+
+@media (prefers-reduced-motion: reduce) { .dsc.sa .ss-step, .dsc.sa .mc-card { transition: none; } }
+
+.dsc.sa .sa-home > .ss-check, .dsc.sa .ss-check { margin-top: var(--spacing-200); }
+.dsc.sa .ss-check-bar { background: var(--color-boundary-border-mildest); border-radius: 3px; }

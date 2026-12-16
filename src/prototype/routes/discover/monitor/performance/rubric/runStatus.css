@@ -1,0 +1,10 @@
+/* The preview run's marks: a ring on the Preview button and one blue dot on the Rubric button for every state. It pulses while the preview runs. */
+.rs-ring { width: 16px; height: 16px; flex: none; }
+.rs-ring circle { fill: none; stroke-width: 2; }
+.rs-ring-t { stroke: color-mix(in srgb, currentColor 22%, transparent); }
+.rs-ring-a { stroke: var(--color-fill-brand); stroke-linecap: round; transition: stroke-dashoffset 250ms linear; }
+.rs-dot { display: inline-block; flex: none; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; vertical-align: middle; }
+.rs-dot { background: var(--color-fill-brand); }
+.rs-dot.is-running { animation: rs-pulse 1.4s ease-in-out infinite; }
+@keyframes rs-pulse { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .rs-dot.is-running { animation: none; } .rs-ring-a { transition: none; } }

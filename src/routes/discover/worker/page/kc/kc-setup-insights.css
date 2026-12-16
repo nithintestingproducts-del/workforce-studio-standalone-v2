@@ -1,0 +1,11 @@
+/* Knowledge Curator's Recommendations before it is live (Figma 49819:166148): the picture, then a title and a line, centred. */
+.ks-page { display: grid; justify-items: center; gap: var(--spacing-300); padding-block: var(--spacing-200); }
+/* The frame is 800 x 360 with a 20px radius; the picture is a little taller than its frame, as in the design, and the star sits over its centre. */
+.ks-art { position: relative; width: 100%; max-width: 800px; aspect-ratio: 800 / 360; border-radius: 20px; overflow: hidden; background: var(--color-fill-semantic-highlight-mildest); }
+.ks-art-bg { position: absolute; left: 0; top: -11.11%; width: 100%; height: 111.11%; max-width: none; object-fit: cover; pointer-events: none; }
+.ks-art-star { position: absolute; left: 48.75%; top: 34.17%; width: 11.625%; height: auto; aspect-ratio: 1; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .ks-art-star { animation: ks-breathe 3.2s ease-in-out infinite; } }
+@keyframes ks-breathe { 50% { transform: scale(1.06); } }
+.ks-copy { display: grid; justify-items: center; gap: var(--spacing-100); text-align: center; }
+.ks-title { margin: 0; font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: var(--ls-title); font-weight: var(--font-weight-regular, 400); color: var(--color-text-primary); }
+.ks-body { margin: 0; max-width: 594px; font-size: var(--fs-body); line-height: 20px; letter-spacing: 0.04px; font-weight: var(--font-weight-medium); color: var(--color-text-primary); }

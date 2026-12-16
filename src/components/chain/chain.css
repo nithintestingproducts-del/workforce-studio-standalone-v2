@@ -1,0 +1,97 @@
+/* The chain of events, shared by Try and Logs. Dew tokens only; the spinner is the one thing that moves, and it stops for reduced motion. */
+.ch-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-150); }
+.ch-row { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: var(--spacing-150); align-items: start; }
+.ch-state { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--color-fill-container); color: var(--color-text-secondary); }
+.ch-row.is-done .ch-state { background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); }
+.ch-row.is-failed .ch-state { background: var(--color-fill-semantic-error-mildest); color: var(--color-text-semantic-error); }
+.ch-spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--color-boundary-border-mild); border-top-color: var(--color-fill-brand); animation: ch-rot 700ms linear infinite; }
+@keyframes ch-rot { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ch-spin { animation-duration: 2400ms; } }
+
+.ch-body { min-width: 0; display: grid; gap: var(--spacing-050); }
+.ch-line { min-height: 20px; display: flex; align-items: center; flex-wrap: wrap; gap: var(--spacing-100); }
+.ch-line b { font-size: var(--fs-body); line-height: 20px; font-weight: var(--font-weight-medium); color: var(--color-text-primary); overflow-wrap: anywhere; }
+.ch-row.is-processing .ch-line b { color: var(--color-text-secondary); }
+.ch-line .jb-mark { width: 16px; height: 16px; border-radius: 4px; font-size: 10px; flex: none; }
+.ch-line .jb-mark.is-logo img { width: 12px; height: 12px; }
+.ch-note { margin: 0; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.ch-row.is-failed .ch-note { color: var(--color-text-semantic-error); }
+.ch-json-btn { display: inline-flex; margin-left: auto; }
+
+/* What it was given and what it found: the same small box as a log's tool card. */
+.ch-rows { margin: var(--spacing-050) 0 0; display: grid; gap: var(--spacing-100); padding: var(--spacing-150) var(--spacing-200); border-radius: var(--border-radius-large); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); }
+.ch-rows div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--spacing-150); font-size: var(--fs-caption); line-height: var(--lh-caption); }
+.ch-rows dt { color: var(--color-text-secondary); }
+.ch-rows dd { margin: 0; color: var(--color-text-primary); overflow-wrap: anywhere; }
+
+/* The JSON overlay: one surface, a single border and shadow. */
+.ch-json-pop.ch-json-pop { padding: 0; background: transparent; border-radius: var(--border-radius-large); box-shadow: none; border: 0; z-index: 1200; }
+.ch-json { display: grid; gap: var(--spacing-100); width: min(420px, calc(100vw - 32px)); max-height: 360px; overflow: auto; padding: var(--spacing-200); border-radius: var(--border-radius-large); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest), 0 8px 24px -8px var(--color-shadow-20); }
+.ch-json h4 { margin: var(--spacing-050) 0 0; font-size: var(--fs-caption); line-height: var(--lh-caption); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--color-text-secondary); }
+.ch-json pre { margin: 0; padding: var(--spacing-150); border-radius: var(--border-radius-medium); background: var(--color-fill-container); font: 12px/18px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--color-text-primary); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ch-json-fn { margin: 0; } .ch-json-fn code { font: 600 12px/18px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--color-text-primary); }
+
+/* Sources. */
+.ch-marks { margin-left: 2px; } .ch-marks sup { margin-left: 2px; font-size: 10px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-brand); }
+/* With a link behind them the numbers are buttons: a small hit area with its own hover and focus, not a bare superscript. */
+.ch-marks.is-links { display: inline-flex; gap: 2px; margin-left: var(--spacing-050); vertical-align: baseline; }
+.ch-mark-btn { all: unset; box-sizing: border-box; display: inline-grid; place-items: center; min-width: 16px; height: 16px; padding: 0 var(--spacing-025); border-radius: var(--border-radius-small); cursor: pointer; transition: background-color 120ms var(--ease-out); }
+.ch-mark-btn sup { margin: 0; line-height: 1; }
+.ch-mark-btn:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 1px; }
+.ch-mark-btn:active { transform: scale(0.94); }
+@media (hover: hover) and (pointer: fine) { .ch-mark-btn:hover { background: var(--color-fill-semantic-info-mildest); } }
+.ch-cites { display: grid; gap: var(--spacing-100); margin-top: var(--spacing-100); }
+.ch-cites-btn { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: var(--spacing-100); width: fit-content; min-height: 28px; padding: 0 var(--spacing-150) 0 var(--spacing-100); border-radius: var(--border-radius-circular); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--font-weight-medium); color: var(--color-text-primary); cursor: pointer; }
+.ch-cites-btn:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+.ch-cites-icons { display: inline-flex; gap: 2px; } .ch-cites-icons .jb-mark { width: 16px; height: 16px; border-radius: 4px; font-size: 10px; } .ch-cites-icons .jb-mark.is-logo img { width: 12px; height: 12px; }
+.ch-caret { width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-1px) rotate(45deg); transition: transform 150ms var(--ease-out); } .ch-caret.is-open { transform: translateY(1px) rotate(-135deg); }
+.ch-cites-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-100); }
+/* One row: the number and the first line (the title) share a 20px line, so they sit on one centre; the quote and the app follow under the title. */
+.ch-cites-list li { display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: start; column-gap: var(--spacing-150); padding: var(--spacing-150) var(--spacing-200); border-radius: var(--border-radius-large); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); transition: box-shadow 200ms var(--ease-out); }
+.ch-cites-list li.is-focus { box-shadow: inset 0 0 0 1px var(--color-boundary-brand); }
+.ch-cite-n { display: flex; align-items: center; height: var(--lh-body); }
+.ch-cite-body { display: grid; justify-items: start; gap: var(--spacing-025); min-width: 0; }
+.ch-cite-body > a, .ch-cite-body > b { max-width: 100%; font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--font-weight-semi-bold); overflow-wrap: anywhere; }
+.ch-cite-body > b { color: var(--color-text-primary); }
+.ch-cite-body p { margin: 0; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+.ch-cite-body small { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-placeholder); }
+
+/* The preview's look: light, 12px, a rail with a tick for each step. The verb is plain text and what it was about is a one-line chip. */
+/* One straight rail: every step on the same line, in order. */
+.ch-rail { list-style: none; margin: 0; padding: 0; display: grid; font-size: 12px; line-height: 18px; }
+.ch-rail { position: relative; }
+.ch-rail-row { position: relative; display: grid; grid-template-columns: 16px minmax(0, 1fr); column-gap: var(--spacing-100); align-items: start; padding: 4px 0; }
+/* The rail: one line down the markers' centres. A nested group has its own, in from its parent. */
+.ch-rail > .ch-rail-row::before { content: ''; position: absolute; left: 7.5px; top: 0; bottom: 0; width: 1px; background: var(--color-boundary-border-milder); }
+.ch-rail > .ch-rail-row:first-child::before { top: 14px; }
+.ch-rail > .ch-rail-row:last-child::before { bottom: calc(100% - 14px); }
+.ch-rail > .ch-rail-row:only-child::before { display: none; }
+.ch-mark { position: relative; z-index: 1; display: grid; place-items: center; width: 16px; height: 16px; margin-top: 1px; border-radius: 50%; background: var(--color-fill-surface); color: var(--color-text-semantic-success); }
+.ch-rail-row.is-failed > .ch-mark { color: var(--color-text-semantic-error); }
+.ch-rail-row.is-processing > .ch-mark { color: var(--color-fill-brand); }
+.ch-mark svg { width: 12px; height: 12px; stroke-width: 3; }
+.ch-mark .ch-spin { width: 11px; height: 11px; border-width: 1.5px; }
+.ch-rail-body { min-width: 0; display: grid; gap: 2px; }
+.ch-rail-line { display: flex; align-items: flex-start; gap: 6px; min-height: 20px; min-width: 0; }
+.ch-verb { flex: none; padding-top: 1px; font-size: 12px; line-height: 18px; font-weight: var(--font-weight-regular, 400); color: var(--color-text-secondary); }
+.ch-verb.is-plain { color: var(--color-text-primary); font-weight: var(--font-weight-medium); }
+.ch-rail-row.is-processing > .ch-rail-body .ch-verb.is-plain { color: var(--color-text-secondary); }
+/* One line, cut with an ellipsis when it does not fit: the full name is on hover. */
+.ch-chip { display: inline-flex; align-items: center; gap: 5px; min-height: 20px; min-width: 0; max-width: 100%; flex: 0 1 auto; padding: 0 8px 0 4px; border-radius: 10px; background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); font-size: 12px; line-height: 18px; font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
+.ch-chip-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-chip .jb-mark { width: 14px; height: 14px; border-radius: 4px; font-size: 9px; flex: none; }
+.ch-chip .jb-mark.is-logo img { width: 10px; height: 10px; }
+.ch-more { all: unset; box-sizing: border-box; margin-left: auto; flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: var(--border-radius-medium); color: var(--color-text-secondary); cursor: pointer; }
+.ch-more:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 1px; }
+@media (hover: hover) and (pointer: fine) { .ch-more:hover { background: var(--color-fill-container); color: var(--color-text-primary); } }
+.ch-rail .ch-note { font-size: 12px; line-height: 18px; }
+/* What it found, in a line; the technical details are one more click away. */
+.ch-call { display: grid; gap: 4px; margin: 2px 0 0 2px; padding-left: 10px; border-left: 1px solid var(--color-boundary-border-mild); }
+.ch-result { margin: 0; font-size: 12px; line-height: 18px; color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.ch-tech { all: unset; box-sizing: border-box; width: fit-content; font-size: 12px; line-height: 18px; font-weight: var(--font-weight-medium); color: var(--color-text-semantic-info); cursor: pointer; }
+.ch-tech:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; border-radius: 4px; }
+.ch-call p { margin: 0; } .ch-call code { font: 600 12px/18px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--color-text-primary); }
+.ch-call h4 { margin: 2px 0 0; font-size: 11px; line-height: 16px; letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--color-text-secondary); }
+.ch-call pre { margin: 0; padding: 6px 8px; border-radius: var(--border-radius-medium); background: var(--color-fill-container); font: 12px/18px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--color-text-primary); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ch-cites.is-button { margin-top: 0; }
+.ch-cites-trigger { display: inline-flex; width: fit-content; }

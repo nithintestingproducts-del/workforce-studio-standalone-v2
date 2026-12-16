@@ -1,0 +1,77 @@
+/*
+  The page after Deploy: one calm surface, a soft glow behind the crew, confetti on top. Every entrance animates only opacity and
+  transform, and reduced motion gets the finished page with no travel.
+*/
+.dc {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: var(--spacing-400) var(--spacing-200);
+  background: var(--color-fill-surface);
+  animation: dc-fade 260ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+.dc-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 36% at 50% 30%, rgb(59 130 246 / 0.14), transparent 70%),
+    radial-gradient(30% 30% at 30% 60%, rgb(236 72 153 / 0.08), transparent 70%),
+    radial-gradient(30% 30% at 72% 62%, rgb(34 197 94 / 0.09), transparent 70%);
+}
+.dc-confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+
+.dc-inner { position: relative; z-index: 1; width: min(640px, 100%); display: grid; justify-items: center; gap: var(--spacing-200); text-align: center; }
+
+/* The crew, overlapping, with two rings breathing out behind them and a green tick on top. */
+.dc-hero { position: relative; display: grid; place-items: center; width: 260px; height: 150px; margin-bottom: var(--spacing-100); }
+.dc-ring { position: absolute; width: 150px; height: 150px; border-radius: 50%; border: 1.5px solid rgb(59 130 246 / 0.25); animation: dc-ring 2400ms ease-out 400ms infinite both; }
+.dc-ring.is-2 { animation-delay: 1600ms; }
+.dc-stack { position: relative; display: flex; align-items: center; }
+.dc-av { display: inline-flex; margin-left: -14px; border-radius: 50%; box-shadow: 0 0 0 4px var(--color-fill-surface), 0 10px 24px -8px color-mix(in srgb, var(--color-shadow-100) 35%, transparent); animation: dc-pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.dc-av:first-child { margin-left: 0; z-index: 1; }
+.dc-tick { position: absolute; right: 28px; bottom: 6px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--color-text-semantic-success); color: var(--color-text-inverse); box-shadow: 0 0 0 4px var(--color-fill-surface), 0 8px 18px -6px rgb(31 138 76 / 0.6); animation: dc-pop 480ms cubic-bezier(0.34, 1.56, 0.64, 1) 700ms both; }
+
+.dc-live { display: inline-flex; align-items: center; gap: var(--spacing-100); padding: var(--spacing-050) var(--spacing-150); border-radius: var(--border-radius-circular); background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); font-size: var(--fs-caption); font-weight: var(--font-weight-semi-bold); animation: dc-rise 420ms var(--ease-out, ease-out) 380ms both; }
+.dc-live i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: dc-pulse 1600ms ease-in-out infinite; }
+
+.dc h1 { margin: 0; font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--fw-bold, 700); letter-spacing: var(--ls-title); color: var(--color-text-primary); text-wrap: balance; outline: none; animation: dc-rise 480ms var(--ease-out, ease-out) 440ms both; }
+.dc-lead { margin: 0; max-width: 46ch; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-secondary); animation: dc-rise 480ms var(--ease-out, ease-out) 500ms both; }
+.dc-lead b { color: var(--color-text-primary); font-weight: var(--font-weight-semi-bold); }
+
+/* Who is live, as chips that settle in one after another. */
+.dc-crew { list-style: none; margin: var(--spacing-100) 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--spacing-100); }
+.dc-crew li { display: flex; align-items: center; gap: var(--spacing-100); padding: var(--spacing-075) var(--spacing-150) var(--spacing-075) var(--spacing-075); border-radius: var(--border-radius-circular); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest), 0 2px 6px -2px color-mix(in srgb, var(--color-shadow-100) 12%, transparent); text-align: left; animation: dc-rise 420ms var(--ease-out, ease-out) both; }
+.dc-crew b { display: block; font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.dc-crew small { display: block; font-size: 12px; line-height: 14px; color: var(--color-text-secondary); }
+.dc-dot { width: 8px; height: 8px; margin-left: var(--spacing-050); border-radius: 50%; background: var(--color-text-semantic-success); box-shadow: 0 0 0 3px var(--color-fill-semantic-success-mildest); }
+
+/* What happens now: three numbered lines in one card. */
+.dc-next { width: 100%; margin-top: var(--spacing-150); padding: var(--spacing-250, var(--spacing-250)); border-radius: var(--onb-radius-card, 12px); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest), 0 12px 32px -16px color-mix(in srgb, var(--color-shadow-100) 22%, transparent); text-align: left; animation: dc-rise 520ms var(--ease-out, ease-out) 760ms both; }
+.dc-next h2 { margin: 0 0 var(--spacing-150); font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--font-weight-semi-bold); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--color-text-secondary); }
+.dc-next ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-150); }
+.dc-next li { display: flex; align-items: flex-start; gap: var(--spacing-150); }
+.dc-next b { display: block; font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.dc-next small { display: block; font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--color-text-secondary); }
+.dc-k { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--color-fill-container); color: var(--color-text-primary); font-size: var(--fs-caption); font-weight: var(--font-weight-semi-bold); }
+
+.dc-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--spacing-150); margin-top: var(--spacing-150); animation: dc-rise 480ms var(--ease-out, ease-out) 880ms both; }
+.dc-foot { margin: 0; font-size: var(--fs-caption); color: var(--color-text-secondary); animation: dc-rise 480ms var(--ease-out, ease-out) 940ms both; }
+
+@keyframes dc-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dc-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes dc-pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes dc-ring { from { opacity: 0.9; transform: scale(0.8); } to { opacity: 0; transform: scale(1.7); } }
+@keyframes dc-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+@media (max-width: 640px) {
+  .dc-hero { transform: scale(0.85); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc, .dc *, .dc *::before { animation: none !important; }
+  .dc-ring { display: none; }
+}

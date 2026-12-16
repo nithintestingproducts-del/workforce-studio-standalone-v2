@@ -1,0 +1,466 @@
+/* Knowledge Curator: Jobs, Logs and Simulations. Dew and repo alias tokens only. */
+
+.kco-head {
+  display: grid;
+  gap: var(--spacing-050);
+}
+
+.kco-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-100) var(--spacing-150);
+}
+
+.kc .kco-lead {
+  color: var(--color-text-secondary);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.kco-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-100);
+}
+
+/* ---- Tables --------------------------------------------------------------- */
+
+/* A container with inline-size containment has no width of its own. In a Dew Card that aligns its children to the start, that made it 0px wide and
+   the whole table invisible, so it takes the full width explicitly. */
+.kco-scroll {
+  width: 100%;
+  min-width: 0;
+  align-self: stretch;
+  overflow-x: auto;
+  border-radius: inherit;
+  container-type: inline-size;
+}
+
+.kco-scroll:focus-visible {
+  outline: 2px solid var(--color-boundary-brand);
+  outline-offset: -2px;
+}
+
+.kco-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--color-text-primary);
+}
+
+.kco-table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.kco-table th {
+  padding: var(--spacing-150) var(--spacing-200);
+  text-align: left;
+  vertical-align: bottom;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--font-weight-semi-bold);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  background: var(--color-fill-container);
+  border-bottom: 1px solid var(--color-boundary-border-mildest);
+  white-space: nowrap;
+}
+
+.kco-table th small {
+  display: block;
+  font-size: var(--fs-caption);
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: var(--fw-regular);
+}
+
+.kco-table td {
+  padding: var(--spacing-150) var(--spacing-200);
+  vertical-align: top;
+  border-top: 1px solid var(--color-boundary-border-mildest);
+}
+
+.kco-table tbody tr:first-child td {
+  border-top: 0;
+}
+
+.kco-table td b {
+  display: block;
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-primary);
+}
+
+.kco-sub {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  text-wrap: pretty;
+}
+
+.kco-num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.kco-nowrap {
+  white-space: nowrap;
+}
+
+.kco-wide {
+  min-width: 130px;
+}
+
+.kco-jobs-table .kco-job-cell {
+  min-width: 170px;
+  width: 26%;
+}
+
+.kco-jobs-table th,
+.kco-jobs-table td {
+  padding-inline: var(--spacing-100);
+}
+
+/* Let the output wrap so the table fits at 1440 without sideways scrolling. */
+.kco-jobs-table .kco-out-cell .kco-num {
+  white-space: normal;
+}
+
+.kco-jobs-table th:first-child,
+.kco-jobs-table td:first-child {
+  padding-inline-start: var(--spacing-200);
+}
+
+.kco-jobs-table th:last-child,
+.kco-jobs-table td:last-child {
+  padding-inline-end: var(--spacing-200);
+}
+
+.kco-sticky thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.kco-logs-table {
+  min-width: 760px;
+}
+
+.kco-empty-cell {
+  color: var(--color-text-secondary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kco-table tbody tr:hover {
+    background: var(--color-fill-container);
+  }
+}
+
+/* ---- Jobs: rows become cards at 1000px and below --------------------------- */
+
+.kco-how {
+  display: grid;
+  gap: var(--spacing-050);
+}
+
+.kco-how h3 {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-primary);
+}
+
+@container (max-width: 940px) {
+  .kco-jobs-table,
+  .kco-jobs-table tbody,
+  .kco-jobs-table tr,
+  .kco-jobs-table td {
+    display: block;
+  }
+
+  .kco-jobs-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .kco-jobs-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-150) var(--spacing-200);
+    padding: var(--spacing-200);
+    border-top: 1px solid var(--color-boundary-border-mildest);
+  }
+
+  .kco-jobs-table tbody tr:first-child {
+    border-top: 0;
+  }
+
+  .kco-jobs-table td,
+  .kco-jobs-table td:first-child,
+  .kco-jobs-table td:last-child {
+    width: auto;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .kco-jobs-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: var(--fs-caption);
+    line-height: var(--lh-caption);
+    letter-spacing: var(--ls-label);
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+
+  .kco-jobs-table td.kco-job-cell,
+  .kco-jobs-table .kco-job-cell,
+  .kco-jobs-table td.kco-trigger-cell,
+  .kco-jobs-table td.kco-out-cell {
+    grid-column: 1 / -1;
+  }
+
+  .kco-jobs-table td.kco-job-cell::before {
+    display: none;
+  }
+}
+
+/* ---- Logs ----------------------------------------------------------------- */
+
+.kco-filters {
+  display: grid;
+  gap: var(--spacing-150);
+}
+
+/* Status tabs on the left, search at the right end of the same row. */
+.kco-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-100); }
+.kco-toolbar > .kco-filters { flex: 0 1 auto; min-width: 0; }
+/* The five status tabs take most of the row, so the search is a compact field at its right end. */
+.kco-search { flex: 0 0 168px; width: 168px; min-width: 0; margin-left: auto; }
+
+.kco-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-100);
+}
+
+.kco-group-label {
+  min-width: 64px;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--font-weight-semi-bold);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.kc button.kco-chip:not([data-dew='true']):not(.dsc-ask-ai) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  min-height: 32px;
+  padding: 0 var(--spacing-150);
+  border: 1px solid var(--color-boundary-border-milder);
+  border-radius: var(--border-radius-circular);
+  background: var(--color-fill-surface);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  cursor: pointer;
+  transition: transform var(--dur-hover, 150ms) var(--ease-out);
+}
+
+.kco-chip em {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+}
+
+.kc button.kco-chip:not([data-dew='true']):not(.dsc-ask-ai)[aria-pressed='true'] {
+  background: var(--tint);
+  border-color: var(--color-boundary-brand);
+  color: var(--color-text-brand);
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.kc button.kco-chip:not([data-dew='true']):not(.dsc-ask-ai):active {
+  transform: scale(0.97);
+}
+
+.kc button.kco-chip:not([data-dew='true']):not(.dsc-ask-ai):focus-visible {
+  outline: 2px solid var(--color-boundary-brand);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kc button.kco-chip:not([data-dew='true']):not(.dsc-ask-ai):hover {
+    background: var(--color-fill-container);
+  }
+
+  .kc button.kco-chip:not([data-dew='true']):not(.dsc-ask-ai)[aria-pressed='true']:hover {
+    background: var(--tint);
+  }
+}
+
+.kco-count {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.kco-count:focus-visible {
+  outline: 2px solid var(--color-boundary-brand);
+  outline-offset: 2px;
+}
+
+.kco-more {
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing-150);
+  border-top: 1px solid var(--color-boundary-border-mildest);
+}
+
+/* ---- Simulations ---------------------------------------------------------- */
+
+.kco-sim-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-200);
+  padding: var(--spacing-250);
+}
+
+.kco-sim-top h3 {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.kco-bar {
+  height: 8px;
+  margin: 0 var(--spacing-250) var(--spacing-100);
+  border-radius: var(--border-radius-circular);
+  background: var(--color-fill-container);
+  overflow: hidden;
+}
+
+.kco-bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--border-radius-circular);
+  background: var(--color-fill-brand);
+  transform-origin: left center;
+  transition: transform 300ms var(--ease-out);
+}
+
+.kco-bar-text {
+  padding: 0 var(--spacing-250) var(--spacing-250);
+  color: var(--color-text-secondary);
+  font-size: var(--fs-body-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.kco-kpis {
+  display: grid;
+  gap: var(--spacing-150);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kco-kpi {
+  display: grid;
+  gap: var(--spacing-050);
+  padding: var(--spacing-200);
+  color: var(--color-text-secondary);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+}
+
+.kco-kpi b {
+  display: block;
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  font-weight: var(--font-weight-semi-bold);
+  letter-spacing: var(--ls-title);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+.kco-kpi small {
+  font-size: var(--fs-caption);
+  color: var(--color-text-secondary);
+}
+
+.kco-block {
+  display: grid;
+  gap: var(--spacing-100);
+}
+
+.kco-block h3 {
+  margin: 0;
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+  font-weight: var(--font-weight-semi-bold);
+  letter-spacing: var(--ls-section);
+  color: var(--color-text-primary);
+}
+
+.kco-shown {
+  color: var(--color-text-secondary);
+  font-size: var(--fs-body-sm);
+}
+
+@media (max-width: 1000px) {
+  .kco-kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .kco-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kco-group-label {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kco-bar i,
+  .kc button.kco-chip:not([data-dew='true']):not(.dsc-ask-ai) {
+    transition: none;
+  }
+}
+
+/* The status tabs: the count is information, so it is a soft blue pill (light fill, blue text), not Dew's solid brand badge. */
+.kco-tabs [role='tab'] span[data-dew='true'] {
+  min-width: 0; padding: 0 var(--spacing-100); background: var(--color-fill-semantic-info-mildest) !important; color: var(--color-text-semantic-info, var(--color-fill-brand)) !important;
+  border-radius: var(--border-radius-circular, 999px); font-size: var(--fs-caption); line-height: var(--lh-caption); height: auto; font-weight: var(--font-weight-medium); font-variant-numeric: tabular-nums;
+}
+.kco-tabs [role='tab'] span[data-dew='true'] * { color: inherit !important; }
+
+/* Five tabs are wider than a narrow page: the row scrolls inside its own box instead of widening the page. */
+.kco-tabs { max-width: 100%; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.kco-tabs::-webkit-scrollbar { display: none; }

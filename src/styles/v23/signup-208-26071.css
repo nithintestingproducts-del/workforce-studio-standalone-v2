@@ -1,0 +1,337 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;1,500;1,700&display=swap');
+
+.fw-signup {
+  --fw-signup-bg: #f7f7f4;
+  --fw-signup-bar: #efefec;
+  --fw-signup-ink: #111;
+  --fw-signup-muted: #6c6c6a;
+  --fw-signup-border: #cdcfd2;
+  min-height: 100%;
+  background: var(--fw-signup-bg);
+  color: var(--fw-signup-ink);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.fw-signup-announcement {
+  background: var(--fw-signup-bar);
+  padding: var(--spacing-075) var(--spacing-300);
+  display: flex;
+  justify-content: center;
+}
+
+.fw-signup-announcement-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-075);
+  flex-wrap: wrap;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--fw-signup-ink);
+  font-size: 14px;
+  line-height: 20px;
+  padding: 10px var(--spacing-150);
+  border-radius: var(--border-radius-medium);
+}
+
+.fw-signup-announcement-link strong {
+  font-weight: var(--font-weight-bold, 700);
+}
+
+.fw-signup-site-header {
+  padding: var(--spacing-150) clamp(var(--spacing-300), 8vw, 144px);
+}
+
+.fw-signup-freshworks-logo {
+  display: block;
+  height: auto;
+  max-width: 170px;
+}
+
+.fw-signup-main {
+  padding: var(--spacing-600) clamp(var(--spacing-300), 8vw, 150px) var(--spacing-400);
+}
+
+.fw-signup-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 660px);
+  gap: clamp(var(--spacing-500), 8vw, 120px);
+  max-width: 1620px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .fw-signup-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fw-signup-marketing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-700);
+}
+
+.fw-signup-trial-headline {
+  margin: 0;
+  font-family: Lora, Georgia, serif;
+  font-weight: var(--font-weight-medium);
+  font-size: clamp(28px, 3vw, 32px);
+  line-height: 40px;
+}
+
+.fw-signup-trial-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-200);
+  max-width: 600px;
+}
+
+.fw-signup-trial-list li {
+  display: flex;
+  gap: var(--spacing-150);
+  align-items: flex-start;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.fw-signup-trial-list img {
+  margin-top: 9px;
+  flex-shrink: 0;
+}
+
+.fw-signup-product-shot {
+  max-width: 600px;
+  border-radius: var(--border-radius-large);
+  overflow: hidden;
+}
+
+.fw-signup-product-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fw-signup-form-panel {
+  background: var(--fw-signup-bar);
+  border-radius: var(--border-radius-large);
+  padding: var(--spacing-400) var(--spacing-500) var(--spacing-700);
+}
+
+.fw-signup-form-title {
+  margin: 0;
+  font-family: Lora, Georgia, serif;
+  font-style: italic;
+  font-weight: var(--font-weight-medium);
+  font-size: clamp(32px, 4vw, 40px);
+  line-height: 48px;
+}
+
+.fw-signup-form-title-bold {
+  font-weight: var(--font-weight-bold, 700);
+}
+
+.fw-signup-form-subtitle {
+  margin: var(--spacing-200) 0 0;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.fw-signup-fields {
+  margin-top: var(--spacing-200);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-250);
+}
+
+.fw-signup-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+}
+
+.fw-signup-field-label {
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  padding-left: 10px;
+}
+
+.fw-signup-required {
+  color: var(--fw-signup-ink);
+}
+
+.fw-signup-input {
+  width: 100%;
+  max-width: 486px;
+  height: 48px;
+  padding: 13px var(--spacing-150);
+  border: 1px solid var(--fw-signup-border);
+  border-radius: var(--border-radius-medium);
+  background: var(--color-fill-surface);
+  font-size: 16px;
+  color: var(--color-text-primary);
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.fw-signup-input--placeholder:placeholder-shown {
+  color: var(--color-text-disabled);
+}
+
+.fw-signup-checkbox-row {
+  display: flex;
+  gap: var(--spacing-150);
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.fw-signup-checkbox-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.fw-signup-checkbox-box {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--border-radius-small);
+  background: #000;
+  border: 1px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: var(--spacing-025);
+}
+
+.fw-signup-checkbox-input:not(:checked) + .fw-signup-checkbox-box {
+  background: var(--color-fill-surface);
+}
+
+.fw-signup-checkbox-input:not(:checked) + .fw-signup-checkbox-box img {
+  display: none;
+}
+
+.fw-signup-checkbox-copy {
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--fw-signup-muted);
+  font-weight: var(--font-weight-medium);
+}
+
+.fw-signup-checkbox-copy a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.fw-signup-cta {
+  margin-top: var(--spacing-200);
+  min-width: 144px;
+  padding: var(--spacing-150) 33px;
+  border-radius: var(--border-radius-circular);
+  border: 1px solid #000;
+  background: #000;
+  color: var(--color-text-inverse);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: var(--font-weight-semi-bold);
+  line-height: 24px;
+  cursor: pointer;
+}
+
+.fw-signup-cta:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.fw-signup-datacenter {
+  margin-top: var(--spacing-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-100);
+  font-size: 14px;
+  color: #1d2026;
+}
+
+.fw-signup-datacenter select {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  color: var(--fw-signup-ink);
+  cursor: pointer;
+}
+
+.fw-signup-trust {
+  max-width: 1620px;
+  margin: var(--spacing-600) auto 0;
+  text-align: center;
+}
+
+.fw-signup-trust-title {
+  margin: 0 0 var(--spacing-500);
+  font-family: Lora, Georgia, serif;
+  font-weight: var(--font-weight-medium);
+  font-size: 16px;
+  line-height: 18px;
+}
+
+.fw-signup-trust-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-1000);
+  justify-content: center;
+  align-items: center;
+  opacity: 0.9;
+}
+
+.fw-signup-trust-logos img {
+  width: auto;
+  max-height: 46px;
+  object-fit: contain;
+}
+
+.fw-signup-footer {
+  margin-top: var(--spacing-600);
+  padding: var(--spacing-900) clamp(var(--spacing-300), 8vw, 150px);
+  background: var(--fw-signup-bg);
+  border-top: 1px solid var(--color-boundary-border-mild);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-300) var(--spacing-600);
+  align-items: flex-end;
+  justify-content: space-between;
+  max-width: 1620px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.fw-signup-footer-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-100) var(--spacing-300);
+}
+
+.fw-signup-footer-links a {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--fw-signup-muted);
+  text-decoration: none;
+}
+
+.fw-signup-copyright {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--fw-signup-muted);
+  text-align: right;
+}

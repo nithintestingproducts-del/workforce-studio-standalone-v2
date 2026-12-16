@@ -1,0 +1,1103 @@
+/*
+  Improve (/discover/improve).
+
+  See, understand, open, explore, act. A prompt, a one-card brief, three starting
+  points, then the rest as cards you can open. Every insight is its own card with
+  its own edge; the detail opens inside it. The only gradient is a faint corner tint
+  on the three starting points, in the colour of their kind, so colour carries
+  meaning (urgent, apps, knowledge, speed, access, workers), not decoration.
+  Tokens only (styles/system.css, styles/motion.css).
+*/
+
+.dsc-im-page {
+  gap: var(--spacing-300);
+}
+
+/* One colour per kind. Everything that belongs to a kind reads it from here. */
+.dsc-im-page .is-fix {
+  --cat-fg: var(--color-text-semantic-error);
+  --cat-bg: var(--color-fill-semantic-error-mildest);
+}
+
+.dsc-im-page .is-apps {
+  --cat-fg: var(--color-text-semantic-info);
+  --cat-bg: var(--color-fill-semantic-info-mildest);
+}
+
+.dsc-im-page .is-know {
+  --cat-fg: var(--color-text-semantic-warning);
+  --cat-bg: var(--color-fill-semantic-warning-mildest);
+}
+
+.dsc-im-page .is-speed {
+  --cat-fg: var(--color-text-semantic-success);
+  --cat-bg: var(--color-fill-semantic-success-mildest);
+}
+
+.dsc-im-page .is-access {
+  --cat-fg: var(--color-text-semantic-highlight);
+  --cat-bg: var(--color-fill-semantic-highlight-mildest);
+}
+
+/* Workers and plan is neutral, so it never blends into Access beside it in the bar. */
+.dsc-im-page .is-crew {
+  --cat-fg: var(--color-text-secondary);
+  --cat-bg: var(--color-fill-container);
+}
+
+.dsc-im-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-400);
+}
+
+.dsc-im-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-500);
+}
+
+/* ---- Ask ---------------------------------------------------------------------------------- */
+
+.dsc-im-ask,
+.dsc-im-brief {
+  padding: var(--spacing-300);
+  border-radius: var(--r-panel);
+  background: var(--color-fill-surface);
+  box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest), var(--shadow-sm);
+}
+
+.dsc-im-ask-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-150);
+  margin-bottom: var(--spacing-200);
+}
+
+.dsc-im-ask-head img {
+  margin-top: var(--spacing-025);
+}
+
+.dsc-im-ask-head h2 {
+  margin: 0;
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+  font-weight: var(--font-weight-semi-bold);
+  letter-spacing: var(--ls-section);
+  color: var(--color-text-primary);
+}
+
+.dsc-im-ask-head p {
+  margin: var(--spacing-025) 0 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.dsc-im-prompt {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  padding: var(--spacing-100) var(--spacing-100) var(--spacing-100) var(--spacing-200);
+  border-radius: var(--border-radius-large);
+  background: var(--color-fill-container);
+  box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest);
+  transition: box-shadow var(--dur-hover) var(--ease-out), background-color var(--dur-hover) var(--ease-out);
+}
+
+.dsc-im-prompt:focus-within {
+  background: var(--color-fill-surface);
+  box-shadow:
+    inset 0 0 0 1.5px var(--color-fill-brand),
+    0 0 0 4px color-mix(in srgb, var(--color-fill-brand) 12%, transparent);
+}
+
+.dsc-im-prompt input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--color-text-primary);
+}
+
+.dsc-im-prompt input:focus {
+  outline: none;
+}
+
+.dsc-im-prompt input::placeholder {
+  color: var(--color-text-secondary);
+  text-overflow: ellipsis;
+}
+
+.dsc-im-questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-100);
+  margin: var(--spacing-200) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dsc-im-q {
+  padding: var(--spacing-075) 14px;
+  border: 0;
+  border-radius: var(--border-radius-circular);
+  background: var(--color-fill-surface);
+  box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder);
+  font: inherit;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background-color var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dsc-im-q:hover {
+    background: var(--tint);
+    box-shadow: inset 0 0 0 1px var(--tint-line);
+  }
+}
+
+.dsc-im-q:focus-visible,
+.dsc-im-cite:focus-visible,
+.dsc-im-showmore:focus-visible,
+.dsc-im-quiet:focus-visible,
+.dsc-im-done-toggle:focus-visible {
+  outline: 2px solid var(--color-fill-brand);
+  outline-offset: 2px;
+}
+
+.dsc-im-answer {
+  overflow: hidden;
+}
+
+.dsc-im-answer-inner {
+  margin-top: var(--spacing-200);
+  padding: var(--spacing-250);
+  border-radius: var(--border-radius-large);
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px var(--tint-line);
+}
+
+.dsc-im-answer-q {
+  margin: 0 0 var(--spacing-100);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-secondary);
+}
+
+.dsc-im-answer-body p {
+  margin: 0 0 var(--spacing-050);
+  max-width: 72ch;
+  font-size: var(--fs-body);
+  line-height: 22px;
+  color: var(--color-text-primary);
+}
+
+.dsc-im-answer-body p.is-item {
+  padding-left: var(--spacing-150);
+  color: var(--color-text-secondary);
+}
+
+.dsc-im-cites {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-100);
+  margin-top: var(--spacing-200);
+}
+
+.dsc-im-cites > span {
+  font-size: var(--fs-caption);
+  color: var(--color-text-secondary);
+}
+
+.dsc-im-cite {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-075);
+  padding: var(--spacing-050) var(--spacing-150);
+  border: 0;
+  border-radius: var(--border-radius-circular);
+  background: var(--color-fill-surface);
+  box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder);
+  font: inherit;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.dsc-im-cite::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cat-fg, var(--color-text-secondary));
+}
+
+.dsc-im-answer-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-200);
+  margin-top: var(--spacing-200);
+}
+
+.dsc-im-quiet {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+/* ---- Where you stand ------------------------------------------------------------------------ */
+
+.dsc-im-brief-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-300);
+}
+
+.dsc-im-big {
+  margin: 0;
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.dsc-im-big > span:not(.dsc-hm-swap) {
+  font-size: var(--fs-section);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0;
+  color: var(--color-text-secondary);
+}
+
+.dsc-im-big-sub {
+  margin: var(--spacing-050) 0 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text-secondary);
+}
+
+.dsc-im-trend {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-200);
+}
+
+.dsc-im-trend p {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-050);
+  margin: 0;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--color-text-secondary);
+}
+
+.dsc-im-delta {
+  padding: var(--spacing-025) var(--spacing-100);
+  border-radius: var(--border-radius-circular);
+  background: var(--color-fill-container);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-secondary);
+}
+
+.dsc-im-delta.is-up {
+  background: var(--color-fill-semantic-success-mildest);
+  color: var(--color-text-semantic-success);
+}
+
+.dsc-im-spark {
+  display: block;
+  overflow: visible;
+}
+
+.dsc-im-spark-fill {
+  fill: color-mix(in srgb, var(--color-fill-brand) 9%, transparent);
+  stroke: none;
+}
+
+.dsc-im-spark-line {
+  fill: none;
+  stroke: var(--color-fill-brand);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: dsc-im-draw 720ms var(--ease-out) 240ms both;
+}
+
+@keyframes dsc-im-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.dsc-im-split {
+  margin-top: var(--spacing-300);
+}
+
+.dsc-im-bar {
+  display: flex;
+  gap: 3px;
+  height: 10px;
+}
+
+.dsc-im-bar span {
+  flex-basis: 0;
+  min-width: 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--cat-fg) 62%, var(--color-fill-surface));
+  transition: opacity var(--dur-panel) var(--ease-out);
+}
+
+.dsc-im-bar span.is-dim {
+  opacity: 0.22;
+}
+
+.dsc-im-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-100) var(--spacing-250);
+  margin: var(--spacing-200) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dsc-im-key {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-075);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  transition: opacity var(--dur-panel) var(--ease-out);
+}
+
+.dsc-im-key i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cat-fg);
+}
+
+.dsc-im-key .num {
+  color: var(--color-text-secondary);
+  font-weight: var(--fw-regular);
+}
+
+.dsc-im-key.is-dim {
+  opacity: 0.4;
+}
+
+/* ---- Sections ------------------------------------------------------------------------------- */
+
+.dsc-im-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-200);
+  margin-bottom: var(--spacing-150);
+}
+
+.dsc-im-section-head h2 {
+  margin: 0;
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+  font-weight: var(--font-weight-semi-bold);
+  letter-spacing: var(--ls-section);
+  color: var(--color-text-primary);
+}
+
+.dsc-im-section-head p {
+  margin: 0;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--color-text-secondary);
+}
+
+.dsc-im-empty {
+  margin: 0;
+  padding: var(--spacing-300);
+  border-radius: var(--r-panel);
+  background: var(--color-fill-container);
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+/* ---- Shared bits ---------------------------------------------------------------------------- */
+
+.dsc-im-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--border-radius-medium);
+  background: var(--cat-bg, var(--color-fill-container));
+  color: var(--cat-fg, var(--color-text-secondary));
+}
+
+.dsc-im-kind-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  margin: 0;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--cat-fg, var(--color-text-secondary));
+}
+
+/* The one clickable thing on a card. Its ::after covers the card, so the card is the target. */
+.dsc-im-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dsc-im-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-panel);
+}
+
+.dsc-im-open:focus-visible {
+  outline: none;
+}
+
+.dsc-im-open:focus-visible::after {
+  outline: 2px solid var(--color-fill-brand);
+  outline-offset: 2px;
+}
+
+.dsc-im-sum {
+  margin: var(--spacing-025) 0 0;
+  max-width: 64ch;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+.dsc-im-impact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing-050);
+  min-width: 112px;
+  text-align: right;
+  pointer-events: none;
+}
+
+.dsc-im-impact strong {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-semantic-success);
+  white-space: nowrap;
+}
+
+.dsc-im-meter {
+  display: block;
+  width: 96px;
+  height: 4px;
+  border-radius: var(--border-radius-2xsmall);
+  background: color-mix(in srgb, var(--cat-fg, var(--color-text-secondary)) 14%, transparent);
+}
+
+.dsc-im-meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--cat-fg, var(--color-text-secondary));
+  transform-origin: 0 50%;
+  animation: dsc-im-meter 520ms var(--ease-out) 200ms both;
+}
+
+@keyframes dsc-im-meter {
+  from {
+    transform: scaleX(0.04);
+  }
+}
+
+.dsc-im-effort {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--color-text-secondary);
+}
+
+.dsc-im-chevron {
+  display: inline-flex;
+  margin-left: var(--spacing-050);
+  vertical-align: -3px;
+  color: var(--color-text-secondary);
+  transition: transform var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out);
+}
+
+.dsc-im-open[aria-expanded='true'] .dsc-im-chevron,
+.dsc-im-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+/* ---- Start here ------------------------------------------------------------------------------ */
+
+.dsc-im-start-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-200);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dsc-im-start-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-150);
+  padding: var(--spacing-250);
+  border-radius: var(--r-panel);
+  /* A faint corner tint in the colour of the kind. It tells you what kind of thing this is. */
+  background:
+    radial-gradient(130% 100% at 100% 0%, color-mix(in srgb, var(--cat-fg) 9%, transparent) 0%, transparent 60%),
+    var(--color-fill-surface);
+  box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest);
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+/* The lift shadow is a layer whose opacity fades in; box-shadow itself never animates. */
+.dsc-im-start-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--shadow-md);
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity var(--dur-hover) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dsc-im-start-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .dsc-im-start-card:hover::before {
+    opacity: 1;
+  }
+}
+
+.dsc-im-start-card.is-open {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--cat-fg) 48%, var(--color-boundary-border-mildest));
+}
+
+.dsc-im-start-card.is-open::before {
+  opacity: 1;
+}
+
+.dsc-im-start-top {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+}
+
+.dsc-im-start-top .dsc-im-mark {
+  width: 32px;
+  height: 32px;
+}
+
+.dsc-im-rank {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cat-fg) 14%, transparent);
+  font-size: var(--fs-caption);
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--cat-fg);
+  order: 3;
+}
+
+.dsc-im-start-card h3 {
+  margin: 0;
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+  font-weight: var(--font-weight-semi-bold);
+  letter-spacing: var(--ls-section);
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.dsc-im-start-card .dsc-im-sum {
+  margin: 0;
+}
+
+.dsc-im-start-foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-150);
+  margin-top: auto;
+  padding-top: var(--spacing-100);
+  pointer-events: none;
+}
+
+.dsc-im-start-foot .dsc-im-impact {
+  align-items: flex-start;
+  min-width: 0;
+  text-align: left;
+}
+
+.dsc-im-start-foot button {
+  pointer-events: auto;
+}
+
+.dsc-im-more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-025);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-secondary);
+  transition: color var(--dur-hover) var(--ease-out);
+}
+
+.dsc-im-more svg {
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+.dsc-im-start-card.is-open .dsc-im-more svg {
+  transform: rotate(180deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dsc-im-start-card:hover .dsc-im-more {
+    color: var(--color-text-primary);
+  }
+}
+
+.dsc-im-start-panel {
+  overflow: hidden;
+  padding-bottom: var(--spacing-075);
+  margin-bottom: -6px;
+}
+
+.dsc-im-start-panel-inner {
+  position: relative;
+  margin-top: var(--spacing-150);
+  padding: var(--spacing-300);
+  border-radius: var(--r-panel);
+  background: var(--color-fill-surface);
+  box-shadow:
+    inset 0 0 0 1.5px color-mix(in srgb, var(--cat-fg) 34%, var(--color-boundary-border-mildest)),
+    var(--shadow-sm);
+}
+
+/* Slides to the chosen card, so the detail belongs to it. */
+.dsc-im-pointer {
+  position: absolute;
+  top: -7px;
+  width: 12px;
+  height: 12px;
+  background: var(--color-fill-surface);
+  box-shadow: inset 1.5px 1.5px 0 color-mix(in srgb, var(--cat-fg) 34%, var(--color-boundary-border-mildest));
+  transform: translateX(-50%) rotate(45deg);
+  transition: left var(--dur-panel) var(--ease-out);
+}
+
+/* ---- The four things ----------------------------------------------------------------------------- */
+
+.dsc-im-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: var(--spacing-400);
+}
+
+.dsc-im-block h4 {
+  margin: 0 0 var(--spacing-100);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-secondary);
+}
+
+.dsc-im-block h4:not(:first-child) {
+  margin-top: var(--spacing-250);
+}
+
+.dsc-im-lead {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 22px;
+  color: var(--color-text-primary);
+}
+
+.dsc-im-worth {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-025);
+  margin: 0;
+}
+
+.dsc-im-worth strong {
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-semantic-success);
+}
+
+.dsc-im-worth span {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.dsc-im-worth:has(strong:not(.num)) strong {
+  color: var(--color-text-semantic-error);
+}
+
+.dsc-im-body {
+  margin: var(--spacing-100) 0 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.dsc-im-evidence {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dsc-im-evidence li {
+  padding: var(--spacing-150) 0;
+  border-top: 1px solid var(--color-boundary-border-mildest);
+}
+
+/* A number leads the row when the evidence has one; otherwise the sentence stands alone. */
+.dsc-im-evidence li.has-num {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--spacing-150);
+}
+
+.dsc-im-evidence li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.dsc-im-evidence b {
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-primary);
+}
+
+.dsc-im-evidence li > span {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.dsc-im-get {
+  display: flex;
+  gap: var(--spacing-100);
+  margin: 0 0 var(--spacing-150);
+  font-size: var(--fs-body);
+  line-height: 22px;
+  color: var(--color-text-primary);
+}
+
+.dsc-im-get svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--color-text-semantic-success);
+}
+
+.dsc-im-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-100);
+  margin: 0;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--color-text-secondary);
+}
+
+.dsc-im-marks {
+  display: inline-flex;
+  gap: var(--spacing-050);
+}
+
+.dsc-im-marks i {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 var(--spacing-050);
+  border-radius: var(--border-radius-small);
+  background: var(--color-fill-container);
+  font-style: normal;
+  font-size: 10px;
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-primary);
+}
+
+.dsc-im-do-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-150) var(--spacing-200);
+  margin-top: var(--spacing-250);
+}
+
+.dsc-im-needs {
+  margin: var(--spacing-150) 0 0;
+  font-size: var(--fs-caption);
+  color: var(--color-text-semantic-warning);
+}
+
+/* ---- Insight cards ------------------------------------------------------------------------------- */
+
+.dsc-im-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-150);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dsc-im-card {
+  position: relative;
+  border-radius: var(--r-panel);
+  background: var(--color-fill-surface);
+  box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest), var(--shadow-sm);
+  transition: box-shadow var(--dur-hover) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dsc-im-card:not(.is-open):hover {
+    box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder), var(--shadow-md);
+  }
+}
+
+.dsc-im-card.is-open {
+  box-shadow:
+    inset 0 0 0 1.5px color-mix(in srgb, var(--cat-fg) 36%, var(--color-boundary-border-mildest)),
+    var(--shadow-md);
+}
+
+.dsc-im-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--spacing-200);
+  padding: var(--spacing-200) var(--spacing-250);
+}
+
+.dsc-im-copy {
+  min-width: 0;
+}
+
+.dsc-im-copy h3 {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-primary);
+}
+
+/* The action sits above the card's click target. */
+.dsc-im-act {
+  position: relative;
+  z-index: 1;
+}
+
+.dsc-im-reveal {
+  overflow: hidden;
+}
+
+.dsc-im-reveal .dsc-im-work {
+  margin: 0 var(--spacing-250);
+  padding: var(--spacing-250) 0 var(--spacing-300);
+  border-top: 1px solid var(--color-boundary-border-mildest);
+}
+
+.dsc-im-card.is-done {
+  opacity: 0.72;
+}
+
+.dsc-im-showmore {
+  display: block;
+  margin: var(--spacing-200) auto 0;
+  padding: var(--spacing-100) var(--spacing-250);
+  border: 0;
+  border-radius: var(--border-radius-circular);
+  background: var(--color-fill-surface);
+  box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder);
+  font: inherit;
+  font-size: var(--fs-body-sm);
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background-color var(--dur-hover) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dsc-im-showmore:hover {
+    background: var(--color-fill-container);
+  }
+}
+
+/* ---- Done ------------------------------------------------------------------------------------------ */
+
+.dsc-im-done {
+  padding: 0 var(--spacing-250);
+  border-radius: var(--border-radius-large);
+  background: var(--color-fill-container);
+}
+
+.dsc-im-done-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-150);
+  width: 100%;
+  padding: var(--spacing-200) 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-secondary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.dsc-im-done .dsc-im-list {
+  padding-bottom: var(--spacing-200);
+}
+
+/* ---- Narrow panes and phones ------------------------------------------------------------------------ */
+
+@media (max-width: 960px) {
+  .dsc-im-start-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dsc-im-pointer {
+    display: none;
+  }
+
+  .dsc-im-work {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-300);
+  }
+}
+
+@media (max-width: 800px) {
+  .dsc-im-ask,
+  .dsc-im-brief {
+    padding: var(--spacing-250);
+  }
+
+  .dsc-im-prompt input {
+    font-size: var(--fs-section);
+  }
+
+  .dsc-im-head {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--spacing-150) var(--spacing-200);
+    padding: var(--spacing-200);
+  }
+
+  .dsc-im-head .dsc-im-impact,
+  .dsc-im-head .dsc-im-act {
+    grid-column: 2;
+  }
+
+  .dsc-im-head .dsc-im-impact {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: var(--spacing-150);
+    text-align: left;
+  }
+
+  .dsc-im-reveal .dsc-im-work {
+    margin: 0 var(--spacing-200);
+  }
+
+  .dsc-im-start-panel-inner {
+    padding: var(--spacing-250);
+  }
+
+  .dsc-im-body {
+    gap: var(--spacing-400);
+  }
+
+  .dsc-im-section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-025);
+  }
+}
+
+/* ---- Reduced motion ------------------------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .dsc-im-spark-line,
+  .dsc-im-meter i {
+    animation: none;
+  }
+
+  .dsc-im-start-card:hover {
+    transform: none;
+  }
+
+  .dsc-im-pointer,
+  .dsc-im-chevron,
+  .dsc-im-more svg {
+    transition: none;
+  }
+}
+
+/* A worker's Recommendations: one line under the page title, with the example-data tag. */
+.dsc-im-meta { display: flex; align-items: center; gap: var(--spacing-150); }
+.dsc-im-meta p { margin: 0; color: var(--color-text-secondary); font-size: var(--fs-body); }

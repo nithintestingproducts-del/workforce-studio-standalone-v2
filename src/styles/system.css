@@ -1,0 +1,79 @@
+/*
+  What Dew does not ship as variables. Product CSS uses Dew's own variables directly for colour, spacing, radius, shadow and weight
+  (--color-*, --spacing-*, --border-radius-*, --shadow-*, --font-weight-*). Only the gaps live here, so they are easy to find and, as
+  Dew grows, to retire: the type scale (Dew has no size or line-height variables), the 400 and 700 weights, a 16px radius, tracking,
+  and two soft tints made from Dew colours.
+*/
+
+:root {
+  /* ---- Type -------------------------------------------------------------
+     Roles, not sizes. 12 / 13 / 14 / 16 / 20 / 24 / 32 is the whole scale. Every page title (H1) is Dew's Title-24px Bold.       */
+  --fs-caption: 12px; /* captions, labels, meta */
+  --lh-caption: 16px;
+  --fs-body-sm: 13px; /* dense lists and table cells */
+  --lh-body-sm: 20px;
+  --fs-body: 14px; /* body copy, card titles */
+  --lh-body: 20px;
+  --fs-section: 16px; /* section headings */
+  --lh-section: 24px;
+  --fs-lead: 20px; /* hero statements, detail-screen titles */
+  --lh-lead: 28px;
+  --fs-title: 24px; /* page title: every H1, Dew Title-24px Bold */
+  --lh-title: 32px;
+  --fs-display: 32px; /* hero numbers and the Home greeting */
+  --lh-display: 36px;
+  --fs-fact: 52px; /* value hero facts */
+  --lh-fact: 1;
+  --fs-hero-sum: 30px; /* value hero ledger total */
+
+  --fw-regular: 400;
+  --fw-bold: 700;
+
+  --ls-title: 0;
+  --ls-section: -0.01em;
+  --ls-label: 0.04em;
+
+  /* ---- Radius: Dew has 2, 4, 6, 8, 12, 24 and a pill. These two are 16px, which it does not. ------------- */
+  --r-overlay: 12px;
+  /* Cards that hold a section: 16px. Tiles and rows inside them: --border-radius-large (12px). Controls: 8px. */
+  --r-panel: 12px;
+
+  /* ---- Gradient: one per page, and a quiet one --------------------------------
+     A single soft wash from the surface into a hint of Dew's lilac and sky. It
+     goes behind the one thing a page leads with (Home's summary, Improve's
+     search) and nowhere else. Emphasis elsewhere is a solid tint.            */
+  --wash: linear-gradient(
+    125deg,
+    var(--color-fill-surface) 0%,
+    color-mix(in srgb, var(--color-fill-semantic-highlight-mildest) 62%, var(--color-fill-surface)) 58%,
+    color-mix(in srgb, var(--color-fill-semantic-info-mildest) 70%, var(--color-fill-surface)) 100%
+  );
+  /* A solid, barely-there brand tint: the emphasised row inside a card. */
+  --tint: color-mix(in srgb, var(--color-fill-brand) 5%, var(--color-fill-surface));
+  --tint-line: color-mix(in srgb, var(--color-fill-brand) 16%, var(--color-boundary-border-mildest));
+
+}
+
+/* Metrics line up in columns and do not jitter as they change. */
+.num,
+.dsc-metric-value,
+.dsc-home-stat-value,
+.dsc-live-metric,
+.dsc-act-metric,
+.wp-kpi,
+[class*='-stat-v'],
+[class*='-count'] {
+  font-variant-numeric: tabular-nums;
+}
+
+
+/*
+  A Dew Card is built to react when you hover it. Only a card you can open should: a card that is just a container, a read-only
+  row or a list item must stay as it is. `dew-static` on a Card turns its hover back off (it keeps the resting border and shadow
+  of its variant: --dew-static-shadow for the shadow, the light border for the edge).
+*/
+.dew-static:not(#x):focus-visible { border-color: var(--color-boundary-border-mildest); box-shadow: var(--dew-static-shadow, none); }
+@media (hover: hover) and (pointer: fine) {
+  .dew-static:not(#x):hover { border-color: var(--color-boundary-border-mildest); box-shadow: var(--dew-static-shadow, none); }
+}
+.dew-static.is-elevated { --dew-static-shadow: var(--shadow-sm); }

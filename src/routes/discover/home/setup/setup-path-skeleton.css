@@ -1,0 +1,30 @@
+/*
+  Chapter 2 and 3 skeletons. Same blocks as the loaded chapters; the heights are what the real
+  blocks measure on a wide screen (one value each), so the page does not jump when it loads.
+*/
+
+.ps-path-sk {
+  display: block;
+}
+
+.ps-path-sk--eyebrow { width: 160px; height: 16px; }
+.ps-path-sk--title { width: min(100%, 640px); height: 32px; margin-bottom: var(--ps-sp-1); }
+.ps-path-sk--lead { width: min(100%, 600px); height: 48px; margin-bottom: var(--ps-sp-3); }
+.ps-path-sk--h3 { width: 240px; height: 24px; }
+.ps-path-sk--color-boundary-border-mildest { width: min(100%, 420px); height: 24px; }
+.ps-path-sk--relay { height: 308px; border-radius: var(--ps-radius-card); }
+.ps-path-sk--cfg { overflow: hidden; }
+.ps-path-sk--row { height: 100px; border-radius: 0; }
+.ps-path-sk--title2 { height: 64px; }
+.ps-path-sk--more { height: 352px; border-radius: var(--ps-radius-card); }
+
+@media (max-width: 1000px) {
+  .ps-path-sk--relay { height: 488px; }
+  .ps-path-sk--row { height: 172px; }
+  .ps-path-sk--more { height: 256px; }
+}
+
+/* As in the loaded chapter, the first question sits right under the lead. */
+.ps-path-sk--lead + .ps-pq {
+  margin-top: 0;
+}

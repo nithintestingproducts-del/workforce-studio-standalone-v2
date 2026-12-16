@@ -1,0 +1,13 @@
+/* Reports and Insights (/discover/analyse): the Studio sidebar is not rendered, so its column is collapsed and the page takes the full width. */
+.an-page { display: flex; flex-direction: column; min-width: 0; width: 100%; }
+/* Tabs sit flush top left, on one line across the page, like Monitor's header. */
+.an-tabs { display: flex; justify-content: flex-start; padding: var(--spacing-100) var(--spacing-400); border-bottom: 1px solid var(--color-boundary-border-mildest); }
+.an-empty { padding: var(--spacing-400); }
+.dsc .dsc-shell.is-analyse { --dsc-sidebar: 0px; --dsc-sidebar-rail: 0px; column-gap: 0; }
+.dsc .dsc-shell.is-analyse > .dsc-center { grid-column: 2; }
+/* Full width: drop the shell's 1040px column and its gutters; the page sets its own. */
+.dsc .dsc-shell.is-analyse .dsc-center-inner { max-width: none; margin: 0; padding: 0; gap: 0; }
+@media (max-width: 640px) { .an-tabs { padding: var(--spacing-100) var(--spacing-200); } .an-empty { padding: var(--spacing-200); } }
+/* The overview inside keeps our 1040px frame, so it reads like every other Studio page. */
+.an-body { width: 100%; max-width: 1040px; margin: 0 auto; padding: var(--spacing-200) 32px var(--spacing-700); }
+@media (max-width: 640px) { .an-body { padding: var(--spacing-200) 16px var(--spacing-400); } }

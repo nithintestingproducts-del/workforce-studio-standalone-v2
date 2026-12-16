@@ -1,0 +1,968 @@
+.dw-signup-page {
+  min-height: 100%;
+  background: var(--color-fill-surface);
+  font-family: var(--base-font-family);
+  color: var(--color-text-primary);
+}
+
+.dw-signup-header {
+  padding: var(--spacing-200) var(--spacing-500);
+  border-bottom: 1px solid var(--color-boundary-border-mildest);
+}
+
+.dw-signup-logo {
+  font-weight: var(--font-weight-bold);
+  font-size: 18px;
+}
+
+.dw-signup-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-500);
+}
+
+.dw-signup-grid {
+  max-width: none;
+}
+
+.dw-signup-bullets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-150);
+}
+
+.dw-signup-bullets li {
+  display: flex;
+  gap: var(--spacing-150);
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.dw-signup-hero-placeholder {
+  height: 240px;
+  border-radius: var(--border-radius-medium, var(--border-radius-medium));
+  background: var(--color-fill-container);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.dw-signup-form-card {
+  background: var(--color-fill-surface);
+  border: 1px solid var(--color-boundary-border-mildest);
+  border-radius: var(--border-radius-large);
+  padding: var(--spacing-300);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-250);
+}
+
+.dw-signup-name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-200);
+}
+
+@media (max-width: 640px) {
+  .dw-signup-name-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dw-zendesk-auth-scene {
+  position: relative;
+  min-height: 100%;
+  width: 100%;
+}
+
+.dw-zendesk-auth-scene__backdrop {
+  min-height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.dw-zendesk-auth-scene__veil {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #6b7380;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.dw-zendesk-auth-scene__modal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-300);
+  box-sizing: border-box;
+}
+
+.dw-zendesk-auth-modal {
+  width: 100%;
+  max-width: 720px;
+  height: min(620px, calc(100vh - 48px));
+  display: flex;
+  flex-direction: column;
+  background: var(--color-fill-surface);
+  border-radius: 8px;
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  font-family: var(--base-font-family);
+}
+
+.dw-zendesk-auth-modal__chrome {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  height: 40px;
+  padding: 0 14px;
+  background: var(--color-fill-semantic-highlight-mildest);
+}
+
+.dw-zendesk-auth-modal__lights {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  flex-shrink: 0;
+}
+
+.dw-zendesk-auth-modal__light {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.dw-zendesk-auth-modal__light--close {
+  background: var(--color-fill-semantic-error-mild);
+}
+
+.dw-zendesk-auth-modal__light--minimize {
+  background: #febc2e;
+}
+
+.dw-zendesk-auth-modal__light--zoom {
+  background: #28c840;
+}
+
+.dw-zendesk-auth-modal__url-bar {
+  flex: 1;
+  min-width: 0;
+  background: var(--color-fill-surface);
+  border-radius: 6px;
+  padding: 5px 10px;
+}
+
+.dw-zendesk-auth-modal__url-text {
+  display: block;
+  font-size: 12px;
+  line-height: normal;
+  color: var(--color-text-disabled);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dw-zendesk-auth-modal__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-600) var(--spacing-300) var(--spacing-300);
+  gap: var(--spacing-200);
+  overflow: auto;
+}
+
+.dw-zendesk-auth-modal__logo-mark {
+  display: block;
+  width: 44px;
+  height: auto;
+}
+
+.dw-zendesk-auth-modal__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: normal;
+  color: var(--color-text-primary);
+}
+
+.dw-zendesk-auth-modal__form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.dw-zendesk-auth-modal__label {
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+  line-height: normal;
+  color: var(--color-text-primary);
+}
+
+.dw-zendesk-auth-modal__input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  padding: 10px var(--spacing-150);
+  font-size: 14px;
+  line-height: normal;
+  color: var(--color-text-primary);
+  background: var(--color-fill-surface);
+  border: 1px solid var(--color-boundary-border-milder);
+  border-radius: var(--border-radius-xsmall);
+  font-family: inherit;
+}
+
+.dw-zendesk-auth-modal__input:focus {
+  outline: 2px solid #3a72b2;
+  outline-offset: 0;
+}
+
+.dw-zendesk-auth-modal__submit {
+  margin-top: 0;
+  width: 100%;
+  height: 42px;
+  padding: 11px var(--spacing-200);
+  font-size: 14px;
+  font-weight: var(--font-weight-semi-bold);
+  line-height: normal;
+  color: var(--color-text-inverse);
+  background: #3a72b2;
+  border: none;
+  border-radius: var(--border-radius-xsmall);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.dw-zendesk-auth-modal__submit:hover {
+  background: #326399;
+}
+
+.dw-workspace {
+  display: flex;
+  min-height: 100%;
+  background: var(--color-fill-surface);
+  font-family: var(--base-font-family);
+  color: var(--color-text-primary);
+}
+
+.dw-workspace-rail {
+  width: 64px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--color-boundary-border-mildest);
+  padding: var(--spacing-200) var(--spacing-100);
+}
+
+/* Prefer `<RailLogo className="dw-workspace-rail-logo" />` — see src/onboarding/RailLogo.tsx */
+.dw-workspace-rail-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: var(--spacing-200);
+}
+
+.dw-workspace-rail-logo img {
+  width: 32px;
+  height: 32px;
+}
+
+.dw-workspace-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dw-workspace-topbar {
+  height: 56px;
+  border-bottom: 1px solid var(--color-boundary-border-mildest);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacing-300);
+  gap: var(--spacing-200);
+}
+
+.dw-workspace-breadcrumb {
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+}
+
+.dw-workspace-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-200);
+  flex-wrap: wrap;
+}
+
+.dw-workspace-search {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  padding: var(--spacing-050) var(--spacing-150);
+  border-radius: var(--border-radius-circular, 99px);
+  background: var(--color-fill-container);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.dw-workspace-pill {
+  font-size: 12px;
+  padding: var(--spacing-075) var(--spacing-150);
+  border-radius: var(--border-radius-circular, 99px);
+  border: 1px solid var(--color-boundary-border-mildest);
+}
+
+.dw-workspace-sherpa {
+  font-size: 12px;
+  padding: var(--spacing-050) var(--spacing-100);
+  border-radius: var(--border-radius-xsmall);
+  background: var(--color-fill-semantic-highlight-mildest);
+}
+
+.dw-workspace-main {
+  padding: var(--spacing-300) var(--spacing-400);
+  position: relative;
+  flex: 1;
+}
+
+.dw-workspace-industry {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--spacing-300);
+}
+
+.dw-workspace-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+  gap: var(--spacing-400);
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .dw-workspace-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dw-crew-title {
+  margin: 0;
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: var(--font-weight-bold);
+}
+
+.dw-crew-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-100);
+  margin-top: var(--spacing-200);
+}
+
+.dw-crew-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  padding: 5px 13px;
+  border-radius: var(--border-radius-circular, 99px);
+  border: 1px solid var(--color-boundary-border-mildest);
+  font-size: 13px;
+}
+
+.dw-crew-tab--active {
+  border-color: var(--color-boundary-border-brand);
+  background: var(--color-fill-semantic-highlight-mildest);
+}
+
+.dw-crew-tab--done {
+  opacity: 0.85;
+}
+
+.dw-crew-tab-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-fill-neutral);
+}
+
+.dw-crew-tab-dot--active {
+  background: var(--color-fill-brand);
+}
+
+.dw-worker-progress {
+  margin-top: var(--spacing-300);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-200);
+}
+
+.dw-worker-progress-lead {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  margin: 0;
+  font-size: 14px;
+}
+
+.dw-progress-block {
+  border-left: 2px solid var(--color-boundary-border-mildest);
+  padding-left: var(--spacing-200);
+}
+
+.dw-progress-block-head {
+  display: flex;
+  justify-content: space-between;
+  font-weight: var(--font-weight-semi-bold);
+  font-size: 14px;
+}
+
+.dw-progress-list {
+  margin: var(--spacing-100) 0 0;
+  padding: var(--spacing-150);
+  background: var(--color-fill-container);
+  border-radius: var(--border-radius-medium);
+  list-style: none;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.dw-progress-list li {
+  margin: 0;
+}
+
+.dw-progress-sub {
+  color: var(--color-text-secondary);
+  margin-top: var(--spacing-050);
+}
+
+.dw-worker-summary details {
+  margin-top: var(--spacing-200);
+  font-size: 14px;
+}
+
+.dw-worker-summary summary {
+  font-weight: var(--font-weight-semi-bold);
+  cursor: pointer;
+}
+
+.dw-worker-summary ul {
+  margin: var(--spacing-100) 0 0;
+  padding-left: var(--spacing-200);
+  color: var(--color-text-secondary);
+}
+
+.dw-insights-tracker-block {
+  margin-top: var(--spacing-200);
+  padding: var(--spacing-200);
+  border: 1px solid var(--color-boundary-border-mildest);
+  border-radius: var(--border-radius-medium);
+}
+
+.dw-insights-tracker-head {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.dw-insights-tracker-sub {
+  margin: var(--spacing-100) 0 0;
+  font-size: 14px;
+}
+
+.dw-workspace-company-ref {
+  margin-top: var(--spacing-400);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.dw-workspace-loader {
+  position: fixed;
+  right: var(--spacing-400);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-150);
+}
+
+.dw-workspace-spinner {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 3px solid var(--color-boundary-border-mildest);
+  border-top-color: var(--color-fill-brand);
+  animation: dw-spin 900ms linear infinite;
+}
+
+@keyframes dw-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dw-workspace-loader-text {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.dw-setup-popout {
+  position: fixed;
+  right: var(--spacing-300);
+  bottom: var(--spacing-300);
+  width: 360px;
+  max-width: calc(100vw - 48px);
+  background: var(--color-fill-surface);
+  border: 1px solid var(--color-boundary-border-mildest);
+  border-radius: var(--border-radius-large);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 12%);
+  padding: var(--spacing-250);
+  z-index: 10;
+}
+
+.dw-setup-popout--expanded {
+  width: min(480px, calc(100vw - 48px));
+}
+
+.dw-setup-popout-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  flex-wrap: wrap;
+}
+
+.dw-setup-popout-avatars {
+  display: flex;
+}
+
+.dw-setup-popout-avatars span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-fill-semantic-highlight-mild);
+  border: 2px solid var(--color-fill-surface);
+  margin-left: -8px;
+}
+
+.dw-setup-popout-avatars span:first-child {
+  margin-left: 0;
+}
+
+.dw-setup-popout-industry {
+  flex: 1;
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+}
+
+.dw-setup-popout-icon {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  padding: var(--spacing-050);
+  color: var(--color-text-secondary);
+}
+
+.dw-setup-popout-kicker {
+  margin: var(--spacing-200) 0 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-secondary);
+}
+
+.dw-setup-popout-body {
+  margin: var(--spacing-100) 0 var(--spacing-200);
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.dw-curator-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 40%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-300);
+  z-index: 20;
+}
+
+.dw-curator-modal {
+  width: 100%;
+  max-width: 440px;
+  background: var(--color-fill-surface);
+  border-radius: var(--border-radius-large);
+  padding: var(--spacing-400);
+}
+
+.dw-curator-badge {
+  margin: 0 0 var(--spacing-100);
+  font-size: 12px;
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-brand);
+}
+
+.dw-insights-panel {
+  padding: var(--spacing-200);
+  border: 1px solid var(--color-boundary-border-mildest);
+  border-radius: var(--border-radius-large);
+  background: var(--color-fill-container);
+}
+
+.dw-insights-panel-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.dw-insights-panel-sub {
+  margin: var(--spacing-100) 0 var(--spacing-200);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.dw-insights-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-200);
+}
+
+.dw-insights-cards--full {
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.dw-insights-card {
+  text-align: left;
+  border: 1px solid var(--color-boundary-border-mildest);
+  border-radius: var(--border-radius-medium);
+  padding: var(--spacing-200);
+  background: var(--color-fill-surface);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-050);
+}
+
+.dw-insights-card-label {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.dw-insights-card strong {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.dw-insights-view-all {
+  margin-top: var(--spacing-200);
+  border: none;
+  background: none;
+  color: var(--color-text-brand);
+  font-weight: var(--font-weight-semi-bold);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.dw-insights-back {
+  border: none;
+  background: none;
+  color: var(--color-text-brand);
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: var(--spacing-200);
+  font-size: 14px;
+}
+
+.dw-insights-detail-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: var(--font-weight-bold);
+}
+
+.dw-insights-detail-body {
+  margin: var(--spacing-200) 0;
+  line-height: 24px;
+  color: var(--color-text-secondary);
+}
+
+.dw-insights-detail-metrics {
+  padding: var(--spacing-200);
+  border-radius: var(--border-radius-medium);
+  background: var(--color-fill-surface);
+  border: 1px solid var(--color-boundary-border-mildest);
+}
+
+.dw-workspace-manual-advance {
+  position: fixed;
+  left: 80px;
+  bottom: var(--spacing-300);
+  display: flex;
+  gap: var(--spacing-100);
+  z-index: 15;
+}
+
+.dw-workspace-manual-advance button {
+  font-size: 12px;
+  padding: var(--spacing-100) var(--spacing-150);
+  border-radius: var(--border-radius-small);
+  border: 1px solid var(--color-boundary-border-mildest);
+  background: var(--color-fill-surface);
+  cursor: pointer;
+}
+
+.dw-workspace--figma {
+  background: var(--color-fill-container);
+}
+
+.dw-workspace-shell-part {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.dw-workspace-shell-part--in {
+  animation: dw-shell-enter 420ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.dw-workspace-rail--figma,
+.dw-workspace--figma .dw-workspace-rail {
+  background: var(--color-fill-semantic-highlight-mildest);
+  padding: var(--spacing-150) var(--spacing-100);
+  align-items: center;
+}
+
+.dw-workspace-rail-mark {
+  width: 32px;
+  height: 32px;
+  margin-bottom: var(--spacing-200);
+  background: url('../../assets/v23/onboarding/freshworks-rail-logo.svg') center / contain no-repeat;
+}
+
+.dw-workspace-rail-icons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-150);
+  flex: 1;
+}
+
+.dw-workspace-rail-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--border-radius-small);
+  background: rgb(255 255 255 / 50%);
+}
+
+.dw-workspace-topbar--figma,
+.dw-workspace--figma .dw-workspace-topbar {
+  background: var(--color-fill-container);
+  border-bottom: none;
+  padding-left: var(--spacing-200);
+}
+
+.dw-workspace-breadcrumb--brand {
+  color: var(--color-text-brand);
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.dw-workspace-search--figma {
+  min-width: 280px;
+  background: var(--color-fill-surface);
+  border: 1px solid var(--color-boundary-border-mildest);
+  border-radius: var(--border-radius-medium);
+  padding: var(--spacing-050) var(--spacing-100);
+  height: 32px;
+}
+
+.dw-workspace-search-kbd {
+  margin-left: auto;
+  font-size: 12px;
+  padding: var(--spacing-025) var(--spacing-075);
+  border-radius: var(--border-radius-xsmall);
+  background: var(--color-fill-base);
+  color: var(--color-text-placeholder);
+}
+
+.dw-workspace-create {
+  border: 1px solid var(--color-boundary-border-mildest);
+  background: var(--color-fill-surface);
+  border-radius: var(--border-radius-medium);
+  padding: var(--spacing-075) var(--spacing-150);
+  font-size: 14px;
+  cursor: default;
+}
+
+.dw-workspace-topbar-icon {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.dw-workspace-avatar {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.dw-workspace-main--figma {
+  padding: 0;
+}
+
+.dw-workspace-canvas {
+  background: var(--color-fill-surface);
+  border-top-left-radius: var(--border-radius-large);
+  min-height: calc(100vh - 56px);
+  margin-left: 0;
+  padding: var(--spacing-500) 128px;
+}
+
+.dw-workspace-layout--crew {
+  grid-template-columns: minmax(0, 560px) 1fr;
+}
+
+.dw-crew-title--figma {
+  font-weight: 400;
+}
+
+.dw-crew-title-regular {
+  font-weight: 400;
+  color: var(--color-text-primary);
+}
+
+.dw-crew-title-brand {
+  font-weight: var(--font-weight-bold, 700);
+  color: #276cf0;
+}
+
+.dw-crew-tabs--figma {
+  gap: var(--spacing-200);
+  margin-top: var(--spacing-250);
+}
+
+.dw-crew-tab--figma {
+  background: var(--color-fill-surface);
+  border: 1px solid var(--color-boundary-semantic-highlight-mild);
+  border-radius: var(--border-radius-very-large);
+  padding: var(--spacing-050) var(--spacing-150);
+  font-size: 12px;
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-primary);
+  letter-spacing: 0.06px;
+}
+
+.dw-crew-tab-avatar {
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.dw-crew-slide-in {
+  animation: dw-crew-slide-in 520ms cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+.dw-crew-pill-slide-in {
+  opacity: 0;
+  animation: dw-crew-slide-in 400ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.dw-crew-industry {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  margin-top: var(--spacing-400);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.dw-crew-industry-chevron {
+  font-size: 12px;
+  color: var(--color-text-placeholder);
+}
+
+.dw-crew-timeline {
+  position: relative;
+  margin-top: var(--spacing-300);
+  padding-left: 28px;
+}
+
+.dw-crew-timeline-rail {
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--color-fill-semantic-highlight-mildest);
+}
+
+.dw-crew-line-enter {
+  animation: dw-crew-line-in 380ms cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+.dw-workspace-loader--figma {
+  top: 45%;
+}
+
+@keyframes dw-shell-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dw-crew-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes dw-crew-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dw-workspace-spinner {
+    animation: none;
+  }
+
+  .dw-workspace-shell-part,
+  .dw-crew-slide-in,
+  .dw-crew-pill-slide-in,
+  .dw-crew-line-enter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

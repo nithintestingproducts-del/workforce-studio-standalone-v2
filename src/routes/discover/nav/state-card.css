@@ -1,0 +1,47 @@
+/* A floating card for the demo state. It is deliberately not product UI: dark, dashed, tagged "Demo". */
+.dsc-state { position: fixed; right: 16px; bottom: 16px; z-index: 55; font-family: inherit; color: var(--color-text-inverse); transition: right 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.dsc-state.is-docked { right: calc(min(360px, 100vw - 96px) + 28px); }
+/* On a phone the panel takes the whole screen, so the card steps aside. */
+@media (max-width: 640px) { .dsc-state.is-docked { display: none; } }
+.dsc-state button { font: inherit; color: inherit; cursor: pointer; }
+.dsc-state button:focus-visible { outline: 2px solid #8ab4ff; outline-offset: 2px; }
+.dsc-state-pill { display: inline-flex; align-items: center; gap: var(--spacing-100); min-height: 36px; padding: 0 var(--spacing-150) 0 10px; border: 1px dashed rgba(255, 255, 255, 0.35); border-radius: var(--border-radius-circular); background: #1d1d1f; box-shadow: var(--shadow-xl); font-size: 12px; }
+.dsc-state-pill span { color: rgba(255, 255, 255, 0.7); font-weight: var(--font-weight-medium); }
+.dsc-state-pill b { font-weight: 650; }
+.dsc-state-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #f5a524; }
+.dsc-state-pill .dot.is-live { background: #34c759; }
+.dsc-state-pill .dot.is-issue { background: var(--color-fill-semantic-error-mild); }
+.dsc-state-card { width: 264px; padding: 14px; border: 1px dashed rgba(255, 255, 255, 0.35); border-radius: 12px; background: #1d1d1f; box-shadow: var(--shadow-2xl); animation: dsc-state-in 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.dsc-state-card header { display: flex; align-items: center; gap: var(--spacing-100); }
+.dsc-state-card header b { flex: 1; font-size: 13px; font-weight: 650; }
+.dsc-state-tag { padding: 1px 7px; border-radius: var(--border-radius-circular); background: rgba(255, 255, 255, 0.14); font-size: 10px; font-weight: var(--font-weight-bold, 700); letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255, 255, 255, 0.8); }
+.dsc-state-x { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: var(--border-radius-medium); background: transparent; color: rgba(255, 255, 255, 0.7); }
+.dsc-state-x:hover { background: rgba(255, 255, 255, 0.1); }
+.dsc-state-opts { margin-top: var(--spacing-150); display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--spacing-050); padding: 3px; border-radius: var(--border-radius-large); background: rgba(255, 255, 255, 0.08); }
+.dsc-state-opts button { min-height: 34px; border: 0; border-radius: 8px; background: transparent; font-size: 13px; font-weight: 550; color: rgba(255, 255, 255, 0.75); transition: background-color 0.2s ease, color 0.2s ease; }
+.dsc-state-opts button:hover { color: var(--color-text-inverse); }
+.dsc-state-opts button.is-on { background: var(--color-fill-surface); color: #1d1d1f; font-weight: 650; }
+.dsc-state-card p { margin: 10px var(--spacing-025) 0; font-size: 12px; line-height: 1.45; color: rgba(255, 255, 255, 0.72); }
+@keyframes dsc-state-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dsc-state, .dsc-state-card { transition: none; animation: none; } }
+
+/* Frosted: it floats over the page as the page scrolls, so the blur has something to show. Dark enough that its text keeps 4.5:1 even over white. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .dsc-state-pill, .dsc-state-card {
+    background: rgba(29, 29, 31, 0.8);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+  }
+  .dsc-state-pill { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 14px 30px -12px rgba(0, 0, 0, 0.5); }
+  .dsc-state-card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 24px 48px -16px rgba(0, 0, 0, 0.55); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .dsc-state-pill, .dsc-state-card { background: #1d1d1f; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+.dsc-state-label { margin: var(--spacing-150) 0 var(--spacing-075); font-size: 12px; font-weight: var(--font-weight-semi-bold); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-secondary); }
+
+/* The note is one or two lines depending on the state; reserve two so the card does not change height as the state changes. */
+.dsc-state-card > p:not(.dsc-state-label) { min-height: 35px; }
+
+.dsc-state-card { max-height: calc(100vh - 32px); overflow-y: auto; overscroll-behavior: contain; }

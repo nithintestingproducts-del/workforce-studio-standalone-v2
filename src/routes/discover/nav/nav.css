@@ -1,0 +1,433 @@
+/* Sidebars. Values from the Figma frames (landing nav 327:28350, worker nav 327:28463). Dew tokens only. */
+
+/* Titles. The Studio sidebar's are quiet sentence case (12/20); the worker sidebar's are 10px caps. */
+.dsc-sidebar .dsc-nav-overline.is-quiet {
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0.06px;
+  text-transform: none;
+  color: var(--color-text-secondary);
+}
+
+.dsc-sidebar .dsc-nav-overline.is-caps {
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.dsc-sidebar .dsc-nav-overline.is-fold {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  border-radius: var(--border-radius-small);
+}
+
+.dsc-sidebar .dsc-nav-overline.is-fold:focus-visible {
+  outline: 2px solid var(--color-fill-brand);
+  outline-offset: 2px;
+}
+
+.dsc-nav-fold {
+  width: 6px;
+  height: 6px;
+  margin-right: 3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 160ms var(--ease-out);
+}
+
+.is-fold[aria-expanded='false'] .dsc-nav-fold {
+  transform: rotate(-45deg);
+}
+
+/* A bare status dot: red when something needs you, green when a worker is live. */
+.dsc-nav-dot { display: block; flex: none; width: 6px; height: 6px; margin-right: var(--spacing-050); border-radius: 50%; background: var(--color-icon-semantic-success); }
+.dsc-nav-dot.is-red { background: var(--color-fill-semantic-error-bold); box-shadow: var(--shadow-xs); }
+.dsc-nav-dot.is-gray { background: var(--color-boundary-border-mild); box-shadow: none; }
+.dsc-nav-dot-tip { display: inline-flex; flex: none; align-items: center; }
+.dsc-nav-dot.is-amber { background: var(--color-fill-semantic-warning-bold, #d97706); box-shadow: var(--shadow-xs); animation: dsc-dot-pulse 1.4s ease-in-out infinite; }
+@keyframes dsc-dot-pulse { 50% { opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) { .dsc-nav-dot.is-amber { animation: none; } }
+.dsc-nav-dot.is-blue, .dsc-nav-dot.is-blue-live { background: var(--color-fill-brand); box-shadow: 0 0 0 2px var(--color-fill-surface, #fff); }
+.dsc-nav-dot.is-blue-live { animation: dsc-dot-pulse 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .dsc-nav-dot.is-blue-live { animation: none; } }
+.dsc-nav-dot.is-green { background: var(--color-icon-semantic-success); box-shadow: var(--shadow-xs); }
+
+/* Badges: small, so a long worker name keeps its room. */
+.dsc-nav-link .dsc-nav-badge {
+  flex: none;
+  font-size: 12px;
+  line-height: 16px;
+  padding: 0 var(--spacing-100);
+}
+
+.dsc-nav-text {
+  flex: none;
+  margin-left: -6px;
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+}
+
+.dsc-nav-link.is-active .dsc-nav-text {
+  color: var(--color-text-primary);
+}
+
+.dsc-nav-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-fill-semantic-success-mildest);
+  color: var(--color-text-semantic-success);
+}
+
+/* The worker sidebar's top: back link and the worker card. */
+.dsc-wnav-top {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: var(--spacing-200) var(--spacing-200) 0;
+  /* No inset: with the grey box gone, the card runs the same width as the menu items below it. */
+  padding: 0;
+  /* No box of its own any more: the navigation is grey already, and a shadow here showed as an empty frame while the card moved in. */
+  background: transparent;
+  border-radius: 12px;
+}
+
+.dsc-wnav-back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--spacing-050);
+  padding: 5px var(--spacing-050);
+  margin-left: 0;
+  border-radius: var(--border-radius-small);
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 0.06px;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dsc-wnav-back:hover {
+    background: var(--color-fill-base);
+    color: var(--color-text-primary);
+  }
+}
+
+.dsc-wnav-back:focus-visible {
+  outline: 2px solid var(--color-fill-brand);
+  outline-offset: 1px;
+}
+
+/* The icon frame (Figma 439:15442): a 48px tile with no fill and no border, with the worker's icon 24px high inside it (the icons differ in width, not height) and a soft drop shadow (0 4px 8px at 10%) that follows the icon. The same size in the collapsed rail. */
+@property --wf { syntax: '<length>'; inherits: true; initial-value: 48px; }
+@property --wi { syntax: '<length>'; inherits: true; initial-value: 24px; }
+.dsc-wnav-card { --wf: 48px; --wi: 24px; }
+.dsc-wnav-frame { display: grid; place-items: center; flex: none; align-self: flex-start; width: var(--wf); height: var(--wf); box-sizing: border-box; border-radius: 8px; filter: drop-shadow(0 4px 8px var(--color-shadow-10)); }
+.dsc-wnav-frame .wa { width: auto; height: var(--wi); filter: none; }
+.dsc-wnav-frame .wa img { width: auto; height: 100%; max-width: none; }
+
+.dsc-wnav-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+  padding: var(--spacing-200) var(--spacing-200) 0;
+  border-radius: 8px;
+  position: relative;
+}
+
+/* The card's white face, on a layer of its own, with a hairline border so it stands out from the grey around it. It fades in while the icon and name fly up from the Crew row (workerMorph.ts). */
+.dsc-wnav-card-bg { position: absolute; inset: 0; z-index: 0; border-radius: inherit; background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); pointer-events: none; }
+.dsc-wnav-card > :not(.dsc-wnav-card-bg):not(.dsc-wnav-id) { position: relative; z-index: 1; }
+.dsc-wnav-id { z-index: 1; }
+/* While it grows, nothing on it is clipped: the avatar and name fly in from the row below. */
+.dsc-wnav-card.is-morph { overflow: visible; }
+
+/* While a worker opens or closes, the sidebar you left is copied underneath (workerMorph.ts); the new one sits over it, see-through. */
+.dsc-sidebar.is-swapping { position: relative; z-index: 1; background: transparent; }
+
+/* Back from a worker: the icon and name fly back down into their Crew row (workerMorph.ts). While they do, the list does not clip them. */
+.dsc-sidebar.is-morphing .dsc-sidebar-scroll { overflow: visible; }
+
+/* The identity button sits at the right of the status row (Figma 373:10007), level with the status text. */
+/* 24px, 12px in from the right, centred in the 40px status row: 8.5px above, 7.5px below. */
+.dsc-wnav-id { position: absolute; right: 12px; bottom: 8px; display: inline-flex; }
+
+.dsc-wnav-copy {
+  display: grid;
+  gap: var(--spacing-025);
+  min-width: 0;
+}
+
+.dsc-wnav-name {
+  margin: 0;
+  font-size: 14px;
+  /* Figma has a 20px line. It read as tight against the avatar and the divider, so it gets 2px more. */
+  line-height: 22px;
+  font-weight: var(--font-weight-bold, 700);
+  letter-spacing: 0.04px;
+  color: var(--color-text-primary);
+}
+
+.dsc-wnav-status {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-075);
+  margin: var(--spacing-150) -16px 0;
+  padding: 0 var(--spacing-200) 0 var(--spacing-150);
+  height: 40px;
+  border-top: 1px solid var(--color-boundary-border-mildest);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-text-secondary);
+}
+
+.dsc-wnav-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  /* Grey until the Digit is live, the same as the dot in the Studio sidebar. Only live is green. */
+  background: var(--color-boundary-border-mild);
+}
+
+.dsc-wnav-dot.is-live {
+  background: var(--color-icon-semantic-success);
+}
+
+.dsc-sidebar-worker .dsc-sidebar-scroll {
+  padding-top: var(--spacing-200);
+  gap: var(--spacing-200);
+}
+
+/* Phones: the sidebars are icon-only. (641 to 1099 is the shared-geometry rail, further down.) */
+@media (max-width: 640px) {
+  .dsc-sidebar:not(.is-peek) .dsc-nav-overline,
+  .dsc-sidebar:not(.is-peek) .dsc-nav-badge,
+  .dsc-sidebar:not(.is-peek) .dsc-nav-text,
+  .dsc-sidebar:not(.is-peek) .dsc-wnav-copy,
+  .dsc-sidebar:not(.is-peek) .dsc-wnav-back-label {
+    display: none;
+  }
+  .dsc-sidebar:not(.is-peek) .dsc-nav-check {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    width: 12px;
+    height: 12px;
+  }
+
+  /* In the icon rail the dot rides the corner of the icon. */
+  .dsc-sidebar:not(.is-peek) .dsc-nav-dot {
+    position: absolute;
+    top: 5px;
+    right: 7px;
+    margin: 0;
+  }
+  .dsc-sidebar:not(.is-peek) .dsc-nav-link {
+    position: relative;
+  }
+  .dsc-sidebar:not(.is-peek) .dsc-wnav-top {
+    margin: var(--spacing-200) var(--spacing-100) 0;
+    padding: 0 var(--spacing-050) var(--spacing-050);
+    align-items: center;
+  }
+  .dsc-sidebar:not(.is-peek) .dsc-wnav-back {
+    padding: var(--spacing-050);
+    margin-left: 0;
+    align-self: center;
+  }
+
+  /* The worker card is just the worker and whether it is live: the name and the status words stay for screen readers and the tooltip. */
+  .dsc-sidebar:not(.is-peek) .dsc-wnav-card {
+    position: relative;
+    padding: var(--spacing-075);
+    gap: 0;
+    align-items: center;
+  }
+  .dsc-sidebar:not(.is-peek) .dsc-wnav-card .wa {
+    --wa-size: 36px;
+  }
+  .dsc-sidebar:not(.is-peek) .dsc-wnav-id { position: static; margin-top: var(--spacing-075); }
+
+  /* In the rail the Identity button is just the fingerprint. Its label stays in aria-label; the icon keeps its own size. */
+  .dsc-sidebar:not(.is-peek) .dsc-wnav-id button { width: 24px; padding: 0; gap: 0; font-size: 0; }
+  .dsc-sidebar:not(.is-peek) .dsc-wnav-name,
+  .dsc-sidebar:not(.is-peek) .dsc-wnav-status-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .dsc-sidebar:not(.is-peek) .dsc-wnav-card .dsc-wnav-status {
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .dsc-sidebar:not(.is-peek) .dsc-wnav-dot {
+    width: 10px;
+    height: 10px;
+    box-shadow: 0 0 0 2px var(--color-fill-surface);
+  }
+
+}
+
+/* Phones: the sidebar is a top bar, so the worker is a small avatar and a dot beside the back arrow, then the pages scroll sideways. */
+@media (max-width: 640px) {
+  .dsc-sidebar.dsc-sidebar-worker .dsc-wnav-top {
+    flex: none;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-025);
+    margin: 0 0 0 var(--spacing-100);
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .dsc-sidebar.dsc-sidebar-worker .dsc-wnav-card {
+    padding: 0;
+    background: none;
+    overflow: visible;
+  }
+
+  .dsc-sidebar.dsc-sidebar-worker .dsc-wnav-card .wa {
+    --wa-size: 32px;
+  }
+  .dsc-sidebar.dsc-sidebar-worker .dsc-wnav-card { --wf: 32px; --wi: 32px; }
+  .dsc-sidebar.dsc-sidebar-worker .dsc-wnav-frame { border-radius: 0; filter: none; }
+
+  /* On a phone the worker is a small avatar in a top bar; its identity is on every job page instead. */
+  .dsc-sidebar.dsc-sidebar-worker .dsc-wnav-id { display: none; }
+
+  .dsc-sidebar.dsc-sidebar-worker .dsc-sidebar-scroll {
+    padding-top: 0;
+    gap: var(--spacing-100);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dsc-nav-fold {
+    transition: none;
+  }
+}
+
+/* The Crew list: a line between the four that deploy together and the two that go live on their own, the same line as the one under Workforce Studio. */
+.dsc-nav-sep { list-style: none; height: 1px; margin: var(--spacing-100) var(--spacing-150); background: var(--color-boundary-border-mildest); }
+
+/* ---- Collapsed rail and peek: ONE geometry --------------------------------------------------------------------- */
+/* Why the left padding used to jump: the rail and the open sidebar were two layouts (different padding, widths, centring, hidden headings), swapped at once. Now both states share the same rows and the same left offset (icons at 23px); the rail is just the open sidebar seen through a 72px window, so opening only widens the window and fades the words in. What does change (brand, card, avatar) is interpolated, never swapped. */
+  /* One 12px gutter. With the row's 1px border, 12px padding and a 20px icon, the icon centres on the rail, level with the brand mark. */
+  .dsc.is-rail .dsc-sidebar { --rail-gutter: var(--spacing-150); --pk: 240ms var(--ease-out); position: relative; z-index: 30; width: var(--dsc-sidebar-rail); transition: width var(--pk), box-shadow var(--pk); }
+  .dsc.is-rail .dsc-sidebar.is-peek { width: var(--dsc-sidebar); box-shadow: var(--shadow-xl); }
+
+  /* Shared: the same gutter and the same row in both states. Icons sit 12 + 1 + 12 = 25px in (a 20px glyph), centred on the 72px rail. */
+  .dsc.is-rail .dsc-sidebar .dsc-sidebar-scroll { padding: var(--spacing-150) var(--rail-gutter) var(--spacing-200); align-items: stretch; }
+  .dsc.is-rail .dsc-sidebar-worker .dsc-sidebar-scroll { padding-top: var(--spacing-200); }
+  .dsc.is-rail .dsc-sidebar .dsc-nav-link { justify-content: flex-start; width: auto; padding: 0 var(--spacing-150); }
+  .dsc.is-rail .dsc-sidebar .dsc-nav-link > * { flex: none; }
+  .dsc.is-rail .dsc-sidebar .dsc-nav-link-label { flex: 0 1 auto; white-space: nowrap; }
+  .dsc.is-rail .dsc-sidebar .dsc-sidebar-foot { padding: 0 var(--rail-gutter) var(--spacing-150); align-items: stretch; }
+
+  /* The words stay where they are; the rail simply hides them (they are clipped by the 72px window and faded). Headings keep their height, so no row moves when the sidebar opens. */
+  .dsc.is-rail .dsc-sidebar:not(.is-peek) :is(.dsc-sidebar-brand-copy, .dsc-nav-link-label, .dsc-nav-overline, .dsc-stage-select-label, .dsc-nav-more, .dsc-nav-live, .dsc-nav-chevron, .dsc-nav-badge, .dsc-nav-text, .dsc-wnav-copy, .dsc-wnav-back-label, .dsc-assistant-cta-inner span, .dsc-assistant-cta-arrow, .dsc-user-name, .dsc-nav-link-go) { opacity: 0; pointer-events: none; }
+  .dsc.is-rail .dsc-sidebar :is(.dsc-nav-more, .dsc-nav-live, .dsc-nav-chevron, .dsc-wnav-copy, .dsc-stage-select-label) { transition: opacity var(--dsc-fade, 160ms); }
+  /* A dot or tick that sits on the icon in the rail rides the corner, and settles into its row when open. */
+  .dsc.is-rail .dsc-sidebar:not(.is-peek) .dsc-nav-dot { position: absolute; top: 5px; left: 33px; right: auto; margin: 0; }
+  .dsc.is-rail .dsc-sidebar:not(.is-peek) .dsc-nav-check { position: absolute; top: 4px; left: 34px; right: auto; width: 12px; height: 12px; }
+
+  /* Brand: the 40px mark centres in the rail (15px in) and moves out to the open sidebar's 24px; padding is interpolated. */
+  .dsc.is-rail .dsc-sidebar .dsc-sidebar-brand { padding: var(--spacing-300) var(--spacing-300) 0 var(--spacing-300); transition: padding var(--pk); }
+  .dsc.is-rail .dsc-sidebar:not(.is-peek) .dsc-sidebar-brand { padding: var(--spacing-300) 0 0 calc(50% - var(--spacing-250)); }
+  /* Inside Freshservice the mark is 32px and sits higher: same centre in the rail. */
+  .dsc.is-rail .dsc-sidebar .dsc-sidebar-brand.is-fs { padding-top: var(--spacing-200); }
+  .dsc.is-rail .dsc-sidebar:not(.is-peek) .dsc-sidebar-brand.is-fs { padding-left: calc(50% - var(--spacing-200)); }
+  .dsc.is-rail .dsc-sidebar .dsc-sidebar-divider { margin: var(--spacing-300) var(--spacing-300) 0; transition: margin var(--pk); }
+  .dsc.is-rail .dsc-sidebar:not(.is-peek) .dsc-sidebar-divider { margin: var(--spacing-300) var(--spacing-150) 0; }
+
+  /* The brand's words never wrap in the narrow window (they used to, which made the brand 66px taller and pushed every row down). */
+  .dsc.is-rail .dsc-sidebar .dsc-sidebar-brand-copy { flex: none; white-space: nowrap; }
+  /* "View all crew" has no icon, so the rail has nothing to show for it: it folds away to nothing and grows back in. */
+  .dsc.is-rail .dsc-sidebar .dsc-nav-link.is-link { height: 28px; overflow: hidden; transition: height var(--pk), min-height var(--pk), margin var(--pk), opacity var(--pk); }
+  .dsc.is-rail .dsc-sidebar:not(.is-peek) .dsc-nav-link.is-link { height: 0; min-height: 0; margin-top: calc(-1 * var(--spacing-050)); border-width: 0; opacity: 0; }
+
+  /* Assistant button and user: 40px square in the rail, full width open; the width is interpolated. */
+  .dsc.is-rail .dsc-sidebar .dsc-assistant-cta { transition: width var(--pk), padding var(--pk), background 150ms var(--ease-out); }
+  .dsc.is-rail .dsc-sidebar:not(.is-peek) .dsc-assistant-cta { width: 50px; }
+  .dsc.is-rail .dsc-sidebar .dsc-assistant-cta-inner { gap: var(--spacing-100); }
+  .dsc.is-rail .dsc-sidebar .dsc-user { justify-content: flex-start; padding: var(--spacing-100) var(--spacing-150); }
+
+  /* Worker top: the back arrow shares the icon column (23px); the card margin is the same gutter. */
+  .dsc.is-rail .dsc-sidebar .dsc-wnav-top { margin: var(--spacing-200) var(--rail-gutter) 0; padding: 0; align-items: stretch; }
+  .dsc.is-rail .dsc-sidebar .dsc-wnav-back { align-self: flex-start; padding: 5px var(--spacing-100) 5px var(--spacing-150); }
+
+  /* The worker card: avatar, padding and height are interpolated, so it grows rather than swaps. */
+  .dsc.is-rail .dsc-sidebar .dsc-wnav-card { position: relative; height: 154px; padding: var(--spacing-200) var(--spacing-200) 0; gap: var(--spacing-100); align-items: stretch; transition: height var(--pk), padding var(--pk), --wf var(--pk), --wi var(--pk); }
+  .dsc.is-rail .dsc-sidebar:not(.is-peek) .dsc-wnav-card { height: 96px; padding: var(--spacing-100) 0 0; gap: var(--spacing-100); }
+  /* Collapsed: the same 48px frame and 24px icon, centred over the navigation icons. */
+  /* Centred over the navigation icons below it (they sit 2px left of the rail's true centre): the card sits 2px left, and the back arrow keeps its place. */
+  .dsc.is-rail .dsc-sidebar:not(.is-peek) .dsc-wnav-frame { align-self: center; margin-left: 0; }
+  /* The card is only as wide as the frame here, so its edge must not cut the shadow. */
+  .dsc.is-rail .dsc-sidebar:not(.is-peek) .dsc-wnav-card { overflow: visible; }
+  .dsc.is-rail .dsc-sidebar .dsc-wnav-top { transition: margin var(--pk); }
+  .dsc.is-rail .dsc-sidebar:not(.is-peek) .dsc-wnav-top { margin: var(--spacing-200) var(--spacing-150) 0 var(--spacing-100); }
+  .dsc.is-rail .dsc-sidebar .dsc-wnav-name, .dsc.is-rail .dsc-sidebar .dsc-wnav-status-text { transition: opacity var(--pk); }
+  .dsc.is-rail .dsc-sidebar:not(.is-peek) :is(.dsc-wnav-name, .dsc-wnav-status-text) { opacity: 0; }
+  /* The identity button keeps its place at the bottom of the card and slides to the middle in the rail. */
+  .dsc.is-rail .dsc-sidebar .dsc-wnav-id { position: absolute; right: 12px; bottom: 8px; margin: 0; transition: right var(--pk), bottom var(--pk); }
+  .dsc.is-rail .dsc-sidebar:not(.is-peek) .dsc-wnav-id { right: calc(50% - 12px); bottom: 8px; }
+  .dsc.is-rail .dsc-sidebar:not(.is-peek) .dsc-wnav-id button { width: 24px; padding: 0; gap: 0; font-size: 0; }
+  /* The status row sits under the name; in the rail it is only its dot on the avatar's corner. */
+  .dsc.is-rail .dsc-sidebar:not(.is-peek) .dsc-wnav-card .dsc-wnav-status:not(:has(.vs-live-btn)) { position: absolute; left: calc(50% + 18px); top: 46px; right: auto; bottom: auto; margin: 0; padding: 0; height: auto; border: 0; }
+  /* Live: a green dot on the worker, and a very small V3 under it. The full Live button comes back on a peek. */
+  .dsc.is-rail .dsc-sidebar:not(.is-peek) .dsc-wnav-card:has(.vs-live-btn) { height: 112px; }
+  .dsc.is-rail .dsc-sidebar:not(.is-peek) .dsc-wnav-card .dsc-wnav-status:has(.vs-live-btn) { position: absolute; left: 0; right: 0; top: 60px; bottom: auto; margin: 0; padding: 0; height: auto; border: 0; justify-content: center; }
+  .dsc.is-rail .dsc-sidebar:not(.is-peek) .vs-live-btn { height: auto; padding: 0 var(--spacing-025); gap: 0; border: 0; border-radius: var(--border-radius-xsmall); background: none; box-shadow: none; font-size: 12px; line-height: 16px; font-weight: var(--font-weight-semi-bold); letter-spacing: 0.2px; color: var(--color-text-secondary); }
+  .dsc.is-rail .dsc-sidebar:not(.is-peek) .vs-live-btn img, .dsc.is-rail .dsc-sidebar:not(.is-peek) .vs-live-word, .dsc.is-rail .dsc-sidebar:not(.is-peek) .vs-live-btn > :nth-child(3) { display: none; }
+  .dsc.is-rail .dsc-sidebar:not(.is-peek) .dsc-wnav-dot { width: 10px; height: 10px; box-shadow: 0 0 0 2px var(--color-fill-surface); }
+  .dsc.is-rail .dsc-sidebar:not(.is-peek) .dsc-wnav-card:has(.vs-live-btn)::after { content: ''; position: absolute; left: calc(50% + 18px); top: 46px; width: 10px; height: 10px; border-radius: 50%; background: var(--color-icon-semantic-success); box-shadow: 0 0 0 2px var(--color-fill-surface); }
+@media (prefers-reduced-motion: reduce) { .dsc.is-rail .dsc-sidebar, .dsc.is-rail .dsc-sidebar * { transition: none !important; } }
+
+/* ---- The worker card, collapsed ---------------------------------------------------------------------------------- */
+/* One tidy column: the worker, then its state, then its identity. The state is a dot on the worker's corner while it is being set up, and "V3" once it is live. */
+@media (max-width: 640px) {
+  .dsc-sidebar:not(.is-peek) .dsc-wnav-card { padding: var(--spacing-100) var(--spacing-075) var(--spacing-100); gap: var(--spacing-075); }
+  .dsc-sidebar:not(.is-peek) .dsc-wnav-card .dsc-wnav-status:not(:has(.vs-live-btn)) { position: absolute; left: calc(50% + 7px); top: 34px; right: auto; bottom: auto; margin: 0; padding: 0; height: auto; border: 0; }
+  .dsc-sidebar:not(.is-peek) .dsc-wnav-card .dsc-wnav-status:has(.vs-live-btn) { position: static; margin: 0; padding: 0; height: auto; border: 0; justify-content: center; }
+  .dsc-sidebar:not(.is-peek) .dsc-wnav-id { margin-top: 0; }
+
+  /* Collapsed and live: all you need is that it is live, and which version. A green dot on the worker, and a very small "V3" under it. The full button comes back on a peek. */
+  .dsc-sidebar:not(.is-peek) .dsc-wnav-card:has(.vs-live-btn)::after {
+    content: ''; position: absolute; left: calc(50% + 7px); top: 34px; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--color-icon-semantic-success); box-shadow: 0 0 0 2px var(--color-fill-surface);
+  }
+  .dsc-sidebar:not(.is-peek) .vs-live-btn { height: auto; padding: 0 var(--spacing-025); gap: 0; border: 0; border-radius: var(--border-radius-xsmall); background: none; box-shadow: none; font-size: 12px; line-height: 16px; font-weight: var(--font-weight-semi-bold); letter-spacing: 0.2px; color: var(--color-text-secondary); }
+  .dsc-sidebar:not(.is-peek) .vs-live-btn img { display: none; }
+}
+
+/* The last item (Settings) sits at the bottom of the padded list. */
+.dsc-nav-last { margin-top: auto; }

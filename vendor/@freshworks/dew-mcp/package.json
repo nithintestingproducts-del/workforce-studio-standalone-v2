@@ -1,0 +1,76 @@
+{
+	"name": "@freshworks/dew-mcp-server",
+	"type": "module",
+	"version": "0.11.3",
+	"description": "Generic MCP server for component libraries - works with Dew, Custom UI library, or any component library",
+	"main": "dist/src/index.js",
+	"types": "dist/src/index.d.ts",
+	"bin": {
+		"dew-mcp": "./dist/index.js"
+	},
+	"exports": {
+		".": {
+			"import": "./dist/src/index.js",
+			"types": "./dist/src/index.d.ts"
+		},
+		"./*": "./dist/*"
+	},
+	"scripts": {
+		"prebuild": "rm -rf dist",
+		"build": "node scripts/inject-built-analytics.mjs && sh -c \"tsc && chmod +x dist/index.js\"",
+		"prepublishOnly": "pnpm run build",
+		"start": "node dist/index.js",
+		"dev": "tsx index.ts",
+		"lint": "eslint --config '../../eslint.config.mjs' --fix \"src/**/*.+(json|tsx|ts)\"",
+		"format": "prettier --ignore-unknown --write \"src/**/*.+(json|tsx|ts)\"",
+		"watch": "tsc -w",
+		"test": "vitest run",
+		"inspect": "pnpm dlx @modelcontextprotocol/inspector tsx index.ts",
+		"docs-build": "./scripts/build-docs.sh",
+		"docs-serve": "./scripts/serve-docs.sh",
+		"docs-dev": "./scripts/serve-docs.sh"
+	},
+	"files": [
+		"dist",
+		"knowledgebase",
+		"cursorrules"
+	],
+	"keywords": [
+		"mcp",
+		"component-library-mcp",
+		"design-system",
+		"ai-assistant",
+		"dew",
+		"figma",
+		"storybook"
+	],
+	"author": "Freshworks",
+	"nx": {
+		"tags": [
+			"npm:private",
+			"scope:dew",
+			"type:library",
+			"category:mcp"
+		]
+	},
+	"dependencies": {
+		"@modelcontextprotocol/sdk": "1.12.3",
+		"express": "^5.0.1",
+		"node-fetch": "^3.3.2",
+		"pm2": "^7.0.1",
+		"zod": "3.24.3"
+	},
+	"devDependencies": {
+		"@types/express": "^5.0.3",
+		"@types/node": "^20.0.0",
+		"@types/node-fetch": "^2.6.13",
+		"dotenv": "16.5.0",
+		"tsx": "^4.20.3",
+		"typescript": "^5.7.2",
+		"vitest": "3.2.4"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/freshworks/fw-dew/packages/dew-mcp"
+	}
+}

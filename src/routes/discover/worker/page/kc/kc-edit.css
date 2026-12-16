@@ -1,0 +1,38 @@
+/* Edit content for a document outside Freshservice (Figma 49819:166147). Dew tokens only. */
+.ke-page { display: grid; gap: var(--spacing-200); width: 100%; max-width: 1032px; }
+.ke-head { display: flex; align-items: flex-start; gap: var(--spacing-200); }
+.ke-head-t { display: grid; gap: var(--spacing-100); min-width: 0; }
+.ke-head-t h3 { margin: 0; font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: var(--ls-title); font-weight: var(--font-weight-bold, 700); color: var(--color-text-primary); }
+.ke-head-m { display: flex; align-items: center; gap: var(--spacing-150); }
+.ke-source { display: inline-flex; align-items: center; gap: var(--spacing-100); padding: var(--spacing-025) var(--spacing-150) var(--spacing-025) var(--spacing-100); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--border-radius-medium); font-size: var(--fs-caption); line-height: 20px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.ke-source .ke-src { position: static; width: 14px; height: 14px; inset: auto; }
+.ke-lead { margin: 0; font-size: var(--fs-body); line-height: 20px; letter-spacing: 0.04px; color: var(--color-text-secondary); }
+.ke-list { display: grid; gap: var(--spacing-200); }
+
+/* One change: a heading row with a chevron, then what to do and why. */
+.ke-change { border: 1px solid var(--color-boundary-border-mildest); border-radius: 12px; background: var(--color-fill-surface); box-shadow: var(--shadow-lg); overflow: clip; }
+.ke-change-h { display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: var(--spacing-200) var(--spacing-300); }
+.ke-change-h h4 { margin: 0; font-size: var(--fs-callout, 16px); line-height: 24px; font-weight: var(--font-weight-bold, 700); color: var(--color-text-primary); }
+.ke-change-b { display: grid; gap: var(--spacing-150); padding: 0 var(--spacing-200) var(--spacing-200); }
+
+.ke-edit { display: grid; gap: var(--spacing-150); padding: var(--spacing-200); border: 1px solid var(--color-boundary-border-mildest); border-radius: 12px; }
+.ke-edit-k { margin: 0; display: flex; align-items: center; gap: var(--spacing-150); padding-bottom: var(--spacing-150); border-bottom: 1px solid var(--color-boundary-border-mildest); font-size: var(--fs-body); line-height: 20px; letter-spacing: 0.04px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.ke-edit-ic { display: grid; place-items: center; }
+.ke-edit.is-add .ke-edit-ic { color: var(--color-icon-semantic-success); }
+.ke-edit.is-remove .ke-edit-ic { color: var(--color-icon-semantic-error); }
+.ke-edit.is-edit .ke-edit-ic { color: var(--color-icon-semantic-info); }
+.ke-edit-t { margin: 0; font-size: var(--fs-body); line-height: 22px; letter-spacing: 0.04px; color: var(--color-text-primary); }
+/* The text to add, remove or edit is marked, as in a document: green, pink, or blue. */
+.ke-edit-t mark { color: inherit; padding: 1px 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ke-edit.is-add mark { background: var(--color-fill-semantic-success-mildest); }
+.ke-edit.is-remove mark { background: var(--color-fill-semantic-error-mildest); }
+.ke-edit.is-edit mark { background: var(--color-fill-semantic-info-mildest); }
+.ke-edit-a { display: flex; justify-content: flex-end; }
+
+/* The reasoning behind it. */
+.ke-why { display: grid; gap: var(--spacing-050); padding: var(--spacing-150) var(--spacing-250); border-radius: 12px; background: var(--color-fill-semantic-highlight-mildest); }
+.ke-why-h { margin: 0; display: flex; align-items: center; gap: var(--spacing-100); font-size: var(--fs-body); line-height: 24px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.ke-why-h svg, .ke-why-h span { color: var(--color-icon-semantic-highlight); }
+.ke-why-t { margin: 0; font-size: var(--fs-caption); line-height: 20px; letter-spacing: 0.06px; color: var(--color-text-primary); }
+.ke-why-n { margin: 0; font-size: var(--fs-caption); line-height: 20px; color: var(--color-text-primary); }
+.ke-why-n b { font-size: var(--fs-body); font-weight: var(--font-weight-semi-bold); color: var(--color-text-brand); }

@@ -1,0 +1,268 @@
+/*
+  Chapter 1, "Your biggest problem": the problem card and the ask bar.
+  (The replay under the card is in setup-replay.css.) Scoped under .ps, tokens
+  from setup.css. Type: 12 / 14 / 16 only. Motion: transform only.
+*/
+
+/* ---- Problem card: rows on the left, who takes it on the right ---------------------- */
+
+.ps .ps-prob {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  overflow: hidden;
+  margin-bottom: var(--ps-sp-4);
+}
+
+.ps .ps-prob__left {
+  min-width: 0;
+  padding: var(--ps-sp-3);
+}
+
+.ps .ps-prob__rows {
+  margin: var(--ps-sp-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Issue, bar, count, wait. At 1000px and below the bar goes and the wait sits under the issue. */
+.ps .ps-prob__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 64px 128px;
+  grid-template-areas: 'issue bar count wait';
+  align-items: center;
+  gap: var(--ps-sp-2);
+  padding: var(--ps-sp-2) 0;
+  border-top: 1px solid var(--ps-line);
+}
+
+.ps .ps-prob__row:first-child {
+  padding-top: var(--ps-sp-1);
+  border-top: 0;
+}
+
+.ps .ps-prob__issue {
+  grid-area: issue;
+}
+
+.ps .ps-prob__issue b {
+  display: block;
+  font-weight: var(--ps-fw-semibold);
+}
+
+.ps .ps-prob__issue span {
+  font-size: var(--ps-fs-12);
+  line-height: var(--ps-lh-12);
+  color: var(--ps-muted);
+}
+
+.ps .ps-prob__bar {
+  grid-area: bar;
+  height: 8px;
+  border-radius: var(--ps-radius-pill);
+  background: var(--ps-chip);
+  overflow: hidden;
+}
+
+/* The fill is full width, scaled to its share. It grows from 0 the first time the card is seen. */
+.ps .ps-prob__bar i {
+  display: block;
+  height: 100%;
+  border-radius: var(--ps-radius-pill);
+  background: var(--ps-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.ps .ps-prob.is-seen .ps-prob__bar i {
+  transform: scaleX(var(--ps-bar));
+  transition: transform 700ms var(--ps-ease) calc(var(--ps-i, 0) * 90ms);
+}
+
+.ps .ps-prob__count {
+  grid-area: count;
+}
+
+.ps .ps-prob__count b {
+  display: block;
+  font-size: var(--ps-fs-16);
+  line-height: var(--ps-lh-16);
+  font-weight: var(--ps-fw-bold);
+  letter-spacing: -0.02em;
+}
+
+.ps .ps-prob__count span {
+  display: block;
+  font-size: var(--ps-fs-12);
+  line-height: var(--ps-lh-12);
+  color: var(--ps-muted);
+}
+
+.ps .ps-prob__wait {
+  grid-area: wait;
+  white-space: nowrap;
+}
+
+.ps .ps-prob__wait b {
+  font-weight: var(--ps-fw-semibold);
+  color: var(--ps-warn);
+}
+
+/* Right panel: a soft green wash, a hairline between the two halves. */
+.ps .ps-prob__right {
+  padding: var(--ps-sp-3);
+  background: var(--ps-wash-ok);
+  border-left: 1px solid var(--ps-wash-ok-line);
+}
+
+.ps .ps-prob__who {
+  display: flex;
+  align-items: center;
+  gap: var(--ps-sp-1);
+  margin: var(--ps-sp-1) 0;
+}
+
+.ps .ps-prob__who div b {
+  display: block;
+  font-size: var(--ps-fs-16);
+  line-height: var(--ps-lh-16);
+  font-weight: var(--ps-fw-semibold);
+}
+
+.ps .ps-prob__who div span {
+  display: block;
+  color: var(--ps-muted);
+}
+
+.ps .ps-prob__body {
+  margin-bottom: var(--ps-sp-2);
+  color: var(--ps-ink2);
+}
+
+/* ---- Ask bar ------------------------------------------------------------------------------ */
+
+.ps .ps-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ps-sp-2);
+  margin-top: var(--ps-sp-3);
+  padding: var(--ps-sp-3);
+  border-radius: 12px;
+  background: var(--ps-wash-blue);
+}
+
+.ps .ps-ask__title {
+  font-size: var(--ps-fs-16);
+  line-height: var(--ps-lh-16);
+  font-weight: var(--ps-fw-bold);
+  color: var(--ps-navy);
+}
+
+.ps .ps-ask__body {
+  color: var(--ps-muted);
+}
+
+/* ---- Skeleton: same boxes as the real card and bar ---------------------------------------- */
+
+.ps .ps-prob--sk {
+  min-height: 354px;
+}
+
+.ps .ps-prob__sk-chip {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.ps .ps-prob__sk-eyebrow {
+  width: 160px;
+  height: 16px;
+}
+
+.ps .ps-prob__sk-title {
+  max-width: 720px;
+  height: 64px;
+}
+
+.ps .ps-prob__sk-lead {
+  max-width: 680px;
+  height: 48px;
+  margin: var(--ps-sp-1) 0 var(--ps-sp-3);
+}
+
+.ps .ps-prob--sk .ps-skeleton {
+  border-radius: 0;
+}
+
+.ps .ps-ask--sk {
+  min-height: 96px;
+  border-radius: 12px;
+}
+
+/* ---- Small screens ------------------------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .ps .ps-prob {
+    grid-template-columns: 1fr;
+  }
+
+  .ps .ps-prob--sk {
+    min-height: 623px;
+  }
+
+  .ps .ps-prob__right {
+    border-left: 0;
+    border-top: 1px solid var(--ps-wash-ok-line);
+  }
+
+  .ps .ps-prob__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'issue count'
+      'wait count';
+    gap: var(--ps-sp-half) var(--ps-sp-2);
+  }
+
+  .ps .ps-prob__bar {
+    display: none;
+  }
+
+  .ps .ps-prob__count {
+    text-align: right;
+  }
+
+  .ps .ps-prob__wait {
+    white-space: normal;
+  }
+}
+
+/* The real bar wraps (text above button) once the column is narrow. */
+@media (max-width: 820px) {
+  .ps .ps-ask--sk {
+    min-height: 160px;
+  }
+}
+
+@media (max-width: 560px) {
+  .ps .ps-prob__left,
+  .ps .ps-prob__right,
+  .ps .ps-ask {
+    padding: var(--ps-sp-2);
+  }
+
+  .ps .ps-ask .ps-btn {
+    width: 100%;
+  }
+}
+
+/* ---- Reduced motion: the bars are already full ------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ps .ps-prob__bar i,
+  .ps .ps-prob.is-seen .ps-prob__bar i {
+    transform: scaleX(var(--ps-bar));
+    transition: none;
+  }
+}

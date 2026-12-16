@@ -1,0 +1,311 @@
+<title>Procedures Proposal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a long reading page with product mockups as the evidence. Blue is the Studio's brand; amber marks "a person"; green marks "on". */
+:root {
+  --bg: #f6f8fb; --surface: #ffffff; --sunken: #eef2f7; --line: #dde4ec; --line-soft: #e9eef4;
+  --fg: #12334c; --fg-2: #4a6277; --fg-3: #7b8d9d;
+  --brand: #2c5cc5; --brand-soft: #e6eefc; --brand-fg: #1d4aa8;
+  --ok: #1a8a52; --ok-soft: #e3f4ea; --warn: #b4620a; --warn-soft: #fdf0dd; --bad: #c4352c; --bad-soft: #fbe7e5;
+  --shadow: 0 1px 2px rgb(18 51 76 / 0.06), 0 8px 24px -12px rgb(18 51 76 / 0.18);
+  --font: 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif; --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1620; --surface: #15202c; --sunken: #1b2836; --line: #2a3a4c; --line-soft: #223142;
+  --fg: #e7eef6; --fg-2: #a9bacb; --fg-3: #7f93a6;
+  --brand: #6f98f0; --brand-soft: #1b2c4d; --brand-fg: #a9c3fb;
+  --ok: #4cc58a; --ok-soft: #14301f; --warn: #f0a94d; --warn-soft: #3a2a12; --bad: #f07b72; --bad-soft: #3b1a18;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.6); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0e1620; --surface: #15202c; --sunken: #1b2836; --line: #2a3a4c; --line-soft: #223142;
+  --fg: #e7eef6; --fg-2: #a9bacb; --fg-3: #7f93a6;
+  --brand: #6f98f0; --brand-soft: #1b2c4d; --brand-fg: #a9c3fb;
+  --ok: #4cc58a; --ok-soft: #14301f; --warn: #f0a94d; --warn-soft: #3a2a12; --bad: #f07b72; --bad-soft: #3b1a18;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.6); color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--font); padding-block: 48px 96px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 1040px; margin: 0 auto; display: grid; gap: 72px; }
+h1, h2, h3, p { margin: 0; } h1, h2, h3 { text-wrap: balance; letter-spacing: -0.02em; }
+h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; font-weight: 700; max-width: 18ch; }
+h2 { font-size: 26px; line-height: 1.2; font-weight: 700; } h3 { font-size: 16px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; }
+.lead { font-size: 18px; line-height: 1.55; color: var(--fg-2); max-width: 62ch; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); }
+.sec { display: grid; gap: 20px; min-width: 0; } .sec > header { display: grid; gap: 8px; } .sec > header p { color: var(--fg-2); max-width: 64ch; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--sunken); color: var(--fg-2); white-space: nowrap; }
+.pill.brand { background: var(--brand-soft); color: var(--brand-fg); } .pill.ok { background: var(--ok-soft); color: var(--ok); } .pill.warn { background: var(--warn-soft); color: var(--warn); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+code, .mono { font-family: var(--mono); font-size: 12px; }
+
+/* hero */
+.hero { display: grid; gap: 20px; } .hero .row { display: flex; flex-wrap: wrap; gap: 8px; }
+.thesis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.thesis > div { padding: 18px 20px; display: grid; gap: 4px; align-content: start; } .thesis > div + div { border-left: 1px solid var(--line); }
+.thesis b { font-size: 13px; color: var(--fg-3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; } .thesis strong { font-size: 18px; letter-spacing: -0.01em; } .thesis span { font-size: 14px; color: var(--fg-2); }
+@media (max-width: 760px) { .thesis { grid-template-columns: minmax(0, 1fr); } .thesis > div + div { border-left: 0; border-top: 1px solid var(--line); } }
+
+/* how it routes */
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1.25fr) 24px minmax(0, 1fr); align-items: stretch; gap: 8px; }
+.flow .arrow { display: grid; place-items: center; color: var(--fg-3); font-size: 20px; }
+.flow .box { padding: 16px; display: grid; gap: 8px; align-content: start; }
+.flow .box small { color: var(--fg-3); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+.flow .box p { font-size: 14px; color: var(--fg-2); }
+.say { background: var(--sunken); border-radius: 10px; padding: 10px 12px; font-size: 14px; color: var(--fg); }
+@media (max-width: 860px) { .flow { grid-template-columns: minmax(0, 1fr); } .flow .arrow { transform: rotate(90deg); height: 20px; } }
+
+/* toggle */
+.seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--sunken); gap: 2px; }
+.seg button { all: unset; box-sizing: border-box; padding: 7px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--fg-2); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 2px rgb(18 51 76 / 0.12); }
+.seg button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* product mockups: a window, not a screenshot */
+.win { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; min-width: 0; }
+.win-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--sunken); border-bottom: 1px solid var(--line); font-size: 12px; color: var(--fg-3); }
+.win-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.win-bar span { margin-left: 8px; font-weight: 600; }
+.pg { padding: 22px 24px 26px; display: grid; gap: 16px; min-width: 0; }
+.pg-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.pg-head h3 { font-size: 20px; } .pg-head p { font-size: 13px; color: var(--fg-2); margin-top: 2px; }
+.btn { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; background: var(--brand); color: #fff; cursor: default; white-space: nowrap; }
+.btn.sec2 { background: var(--surface); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); } .btn.sm { padding: 5px 10px; font-size: 12px; }
+.tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--line); font-size: 13px; overflow-x: auto; }
+.tabs span { padding: 8px 0; color: var(--fg-2); white-space: nowrap; } .tabs .on { color: var(--fg); font-weight: 600; box-shadow: inset 0 -2px 0 var(--brand); }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.field { flex: 1 1 200px; min-width: 0; padding: 8px 12px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; color: var(--fg-3); background: var(--surface); }
+.chip { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; box-shadow: inset 0 0 0 1px var(--line); color: var(--fg-2); }
+.chip.on { background: var(--brand-soft); color: var(--brand-fg); box-shadow: none; font-weight: 600; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; } .tbl th { text-align: left; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-3); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.tbl td { padding: 11px 10px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; } .tbl td b { font-weight: 600; } .tbl small { display: block; color: var(--fg-2); font-size: 12px; margin-top: 2px; max-width: 46ch; }
+.scroll { overflow-x: auto; } .scroll > table { min-width: 640px; }
+.who { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; } .av { width: 18px; height: 18px; border-radius: 5px; display: inline-grid; place-items: center; color: #fff; font-size: 9px; font-weight: 700; }
+.av.tr { background: #3d7be8; } .av.hh { background: #8a5bd6; } .av.sh { background: #b061d1; } .av.wc { background: #2c5cc5; }
+.sug { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 12px; background: var(--brand-soft); } .sug b { color: var(--brand-fg); } .sug p { font-size: 13px; color: var(--fg); flex: 1; min-width: 0; }
+.sug .ic { width: 32px; height: 32px; border-radius: 10px; background: var(--surface); display: grid; place-items: center; color: var(--brand); font-weight: 700; flex: none; }
+@media (max-width: 560px) { .sug { flex-wrap: wrap; } }
+
+/* editor */
+.ed { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; } @media (max-width: 860px) { .ed { grid-template-columns: minmax(0, 1fr); } }
+.blk { display: grid; gap: 8px; } .blk > small { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-3); }
+.textbox { padding: 12px 14px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line); font-size: 14px; background: var(--surface); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: s; }
+.steps li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px 12px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; counter-increment: s; background: var(--surface); }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--sunken); font-size: 11px; font-weight: 700; color: var(--fg-2); }
+.steps li div { display: grid; gap: 4px; min-width: 0; } .steps .mini { font-size: 12px; color: var(--fg-2); }
+.add { padding: 9px 12px; border-radius: 10px; border: 1px dashed var(--line); font-size: 13px; color: var(--fg-2); text-align: center; }
+.tool { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 6px; background: var(--sunken); font-size: 11px; font-weight: 600; color: var(--fg); width: fit-content; }
+.side { display: grid; gap: 14px; align-content: start; } .side .card { padding: 14px; display: grid; gap: 10px; }
+.rule { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; } .rule i { width: 18px; height: 18px; border-radius: 6px; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 700; flex: none; }
+.rule i.a { background: var(--warn-soft); color: var(--warn); } .rule i.b { background: var(--ok-soft); color: var(--ok); }
+.chain { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 12px; } .chain li { display: flex; gap: 8px; align-items: center; } .chain li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+.chain li.proc { font-weight: 600; } .chain li.proc::before { background: var(--brand); }
+
+/* mapping */
+.map { display: grid; gap: 0; } .map > div { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1.2fr); gap: 12px; align-items: center; padding: 14px 4px; border-bottom: 1px solid var(--line); } .map > div:last-child { border-bottom: 0; }
+.map .from { color: var(--fg-2); } .map .from b, .map .to b { color: var(--fg); } .map .arr { color: var(--fg-3); text-align: center; } .map small { display: block; color: var(--fg-3); font-size: 12px; margin-top: 2px; }
+.map .head { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-3); font-weight: 600; padding-block: 10px; }
+@media (max-width: 600px) { .map > div { grid-template-columns: minmax(0, 1fr); gap: 4px; } .map .arr { display: none; } }
+
+/* jobs today (before) */
+.jobs-today { display: grid; gap: 10px; } .jt { padding: 12px 14px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 8px; background: var(--surface); }
+.jt header { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; } .jt .sk { display: flex; flex-wrap: wrap; gap: 6px; }
+.sk span { font-size: 12px; padding: 3px 9px; border-radius: 6px; background: var(--sunken); color: var(--fg-2); }
+.gap-note { display: flex; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--warn-soft); color: var(--warn); font-size: 13px; font-weight: 500; }
+
+/* roadmap */
+.road { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } @media (max-width: 860px) { .road { grid-template-columns: minmax(0, 1fr); } }
+.road .card { padding: 16px; display: grid; gap: 8px; align-content: start; } .road b { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand); } .road p { font-size: 14px; color: var(--fg-2); }
+.q { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; } .q li { padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; } .q b { display: block; margin-bottom: 2px; }
+.note { font-size: 13px; color: var(--fg-3); } a { color: var(--brand); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<main>
+  <section class="hero">
+    <span class="eyebrow">Product proposal · Digital workers</span>
+    <h1>One place to teach a digital worker a new task</h1>
+    <p class="lead">Customers should not have to fit "laptop setup" into a job. They should write one procedure: when it applies, what to do, and who may do it. Jobs become labels. Today's skills become the steps inside.</p>
+    <div class="row"><span class="pill brand">Procedures</span><span class="pill">Connectors</span><span class="pill">Knowledge</span></div>
+    <div class="thesis" role="list">
+      <div role="listitem"><b>What it does</b><strong>Procedures</strong><span>The only thing a customer creates. A default set ships with every worker.</span></div>
+      <div role="listitem"><b>What it can touch</b><strong>Connectors</strong><span>Connected once for the whole Studio. Unchanged.</span></div>
+      <div role="listitem"><b>What it knows</b><strong>Knowledge</strong><span>Shared sources. Unchanged.</span></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="why">
+    <header><span class="eyebrow">The problem</span><h2 id="why">There is no obvious home for "laptop setup"</h2>
+      <p>A customer who wants to automate a laptop setup or a software licence today has three bad options. Each one comes from a mismatch between how our product is built and how people describe work.</p></header>
+    <div class="grid3">
+      <div class="card" style="padding:18px;display:grid;gap:6px"><h3>Jobs are stages, not requests</h3><p class="note" style="font-size:14px;color:var(--fg-2)">Deflection, Diagnosis and Resolution describe how we process a ticket. A customer thinks in requests: onboarding, order cancellation, licence renewal.</p></div>
+      <div class="card" style="padding:18px;display:grid;gap:6px"><h3>Skills are too small to create</h3><p class="note" style="font-size:14px;color:var(--fg-2)">"Match known resolution" is one step. "What to do when someone asks for a new laptop" is a whole task, and that is what customers want to write.</p></div>
+      <div class="card" style="padding:18px;display:grid;gap:6px"><h3>Order is not what runs</h3><p class="note" style="font-size:14px;color:var(--fg-2)">When a request arrives the worker can pick any job and any skill. Showing jobs as a sequence suggests a pipeline that is not how it executes.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="how">
+    <header><span class="eyebrow">How it works</span><h2 id="how">Routing happens on one plain sentence</h2>
+      <p>Every procedure has a "When to use" line in plain words. A request is matched to the most specific procedure, the same way the most specific route wins in a network. Adding a procedure never changes the defaults.</p></header>
+    <div class="flow">
+      <div class="card box"><small>Employee asks</small><div class="say">"I need a new laptop. I start Monday."</div><p>Employee Concierge reads it.</p></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="card box"><small>Matched procedure</small><h3>Laptop setup <span class="pill brand">Custom</span></h3><p><b>When to use:</b> an employee asks for a new or replacement laptop.</p><p>Beats the default "Handle any request" because it is more specific.</p></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="card box"><small>Runs on</small><span class="who"><span class="av hh">HH</span>Hardware Handler</span><p>Steps run in order, using connected apps. A person approves where the rules say so.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="before">
+    <header><span class="eyebrow">The screen that changes most</span><h2 id="before">From Jobs to Procedures</h2>
+      <p>Switch between today's worker page and the proposed Procedures page. The sidebar entry changes from "Jobs" to "Procedures"; the page is one flat list per worker, and a Studio-wide list shows all of them.</p></header>
+    <div class="seg" role="group" aria-label="Compare">
+      <button type="button" id="b-today" aria-pressed="false">Today: Jobs</button>
+      <button type="button" id="b-new" aria-pressed="true">Proposed: Procedures</button>
+    </div>
+
+    <div class="win" id="v-today" hidden>
+      <div class="win-bar"><i></i><i></i><i></i><span>Hardware Handler › Jobs</span></div>
+      <div class="pg">
+        <div class="pg-head"><div><h3>Jobs</h3><p>Each job is one part of the work Hardware Handler does, in order.</p></div></div>
+        <div class="jobs-today">
+          <div class="jt"><header><span>1 · Request Validation</span><span class="pill ok"><i class="dot"></i>On</span></header><div class="sk"><span>Verify requester</span><span>Check entitlement and policy</span></div></div>
+          <div class="jt"><header><span>2 · Fulfillment Execution</span><span class="pill ok"><i class="dot"></i>On</span></header><div class="sk"><span>Create service request</span><span>Fix device state</span><span>Execute resolution path</span></div></div>
+          <div class="jt"><header><span>3 · Human Assistance</span><span class="pill">Add-on</span></header><div class="sk"><span>Hand over to a person</span></div></div>
+        </div>
+        <div class="gap-note"><span aria-hidden="true">!</span><span>Where does "laptop setup for new joiners" go? There is no job for it, and skills cannot be created here.</span></div>
+      </div>
+    </div>
+
+    <div class="win" id="v-new">
+      <div class="win-bar"><i></i><i></i><i></i><span>Hardware Handler › Procedures</span></div>
+      <div class="pg">
+        <div class="pg-head"><div><h3>Procedures</h3><p>What Hardware Handler does when someone asks. The default ones are built in. Add your own for anything specific to your company.</p></div><span class="btn">+ New procedure</span></div>
+        <div class="sug"><span class="ic" aria-hidden="true">✦</span><p><b>34 laptop-setup requests went to a person last month.</b> Create a procedure from those tickets and Hardware Handler can do it.</p><span class="btn sm">Create from tickets</span></div>
+        <div class="tools"><span class="field">Search procedures</span><span class="chip on">All 9</span><span class="chip">Default 6</span><span class="chip">Custom 3</span><span class="chip">Draft 1</span></div>
+        <div class="scroll"><table class="tbl">
+          <thead><tr><th>Procedure</th><th>Worker</th><th>Label</th><th>Status</th><th>Runs, 7 days</th></tr></thead>
+          <tbody>
+            <tr><td><b>Laptop setup</b> <span class="pill brand">Custom</span><small>When an employee asks for a new or replacement laptop.</small></td><td><span class="who"><span class="av hh">HH</span>Hardware Handler</span></td><td><span class="chip">Onboarding</span></td><td><span class="pill ok"><i class="dot"></i>Live</span></td><td>34</td></tr>
+            <tr><td><b>Software licence request</b> <span class="pill brand">Custom</span><small>When someone needs a licence for an approved app.</small></td><td><span class="who"><span class="av sh">SH</span>Software Handler</span></td><td><span class="chip">Licences</span></td><td><span class="pill ok"><i class="dot"></i>Live</span></td><td>58</td></tr>
+            <tr><td><b>Handle any device request</b> <span class="pill">Default</span><small>Covers anything no specific procedure matches.</small></td><td><span class="who"><span class="av hh">HH</span>Hardware Handler</span></td><td><span class="chip">Devices</span></td><td><span class="pill ok"><i class="dot"></i>Live</span></td><td>67</td></tr>
+            <tr><td><b>Hand over to a person</b> <span class="pill">Default</span><small>Always on. Cannot be deleted.</small></td><td><span class="who"><span class="av wc">WC</span>Every worker</span></td><td><span class="chip">Handover</span></td><td><span class="pill ok"><i class="dot"></i>Live</span></td><td>21</td></tr>
+          </tbody></table></div>
+      </div>
+    </div>
+    <p class="note">The Studio-wide Procedures page uses the same list with a Worker filter, so an admin can see everything in one place. Each worker's page shows the same list filtered to that worker.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="editor">
+    <header><span class="eyebrow">Creating one</span><h2 id="editor">One editor, in plain language</h2>
+      <p>A procedure has four parts. The "When to use" line is what the AI routes on. Steps can be plain sentences or today's built-in skills, shown as chips. Any step that must happen exactly as written can be switched to a fixed workflow.</p></header>
+    <div class="win">
+      <div class="win-bar"><i></i><i></i><i></i><span>Procedures › Laptop setup · Draft</span></div>
+      <div class="pg">
+        <div class="pg-head"><div><h3>Laptop setup</h3><p>Runs on Hardware Handler (suggested). <a href="#" onclick="return false">Change</a></p></div><div class="tools"><span class="btn sec2">Test</span><span class="btn">Publish</span></div></div>
+        <div class="ed">
+          <div class="blk" style="gap:16px">
+            <div class="blk"><small>When to use</small><div class="textbox">An employee asks for a new or replacement laptop, or a manager requests one for a new joiner.</div></div>
+            <div class="blk"><small>Steps</small>
+              <ol class="steps">
+                <li><div><span>Check the requester is eligible for a laptop</span><span class="tool">Check entitlement</span></div><span class="pill">Built-in</span></li>
+                <li><div><span>Ask which model and start date they need</span></div><span class="pill">Ask</span></li>
+                <li><div><span>Order the model from the approved catalog</span><span class="tool">Freshservice Service Catalog</span></div><span class="pill brand">Tool</span></li>
+                <li><div><span>Enroll the device in management on the start date</span><span class="tool">Microsoft Intune · enroll_device</span><span class="mini">Fixed workflow: always runs exactly this</span></div><span class="pill warn">Workflow</span></li>
+              </ol>
+              <div class="add">+ Add a step, a tool, or a built-in step</div>
+            </div>
+          </div>
+          <div class="side">
+            <div class="card"><div class="blk"><small>Rules</small></div>
+              <div class="rule"><i class="a">!</i><span>A manager approves anything above the standard model.</span></div>
+              <div class="rule"><i class="b">✓</i><span>Hand over to IT Support if the model is out of stock.</span></div>
+            </div>
+            <div class="card"><div class="blk"><small>Overlap check</small></div>
+              <div class="rule"><i class="b">✓</i><span>No other procedure claims "new laptop". The default device procedure is less specific, so this one wins.</span></div>
+            </div>
+            <div class="card"><div class="blk"><small>Test run</small></div>
+              <ul class="chain"><li>Triggered Employee Concierge</li><li>Looped in Hardware Handler</li><li class="proc">Using procedure: Laptop setup</li><li>Triggered Freshservice Service Catalog</li><li>Generating a response</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="proof">
+    <header><span class="eyebrow">Seeing it work</span><h2 id="proof">Try and Logs name the procedure that ran</h2>
+      <p>The chain of events built for Try and Logs gains one line. An admin can always answer "why did it do that?" with the name of the procedure, and open it from there.</p></header>
+    <div class="grid2">
+      <div class="card" style="padding:18px;display:grid;gap:12px"><h3>In Try</h3>
+        <ul class="chain"><li>Triggered Employee Concierge</li><li>Looped in Hardware Handler</li><li class="proc">Using procedure <span class="pill brand">Laptop setup</span></li><li>Triggered Freshservice Service Catalog</li><li>Generating a response</li></ul>
+        <p class="note">A draft procedure is tested the same way and is marked "Testing your draft".</p></div>
+      <div class="card" style="padding:18px;display:grid;gap:12px"><h3>In Logs</h3>
+        <p style="font-size:14px;color:var(--fg-2)">Hardware Handler worked on it · 4 steps <span class="pill brand">Laptop setup</span></p>
+        <p class="note">A conversation that no procedure matched shows "No specific procedure. Used Handle any device request." That is also the signal Improve uses to suggest a new one.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="map">
+    <header><span class="eyebrow">What happens to what we have</span><h2 id="map">Nothing is thrown away</h2>
+      <p>Every job and skill that exists today still exists. They change role, not content.</p></header>
+    <div class="card" style="padding:8px 20px">
+      <div class="map" role="table" aria-label="Mapping">
+        <div class="head" role="row"><span role="columnheader">Today</span><span></span><span role="columnheader">Proposed</span></div>
+        <div role="row"><span class="from"><b>Jobs</b><small>Incident Deflection, Fulfillment Execution…</small></span><span class="arr">→</span><span class="to"><b>Labels</b><small>Used to sort and filter procedures. They no longer decide what runs.</small></span></div>
+        <div role="row"><span class="from"><b>Skills</b><small>Match known resolution, Fix device state…</small></span><span class="arr">→</span><span class="to"><b>Built-in steps</b><small>Chips you drop into a procedure, with the same tools and connectors.</small></span></div>
+        <div role="row"><span class="from"><b>Each worker's default behaviour</b></span><span class="arr">→</span><span class="to"><b>Default procedures</b><small>Freshworks-made. You can switch one off, change its settings, or duplicate it to customize. They cannot be deleted, so updates never collide with your edits.</small></span></div>
+        <div role="row"><span class="from"><b>Add a custom skill</b><small>No clear place today</small></span><span class="arr">→</span><span class="to"><b>New procedure</b><small>From the Studio page, from a worker, or from an Improve suggestion.</small></span></div>
+        <div role="row"><span class="from"><b>Human Assistance job</b></span><span class="arr">→</span><span class="to"><b>Handover procedures</b><small>Always on. Never deleted.</small></span></div>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="card" style="padding:16px"><h3>Unchanged</h3><p class="note" style="margin-top:6px;font-size:14px;color:var(--fg-2)">Connectors, Knowledge, Deploy, channels, versions, Try and Logs layout.</p></div>
+      <div class="card" style="padding:16px"><h3>Renamed</h3><p class="note" style="margin-top:6px;font-size:14px;color:var(--fg-2)">"Jobs" in the sidebar becomes "Procedures". Job names stay as labels.</p></div>
+      <div class="card" style="padding:16px"><h3>New</h3><p class="note" style="margin-top:6px;font-size:14px;color:var(--fg-2)">The editor, overlap checks, create-from-tickets, and the procedure name in Try and Logs.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="why-this">
+    <header><span class="eyebrow">Why this shape</span><h2 id="why-this">The field has already moved to a flat list</h2>
+      <p>Intercom (Fin Procedures), Decagon (Agent Operating Procedures), Serval (Workflows), Sierra (Journeys) and Moveworks (Plugins) all give the customer one flat, named unit with a plain-language trigger. Salesforce and Microsoft started with containers (topics) and are moving to picking by description. ElevenLabs' own docs warn that nested workflows create knowledge silos.</p></header>
+    <div class="card" style="padding:18px;display:grid;gap:8px"><h3>The analogy</h3><p style="font-size:14px;color:var(--fg-2)">A network has one default route and specific routes. The most specific match wins, and adding a route never touches the default. Default procedures are the default route. A custom procedure like "laptop setup" is a specific route. Customers only ever add routes. A softer version for a slide: Gmail moved from folders to labels. A job can be a label. It should not be a home.</p></div>
+  </section>
+
+  <section class="sec" aria-labelledby="road">
+    <header><span class="eyebrow">Delivery</span><h2 id="road">Four steps, each shippable on its own</h2></header>
+    <div class="road">
+      <div class="card"><b>1 · Flat list</b><h3>Procedures page</h3><p>Rename Jobs. Show defaults as a flat list with job labels, filters and search. No new capability yet.</p></div>
+      <div class="card"><b>2 · Create</b><h3>The editor</h3><p>New procedure, steps, rules, Test. Publish and Update deployment work as they do today.</p></div>
+      <div class="card"><b>3 · Find gaps</b><h3>Create from tickets</h3><p>Improve suggests a procedure when requests repeatedly go to a person, and drafts it.</p></div>
+      <div class="card"><b>4 · Stay safe</b><h3>Overlap checks</h3><p>Warn when two "When to use" lines compete, and show which procedure ran in Try and Logs.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="open">
+    <header><span class="eyebrow">Decisions needed</span><h2 id="open">Four questions before we build</h2></header>
+    <ul class="q">
+      <li><b>Name</b>"Procedures" is the plainest word and matches Intercom. "Agent Operating Procedures" is Decagon's term and longer. Which do we want?</li>
+      <li><b>Who may create</b>Can any admin publish a procedure, or only a builder role, as Serval requires? This decides whether publish needs a review step.</li>
+      <li><b>Fixed workflows</b>Does a "fixed workflow" step call Freshservice workflows we already have, or is it a new runner? It changes the engineering cost most.</li>
+      <li><b>Customer-defined default overrides</b>Can a custom procedure replace a default for the same request, or only sit beside it? Replacing is powerful and riskier.</li>
+    </ul>
+    <p class="note">This page is a proposal built from public product material. Competitor details come from each vendor's own documentation and should be checked before they are quoted outside the team.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var t = document.getElementById('b-today'), n = document.getElementById('b-new');
+  var vt = document.getElementById('v-today'), vn = document.getElementById('v-new');
+  function show(today) {
+    vt.hidden = !today; vn.hidden = today;
+    t.setAttribute('aria-pressed', String(today)); n.setAttribute('aria-pressed', String(!today));
+  }
+  t.addEventListener('click', function () { show(true); });
+  n.addEventListener('click', function () { show(false); });
+})();
+</script>

@@ -1,0 +1,99 @@
+/* The connect auth modal: stands in for an OAuth consent screen before a source or app connects. */
+
+.cam-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-200);
+  text-align: center;
+  padding-top: var(--spacing-100);
+}
+
+.cam-swap {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-150);
+}
+
+/* Bigger than the jb-mark default (built for dense rows), to read as the hero of the screen. */
+.cam-mark .jb-mark {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--border-radius-medium);
+  font-size: var(--fs-lead);
+}
+
+.cam-mark .jb-mark.is-logo img {
+  width: 30px;
+  height: 30px;
+}
+
+.cam-mark.is-studio {
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--border-radius-medium);
+  background: var(--color-fill-container);
+  box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest);
+}
+
+.cam-mark.is-studio img {
+  width: 32px;
+  height: 32px;
+}
+
+.cam-swap-icon {
+  display: inline-grid;
+  place-items: center;
+  color: var(--color-text-secondary);
+}
+
+.cam-title {
+  margin: 0;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.cam-details {
+  width: 100%;
+  margin: 0;
+  padding: var(--spacing-150) var(--spacing-200);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+  background: var(--color-fill-container);
+  border-radius: var(--r-panel);
+  text-align: left;
+}
+
+.cam-details > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-200);
+}
+
+.cam-details dt {
+  flex: none;
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.cam-details dd {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--fs-body);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  text-align: right;
+}
+
+.cam-note {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--color-text-secondary);
+}

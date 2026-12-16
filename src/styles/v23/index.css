@@ -1,0 +1,275 @@
+/*
+ * V23 port adaptation (isolation): V23's Dew/Tailwind @imports and the bare
+ * html/body/#root resets were dropped; Studio's src/styles/index.css owns them.
+ * The page-level rule V23 relied on (#root { height: 100% } so min-height: 100%
+ * on the step layout resolves) is rescoped to the wrapper the V23 screens apply.
+ */
+.v23-root {
+  height: 100%;
+}
+
+.onboarding-step {
+  animation: onboarding-step-enter 280ms cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+@keyframes onboarding-step-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.onboarding-primary-cta {
+  transition: transform 120ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.onboarding-primary-cta:active {
+  transform: scale(0.99);
+}
+
+.dw-prefill-callout {
+  background: var(--color-fill-semantic-highlight-mildest);
+  border-radius: var(--border-radius-small, var(--border-radius-small));
+  padding: var(--spacing-150) var(--spacing-150);
+  color: var(--color-text-semantic-highlight);
+  font-size: 13px;
+  line-height: normal;
+  font-weight: var(--font-weight-medium);
+}
+
+.dw-gradient-brand-text {
+  background: linear-gradient(-90deg, #9b43e0 48%, var(--color-fill-brand) 184%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.dw-zendesk-connect-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-250);
+  width: 100%;
+}
+
+.dw-zendesk-connect-card {
+  border: 1px solid var(--color-boundary-border-mildest);
+  border-radius: var(--border-radius-medium, var(--border-radius-medium));
+  overflow: hidden;
+  width: 100%;
+}
+
+.dw-zendesk-connect-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-300);
+}
+
+.dw-zendesk-connect-hero__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-100);
+}
+
+.dw-zendesk-connect-hero__title {
+  margin: 0;
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.dw-zendesk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-075);
+  padding: var(--spacing-050) var(--spacing-150);
+  border-radius: var(--border-radius-circular, 99px);
+  background: var(--color-fill-semantic-success-mildest);
+  color: var(--color-text-semantic-success);
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.dw-zendesk-pill-dot {
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  border-radius: var(--border-radius-circular, 99px);
+  background: #22a94f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dw-zendesk-pill-dot__icon {
+  display: block;
+  width: 8px;
+  height: 8px;
+}
+
+/* Figma 202:17080 / 202:17088 — info-mild metric tiles */
+.dw-metric-row {
+  background: var(--Color-Overlay-Semantic-Info-Mild, rgba(165, 210, 255, 0.1));
+  border-radius: var(--border-radius-medium, var(--border-radius-medium));
+  padding: var(--spacing-150, var(--spacing-150)) var(--spacing-200, var(--spacing-200));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-200, var(--spacing-200));
+}
+
+.dw-zendesk-connect-lower {
+  padding: var(--spacing-250, var(--spacing-250));
+  background: var(--color-fill-container);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-250, var(--spacing-250));
+}
+
+/* Figma 200:16280 — Zendesk subdomain field */
+.dw-zendesk-subdomain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+  width: 100%;
+}
+
+.dw-zendesk-subdomain__label {
+  margin: 0;
+  font-size: 16px;
+  font-weight: var(--font-weight-semi-bold);
+  line-height: 24px;
+  letter-spacing: 0.02px;
+  color: var(--color-text-primary);
+}
+
+.dw-zendesk-subdomain__control {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-150);
+  width: 100%;
+  padding: var(--spacing-100) var(--spacing-150);
+  border: 1px solid var(--color-boundary-border-mild);
+  border-radius: var(--border-radius-medium);
+  background: var(--color-fill-surface);
+}
+
+.dw-zendesk-subdomain__control:focus-within {
+  outline: 2px solid var(--color-text-brand);
+  outline-offset: 0;
+}
+
+.dw-zendesk-subdomain__input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-primary);
+  background: transparent;
+  outline: none;
+}
+
+.dw-zendesk-subdomain__suffix {
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: var(--font-weight-regular, 400);
+  line-height: normal;
+  color: var(--color-text-placeholder);
+  white-space: nowrap;
+}
+
+/* Figma 379:52833 — compact Zendesk connect card */
+.dw-zendesk-connect-hero__title--standalone {
+  text-align: center;
+  padding-top: var(--spacing-050);
+}
+
+.dw-zendesk-connect-card--v2 {
+  border-radius: 12px;
+  border-color: var(--color-boundary-border-milder);
+  margin-top: var(--spacing-250);
+}
+
+.dw-zendesk-connect-lower--v2 {
+  padding: var(--spacing-200) var(--spacing-250);
+  background: var(--color-fill-container);
+  gap: var(--spacing-150);
+}
+
+.dw-zendesk-subdomain--inline .dw-zendesk-subdomain__control {
+  min-height: 44px;
+  border-color: var(--color-boundary-border-mild);
+}
+
+.dw-zendesk-connect-card__cta {
+  width: 100%;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: var(--border-radius-large);
+}
+
+.dw-zendesk-connect-card__helper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-075);
+  margin: 0;
+  padding-top: var(--spacing-150);
+  font-size: 12px;
+  line-height: 18.75px;
+  color: var(--color-text-placeholder);
+  text-align: center;
+}
+
+.dw-zendesk-connect-card__helper-icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.dw-zendesk-connect-manual {
+  align-self: center;
+  margin-top: var(--spacing-100);
+  font-size: 14px;
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-brand);
+}
+
+.dw-trial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: var(--spacing-500);
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .dw-trial-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-step {
+    animation: none;
+  }
+
+  .onboarding-primary-cta {
+    transition: none;
+  }
+
+  .onboarding-primary-cta:active {
+    transform: none;
+  }
+}

@@ -1,0 +1,8 @@
+/* 16px icons sit on the text baseline and never shrink inside flex rows. */
+.ps-icon {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  vertical-align: -0.2em;
+}

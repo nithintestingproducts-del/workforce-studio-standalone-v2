@@ -1,0 +1,54 @@
+/* Chapter 3: three more workers to add. Type: 12 / 14 / 16 only. */
+
+.ps-more__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--ps-sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ps-more__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--ps-sp-3);
+}
+
+.ps-more__top {
+  display: flex;
+  align-items: center;
+  gap: var(--ps-sp-1);
+  margin-bottom: var(--ps-sp-2);
+}
+
+.ps-more__top strong {
+  font-weight: var(--ps-fw-semibold);
+}
+
+.ps-more__big {
+  margin-bottom: var(--ps-sp-half);
+  font-size: var(--ps-fs-16);
+  line-height: var(--ps-lh-16);
+  font-weight: var(--ps-fw-semibold);
+  letter-spacing: -0.01em;
+  color: var(--ps-navy);
+}
+
+.ps-more__wait {
+  margin-bottom: var(--ps-sp-1);
+  color: var(--ps-warn);
+}
+
+.ps-more__body {
+  flex: 1;
+  margin-bottom: var(--ps-sp-2);
+  color: var(--ps-ink2);
+}
+
+@media (max-width: 1000px) {
+  .ps-more__list {
+    grid-template-columns: 1fr;
+  }
+}

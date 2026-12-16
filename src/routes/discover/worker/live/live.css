@@ -1,0 +1,174 @@
+/* A live worker's Overview (wlo), Performance (wlp) and the Curator's Recommendations (wli). All in the 976px worker-page frame. */
+.wlo, .wlp, .wli { width: 100%; max-width: 976px; min-width: 0; }
+.wlo { container: wlo / inline-size; display: flex; flex-direction: column; gap: var(--spacing-200); padding-bottom: 0; color: var(--color-text-primary); }
+:where(.wlo) :where(h2, h3, p, ul) { margin: 0; }
+:where(.wlo) :where(ul) { padding: 0; list-style: none; }
+.wlo .num { font-variant-numeric: tabular-nums; }
+
+/* ---- Header strip ---- */
+/* The status and period bar stays at the top while the page scrolls under it. */
+.wlo-strip { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-100) var(--spacing-200); margin-block: calc(var(--spacing-100) * -1) 0; padding: var(--spacing-100) 0 var(--spacing-150); background: var(--color-fill-surface); }
+.wlo-asof { font-size: 13px; line-height: 20px; color: var(--color-text-secondary); white-space: nowrap; }
+.wlo-strip-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-100) var(--spacing-150); font-size: 13px; line-height: 20px; color: var(--color-text-secondary); }
+/* Live is Dew's Tag with a status dot: a soft pulse on the dot says it is running; amber or red when it needs a look. */
+.wlo-live { position: relative; }
+.wlo-live .ui-tag-dot { position: relative; }
+.wlo-live .ui-tag-dot::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0.45; animation: wlo-pulse 2.4s var(--o9-ease, ease-out) infinite; }
+@keyframes wlo-pulse { 0% { transform: scale(1); opacity: 0.45; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .wlo-live .ui-tag-dot::after { animation: none; opacity: 0; } }
+.wlo-strip > .wlo-period { flex: none; width: auto; min-width: 264px; }
+.wlo-now { margin-left: var(--spacing-050); padding-left: var(--spacing-150); border-left: 1px solid var(--color-boundary-border-mildest); line-height: 14px; }
+.wlo-now { display: inline-flex; align-items: center; gap: 6px; }
+.wlo-now::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--color-text-secondary); }
+.wlo-now.is-ok::before { background: var(--color-fill-semantic-success-bold, var(--color-text-semantic-success)); }
+.wlo-now.is-warn::before { background: var(--color-fill-semantic-warning-bold, var(--color-text-semantic-warning)); }
+.wlo-now.is-bad::before { background: var(--color-fill-semantic-error-bold, var(--color-text-semantic-error)); }
+.wlo-strip-s { max-width: 68ch; font-size: 14px; line-height: 1.55; text-wrap: pretty; }
+.wlo-strip-s b { font-weight: var(--font-weight-semi-bold); }
+.wlo-strip-period { flex: none; }
+.wlo-strip > .wlo-period { flex: none; width: auto; }
+
+/* ---- Cards ---- */
+.wlo-card { display: flex; flex-direction: column; gap: var(--spacing-150); min-width: 0; padding: var(--spacing-200) var(--spacing-250); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--border-radius-large); background: var(--color-fill-surface); }
+.wlo-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-150); }
+.wlo-card-titles { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.wlo-card-title { font-size: 14px; font-weight: var(--font-weight-semi-bold); line-height: 22px; }
+.wlo-card-meta { font-size: 12px; line-height: 18px; color: var(--color-text-secondary); }
+.wlo-sub { margin-bottom: var(--spacing-100) !important; font-size: 13px; font-weight: var(--font-weight-semi-bold); }
+.wlo-more { flex: none; display: inline-flex; align-items: center; gap: 2px; border-radius: var(--border-radius-small, 4px); font-size: 13px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-brand, var(--color-fill-brand)); text-decoration: none; white-space: nowrap; }
+.wlo-more:focus-visible, .wlo-open:focus-visible { outline: 2px solid var(--color-boundary-brand, var(--color-fill-brand)); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .wlo-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .wlo-open:hover { background: var(--color-fill-container); }
+}
+
+/* Value delivered and Capacity created, side by side; stacked when narrow. */
+.wlo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-200); }
+.wlo-big { font-size: 32px; font-weight: 650; line-height: 38px; letter-spacing: -0.02em; }
+.wlo-big small { font-size: 14px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); letter-spacing: 0; }
+.wlo-big-l { margin-top: -6px !important; font-size: 14px; color: var(--color-text-primary); }
+.wlo-line { font-size: 13px; color: var(--color-text-secondary); }
+.wlo-line b { color: var(--color-text-primary); }
+.wlo-delta { align-self: flex-start; display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 2px var(--spacing-100); border-radius: var(--border-radius-circular, 999px); background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); font-size: 12px; font-weight: var(--font-weight-semi-bold); }
+.wlo-delta.is-down { background: var(--color-fill-semantic-error-mildest); color: var(--color-text-semantic-error); }
+.wlo-delta-c { font-weight: 400; }
+
+/* Bars */
+.wlo-bars, .wlo-qs { display: flex; flex-direction: column; gap: var(--spacing-100); }
+.wlo-bars li, .wlo-qs li { display: grid; grid-template-columns: minmax(96px, 34%) 1fr minmax(44px, auto); align-items: center; gap: var(--spacing-150); font-size: 13px; }
+.wlo-bars-l { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wlo-bars b, .wlo-qs b { text-align: right; font-weight: var(--font-weight-semi-bold); }
+.wlo-bars small { font-weight: 400; color: var(--color-text-secondary); }
+.wlo-track { position: relative; height: 8px; overflow: hidden; border-radius: var(--border-radius-circular, 999px); background: var(--color-fill-container); }
+.wlo-track i { position: absolute; inset: 0; border-radius: inherit; background: var(--color-fill-brand); transform-origin: left center; }
+.wlo-track i.is-warn { background: var(--color-fill-semantic-warning-bold, var(--color-text-semantic-warning)); }
+.wlo-track i.is-ok { background: var(--color-fill-semantic-success-bold, var(--color-text-semantic-success)); }
+.wlo-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-300, 24px); }
+
+/* How it performed */
+.wlo-perf { display: grid; grid-template-columns: 200px 1fr; gap: var(--spacing-300, 24px); align-items: start; }
+.wlo-score { display: flex; flex-direction: column; gap: var(--spacing-100); }
+.wlo-score > p:first-child b { font-size: 32px; font-weight: 650; line-height: 38px; letter-spacing: -0.02em; }
+.wlo-score > p:first-child small { font-size: 14px; color: var(--color-text-secondary); }
+.wlo-band { align-self: flex-start; padding: 2px var(--spacing-100); border-radius: var(--border-radius-circular, 999px); background: var(--color-fill-container); font-size: 12px; font-weight: var(--font-weight-semi-bold); }
+.wlo-band.is-ok { background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); }
+.wlo-band.is-warn { background: var(--color-fill-semantic-warning-mildest); color: var(--color-text-semantic-warning); }
+.wlo-mttr { display: grid; grid-template-columns: auto 1fr; column-gap: var(--spacing-100); margin-top: var(--spacing-100) !important; font-size: 13px; }
+.wlo-mttr span { color: var(--color-text-secondary); }
+.wlo-mttr small { grid-column: 1 / -1; color: var(--color-text-secondary); font-size: 12px; }
+.wlo-gate { grid-column: 2 / -1; justify-self: start; padding: 1px var(--spacing-100); border-radius: var(--border-radius-circular, 999px); background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); font-size: 12px; font-weight: var(--font-weight-semi-bold); }
+.wlo-gate.is-bad { background: var(--color-fill-semantic-error-mildest); color: var(--color-text-semantic-error); }
+
+/* Needs your attention */
+.wlo-need { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-300, 24px); align-items: start; }
+.wlo-stats { display: flex; flex-wrap: wrap; gap: var(--spacing-100); }
+.wlo-stat { display: flex; flex-direction: column; gap: 2px; min-width: 96px; padding: var(--spacing-100) var(--spacing-150); border-radius: var(--border-radius-medium, 8px); background: var(--color-fill-container); font-size: 12px; color: var(--color-text-secondary); }
+.wlo-stat b { font-size: 20px; line-height: 26px; color: var(--color-text-primary); }
+.wlo-stat.is-warn { background: var(--color-fill-semantic-warning-mildest); }
+.wlo-stat.is-warn b { color: var(--color-text-semantic-warning); }
+.wlo-stat.is-bad { background: var(--color-fill-semantic-error-mildest); }
+.wlo-stat.is-bad b { color: var(--color-text-semantic-error); }
+
+/* Recommendations */
+.wlo-fixes { display: flex; flex-direction: column; }
+.wlo-fixes li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: var(--spacing-200); padding: var(--spacing-100) 0; border-top: 1px solid var(--color-boundary-border-mildest); font-size: 14px; }
+.wlo-fixes li:first-child { border-top: 0; padding-top: 0; }
+.wlo-fix-t { font-weight: var(--font-weight-semi-bold); }
+.wlo-fix-v { color: var(--color-text-secondary); white-space: nowrap; }
+.wlo-open { padding: 4px var(--spacing-150); border: 1px solid var(--color-boundary-border-milder, var(--color-boundary-border-mildest)); border-radius: var(--border-radius-medium, 8px); color: var(--color-text-primary); font-size: 13px; font-weight: var(--font-weight-semi-bold); text-decoration: none; }
+.wlo-open:active { transform: scale(0.98); }
+
+/* Extras */
+.wlo-split { display: flex; flex-direction: column; gap: var(--spacing-150); }
+.wlo-split-bar { display: flex; gap: 2px; height: 12px; overflow: hidden; border-radius: var(--border-radius-circular, 999px); }
+.wlo-split-bar i { background: var(--color-fill-brand); }
+.wlo-split-bar i.is-human, .wlo-keys i.is-human { background: var(--color-boundary-border-milder, var(--color-fill-container)); }
+.wlo-keys { display: flex; flex-wrap: wrap; gap: var(--spacing-100) var(--spacing-300, 24px); font-size: 13px; }
+.wlo-keys li { display: inline-flex; align-items: center; gap: 6px; }
+.wlo-keys i { width: 8px; height: 8px; border-radius: 2px; background: var(--color-fill-brand); }
+.wlo-keys small { color: var(--color-text-secondary); }
+.wlo-cols { display: flex; align-items: stretch; gap: var(--spacing-150); height: 132px; }
+.wlo-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; font-size: 12px; }
+.wlo-col small { color: var(--color-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.wlo-col-track { position: relative; flex: 1; width: 100%; max-width: 40px; }
+.wlo-col-track i { position: absolute; inset: 0; border-radius: var(--border-radius-small, 4px) var(--border-radius-small, 4px) 0 0; background: var(--color-fill-brand); transform-origin: center bottom; }
+.wlo-funnel { overflow-x: auto; }
+
+.wlo-empty { gap: var(--spacing-100); }
+.wlo-empty p { max-width: 64ch; font-size: 14px; line-height: 1.55; color: var(--color-text-secondary); }
+.wlo-empty-links { display: flex; gap: var(--spacing-200); margin-top: var(--spacing-050, 4px) !important; }
+.wlo-foot { font-size: 12px; color: var(--color-text-secondary); }
+
+/* The Monitor worker page inside the worker frame: Monitor's own page title steps down a size. */
+.wlp .mpo-h1 { font-size: var(--fs-title); line-height: var(--lh-title); }
+
+@container wlo (max-width: 720px) {
+  .wlo-pair, .wlo-two, .wlo-need, .wlo-perf { grid-template-columns: 1fr; }
+  .wlo-strip { align-items: flex-start; }
+  .wlo-fixes li { grid-template-columns: 1fr auto; }
+  .wlo-fix-v { grid-column: 1; grid-row: 2; }
+  .wlo-open { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+/* The Value hero band inside the Overview. It brings its own look from eco.css; the link sits at the end of its label row. */
+.wlo-hero { min-width: 0; }
+.wlo-hero.eco-page, .wlp .val-page.eco-page { padding-bottom: 0; }
+.wlo-hero-link { margin-left: auto; padding-left: var(--spacing-150); }
+
+/* The Performance page: Value metrics on top, Monitor's worker page below. */
+.wlp { display: flex; flex-direction: column; gap: var(--spacing-300, 24px); }
+.wlp-head { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-200); }
+.wlp-h { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: -0.01em; line-height: 26px; color: var(--color-text-primary); }
+.wlp-quality { display: flex; flex-direction: column; gap: var(--spacing-150); }
+.wlp-quality .mpo-page { padding: 0; }
+
+/* The Curator's three picks: one shell, with the gradient the Recommendations page puts behind its curated insights, and just the three cards inside it. */
+.wlo-card.wlo-card-grad { background: linear-gradient(to bottom, var(--color-fill-surface) 0%, var(--color-fill-container) 50%, var(--color-fill-container) 100%); }
+.wlo-picks { background: none; border: 0; padding: 0; }
+.wlo-picks .kr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .wlo-picks .kr-grid { grid-template-columns: 1fr; } }
+
+/* The concept banner: large, calm, at the very top of the live Overview and Performance. */
+.wl-concept { display: flex; align-items: center; gap: var(--spacing-200); margin-bottom: var(--spacing-300); padding: var(--spacing-250) var(--spacing-300); border: 1px solid var(--color-boundary-border-milder); border-radius: var(--border-radius-large); background: var(--color-fill-semantic-warning-mildest); }
+.wl-concept-ic { flex: none; display: grid; place-items: center; width: var(--spacing-600); height: var(--spacing-600); border-radius: var(--border-radius-large); background: var(--color-fill-surface); color: var(--color-text-semantic-warning); }
+.wl-concept p { margin: 0; font-size: var(--fs-lead); line-height: var(--lh-lead); font-weight: var(--font-weight-semi-bold); letter-spacing: var(--ls-section); color: var(--color-text-primary); text-wrap: balance; }
+@media (max-width: 640px) { .wl-concept { flex-direction: column; align-items: flex-start; } }
+
+/* Help and resources on a live Overview is not in a card: its heading and its two cards sit on the page, with the same 16px gap above as the other sections. */
+.wlo > .o9 { padding-bottom: 0; }
+.wlo > .wo-solo { margin: 0; }
+.wlo > .wo-solo .wo-help { margin-top: var(--spacing-200); padding: 0; border: 0; border-radius: 0; background: none; }
+.wlo > .wo-solo .wo-help h2 { font-size: 16px; line-height: 24px; font-weight: var(--font-weight-semi-bold); }
+.wlo { padding-bottom: 0; }
+
+/* The page ends soon after Help and resources: the wrappers around a live overview keep a little room, not 200px of it. */
+.wp:has(.wlo), .ui-page:has(.wlo) { padding-bottom: 0; }
+.dsc-center-inner:has(.wlo) { padding-bottom: var(--spacing-400, 32px); }
+
+/* ---- Insights Finder's Overview: one card that points to Reports and Insights ---- */
+.wlo-if { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-250); padding: var(--spacing-300); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--border-radius-large); background: linear-gradient(135deg, color-mix(in oklab, var(--color-fill-semantic-highlight-mildest) 70%, var(--color-fill-surface)), var(--color-fill-surface) 60%); box-shadow: var(--shadow-xs); }
+.wlo-if > button, .wlo-if > [data-testid='button'] { flex: none; margin-inline-start: auto; }
+.wlo-if-logo { flex: none; display: inline-flex; }
+.wlo-if-copy { flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-050); }
+.wlo-if-copy h2 { margin: 0; font-size: 18px; line-height: 24px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.wlo-if-copy p { margin: 0; font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }

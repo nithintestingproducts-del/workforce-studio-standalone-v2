@@ -1,0 +1,52 @@
+/* The closing call to action. Type: 12 / 14 / 16 only. */
+
+.ps-endcta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ps-sp-2);
+  padding: var(--ps-sp-3) var(--ps-sp-4);
+  border-radius: var(--ps-radius-card);
+  background: linear-gradient(135deg, var(--ps-cta-from), var(--ps-cta-to));
+  color: var(--ps-white);
+}
+
+.ps .ps-endcta__title {
+  font-size: var(--ps-fs-16);
+  line-height: var(--ps-lh-16);
+  font-weight: var(--ps-fw-bold);
+  letter-spacing: 0;
+  color: var(--ps-white);
+}
+
+.ps-endcta__body {
+  font-size: var(--ps-fs-14);
+  line-height: var(--ps-lh-14);
+  color: var(--ps-cta-body);
+}
+
+/* The large size is set here so the CTA stays 16px / 600 whatever the button base is. */
+.ps .ps-endcta__btn {
+  font-size: var(--ps-fs-16);
+  font-weight: var(--ps-fw-semibold);
+}
+
+/* A hairline keeps the blue button's edge visible on the dark card. */
+.ps-endcta__btn {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+
+.ps-endcta__btn:focus-visible {
+  outline-color: var(--ps-white);
+}
+
+@media (max-width: 560px) {
+  .ps-endcta {
+    padding: var(--ps-sp-3) var(--ps-sp-2);
+  }
+
+  .ps-endcta__btn {
+    width: 100%;
+  }
+}

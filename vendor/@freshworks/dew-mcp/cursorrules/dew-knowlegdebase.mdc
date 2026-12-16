@@ -1,0 +1,195 @@
+---
+description: Dew MCP knowledge base — author `knowledgebase/**/*.md` from dew-components; keep KB in sync when public API or behavior changes (reader-facing only)
+globs:
+  - packages/dew-components/src/lib/components/**/*
+  - packages/dew-components/src/index.ts
+  - packages/dew-mcp/knowledgebase/**/*
+alwaysApply: false
+---
+
+# Dew component knowledge base (MCP)
+
+Generate **one canonical markdown file per component** for the Dew MCP server. The KB lives under **`packages/dew-mcp/knowledgebase/`** and is read by tools `get_dew_component_list` / `get_dew_component_docs`.
+
+**Repo integration:** A short Cursor rule at **`.cursor/rules/dew-knowledgebase-sync.mdc`** points editors working on **`dew-components`** or **`knowledgebase/**`** to this file—keep that stub in sync when you rename paths or add major workflow steps.
+
+## Reader-facing tone (required)
+
+This markdown is consumed by **developers** and by **tools that fetch Dew topics** (MCP, editor integrations) to ship UI. It is **not** a Storybook index, sprint checklist, design review log, or **package-barrel manifest**.
+
+**Purpose:** Teach **what the component does**, **when to use it**, **props and behavior**, **patterns**, and the **public type contract** (**TypeScript Types** tables with Dew **`I*`** / **`T*`** names). Consumers use this document plus **`@freshworks/dew-components`** typings—not monorepo source files or export trivia.
+
+**Do put in the KB**
+
+- **What the component does**, **when to use / avoid**, **alternatives** (and pointers to **`general.md`** for informal names).
+- **Variants, props, types**, **Setup** (CSS per **general** documentation — **`@freshworks/dew-styles`** tokens then **`dew-cmp-*`**), **Examples**, **Usecases**, **integration** notes, **a11y** and **content** rules from MDX/specs.
+- A short **`## Component name`** block: lead with the **documentation topic** (the exact string for **`get_dew_component_list`** / **`get_dew_component_docs`**), then **what to import from **`@freshworks/dew-components`** at runtime** (components, hooks, providers). Note that **informal names and synonyms** live in **`general.md`** (topic **`general`**); keep this wording **neutral**—no separate “Assistant lookup” section, no “your editor fetches …” framing. Point readers to **`## TypeScript Types`** for the full prop and type contract—**do not** duplicate barrel export lists here. **Do not** list monorepo **source folder** paths in component KB prose.
+- **`Test / DOM hooks`** or **`Implementation notes`** when they help consumers (e.g. `data-testid`, focus behavior). Prefer **behavior** and stable **`data-*`** hooks—do **not** cite specific **`*.test.tsx`** filenames in published KB prose (use **automated tests** or describe the check).
+
+**Do not put in the KB**
+
+- **Barrel / re-export filler:** no repeated sentences about “only **`X`** is exported”, “**`I*`** not on the barrel”, or “root **`index.ts`**” in **Description**, **Component name**, or **TypeScript Types** intros. Authors validate **`import` / `import type`** against the barrel **when writing code blocks** (see **Package imports**); the published KB explains **usage and contracts**, not the package graph.
+- **Storybook inventories:** no lists of `*.stories.tsx` exports, no “Story coverage map”, no “Mirrors **`Default`** story”, no section titles like “Storybook coverage”, and no **Examples** subsection titles or lead-in lines that repeat **Storybook story export names** or snake_case ids (e.g. `Default_Multiple`, `ThreeItems`)—describe **behavior** only (see **Examples** section below).
+- **Process / QA artifacts:** no tri-review tables, Architect / doc writer / LLM **PASS** lines, sign-off matrices, “✓ Ready”, “KB pass”, or maintainer-only checklists (those belong in PRs or internal trackers).
+- **Meta directed at models or reviewers:** avoid “LLMs should…”, “Assistant lookup:”, “cross-checked”, “verify the repo”, or similar process narration. Write neutral, reader-facing guidance (“Prefer **X** when …”, “**Documentation topic:** **`Modal`** …”).
+- **Citing authoring sources in the doc body:** use `*.stories.tsx` **while authoring** to ensure parity; the **published KB** describes **behavior and props**, not file names. Prefer **`@freshworks/dew-components`** imports and public types—avoid **`packages/dew-components/src/...`** paths in shipped KB text.
+- **Implementation source paths in published KB:** do **not** cite **`*.types.ts`**, **`*.tsx`**, **`constants.ts`**, or other repo paths so readers “know where to look”—**MCP and app developers do not have those files in context**. **TypeScript Types** tables must be **complete enough on their own**. Authors still read **`*.types.ts`** while writing or updating the KB.
+
+**Using stories as sources:** Scan **`*.stories.tsx`** (and tests) to ensure **every important variant/state** appears somewhere under **Examples** or **Usecases**. The reader should not need Storybook names to understand coverage.
+
+## MCP context (documentation tools)
+
+- **Informal / synonym → documentation topic:** **`packages/dew-mcp/knowledgebase/general/general.md`** (MCP topic **`general`** only). That is what **`get_dew_general_docs`** loads for install, CSS, theme, **Conceptual mapping**, **Synonym tokens**, and **HTML-ish tags**. There is no separate alias manifest for consumers.
+- **`get_dew_component_docs` accepts documented topic names only** (markdown filename without `.md`). Use **`get_dew_general_docs`** (`general`) → **`get_dew_component_list`** → **`get_dew_component_docs`**. Examples include **`Modal`**, **`Search`**, **`Select`**, **`SliderPanel`**, **`Table`**, and **`Tabs`**.
+
+### Keeping the KB aligned with `dew-components`
+
+Whenever you change **public API or shipped behavior** for a documented component (props, types, defaults, events, slots, a11y, visual variants, or copy surfaced to consumers) under **`packages/dew-components`**:
+
+1. **Update** the matching **`packages/dew-mcp/knowledgebase/components/{Topic}.md`** so **Description**, **Design & content guidelines** (if MDX exists), **TypeScript Types**, **Examples**, **Usecases**, **Setup**, and **Implementation notes** stay accurate—**same PR as the code** when practical.
+2. **Re-scan** sources in **Sources to scan** for that topic (types, stories, tests, MDX, `Docs/*.md`).
+3. If **informal names**, disambiguation, or install/CSS guidance changes, update **`packages/dew-mcp/knowledgebase/general/general.md`** (**Conceptual mapping**, **Synonym tokens**, **HTML-ish tags**, CSS tables).
+4. For **new** symbols on the public surface, update **`packages/dew-components/src/index.ts`** and extend the KB + **general** as needed.
+
+Treat a **missing KB update** as incomplete work for user-visible component changes the same way you would treat missing tests for risky logic.
+
+### When adding a new export or KB doc (same PR)
+
+1. Add or update **`packages/dew-mcp/knowledgebase/components/{ComponentName}.md`** following this rule.
+2. Update **`general.md`** (topic **`general`**): add/update **Conceptual mapping** / **Synonym tokens** / **HTML-ish tags** when new informal names apply.
+3. Update **`@freshworks/dew-components`** `src/index.ts` when the export is new public API.
+
+## Sources to scan (read all that exist)
+
+Under the monorepo root, for the target component, gather material from **`packages/dew-components/src/lib/components/`** (and nested paths):
+
+| Source | What to use |
+| ------ | ----------- |
+| **`DesignAndContentGuidelines.mdx`** | **Required when present.** Search recursively under the component folder (e.g. `Tag/DesignAndContentGuidelines.mdx`, or `Button/TextButton/DesignAndContentGuidelines.mdx`, etc.). Summarize **voice, terminology, anatomy, states, do/don't, accessibility, and content rules** into the KB output. Do not skip variant-level MDX files—merge their guidance into one coherent section (or subsections per variant). |
+| **`Docs/*.md`** | Include **`spec.md`**, **`comparison.md`**, **`vqa.md`**, and other `Docs/` markdown that clarifies **API, behavior, or product spec** for consumers. Summarize consumer-relevant rules into the KB; do **not** paste maintainer QA matrices—authors read these files while updating the KB. |
+| **Implementation** | `*.tsx` main files, `*.styles.ts`, `index.ts` exports—**consumer-facing behavior only**; do not document private internals. |
+| **Types** | `*.types.ts` or types colocated in component files—document **exported / consumer** contracts only. |
+| **Reference demos (`*.stories.tsx`)** | Use to **find** states and combinations to document; express them in **Examples** / **Usecases** in **product/behavior language**, not as a story catalog. |
+| **Tests** | **`*.test.tsx`** (or `__tests__/`)—confirm edge cases, a11y expectations, and props demos might skip. |
+
+Do **not** use or document symbols that are clearly **private** (e.g. components or types prefixed with `_` unless they are part of the public API).
+
+---
+
+Scan these sources and produce a single markdown file with the sections below.
+
+## Component name
+
+Use the **documentation topic name** (the public doc name), matching **`get_dew_component_list`** / **`general.md`** (e.g. **`Modal`**, even when the source folder differs). List **what to import** from **`@freshworks/dew-components`** at runtime (components, hooks, providers). State the **exact topic string** MCP tools expect, and that **synonyms** live under topic **`general`**. Point to **`## TypeScript Types`** for the full prop and type contract—**do not** use this block to discuss **barrel** or **re-export** details.
+
+**Do not** add **Source folder** / **`packages/dew-components/...`** lines in component KB prose—match **`get_dew_component_list`** doc names and **`general`** synonyms only.
+
+## Description
+
+A clear 3–4 line description explaining:
+
+- What the component does
+- When to use it
+- Key features/capabilities
+- Primary use cases
+- Understandable by humans and by tools that fetch this doc to pick the right component
+
+## Design & content guidelines
+
+**Always include this section when any `DesignAndContentGuidelines.mdx` (or design-guidance in `Docs/`) exists.**
+
+- Distill MDX into plain markdown (no Storybook-only imports in the KB text).
+- Preserve **rules, limits, and terminology** the design system relies on (labels, truncation, counts, colors, interaction patterns).
+- Call out **accessibility** and **content** requirements explicitly (screen reader, keyboard, copy length, etc.).
+- If multiple MDX files exist (e.g. per `Button` variant), either use subheadings per variant or merge non-contradictory rules and note variant-specific exceptions.
+
+If no design MDX exists for this component, write: *No `DesignAndContentGuidelines.mdx` found; guidelines section omitted.* and lean on **types**, **implementation**, and **reference demos**—without naming story exports in the KB.
+
+## TypeScript Types
+
+Treat this section as the **single source of truth** for **public props and type shapes**: prop names, **variants**, literal unions, defaults, and cross-prop behavior. **Fully specify** what consumers need here—do **not** send readers to **`*.types.ts`** or other repo paths (**MCP consumers do not have those files**).
+
+Authors reconcile tables with Dew typings **while authoring**. When **authoring** fenced examples, match **`import type { … } from '@freshworks/dew-components'`** against **`packages/dew-components/src/index.ts`** so only exported symbols appear—that validation belongs in **Package imports**, not in repeated prose.
+
+**Priority (do not skip earlier layers):**
+
+1. **Prop / variant / value tables** — Teaches **what each prop means**, **allowed literals**, **defaults**, and **branch-specific behavior**. **`React.ComponentProps<typeof X>`** does **not** replace tables: it carries no prose, variant matrix, or product meaning.
+2. **Design & content guidelines** and **Examples** — Reinforce **when** to use each variant and realistic combinations.
+3. **Type names** — Use stable Dew **`I*`** / **`T*`** / enum names in headings and tables so docs align with **`@freshworks/dew-components`** / IDE IntelliSense.
+4. **Code samples** — In fenced blocks, only show **`import type { Sym } from '@freshworks/dew-components'`** when **`Sym`** is on the root barrel; otherwise use **`React.ComponentProps<typeof …>`**, **`Parameters<…>`**, or property indexing—see **Package imports**. One short technical note here is enough; do not rehash barrel rules in **Description** or **Component name**.
+
+**Requirements:**
+
+- **Tables (or equivalent)** for every public surface: prop name, **type or literal union**, **default**, **purpose** (what it does, when to set it, interaction with other props). For **discriminated unions**, split tables per branch when props differ.
+- **Setup** default remains **`import { ComponentName } from '@freshworks/dew-components'`**.
+
+All documented names must exist in source. Do not:
+
+- Generate or infer types that are not in source
+- Include private types (starting with `_`)
+- Include story-specific types
+- Include internal implementation-only types
+
+## Setup
+
+Document app-level CSS per **`packages/dew-mcp/knowledgebase/general/general.md`**: **Prerequisite** — load **`@freshworks/dew-styles`** **`colors.css`**, **`numbers.css`**, **`fonts.css`** once at app entry. **Then** import component reset and library CSS:
+
+```typescript
+import "@freshworks/dew-components/assets/dew-cmp-reset.css";
+import "@freshworks/dew-components/assets/dew-cmp-lib.css";
+```
+
+Component import:
+
+```typescript
+import { ComponentName } from "@freshworks/dew-components";
+```
+
+## Examples
+
+Create usage examples by combining multiple use cases and props for **{ComponentName}** in a concise way. Follow best practices and **accessibility** props from components and from **DesignAndContentGuidelines.mdx** where applicable.
+
+Create **one** comprehensive example per distinct use case, with multiple props combined in realistic ways (defaults, disabled, prefixes/suffixes, sizes, variants, formatting, color, a11y props, etc.). Prefer **one** example block per use case rather than many tiny fragments. Do not use JSX comments `{/* ... */}` or inline headings to mash unrelated variants into one example—split into separate subsections with a short description each. Every example must include the **imports** needed.
+
+Focus on this component's use cases; use other Dew components only as supporting pieces. Do not document or import `_`-prefixed private components.
+
+**Examples headings and intro lines:** Prefer product language (“Deep hierarchy with ellipsis”, “SPA routing with `onItemClick`”). Do **not** title examples after story exports (“`ThreeItems`”, “`LongLabels`”) or write “Matches **`StoryName`** …”—those are authoring shims only.
+
+**Coverage (parity with reference demos):** For each meaningful variant/state shown under the component tree in **`*.stories.tsx`**, ensure an equivalent appears under **Examples** or **Usecases**—described by **behavior and props**, not by story file or export name.
+
+If the component exposes render props, slots, or style-override APIs, add an **Advanced customization** subsection with one consolidated example.
+
+If the component supports virtualisation or lazy-loading, document performance-related props.
+
+## Usecases
+
+Provide **2–3** detailed use case write-ups with code where helpful:
+
+- Core functionality
+- Common prop combinations
+- Variant options
+- Real-world scenarios
+- Integration patterns
+- Accessibility and content per guidelines
+
+List **additional** use cases **without** full examples as a short bullet list.
+
+Optional **`## Related`**: link sibling Dew topics (e.g. **`Modal`**, **`InlineMessage`**) when disambiguation helps—no internal sign-offs.
+
+---
+
+## Output path and scope
+
+- Save **only** the file: **`packages/dew-mcp/knowledgebase/components/{ComponentName}.md`** (path relative to the **fw-dew** monorepo root). `{ComponentName}` is the **canonical documentation filename** (e.g. `Tag.md`, `Modal.md`).
+- Do **not** write under `packages/dew-mcp/mcp/` or any path other than **`packages/dew-mcp/knowledgebase/components/`**.
+- Do this for **{ComponentName}** only unless the user explicitly asks for multiple components.
+
+Confirm **variant and type coverage** before merge: **Examples** / **Usecases** and types match what **`*.stories.tsx`**, tests, and **DesignAndContentGuidelines.mdx** imply for **public** consumers—without adding Storybook catalogs or review appendix material.
+
+## Package imports (correctness)
+
+These rules exist so **pasted examples compile**—they are **not** the main teaching content of the KB.
+
+1. **Runtime components and values** (e.g. **`TextField`**, **`Icon`**, **`SELECT_SEARCH_PLACEMENT`**): import from **`@freshworks/dew-components`** only—no deep paths in published KB text.
+2. **Type-only imports** in fenced examples must match the root **`packages/dew-components/src/index.ts`**. Document every public prop/type in **TypeScript Types** tables using source **`I*`** / **`T*`** names. In **code blocks**, use **`import type { Sym } from '@freshworks/dew-components'`** only when **`Sym`** is actually exported; otherwise use **`React.ComponentProps<typeof ExportedComponent>`** (or **`Parameters`**, indexing) so samples stay valid without inventing imports.
+3. Optionally add **`export type { … }`** to the root **`index.ts`** in the same PR as KB work if the team wants **`import type`** ergonomics—that is a **product** decision, not a substitute for tables.

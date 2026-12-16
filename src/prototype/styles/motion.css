@@ -1,0 +1,343 @@
+/*
+  Studio motion system. One file, one vocabulary.
+
+  Rules this file enforces:
+  - Two easings, both strong custom curves. Never the default `ease` or `linear` on UI.
+  - Nothing slower than 400ms. Press 100-160, hover 150-200, panels 200-300.
+  - Entrances travel 8px. Nothing slides more than 24px.
+  - Only transform and opacity animate. Never width, height, top, left, margin or box-shadow.
+    (A card's hover shadow is a pseudo-element whose opacity fades in.)
+  - Under prefers-reduced-motion, slides and staggers become a short opacity fade,
+    and shimmer and looping animations stop.
+*/
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --dur-press: 120ms;
+  --dur-hover: 160ms;
+  --dur-fade: 120ms;
+  --dur-exit: 160ms;
+  --dur-panel: 240ms;
+  --dur-enter: 280ms;
+
+  --dist-enter: 8px;
+  --dist-slide: 24px;
+  --stagger: 48ms;
+  --scale-from: 0.96;
+}
+
+/* ---- Entrances ----------------------------------------------------------- */
+
+@keyframes m-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--dist-enter));
+  }
+}
+
+@keyframes m-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Origin-aware: menus, popovers and tooltips grow from the thing that opened them. */
+@keyframes m-pop {
+  from {
+    opacity: 0;
+    transform: scale(var(--scale-from));
+  }
+}
+
+/* Side panels slide in from the edge they sit on. */
+@keyframes m-slide-x {
+  from {
+    opacity: 0;
+    transform: translateX(var(--dist-enter));
+  }
+}
+
+@keyframes m-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Direction-aware panel slide. --m-dir is 1 (forward) or -1 (back). */
+@keyframes m-panel {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--m-dir, 1) * var(--dist-enter)));
+  }
+}
+
+.m-enter {
+  animation: m-enter var(--dur-enter) var(--ease-out) both;
+}
+
+.m-pop {
+  transform-origin: var(--m-origin, top left);
+  animation: m-pop var(--dur-hover) var(--ease-out) both;
+}
+
+.m-panel {
+  animation: m-panel var(--dur-panel) var(--ease-out) both;
+}
+
+.m-slide-x {
+  animation: m-slide-x var(--dur-panel) var(--ease-out) both;
+}
+
+/* Applied for the short moment before something unmounts. Faster than the enter. */
+.is-closing {
+  animation: m-fade-out var(--dur-exit) var(--ease-out) both !important;
+  pointer-events: none;
+}
+
+/* Lists and cards stagger on first load only. The index is set per child (--i). */
+.m-stagger > * {
+  animation: m-enter var(--dur-enter) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+/* Chart bars rise from their baseline (never from a point), eased out. */
+@keyframes m-grow {
+  from {
+    opacity: 0.35;
+    transform: scaleY(0.04);
+  }
+}
+
+/* ---- Pressing and hovering ------------------------------------------------ */
+
+.m-press {
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.m-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* ---- Loading -------------------------------------------------------------- */
+
+@keyframes m-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* ---- Reduced motion -------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .dsc-hm-bars span {
+    animation: m-fade var(--dur-fade) var(--ease-out) both;
+    animation-delay: 0ms;
+  }
+
+  .m-enter,
+  .m-pop,
+  .m-panel,
+  .m-slide-x,
+  .m-stagger > * {
+    animation: m-fade var(--dur-fade) var(--ease-out) both;
+    animation-delay: 0ms;
+  }
+
+  .m-press:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* ---- Hover lift ------------------------------------------------------------
+   Clickable cards rise 2px, and a deeper Dew shadow fades in on its own layer.
+   Opacity animates; box-shadow never does. Hover only where a pointer exists. */
+
+.dsc-worker-fix,
+.dsc-worker-learn-card,
+.dsc-worker-tile,
+.dsc-imp-card {
+  position: relative;
+}
+
+.dsc-worker-fix::after,
+.dsc-worker-learn-card::after,
+.dsc-worker-tile::after,
+.dsc-imp-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--elev-raised-hover);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-hover) var(--ease-out);
+}
+
+.dsc-imp-card.is-promoted::after {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dsc-worker-fix:hover,
+  .dsc-worker-learn-card:hover,
+  a.dsc-worker-tile:hover {
+    transform: translateY(-2px);
+  }
+
+  .dsc-worker-fix:hover::after,
+  .dsc-worker-learn-card:hover::after,
+  a.dsc-worker-tile:hover::after,
+  .dsc-imp-card.is-actionable:hover::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dsc-worker-fix:hover,
+  .dsc-worker-learn-card:hover,
+  a.dsc-worker-tile:hover {
+    transform: none;
+  }
+}
+
+/* ---- Overlays: dialogs and menus --------------------------------------------
+   They grow from the thing that opened them (menus) or from the centre (dialogs),
+   starting at 96% and fading in. Menus close instantly, which is always faster
+   than the open. */
+
+/* Dialogs transition rather than animate, so closing is a real exit: 96% and
+   transparent, 160ms, then display:none. Where allow-discrete is unsupported
+   the dialog still opens and closes, just without the exit. */
+.dsc-home-dialog {
+  transform-origin: center;
+  opacity: 0;
+  transform: scale(var(--scale-from));
+  transition:
+    opacity var(--dur-exit) var(--ease-out),
+    transform var(--dur-exit) var(--ease-out),
+    overlay var(--dur-exit) allow-discrete,
+    display var(--dur-exit) allow-discrete;
+}
+
+.dsc-home-dialog[open] {
+  opacity: 1;
+  transform: none;
+  transition-duration: var(--dur-panel);
+}
+
+.dsc-home-dialog::backdrop {
+  opacity: 0;
+  transition:
+    opacity var(--dur-exit) var(--ease-out),
+    overlay var(--dur-exit) allow-discrete,
+    display var(--dur-exit) allow-discrete;
+}
+
+.dsc-home-dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .dsc-home-dialog[open] {
+    opacity: 0;
+    transform: scale(var(--scale-from));
+  }
+
+  .dsc-home-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* The Handoff-flash ring: a layer that fades out, not a shadow that snaps off. */
+.wp-flash {
+  position: relative;
+}
+
+.wp-flash::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 3px var(--status-info-line);
+  pointer-events: none;
+  animation: m-flash 1200ms var(--ease-out) both;
+}
+
+@keyframes m-flash {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.ho-list {
+  transform-origin: top right;
+  animation: m-pop var(--dur-hover) var(--ease-out) both;
+}
+
+.ho-list.is-up {
+  transform-origin: bottom right;
+}
+
+.dsc-stage-select-menu {
+  transform-origin: bottom center;
+  animation: m-pop var(--dur-hover) var(--ease-out) both;
+}
+
+/* Disclosure chevrons rotate instead of snapping. */
+.wp-chev {
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dsc-home-dialog,
+  .dsc-home-dialog[open] {
+    transform: none;
+  }
+
+  .ho-list,
+  .dsc-stage-select-menu {
+    animation: m-fade var(--dur-fade) var(--ease-out) both;
+  }
+
+  .wp-chev {
+    transition: none;
+  }
+}
+
+/* ---- Reduced motion: the safety net -----------------------------------------
+   Anything in the product that loops runs once and stops, and smooth scrolling
+   turns off. Slides and staggers are already a 120ms fade (see the rules above). */
+@media (prefers-reduced-motion: reduce) {
+  .dsc,
+  .dsc *,
+  .dsc *::before,
+  .dsc *::after {
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Press feedback ---------------------------------------------------------
+   Every product button gives a tiny physical response. Uses the individual
+   `scale` property so it never fights a hover transform, and skips Dew's own
+   buttons, which already have a pressed state. */
+:where(.dsc, .wp, .ho) button:not(:disabled):not([data-dew='true']):active,
+:where(.dsc, .wp, .ho) a.dsc-worker-start-btn:active {
+  scale: 0.97;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.dsc, .wp, .ho) button:not(:disabled):not([data-dew='true']):active {
+    scale: none;
+  }
+}
+
+/* Wide buttons never scale: one that fills a card or a row would shrink under the pointer on every press and the click could miss. */
+:where(.dsc, .wp, .ho) button:is(.tl-card-open, .kn-ws-head, .kn-group-row, .kn-cat-row, .kn-item-row, .ds-doc, .ds-place-head, .ja-app, .pu-opt, .jb-row-btn):not(:disabled):not([data-dew='true']):not(.x):active {
+  scale: none;
+}

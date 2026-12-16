@@ -1,0 +1,15 @@
+/* The Try a request buttons above a worker's How it works picture (FlowHowItWorks.tsx). The picture itself is the flow-scene component. */
+.hw {
+  --hw-ink: var(--color-text-primary); --hw-2: var(--color-text-secondary); --hw-mute: var(--color-text-secondary); --hw-wire: var(--color-boundary-border-mild);
+  --hw-blue: var(--color-fill-brand); --hw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* The labels used to be set in a monospace face. They use Dew's font like everything else, with figures that keep their width so IDs and counts do not jitter. */
+  --hw-mono: var(--base-font-family, 'Inter'), system-ui, sans-serif;
+  display: flex; flex-direction: column; gap: var(--spacing-200); margin-top: 18px; container-type: inline-size;
+}
+:where(.hw) :where(p, ul, q) { margin: 0; }
+:where(.hw) ul { padding: 0; list-style: none; }
+
+/* ---- Try a request ---------------------------------------------------------- */
+.hw-try { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.hw-try-k { display: inline-flex; align-items: center; gap: var(--spacing-100); font-size: 13px; font-weight: var(--font-weight-semi-bold); color: var(--hw-ink); }
+.hw-try-k em { padding: 1px 7px; border-radius: var(--border-radius-circular); box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder); font-family: var(--hw-mono); font-size: 10px; font-style: normal; font-weight: var(--font-weight-medium); color: var(--hw-mute); }

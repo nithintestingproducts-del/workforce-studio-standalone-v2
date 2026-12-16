@@ -1,0 +1,18 @@
+/* Setup state of Value, Monitor and Improve. Dew tokens only; the page frame is the shared .ui-page. */
+.su-page { display: flex; flex-direction: column; gap: var(--spacing-250); }
+.su-note { font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--color-text-secondary); margin: 0; }
+.su-actions { display: flex; gap: var(--spacing-150); flex-wrap: wrap; }
+
+/* Value and Monitor before go-live: one illustration, one line, one button. */
+.su-empty-page { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--spacing-150); padding: var(--spacing-500, 48px) var(--spacing-300); max-width: 520px; margin: var(--spacing-300) auto 0; }
+.su-empty-page h2 { margin: var(--spacing-100) 0 0; font-size: var(--fs-section); line-height: var(--lh-section); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.su-empty-page .su-actions { justify-content: center; margin-top: var(--spacing-100); }
+.su-art { width: 160px; height: 120px; }
+.su-art-bg { fill: var(--color-fill-container); }
+.su-art-soft { fill: color-mix(in srgb, var(--color-fill-brand) 22%, var(--color-fill-surface)); }
+.su-art-mid { fill: color-mix(in srgb, var(--color-fill-brand) 50%, var(--color-fill-surface)); }
+.su-art-bold { fill: var(--color-fill-brand); }
+.su-art-screen { fill: var(--color-fill-surface); stroke: var(--color-boundary-border-milder); stroke-width: 2; }
+.su-art-line { stroke: var(--color-fill-brand); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Improve before go-live: one banner above the live page. */

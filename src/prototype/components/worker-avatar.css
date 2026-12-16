@@ -1,0 +1,44 @@
+/* A built worker's icon, cropped from the shared sprite sheet (same crop as the sidebar). */
+.wa {
+  --wa-size: 32px;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--wa-size);
+  height: var(--wa-size);
+  overflow: hidden;
+  border-radius: 25%;
+  background: var(--color-fill-container);
+  vertical-align: middle;
+}
+
+.wa.is-xs {
+  --wa-size: 20px;
+}
+
+.wa.is-sm {
+  --wa-size: 24px;
+}
+
+.wa.is-md {
+  --wa-size: 32px;
+}
+
+.wa.is-lg {
+  --wa-size: 44px;
+}
+
+.wa img {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* A name label: icon, then the name, on one line. */
+.wl {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2, 8px);
+  min-width: 0;
+  vertical-align: middle;
+}

@@ -1,0 +1,23 @@
+/* Knowledge Curator pages. Base helpers only; each tab adds its own rules below. */
+.kc {
+  display: grid;
+  /* One column that may shrink below its content, so a wide table scrolls inside its own box instead of widening the page. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-200);
+  align-content: start;
+}
+
+.kc h2 {
+  margin: 0;
+  color: var(--wp-ink);
+  font-size: var(--fs-section);
+}
+
+.kc p {
+  margin: 0;
+}
+
+/* The shared faint grey is 3.9:1 on white. Knowledge Curator text uses the muted ink (4.5:1 or better). */
+.kc .wp-eyebrow {
+  color: var(--wp-muted);
+}

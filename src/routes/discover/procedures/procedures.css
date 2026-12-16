@@ -1,0 +1,293 @@
+/* Procedures: the page that stands where Jobs does. Dew tokens only. Prefix pr-. */
+.pr-page { display: grid; gap: var(--spacing-200); min-width: 0; padding-bottom: var(--spacing-600); }
+.pr-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-150); }
+.pr-filters { display: inline-flex; flex-wrap: wrap; gap: var(--spacing-100); }
+.pr-filters button { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: var(--spacing-075); min-height: 32px; padding: 0 var(--spacing-150); border-radius: var(--border-radius-circular); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mild); font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--color-text-secondary); cursor: pointer; transition: background-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out); }
+.pr-filters button span { font-size: var(--fs-caption); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.pr-filters button.is-on { background: var(--color-fill-semantic-info-mildest); box-shadow: none; color: var(--color-text-semantic-info); font-weight: var(--font-weight-semi-bold); }
+.pr-filters button.is-on span { color: inherit; }
+.pr-filters button:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .pr-filters button:not(.is-on):hover { background: var(--color-fill-container); } }
+.pr-search { width: 260px; max-width: 100%; }
+.pr-empty, .pr-none { margin: 0; padding: var(--spacing-300); text-align: center; color: var(--color-text-secondary); font-size: var(--fs-body); }
+.pr-none { padding: var(--spacing-200); text-align: left; font-size: var(--fs-body-sm); }
+
+.pr-jobs { display: grid; gap: var(--spacing-200); }
+.pr-job { background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--border-radius-large); box-shadow: var(--shadow-sm, 0 1px 3px rgb(18 51 76 / 0.1)); overflow: hidden; }
+.pr-job > header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-200); padding: var(--spacing-200) var(--spacing-250) var(--spacing-150); }
+.pr-job h2 { margin: 0; display: flex; align-items: center; gap: var(--spacing-100); font-size: var(--fs-section); line-height: var(--lh-section); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.pr-job > header p { margin: 2px 0 0; font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--color-text-secondary); }
+.pr-rows, .pr-flat { display: grid; }
+.pr-flat { background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--border-radius-large); overflow: hidden; }
+.pr-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--spacing-150); padding: var(--spacing-100) var(--spacing-200) var(--spacing-100) var(--spacing-250); border-top: 1px solid var(--color-boundary-border-mildest); }
+.pr-flat .pr-row { grid-template-columns: minmax(0, 1fr) auto auto auto; padding-inline: var(--spacing-250) var(--spacing-200); }
+.pr-flat .pr-row:first-child { border-top: 0; }
+.pr-row-main { all: unset; box-sizing: border-box; display: grid; gap: 2px; min-width: 0; padding: var(--spacing-075) 0; cursor: pointer; }
+.pr-row-main b { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-row-main small { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-row-main:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; border-radius: var(--border-radius-small); }
+@media (hover: hover) and (pointer: fine) { .pr-row:hover { background: var(--color-fill-container); } }
+.pr-badges { display: inline-flex; gap: var(--spacing-100); }
+.pr-chip { max-width: 180px; padding: 0 var(--spacing-100); border-radius: var(--border-radius-small); background: var(--color-fill-container); font-size: var(--fs-caption); line-height: 20px; color: var(--color-text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-addjob { display: flex; }
+@media (max-width: 760px) { .pr-row, .pr-flat .pr-row { grid-template-columns: minmax(0, 1fr) auto; } .pr-badges, .pr-chip { display: none; } }
+
+/* Full-page frame: the shell's sidebar column collapses, like Reports. */
+.dsc .dsc-shell.is-analyse .pr-edit, .dsc .dsc-shell.is-analyse .pr-new { width: 100%; }
+.pr-crumbs { padding: var(--spacing-050) var(--spacing-100) 0; }
+
+
+/* "/" and Insert menu */
+.pr-menu { position: fixed; z-index: 60; width: 280px; max-height: 360px; display: flex; flex-direction: column; background: var(--color-fill-surface); border-radius: var(--border-radius-large); box-shadow: 0 8px 28px rgb(18 51 76 / 0.22), inset 0 0 0 1px var(--color-boundary-border-mildest); overflow: hidden; }
+.pr-menu-search { display: flex; align-items: center; gap: var(--spacing-100); padding: var(--spacing-100); border-bottom: 1px solid var(--color-boundary-border-mildest); }
+.pr-menu-search input { all: unset; flex: 1; min-width: 0; padding: var(--spacing-075) var(--spacing-100); font-size: var(--fs-body-sm); }
+.pr-menu-back { all: unset; display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: var(--border-radius-medium); font-size: var(--fs-body-sm); font-weight: var(--font-weight-semi-bold); cursor: pointer; }
+.pr-menu-list { list-style: none; margin: 0; padding: var(--spacing-050); overflow-y: auto; }
+.pr-menu-h { margin: var(--spacing-100) var(--spacing-100) var(--spacing-025); font-size: var(--fs-caption); font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); }
+.pr-menu-row { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: var(--spacing-100); padding: var(--spacing-075) var(--spacing-100); border-radius: var(--border-radius-medium); font-size: var(--fs-body-sm); cursor: pointer; }
+.pr-menu-row.is-active { background: var(--color-fill-container); }
+.pr-menu-row.is-checked::after { content: "✓"; margin-left: auto; color: var(--color-fill-brand); }
+.pr-menu-ic { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; }
+.pr-menu-ic.is-refer { background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); }
+.pr-menu-ic.is-api { background: var(--color-fill-semantic-highlight-mildest); color: var(--color-text-semantic-highlight); }
+.pr-menu-ic.is-handoff { background: var(--color-fill-semantic-warning-mildest); color: var(--color-text-semantic-warning); }
+.pr-menu-l { flex: 1; min-width: 0; }
+.pr-menu-none { padding: var(--spacing-150); font-size: var(--fs-body-sm); color: var(--color-text-secondary); }
+
+/* Assistant pane (extends the Try pane) */
+.pr-assistant { display: flex; flex-direction: column; min-height: 0; border-radius: 12px; border: 1px solid var(--color-boundary-border-mildest); overflow: hidden; }
+.pr-ahead { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-100); padding: var(--spacing-150) var(--spacing-200); }
+.pr-ahead-l, .pr-ahead-r { display: inline-flex; align-items: center; gap: var(--spacing-100); font-weight: var(--font-weight-semi-bold); }
+.pr-atabs { display: flex; gap: var(--spacing-050); padding: 0 var(--spacing-200); border-bottom: 1px solid var(--color-boundary-border-mildest); }
+.pr-atabs button { all: unset; padding: var(--spacing-100) var(--spacing-150); font-size: var(--fs-body-sm); color: var(--color-text-secondary); cursor: pointer; border-bottom: 2px solid transparent; }
+.pr-atabs button.is-on { color: var(--color-text-primary); border-bottom-color: var(--color-fill-brand); font-weight: var(--font-weight-semi-bold); }
+.pr-atabs button:focus-visible { outline: 2px solid var(--color-fill-brand); }
+.pr-apanel { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.pr-outline { margin: var(--spacing-100) 0 0; padding-left: 20px; display: grid; gap: 4px; }
+.pr-ask-opts { display: flex; flex-wrap: wrap; gap: var(--spacing-100); }
+.pr-ask-opts button { all: unset; padding: var(--spacing-050) var(--spacing-150); border-radius: var(--border-radius-circular); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mild); font-size: var(--fs-body-sm); cursor: pointer; }
+.pr-ask-opts button.is-picked { background: var(--color-fill-container); color: var(--color-icon-primary); }
+.pr-ask-opts button:disabled:not(.is-picked) { opacity: 0.5; cursor: default; }
+.pr-ask-opts button:focus-visible { outline: 2px solid var(--color-fill-brand); }
+.pr-settings { display: grid; gap: var(--spacing-200); padding: var(--spacing-200); align-content: start; overflow-y: auto; }
+.pr-field { display: grid; gap: var(--spacing-050); font-size: var(--fs-caption); font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); }
+.pr-field input[type="text"], .pr-field input:not([type]) { height: 36px; padding: 0 var(--spacing-150); border: 0; border-radius: var(--border-radius-medium); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mild); font: inherit; font-size: var(--fs-body-sm); color: var(--color-text-primary); }
+.pr-select { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: space-between; gap: var(--spacing-100); height: 36px; padding: 0 var(--spacing-150); border-radius: var(--border-radius-medium); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mild); font-size: var(--fs-body-sm); color: var(--color-text-primary); cursor: pointer; }
+.pr-seg { display: inline-flex; padding: 2px; border-radius: var(--border-radius-medium); background: var(--color-fill-container); width: fit-content; }
+.pr-seg button { all: unset; padding: 4px var(--spacing-150); border-radius: var(--border-radius-small); font-size: var(--fs-body-sm); cursor: pointer; }
+.pr-seg button.is-on { background: var(--color-fill-surface); box-shadow: 0 1px 3px rgb(18 51 76 / 0.15); font-weight: var(--font-weight-semi-bold); }
+.pr-checks { border: 0; margin: 0; padding: 0; display: grid; gap: var(--spacing-100); }
+.pr-pane-empty { padding: var(--spacing-300); color: var(--color-text-secondary); font-size: var(--fs-body-sm); }
+
+/* Blank start page */
+.pr-new { display: flex; flex-direction: column; gap: var(--spacing-100); min-height: calc(100vh - 56px); padding: 0 var(--spacing-200) var(--spacing-200); }
+.pr-new-card { position: relative; flex: 1; display: grid; grid-template-rows: auto 1fr; background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-mildest); border-radius: 12px; overflow: hidden; }
+.pr-new-glow { position: absolute; inset: 0; background: radial-gradient(60% 40% at 50% 0%, var(--color-fill-semantic-highlight-mildest) 0%, transparent 70%), radial-gradient(40% 30% at 80% 10%, var(--color-fill-semantic-error-mildest) 0%, transparent 70%); pointer-events: none; }
+.pr-new-back { position: relative; padding: var(--spacing-200); }
+.pr-new-body { position: relative; width: min(720px, 100%); margin: 0 auto; padding: var(--spacing-600) var(--spacing-250); display: grid; gap: var(--spacing-200); align-content: start; justify-items: center; text-align: center; }
+.pr-new-eyebrow { margin: 0; font-size: var(--fs-body-sm); font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); }
+.pr-new-body h1 { margin: 0; font-size: 32px; line-height: 40px; font-weight: var(--font-weight-semi-bold); }
+.pr-new-sub { margin: 0; color: var(--color-text-secondary); font-size: var(--fs-body); }
+.pr-prompt-frame { width: 100%; padding: 2px; border-radius: 18px; background: linear-gradient(135deg, var(--color-fill-semantic-highlight), var(--color-fill-semantic-error-mild), var(--color-fill-semantic-warning)); text-align: left; }
+.pr-prompt-box { border-radius: 16px; background: var(--color-fill-surface); padding: var(--spacing-200); display: grid; gap: var(--spacing-150); }
+.pr-prompt-box textarea { all: unset; box-sizing: border-box; width: 100%; min-height: 96px; font-size: var(--fs-body); line-height: var(--lh-body); white-space: pre-wrap; }
+.pr-prompt-box textarea::placeholder { color: var(--color-text-secondary); }
+.pr-prompt-foot { display: flex; align-items: center; justify-content: space-between; }
+.pr-try { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--spacing-100); font-size: var(--fs-body-sm); color: var(--color-text-secondary); }
+.pr-new-back { display: flex; }
+
+/* Floating launcher: a secondary button above Demo Setup. Hover or focus shows a short line saying what it is. */
+.pr-fab-wrap { position: fixed; right: 24px; bottom: 16px; z-index: 50; display: grid; justify-items: end; }
+.pr-fab { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: var(--spacing-075); height: 36px; padding: 0 var(--spacing-150) 0 var(--spacing-100); border-radius: var(--border-radius-circular); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mild), 0 1px 3px rgb(18 51 76 / 0.12); font-size: var(--fs-body-sm); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); cursor: pointer; transition: box-shadow 150ms var(--ease-out), transform 150ms var(--ease-out), background-color 150ms var(--ease-out); }
+.pr-fab:active { transform: scale(0.97); }
+.pr-fab:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .pr-fab:hover { background: var(--color-fill-container); box-shadow: inset 0 0 0 1px var(--color-boundary-border), 0 2px 8px rgb(18 51 76 / 0.16); } }
+.pr-fab-tip { position: absolute; right: 0; bottom: 44px; width: max-content; max-width: 240px; padding: var(--spacing-100) var(--spacing-150); border-radius: var(--border-radius-medium); background: var(--color-text-primary); color: var(--color-text-inverse); font-size: var(--fs-caption); line-height: var(--lh-caption); opacity: 0; transform: translateY(4px) scale(0.98); transform-origin: bottom right; pointer-events: none; transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out); }
+.pr-fab-wrap:hover .pr-fab-tip, .pr-fab-wrap:focus-within .pr-fab-tip { opacity: 1; transform: none; transition-delay: 150ms; }
+@media (prefers-reduced-motion: reduce) { .pr-fab, .pr-fab-tip { transition: none; } }
+
+
+/* Token detail */
+.pr-detail { position: fixed; z-index: 70; width: 320px; max-height: 70vh; overflow: auto; padding: var(--spacing-200); display: grid; gap: var(--spacing-100); border-radius: var(--border-radius-large); background: var(--color-fill-surface); box-shadow: 0 8px 28px rgb(18 51 76 / 0.22), inset 0 0 0 1px var(--color-boundary-border-mildest); font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); }
+.pr-detail h3 { margin: 0; font-size: var(--fs-section); line-height: var(--lh-section); font-weight: var(--font-weight-semi-bold); }
+.pr-detail p { margin: 0; color: var(--color-text-secondary); }
+.pr-detail .pr-detail-k { font-size: var(--fs-caption); font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); text-transform: none; }
+.pr-detail code { display: block; padding: var(--spacing-100) var(--spacing-150); border-radius: var(--border-radius-medium); background: var(--color-fill-container); font-size: 12px; overflow-wrap: anywhere; }
+.pr-detail dl { display: grid; grid-template-columns: auto 1fr; gap: var(--spacing-050) var(--spacing-150); margin: 0; }
+.pr-detail dt { color: var(--color-text-secondary); } .pr-detail dd { margin: 0; color: var(--color-text-primary); }
+.pr-detail-foot { display: flex; justify-content: flex-end; gap: var(--spacing-100); margin-top: var(--spacing-050); }
+.pr-detail-opts { display: grid; gap: 2px; }
+.pr-detail-opts button { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-075) var(--spacing-100); border-radius: var(--border-radius-medium); cursor: pointer; }
+.pr-detail-opts button.is-on { background: var(--color-fill-semantic-info-mildest); color: var(--color-text-semantic-info); font-weight: var(--font-weight-semi-bold); }
+.pr-detail-opts button:focus-visible { outline: 2px solid var(--color-fill-brand); }
+@media (hover: hover) and (pointer: fine) { .pr-detail-opts button:not(.is-on):hover { background: var(--color-fill-container); } }
+
+
+/* In the editor the page is the grey ground and the document and the assistant are two cards on it, 8px apart, like the shell's other panes. */
+.dsc .dsc-shell.is-sop > .dsc-center { background: transparent; border: 0; box-shadow: none; border-radius: 0; overflow: hidden; }
+.dsc .dsc-shell.is-sop .dsc-center-inner { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.dsc .dsc-shell.is-sop .pr-edit { flex: 1 1 0; height: auto; }
+.dsc .dsc-shell.is-sop .pr-assistant { height: 100%; }
+.dsc .dsc-shell.is-sop .dsc-center-inner > * { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+
+/* In the shell's dock the pane is a grid item: let the row set its height (as Try does) so it never outgrows the window; the log scrolls inside. */
+.dsc-dock > .pr-assistant { height: 100%; }
+/* Where the dock floats over the page it is pinned by top and bottom, so its height follows them instead. */
+/* The pane is as tall as the dock at every width, so it lines up with the page beside it and the chat scrolls inside it. */
+.dsc .dsc-dock > .pr-assistant { height: 100%; max-height: 100%; }
+.pr-assistant .pr-apanel { overflow: hidden; }
+.pr-assistant .tr-log { min-height: 0; overflow-y: auto; }
+/* Spacing in the thread. Test tucks an answer 24px up under its "working" block; here an answer or a question can follow your message directly, so it is
+   tucked only under a block, and anything that answers your message sits 12px below it. */
+.pr-assistant .tp-bot { margin-top: 0; }
+.pr-assistant .tp-run + .tp-bot { margin-top: calc(-1 * var(--spacing-300)); }
+.pr-assistant .tp-user + .tp-bot, .pr-assistant .tp-user + .tp-run { margin-top: calc(var(--spacing-150) - var(--spacing-300)); }
+
+.pr-prompt-tools { display: inline-flex; gap: var(--spacing-100); align-items: center; }
+/* The hero mark is the sparkle itself, floating the way Try's worker mark does. */
+
+.pr-menu-ic.is-data { background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); }
+.pr-menu-ic.is-action { background: var(--color-fill-semantic-highlight-mildest); color: var(--color-text-semantic-highlight); }
+.pr-menu-ic.is-know { background: var(--color-fill-container); color: var(--color-icon-primary); }
+
+/* The menu: roomier, with a proper search up top. Logos lead each row; the type of thing is the small line under its name. */
+.pr-menu { width: 340px; max-height: 420px; }
+.pr-menu-search { flex-direction: column; align-items: stretch; gap: var(--spacing-100); padding: var(--spacing-150); }
+.pr-menu-find { width: 100%; }
+.pr-menu-row { padding: var(--spacing-100) var(--spacing-100); }
+.pr-menu-row .jb-mark { flex: none; }
+.pr-menu-l small { display: block; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+
+/* ---- The pill: white chip, thin border, a small tinted tile in front. The same chip as the tags inside a procedure. ---- */
+.pr-tag { display: inline-flex; align-items: center; gap: var(--spacing-075); height: 24px; padding: 0 var(--spacing-100) 0 var(--spacing-050); border: 0; border-radius: var(--border-radius-medium); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder); font: inherit; font-size: var(--fs-body-sm); line-height: 20px; color: var(--color-text-primary); white-space: nowrap; }
+.pr-tag b { font-weight: var(--font-weight-medium); }
+.pr-tag-ic { flex: none; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: var(--border-radius-small); background: var(--color-fill-container); color: var(--color-icon-secondary); }
+.pr-tag-ic svg { width: 12px; height: 12px; }
+.pr-tag.is-custom .pr-tag-ic { background: var(--color-fill-container); color: var(--color-icon-primary); }
+.pr-tag.is-active .pr-tag-ic { background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); }
+.pr-tag.is-filter { cursor: pointer; }
+.pr-tag.is-filter .num { font-size: var(--fs-caption); color: var(--color-text-secondary); }
+.pr-tag.is-filter[aria-pressed='true'] { box-shadow: inset 0 0 0 1px var(--color-boundary-brand); background: var(--color-fill-brand-mildest, var(--color-fill-container)); }
+.pr-tag.is-filter:focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .pr-tag.is-filter:hover { box-shadow: inset 0 0 0 1px var(--color-boundary-border-mild); } .pr-tag.is-filter[aria-pressed='true']:hover { box-shadow: inset 0 0 0 1px var(--color-boundary-brand); } }
+.pr-tagfilter { display: flex; flex-wrap: wrap; gap: var(--spacing-100); }
+
+/* ---- The Procedures page: SOP cards, a name, what it is for, and where it stands. ---- */
+.pr-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--spacing-200); }
+.pr-card { display: flex; flex-direction: column; gap: var(--spacing-200); padding: var(--spacing-250); background: var(--color-fill-surface); border-radius: var(--border-radius-large); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); transition: box-shadow 0.15s ease; }
+.pr-card-main { all: unset; box-sizing: border-box; display: grid; gap: var(--spacing-075); flex: 1; cursor: pointer; border-radius: var(--border-radius-medium); }
+.pr-card-main b { font-size: var(--fs-section); line-height: var(--lh-section); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.pr-card-main small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--color-text-secondary); }
+.pr-card-main:focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: 2px; }
+.pr-card-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-100); padding-top: var(--spacing-150); border-top: 1px solid var(--color-boundary-border-mildest); }
+.pr-card .pr-badges { display: inline-flex; align-items: center; gap: var(--spacing-100); flex-wrap: wrap; }
+@media (hover: hover) and (pointer: fine) { .pr-card:hover { box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder), var(--shadow-md); } }
+@media (prefers-reduced-motion: reduce) { .pr-card { transition: none; } }
+
+/* ---- Procedures as rows, laid out like Improve's list: text on the left, pills, then a menu and one button. ---- */
+.pr-sops { list-style: none; margin: 0; padding: 0; display: grid; }
+.pr-sop { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--spacing-200); padding: var(--spacing-200) var(--spacing-200); border-bottom: 1px solid var(--color-boundary-border-mildest); border-radius: 0; transition: box-shadow 0.15s ease; }
+.pr-sop-main { all: unset; box-sizing: border-box; display: grid; gap: var(--spacing-025); min-width: 0; cursor: pointer; border-radius: var(--border-radius-medium); }
+.pr-sop-main b { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.pr-sop-main small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--color-text-secondary); }
+.pr-sop-main:focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: 2px; }
+.pr-sop .pr-badges { display: inline-flex; align-items: center; gap: var(--spacing-100); }
+.pr-sop-acts { display: inline-flex; align-items: center; gap: var(--spacing-100); }
+@media (hover: hover) and (pointer: fine) { .pr-sop:hover, .pr-sop:focus-within { position: relative; z-index: 1; box-shadow: var(--shadow-md); border-radius: var(--border-radius-large); } }
+@media (prefers-reduced-motion: reduce) { .pr-sop { transition: none; } }
+@media (max-width: 760px) { .pr-sop { grid-template-columns: minmax(0, 1fr) auto; } .pr-sop .pr-badges { display: none; } }
+
+/* The rows as Improve draws them: each one its own bordered, rounded card with a little air between, the name above a quiet line, the pills and the button at the right. */
+.pr-sops { gap: var(--spacing-150); }
+.pr-sop { padding: var(--spacing-200) var(--spacing-250); background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-milder); border-radius: var(--border-radius-large); }
+.pr-sop-main b { font-weight: var(--font-weight-medium); }
+@media (hover: hover) and (pointer: fine) { .pr-sop:hover, .pr-sop:focus-within { border-color: var(--color-boundary-border-milder); } }
+
+/* The pills by kind: Default is grey, Custom is blue, Draft is amber. The whole pill is tinted, so the kind reads at a glance. */
+.pr-tag.is-default { background: var(--color-fill-container); box-shadow: none; color: var(--color-text-secondary); }
+.pr-tag.is-custom { background: var(--color-fill-semantic-info-mildest); box-shadow: none; color: var(--color-text-semantic-info); }
+.pr-tag.is-draft { background: var(--color-fill-semantic-warning-mildest); box-shadow: none; color: var(--color-text-semantic-warning); }
+.pr-tag.is-default .pr-tag-ic, .pr-tag.is-custom .pr-tag-ic, .pr-tag.is-draft .pr-tag-ic { background: var(--color-fill-surface); }
+.pr-tag.is-draft .pr-tag-ic { color: var(--color-text-semantic-warning); }
+.pr-tag.is-filter[aria-pressed='false'] { background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder); color: var(--color-text-primary); }
+
+/* The filters as Dew tabs, the same as the Knowledge page: tabs at the left, a quiet count on each, search at the right. */
+.pr-tools { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-200); }
+.pr-tabs { flex: 1; min-width: 0; }
+.pr-tabs [role='tablist'] { justify-content: flex-start; gap: var(--spacing-300); overflow-x: auto; scrollbar-width: none; }
+.pr-tabs [role='tablist']::-webkit-scrollbar { display: none; }
+.pr-tabs [role='tab'] { flex: 0 0 auto; }
+.pr-tabs [role='tab'] span[data-dew='true'] { min-width: 0; padding: 0 var(--spacing-100); background: var(--color-fill-container) !important; color: var(--color-text-secondary) !important; border-radius: var(--border-radius-circular, 999px); font-size: var(--fs-caption); line-height: var(--lh-caption); height: auto; font-weight: var(--font-weight-medium); font-variant-numeric: tabular-nums; }
+.pr-tabs [role='tab'] span[data-dew='true'] * { color: inherit !important; }
+
+/* ---- The assistant: what it looks at, the two switches, and the before and after of a change. ---- */
+.pr-looking { display: flex; align-items: center; gap: var(--spacing-075); margin: 0; padding: var(--spacing-100) var(--spacing-200); border-bottom: 1px solid var(--color-boundary-border-mildest); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+.pr-looking b { font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-mode { all: unset; box-sizing: border-box; height: 24px; padding: 0 var(--spacing-100); display: inline-flex; align-items: center; border-radius: var(--border-radius-medium); font-size: var(--fs-caption); font-weight: var(--font-weight-medium); color: var(--color-text-secondary); box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder); cursor: pointer; }
+.pr-mode[aria-pressed='true'] { background: var(--color-fill-semantic-info-mildest); color: var(--color-text-semantic-info); box-shadow: none; }
+.pr-mode:focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: 2px; }
+.pr-diff { margin: var(--spacing-100) 0 0; display: grid; gap: var(--spacing-050); padding: var(--spacing-100) var(--spacing-150); border-radius: var(--border-radius-medium); background: var(--color-fill-container); }
+.pr-diff div { display: grid; gap: var(--spacing-025); }
+.pr-diff dt { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+.pr-diff dd { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: var(--spacing-075); font-size: var(--fs-body-sm); }
+.pr-diff s { color: var(--color-text-secondary); }
+.pr-diff i { font-style: normal; color: var(--color-text-secondary); }
+.pr-diff b { font-weight: var(--font-weight-semi-bold); color: var(--color-text-semantic-success); }
+
+/* Recent chats: every conversation this assistant has had. */
+.pr-chat-dot { position: absolute; top: 4px; right: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-icon-semantic-success); pointer-events: none; }
+.pr-recent { flex: 1; min-height: 0; overflow-y: auto; padding: var(--spacing-150) var(--spacing-150); display: grid; gap: var(--spacing-100); align-content: start; }
+.pr-recent header { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--spacing-050); }
+.pr-recent header b { font-size: var(--fs-body-sm); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.pr-recent ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-050); }
+.pr-recent li { position: relative; }
+.pr-recent-row { all: unset; box-sizing: border-box; width: 100%; display: grid; gap: var(--spacing-025); padding: var(--spacing-100) var(--spacing-150); padding-right: var(--spacing-500); border-radius: var(--border-radius-medium); cursor: pointer; }
+.pr-recent-row.is-on { background: var(--color-fill-semantic-info-mildest); }
+.pr-recent-t { font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); font-weight: var(--font-weight-medium); color: var(--color-text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-recent-row small { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+.pr-recent-busy { font-style: normal; color: var(--color-text-semantic-success); }
+.pr-recent-x { position: absolute; top: 50%; right: var(--spacing-050); transform: translateY(-50%); opacity: 0; }
+.pr-recent-row:focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: -2px; }
+.pr-recent li:hover .pr-recent-x, .pr-recent li:focus-within .pr-recent-x { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .pr-recent-row:not(.is-on):hover { background: var(--color-fill-container); } }
+
+.pr-recent-wrap { position: relative; display: inline-flex; }
+
+/* A tile with the procedure's icon at the left of each row. */
+.pr-sop { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+.pr-sop-ic { width: 32px; height: 32px; display: inline-grid; place-items: center; border-radius: var(--border-radius-medium); background: var(--color-fill-container); color: var(--color-icon-primary); }
+@media (max-width: 760px) { .pr-sop { grid-template-columns: auto minmax(0, 1fr) auto; } }
+
+/* The row menu is only the three dots; on hover or while open it gets a soft gray square. */
+.pr-sop-acts button[aria-label^='Actions'] { border-radius: var(--border-radius-small); transition: background-color 0.12s; }
+@media (hover: hover) and (pointer: fine) { .pr-sop-acts button[aria-label^='Actions']:hover { background: color-mix(in oklab, var(--color-fill-base) 60%, var(--color-fill-surface)); } }
+.pr-sop-acts button[aria-label^='Actions'][aria-expanded='true'] { background: color-mix(in oklab, var(--color-fill-base) 60%, var(--color-fill-surface)); }
+@media (prefers-reduced-motion: reduce) { .pr-sop-acts button[aria-label^='Actions'] { transition: none; } }
+
+/* The job chip sits beside the pill: a procedure shows which job it belongs to, or that it applies to all of them. */
+.pr-sop { grid-template-columns: auto minmax(0, 1fr) auto auto auto; }
+@media (max-width: 760px) { .pr-sop > .fw-inline-flex { display: none; } }
+
+/* What a procedure uses: its own list, under "When to use". */
+.pu { display: flex; flex-direction: column; gap: var(--spacing-100); margin: var(--spacing-150) 0; }
+.pu h2 { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.pu-info { display: inline-grid; place-items: center; margin-left: var(--spacing-050); vertical-align: middle; color: var(--color-text-secondary); cursor: help; }
+.pu-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-100); }
+.pu-chips li { display: inline-flex; align-items: center; gap: var(--spacing-025); }
+.pu-chip { display: inline-flex; align-items: center; gap: var(--spacing-100); padding: var(--spacing-050) var(--spacing-150) var(--spacing-050) var(--spacing-100); border: 1px solid var(--color-boundary-border-milder); border-radius: var(--border-radius-large); font-size: var(--fs-body-sm); background: var(--color-fill-surface); }
+.pu-none { font-size: var(--fs-body-sm); color: var(--color-text-secondary); }
+.pu-head h3 { margin: 0; font-size: var(--fs-section, 16px); font-weight: var(--font-weight-semi-bold); }
+.pu-head p { margin: var(--spacing-050) 0 0; font-size: var(--fs-body-sm); color: var(--color-text-secondary); }
+.pu-group + .pu-group { margin-top: var(--spacing-250); }
+.pu-group h4 { margin: 0 0 var(--spacing-100); font-size: var(--fs-body); font-weight: var(--font-weight-semi-bold); }
+.pu-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-100); }
+.pu-opt { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: var(--spacing-150); padding: var(--spacing-100) var(--spacing-150); border: 1px solid var(--color-boundary-border-milder); border-radius: var(--border-radius-large); background: var(--color-fill-surface); font-size: var(--fs-body); cursor: pointer; }
+.pu-opt small { margin-left: auto; font-size: var(--fs-body-sm); color: var(--color-text-secondary); }
+.pu-opt:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .pu-opt:hover { box-shadow: var(--shadow-md); } }
+
+
+/* Under "When to use": the jobs button and the worker, two 32 px buttons in a row, as in the Figma. */
+.pr-when-meta { display: flex; align-items: center; gap: var(--spacing-100); }
+.pr-scope { flex: none; display: inline-flex; }
+.pr-when-meta .pr-chip-meta { display: inline-flex; align-items: center; gap: var(--spacing-100); height: 32px; padding: 0 var(--spacing-150); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--border-radius-medium); background: var(--color-fill-surface); box-shadow: var(--shadow-xs); font-size: var(--fs-body); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }

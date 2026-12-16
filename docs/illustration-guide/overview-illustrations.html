@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Setup step illustrations: a guide for design</title>
+<style>
+@page { size: A4; margin: 18mm 16mm; }
+body { font: 11pt/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #12334c; }
+h1 { font-size: 22pt; margin: 0 0 4pt; } h2 { font-size: 14pt; margin: 20pt 0 6pt; } h3 { font-size: 12pt; margin: 0 0 4pt; }
+p { margin: 0 0 8pt; } .lead { font-size: 12pt; color: #475c6e; }
+.step { page-break-inside: avoid; border: 1px solid #d5dde5; border-radius: 10px; padding: 12pt 14pt; margin: 0 0 12pt; }
+.step h2 { margin: 0 0 6pt; font-size: 15pt; }
+.step dl { margin: 0; } .step dt { font-weight: 700; margin-top: 6pt; font-size: 9.5pt; letter-spacing: .04em; text-transform: uppercase; color: #5b6f80; } .step dd { margin: 2pt 0 0; }
+ul { margin: 2pt 0 8pt 16pt; padding: 0; } li { margin: 2pt 0; }
+.box { background: #f2f6fb; border-radius: 8px; padding: 10pt 12pt; margin: 8pt 0 12pt; }
+.tag { display: inline-block; padding: 1pt 7pt; border-radius: 10px; background: #e6eefc; color: #2c5cc5; font-size: 9pt; font-weight: 700; }
+</style></head><body>
+<h1>Setup step illustrations</h1>
+<p class="lead">A guide for the design team. One generic picture for each step on a digital worker's Overview page. It shows when the step's card is opened.</p>
+
+<div class="box">
+<h3>What this is</h3>
+<p>Each digital worker (Ticket Resolver, Software Handler and so on) has an Overview page with a short list of setup steps. Each step is a card. When someone opens a card they see two things side by side: a few lines of text, and a picture. The picture should help them understand the step at a glance, before they read.</p>
+<p><b>You are drawing five pictures:</b> Knowledge, Connectors, Jobs, Handover and Branding.</p>
+</div>
+
+<h2>Rules for all five</h2>
+<ul>
+<li><b>Generic, not worker-specific.</b> The same picture is used for every worker. Do not show a worker's name, logo or character.</li>
+<li><b>No words in the picture.</b> No labels, no numbers. The text next to it already says everything. Simple symbols are fine (a tick, a plug, a toggle).</li>
+<li><b>No real brand logos.</b> Use blank rounded tiles with a simple symbol instead (chat, calendar, ticket).</li>
+<li><b>Calm and light.</b> Flat shapes, soft rounded corners, plenty of white space. It sits on a very light grey panel with a faint dotted background.</li>
+<li><b>Colours:</b> mostly neutral greys and our blue. One soft accent per picture (green for "on", amber for "a person"). Keep it to three or four colours.</li>
+<li><b>No faces or detailed people.</b> If a person appears, use a plain, neutral shape.</li>
+<li><b>One idea per picture.</b> If it takes more than two seconds to read, simplify it.</li>
+<li><b>Same canvas and style</b> for all five, so they feel like a set. Landscape, about 4:3. Keep the important parts in the middle 80%, because the picture is scaled to fit the card.</li>
+<li><b>Hand over as SVG</b>, one file per step, named <i>knowledge.svg</i>, <i>connectors.svg</i>, <i>jobs.svg</i>, <i>handover.svg</i> and <i>branding.svg</i>. Light background only for now.</li>
+</ul>
+
+<div class="step"><h2>1. Knowledge</h2><dl>
+<dt>What the person does here</dt><dd>Chooses what the digital worker is allowed to read to find its answers: help articles, files, web pages.</dd>
+<dt>The picture should say</dt><dd>"It learns from the things you choose."</dd>
+<dt>Idea for the picture</dt><dd>A few document cards (an article, a folder, a web page) on the left, with lines flowing into one calm shape on the right that stands for the worker. Two or three documents have a small tick. One is faded, to show you can leave things out.</dd>
+<dt>Keep out</dt><dd>A robot with a brain, books on shelves, or anything that looks like a school.</dd></dl></div>
+
+<div class="step"><h2>2. Connectors</h2><dl>
+<dt>What the person does here</dt><dd>Connects the apps the worker uses to get things done, such as the identity system, device management and chat.</dd>
+<dt>The picture should say</dt><dd>"Plug in your apps once, and it can use them."</dd>
+<dt>Idea for the picture</dt><dd>One central hub with a plug line running to three or four blank app tiles around it. Each tile has a simple symbol (a chat bubble, a calendar, a ticket). Most lines are solid and connected. One is dashed and not connected yet.</dd>
+<dt>Keep out</dt><dd>Real app logos, cables and wires that look physical, anything that looks like a server room.</dd></dl></div>
+
+<div class="step"><h2>3. Jobs</h2><dl>
+<dt>What the person does here</dt><dd>Looks through the jobs the worker already does, in order, and switches off any they do not want yet.</dd>
+<dt>The picture should say</dt><dd>"It does a set of jobs, and you control them."</dd>
+<dt>Idea for the picture</dt><dd>A short row or column of three or four task cards joined by small arrows, left to right. Each card has a small toggle. Most are on (green). One is off (grey).</dd>
+<dt>Keep out</dt><dd>Gears, factory conveyor belts, or a long list with many rows.</dd></dl></div>
+
+<div class="step"><h2>4. Handover</h2><dl>
+<dt>What the person does here</dt><dd>Chooses which team takes over when the digital worker cannot finish a request, so no one starts again.</dd>
+<dt>The picture should say</dt><dd>"When it gets stuck, a person picks it up, with everything it knew."</dd>
+<dt>Idea for the picture</dt><dd>On the left, a plain rounded shape for the worker. On the right, a neutral person shape. Between them, a small summary card (a few lines) travelling from one to the other, like a baton being passed. Use the amber accent for the person's side.</dd>
+<dt>Keep out</dt><dd>Phones, a call-centre headset, an alarm or a warning sign. The tone is calm and planned, not an emergency.</dd></dl></div>
+
+<div class="step"><h2>5. Branding</h2><dl>
+<dt>What the person does here</dt><dd>Adds a logo, a name and a colour, so employees see the worker as part of their own company in Slack, Teams or the portal.</dd>
+<dt>The picture should say</dt><dd>"Make it look like yours."</dd>
+<dt>Idea for the picture</dt><dd>A simple chat window or card. An empty round logo space at the top, a name line, and a short message below it. Next to it, a small row of colour swatches, with one picked. No real colours of any brand.</dd>
+<dt>Keep out</dt><dd>Paint splashes, brushes everywhere, a rainbow, or any company's actual logo.</dd></dl></div>
+
+<h2>Before you hand over</h2>
+<ul>
+<li>Do all five look like they belong to one set?</li>
+<li>Can you read each one in two seconds with the text covered?</li>
+<li>Is there any text, brand logo or worker name left in it? If yes, take it out.</li>
+<li>Does it still read at half its size?</li>
+</ul>
+<p>Questions: ask the product team. The text for each step is on the Overview page of any digital worker, in the card for that step.</p>
+</body></html>

@@ -1,0 +1,1194 @@
+/*
+  Visual system for the explainer. Everything is scoped under .xp so the
+  explainer can be embedded in the onboarding without leaking styles.
+  Colours arrive as CSS variables set from story.config.ts (see App.tsx).
+
+  Shape rule (from the story prompt): frosted cards 20px, chips and buttons
+  pill, worker tiles 10px (14px large).
+
+  Motion rule: every CSS transition here uses the one ease-out curve.
+*/
+
+.xp {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(118deg, var(--blush) 0%, var(--lilac) 48%, var(--sky) 100%);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Embedded: the stage itself is exactly 16:9 and the control bar sits under it,
+   so the scenes fill edge to edge with no letterboxing. */
+.xp.is-embedded {
+  height: auto;
+  border-radius: 20px;
+  isolation: isolate;
+  container-type: inline-size;
+}
+
+.xp.is-embedded .xp-main {
+  flex: none;
+  aspect-ratio: 1280 / 720;
+}
+
+.xp.is-embedded:focus-visible {
+  outline: 2px solid var(--forward);
+  outline-offset: 4px;
+}
+
+.xp *,
+.xp *::before,
+.xp *::after {
+  box-sizing: border-box;
+}
+
+/* Host pages style bare elements ("h2", "button") inside their own containers, and
+   those must not reach the explainer. The doubled class outranks a host's
+   ".container button"; :where() keeps this reset below the explainer's own
+   component rules (".xp .tick" and so on), which come later and win. */
+.xp.xp :where(button) {
+  font: inherit;
+  color: inherit;
+}
+
+.xp .num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Shell ----------------------------------------------------------------- */
+
+.xp-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.xp .stage-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.xp .stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  overflow: hidden;
+}
+
+.xp .scene-layer,
+.xp .scene {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---- Fields ---------------------------------------------------------------- */
+
+.xp .field-light {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(118deg, var(--blush) 0%, var(--lilac) 48%, var(--sky) 100%);
+}
+
+.xp .field-light .blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.7;
+}
+
+/* ---- Opening and closing: kinetic type ------------------------------------ */
+
+.xp .field-quiet {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--quiet);
+}
+
+.xp .field-quiet .blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.45;
+}
+
+.xp .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.xp .kt {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  padding: 0 var(--spacing-1000);
+}
+
+.xp .kt-type {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-200);
+}
+
+.xp .kt-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  font-size: 68px;
+  line-height: 76px;
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.xp .kt-word {
+  display: inline-block;
+}
+
+/* The round arrow button. */
+.xp .kt-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #8c74ff 0%, var(--forward) 100%);
+  box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--forward) 70%, transparent);
+  color: var(--color-text-inverse);
+  font-size: 34px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0;
+  overflow: hidden;
+}
+
+.xp .kt-arrow.is-return {
+  background: linear-gradient(140deg, #ffa184 0%, var(--return) 100%);
+  box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--return) 70%, transparent);
+}
+
+.xp .kt-arrow > span {
+  display: block;
+  line-height: 1;
+  margin-top: -4px;
+}
+
+/* The input pill: text types in behind a caret; the hidden copy holds the width. */
+.xp .kt-pill {
+  position: relative;
+  display: inline-grid;
+  align-items: center;
+  height: 84px;
+  padding: 0 var(--spacing-400);
+  border: 2px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  border-radius: var(--border-radius-circular);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.xp .kt-pill-hold,
+.xp .kt-pill-text {
+  grid-area: 1 / 1;
+}
+
+.xp .kt-pill-hold {
+  visibility: hidden;
+  padding-right: 10px;
+}
+
+.xp .kt-pill-text {
+  white-space: nowrap;
+}
+
+.xp .kt-caret {
+  display: inline-block;
+  width: 3px;
+  height: 56px;
+  margin-left: var(--spacing-050);
+  vertical-align: -10px;
+  border-radius: var(--border-radius-2xsmall);
+  background: var(--ink);
+}
+
+/* The toggle that switches on. */
+.xp .kt-toggle {
+  position: relative;
+  display: inline-block;
+  width: 120px;
+  height: 64px;
+  border-radius: var(--border-radius-circular);
+  background: color-mix(in srgb, var(--ink) 12%, white);
+  overflow: hidden;
+}
+
+.xp .kt-toggle-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #c7b8ff 0%, #9b82ff 100%);
+}
+
+.xp .kt-toggle-thumb {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, var(--color-fill-surface) 0%, #ece6ff 55%, #cbbdff 100%);
+  box-shadow: 0 4px 10px -4px rgba(60, 40, 140, 0.45);
+}
+
+/* Worker art, set in the line like a letter. */
+.xp .kt-art {
+  display: inline-grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background: var(--color-fill-surface);
+  box-shadow: 0 10px 24px -14px var(--shadow);
+}
+
+/* The underline under the last word. */
+.xp .kt-underlined {
+  position: relative;
+  display: inline-flex;
+  gap: 18px;
+}
+
+.xp .kt-underline {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -18px;
+  width: 104%;
+  height: 22px;
+  overflow: visible;
+}
+
+.xp .kt-underline path {
+  fill: none;
+  /* No non-scaling-stroke here: it makes Chrome measure the dash in screen pixels
+     and ignore pathLength, which breaks the draw-on. */
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.xp .kt-sub {
+  margin: 0;
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* ---- Captions -------------------------------------------------------------- */
+
+.xp .cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-150);
+  padding: 0 120px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.xp .cap.is-bottom {
+  top: auto;
+  bottom: 72px;
+}
+
+.xp.xp .cap-title {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 560;
+  font-size: 48px;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* The accent word is colour only, as in the opening: no italics, no second face. */
+.xp.xp .cap-title em {
+  font-style: normal;
+  color: var(--forward);
+}
+
+.xp .cap-sub {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+/* ---- Frosted card ---------------------------------------------------------- */
+
+.xp .frost {
+  background: var(--card);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  box-shadow:
+    0 40px 80px -40px var(--shadow),
+    0 12px 28px -18px var(--shadow),
+    0 1px 2px color-mix(in srgb, var(--color-shadow-100) 6%, transparent);
+}
+
+/* ---- Avatars: worker art from the Studio library --------------------------- */
+
+.xp .avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: var(--color-text-inverse);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  overflow: hidden;
+}
+
+.xp .avatar.is-sm {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--border-radius-small);
+  font-size: 9px;
+}
+
+.xp .avatar.is-lg {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  font-size: 18px;
+}
+
+/* ---- Chips ----------------------------------------------------------------- */
+
+.xp .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  height: 36px;
+  padding: 0 var(--spacing-200);
+  border-radius: var(--border-radius-circular);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 24px -16px var(--shadow);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  color: var(--ink);
+  white-space: nowrap;
+  transition:
+    border-color 320ms var(--ease-out),
+    background-color 320ms var(--ease-out),
+    box-shadow 320ms var(--ease-out);
+}
+
+.xp .chip.is-locked {
+  background: var(--color-fill-surface);
+  border-color: var(--forward);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--forward) 14%, transparent),
+    0 14px 30px -16px var(--shadow);
+}
+
+.xp .chip-meta {
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  color: var(--ink-muted);
+}
+
+/* The confidence sits under the locked chip, so the chip never changes width. */
+.xp .chip-meta-float {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* ---- Graph nodes ----------------------------------------------------------- */
+
+.xp .graph-lines {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.xp .node-place {
+  position: absolute;
+}
+
+.xp .node {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--spacing-200);
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 420ms var(--ease-out);
+}
+
+.xp .node:focus-visible {
+  outline: 2px solid var(--forward);
+  outline-offset: 4px;
+}
+
+.xp .node.is-dim {
+  opacity: 0.6;
+}
+
+/* The resolved glow sits on its own layer; only its opacity changes. */
+.xp .node-glow {
+  position: absolute;
+  inset: -2px;
+  border-radius: 22px;
+  box-shadow:
+    0 0 0 2px var(--success),
+    0 0 0 7px color-mix(in srgb, var(--success-glow) 18%, transparent),
+    0 0 40px 4px color-mix(in srgb, var(--success-glow) 24%, transparent);
+  pointer-events: none;
+}
+
+.xp .node-head {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-150);
+}
+
+.xp .node-name {
+  display: block;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--ink);
+}
+
+.xp .node-role {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-muted);
+}
+
+/* ---- Status ---------------------------------------------------------------- */
+
+.xp .status-slot {
+  display: inline-flex;
+  align-self: flex-start;
+}
+
+.xp .status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-075);
+  align-self: flex-start;
+  height: 28px;
+  padding: 0 var(--spacing-150);
+  border-radius: var(--border-radius-circular);
+  background: color-mix(in srgb, var(--color-shadow-100) 6%, transparent);
+  font-size: 12px;
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.xp .status.is-working {
+  background: color-mix(in srgb, var(--forward) 12%, white);
+  color: var(--forward);
+}
+
+.xp .status.is-done {
+  background: color-mix(in srgb, var(--success) 12%, white);
+  color: var(--success);
+}
+
+.xp .status.is-back {
+  background: color-mix(in srgb, var(--return) 16%, white);
+  color: var(--return-text);
+}
+
+.xp .status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.xp .spinner {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: xp-spin 900ms linear infinite;
+}
+
+@keyframes xp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- The brief (the hero object) ------------------------------------------- */
+
+.xp .brief {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 344px;
+  padding: var(--spacing-200) 18px;
+}
+
+.xp .brief-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-150);
+}
+
+.xp .brief-title {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.xp .brief-id {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.xp .brief-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: var(--spacing-100) 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-shadow-100) 7%, transparent);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-soft);
+}
+
+.xp .brief-text {
+  position: relative;
+  flex: 1;
+  min-height: 36px;
+}
+
+/* A quiet placeholder for a line that has not been written yet. */
+.xp .brief-skeleton {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 72%;
+  height: 10px;
+  border-radius: var(--border-radius-circular);
+  background: color-mix(in srgb, var(--color-shadow-100) 8%, transparent);
+  box-shadow: 0 16px 0 -0.5px var(--color-shadow-5);
+}
+
+/* ---- Token ----------------------------------------------------------------- */
+
+.xp .token {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--color-fill-surface) 0%, var(--forward-soft) 45%, var(--forward) 100%);
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.7),
+    0 0 24px 6px color-mix(in srgb, var(--forward-soft) 70%, transparent);
+  pointer-events: none;
+}
+
+.xp .token.is-return {
+  background: radial-gradient(circle at 35% 30%, var(--color-fill-surface) 0%, #ffb59f 45%, var(--return) 100%);
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.7),
+    0 0 24px 6px color-mix(in srgb, var(--return) 60%, transparent);
+}
+
+.xp .eyebrow-note {
+  position: absolute;
+  right: 32px;
+  bottom: 24px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* ---- Scene 1 and 7: the message card --------------------------------------- */
+
+.xp .slack {
+  padding: var(--spacing-250) var(--spacing-300) var(--spacing-300);
+  /* More opaque than other frosted cards, so the stack behind does not show through as a smudge. */
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.xp .slack-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+  margin-bottom: var(--spacing-200);
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.xp .slack-channel {
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--ink-soft);
+}
+
+.xp .slack-badge {
+  display: inline-flex;
+}
+
+.xp .slack-msg,
+.xp .slack-thread {
+  display: flex;
+  gap: var(--spacing-200);
+}
+
+.xp .slack-meta {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-100);
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.xp .slack-meta b {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.xp .slack-text {
+  margin: var(--spacing-050) 0 0;
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.xp .slack-thread {
+  margin: var(--spacing-250) 0 0 68px;
+  padding: var(--spacing-200) 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-shadow-100) 8%, transparent);
+}
+
+.xp .slack-reply {
+  margin: var(--spacing-050) 0 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.xp .slack-ghost {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-150);
+  height: 64px;
+  padding: 0 var(--spacing-250);
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.xp .slack-ghost-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--border-radius-medium);
+  background: var(--color-shadow-10);
+  flex: none;
+}
+
+.xp .toast {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-150);
+  height: 56px;
+  padding: 0 var(--spacing-250) 0 10px;
+  border-radius: var(--border-radius-circular);
+  font-size: 15px;
+  font-weight: 550;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* ---- Scene 2: the hub ------------------------------------------------------ */
+
+.xp .hub-panel {
+  position: absolute;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.xp .hub {
+  position: absolute;
+  transform: translate(-50%, -68px);
+}
+
+.xp .hub-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.xp .hub-glow {
+  position: absolute;
+  top: -40px;
+  width: 216px;
+  height: 216px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--forward) 34%, transparent) 0%, transparent 68%);
+  filter: blur(8px);
+}
+
+.xp .hub-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  background: var(--color-fill-surface);
+  box-shadow: 0 24px 48px -24px var(--shadow);
+}
+
+.xp .hub-ring::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--forward-soft), #b28bff);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* While it reads, a soft highlight sweeps round the ring. */
+.xp .hub-sweep {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(255, 255, 255, 0) 250deg, color-mix(in srgb, var(--forward-soft) 80%, white) 330deg, transparent 360deg);
+  -webkit-mask: radial-gradient(circle, transparent 66px, #000 67px, #000 74px, transparent 75px);
+  mask: radial-gradient(circle, transparent 66px, #000 67px, #000 74px, transparent 75px);
+}
+
+.xp .hub-core {
+  display: grid;
+  place-items: center;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, var(--color-fill-surface) 0%, #f5f1ff 100%);
+  overflow: hidden;
+}
+
+.xp .hub-label {
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--ink);
+}
+
+.xp .hub-reading {
+  margin-top: var(--spacing-050);
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.xp .sat {
+  position: absolute;
+  transform: translate(-50%, -32px);
+}
+
+.xp .sat > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.xp .sat-disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+}
+
+.xp .sat-ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px var(--forward),
+    0 0 0 8px color-mix(in srgb, var(--forward) 14%, transparent);
+}
+
+.xp .sat-label {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.xp .intent-chip {
+  position: absolute;
+}
+
+/* ---- Scene 4: the room ----------------------------------------------------- */
+
+.xp .camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+
+.xp .room {
+  position: absolute;
+  inset: 0;
+  perspective: 900px;
+  overflow: hidden;
+}
+
+.xp .room-floor {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -40%;
+  height: 90%;
+  transform: rotateX(74deg);
+  transform-origin: 50% 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.9) 0%, transparent 55%),
+    radial-gradient(circle, color-mix(in srgb, var(--color-shadow-100) 16%, transparent) 1.2px, transparent 1.6px) 0 0 / 28px 28px;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 50%, transparent 92%);
+}
+
+.xp .room-cards {
+  position: absolute;
+  inset: 0;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+
+.xp .saved-card {
+  position: absolute;
+  width: 252px;
+  padding: var(--spacing-200) 18px;
+}
+
+.xp .saved-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-100);
+  margin-bottom: 10px;
+}
+
+.xp .saved-title {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.xp .saved-rows {
+  margin: 0;
+}
+
+.xp .saved-row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: var(--spacing-100);
+  padding: var(--spacing-075) 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-shadow-100) 7%, transparent);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.xp .saved-row dt {
+  color: var(--ink-muted);
+}
+
+.xp .saved-row dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.xp .glass-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 640px;
+  height: 220px;
+  transform: translate(-50%, -50%);
+  border-radius: var(--border-radius-circular);
+  /* A soft lavender haze, not a rainbow: it lifts the pane without competing with it. */
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--forward) 22%, transparent) 0%, transparent 70%);
+  filter: blur(40px);
+}
+
+.xp .glass-pane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 600px;
+  padding: var(--spacing-400) var(--spacing-500);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-150);
+  text-align: center;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.xp.xp .glass-pane .cap-title {
+  font-size: 40px;
+}
+
+/* ---- Scene 5: resolution --------------------------------------------------- */
+
+.xp .resolution {
+  position: absolute;
+  width: 340px;
+  padding: 18px var(--spacing-250);
+}
+
+.xp .resolution-body {
+  margin: var(--spacing-150) 0 0;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--ink);
+}
+
+.xp .resolution-detail {
+  margin: var(--spacing-050) 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-soft);
+}
+
+/* ---- Control bar: light, frosted, part of the scene ------------------------ */
+
+.xp .controls {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-200);
+  height: 72px;
+  padding: 0 var(--spacing-300);
+  background: rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-top: 1px solid rgba(255, 255, 255, 0.8);
+  color: var(--ink);
+}
+
+.xp .ctl-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--border-radius-circular);
+  background: color-mix(in srgb, var(--color-shadow-100) 6%, transparent);
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease-out),
+    scale 120ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .xp .ctl-btn:hover {
+    background: color-mix(in srgb, var(--color-shadow-100) 12%, transparent);
+  }
+}
+
+.xp .ctl-btn:active {
+  scale: 0.96;
+}
+
+.xp .ctl-btn:focus-visible,
+.xp .tick:focus-visible,
+.xp .scrub:focus-visible {
+  outline: 2px solid var(--forward);
+  outline-offset: 3px;
+}
+
+.xp .ctl-btn.is-primary {
+  width: 44px;
+  height: 44px;
+  background: var(--ink);
+  color: var(--color-text-inverse);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .xp .ctl-btn.is-primary:hover {
+    background: color-mix(in srgb, var(--ink) 86%, white);
+  }
+}
+
+.xp .ctl-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.xp .scrub-wrap {
+  position: relative;
+  flex: 1;
+  height: 44px;
+}
+
+.xp .scrub {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8px;
+  height: 6px;
+  border-radius: var(--border-radius-circular);
+  background: var(--color-shadow-10);
+  cursor: pointer;
+}
+
+/* Progress is the one place motion is linear: it is time. */
+.xp .scrub-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--forward-soft), var(--forward));
+}
+
+.xp .tick {
+  position: absolute;
+  top: 18px;
+  transform: translateX(-2px);
+  padding: var(--spacing-050) var(--spacing-075) 0 0;
+  border: 0;
+  background: transparent;
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 160ms var(--ease-out);
+}
+
+.xp .tick::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 0;
+  width: 2px;
+  height: 8px;
+  border-radius: 1px;
+  background: var(--color-shadow-25);
+}
+
+.xp .tick.is-on {
+  color: var(--ink);
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.xp .scene-count {
+  font-size: 13px;
+  color: var(--ink-soft);
+  min-width: 48px;
+  text-align: right;
+}
+
+/* ---- Reduced motion ---------------------------------------------------------
+   Scene motion already collapses to crossfades in code (see src/motion.ts).
+   Here: no looping spinner, and CSS transitions become short fades. */
+
+@media (prefers-reduced-motion: reduce) {
+  .xp .spinner {
+    animation: none;
+    border-right-color: currentColor;
+    opacity: 0.6;
+  }
+
+  .xp .ctl-btn:active {
+    scale: none;
+  }
+}
+
+
+/* ---- Narrow containers (phones, small panes) --------------------------------
+   The stage scales down as one picture, so the control bar is what has to adapt:
+   drop the labelled ticks and the count, keep play, previous, next, replay and
+   the scrubber (which still has a tick mark per scene). */
+
+@container (max-width: 560px) {
+  .xp .controls {
+    gap: var(--spacing-100);
+    padding: 0 var(--spacing-150);
+  }
+
+  .xp .tick {
+    font-size: 0;
+    padding: 0;
+    width: 12px;
+    height: 20px;
+    transform: translateX(-6px);
+  }
+
+  .xp .scene-count {
+    display: none;
+  }
+
+  .xp .ctl-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .xp .ctl-btn.is-primary {
+    width: 40px;
+    height: 40px;
+  }
+}

@@ -1,0 +1,722 @@
+/* Jobs list, job detail and the skill panel (SPEC §5), after the Studio · Jobs, skills and tools board.
+   Dew tokens only: type from --fs-*, cards from --border-radius-large and --shadow-sm. */
+.jb-page { margin: 0; display: grid; gap: var(--spacing-300); width: 100%; container-type: inline-size; }
+/* The page puts 24px between its header and its content. The Jobs list adds 24 more, so "Starts when" sits 48px below the description. */
+.jb-page { margin-top: var(--spacing-300); }
+/* A job's own page starts at the pane's top padding. That 24px was room for the back row above it, which is gone in Freshservice (and the row has its own gap in Standalone). */
+.jb-page.jb-detail { margin-top: 0; }
+.jb-page.jb-detail > .jb-crumb { margin-top: var(--spacing-300); }
+.jb-muted { color: var(--color-text-secondary); }
+.jb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Status pill, one voice everywhere */
+.jb-pill { display: inline-flex; align-items: center; gap: var(--spacing-100); padding: 1px var(--spacing-150); border-radius: var(--border-radius-circular); font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--font-weight-medium); background: var(--color-fill-container); color: var(--color-text-secondary); white-space: nowrap; }
+.jb-pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--color-boundary-border-milder); }
+.jb-pill.is-ready { background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); }
+.jb-pill.is-ready i { background: var(--color-text-semantic-success); }
+.jb-pill.is-waiting { background: var(--color-fill-semantic-warning-mildest); color: var(--color-text-semantic-warning); }
+.jb-pill.is-waiting i { background: var(--color-text-semantic-warning); }
+
+/* Setup status card at the top of Jobs */
+.jb-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-200) var(--spacing-300); padding: var(--spacing-250) var(--spacing-300); border-radius: var(--border-radius-large); background: var(--color-fill-surface); box-shadow: var(--shadow-sm); }
+.jb-banner-main { display: grid; gap: var(--spacing-150); flex: 1 1 360px; min-width: 0; }
+.jb-banner-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--spacing-050) var(--spacing-150); }
+.jb-banner-head b { font-size: var(--fs-section); line-height: var(--lh-section); font-weight: var(--font-weight-semi-bold); letter-spacing: var(--ls-section); color: var(--color-text-primary); }
+.jb-banner-head span { color: var(--color-text-secondary); font-size: var(--fs-body); }
+.jb-banner p { margin: 0; color: var(--color-text-secondary); font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); }
+.jb-bar { display: flex; gap: var(--spacing-100); }
+.jb-bar i { flex: 1 1 0; height: 6px; border-radius: 4px; background: var(--color-boundary-border-milder); }
+.jb-bar i.is-ready { background: var(--color-text-semantic-success); }
+.jb-bar i.is-waiting { background: var(--color-text-semantic-warning); }
+
+/* The lifecycle: a rail of nodes with a card beside each */
+.jb-line { list-style: none; margin: 0; padding: 0; display: grid; }
+.jb-step { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: var(--spacing-200); }
+.jb-rail { display: flex; flex-direction: column; align-items: center; }
+.jb-rail-line { flex: 1 1 auto; width: 2px; min-height: var(--spacing-200); background: var(--color-boundary-border-mildest); }
+.jb-step-body { padding-bottom: var(--spacing-200); min-width: 0; }
+.jb-tile { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: var(--border-radius-large); font-size: var(--fs-section); font-weight: var(--font-weight-semi-bold); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); color: var(--color-text-secondary); }
+.jb-tile.is-start { background: var(--color-fill-semantic-warning-mildest); color: var(--color-text-semantic-warning); box-shadow: none; }
+.jb-tile.is-end { background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); box-shadow: none; }
+.jb-tile.is-job.is-ready { background: var(--color-fill-brand); color: var(--color-text-inverse); box-shadow: none; }
+.jb-tile.is-job.is-waiting { color: var(--color-text-semantic-warning); box-shadow: inset 0 0 0 1.5px var(--color-text-semantic-warning); }
+
+.jb-marker { display: grid; gap: var(--spacing-025); padding: var(--spacing-100) 0; text-decoration: none; color: inherit; border-radius: var(--border-radius-large); }
+.jb-marker small { font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--font-weight-semi-bold); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--color-text-secondary); }
+.jb-marker b { font-size: var(--fs-body); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.jb-marker span { font-size: var(--fs-body-sm); color: var(--color-text-secondary); }
+a.jb-marker:focus-visible, a.jb-row:focus-visible, 
+.jb-row { position: relative; display: grid; gap: var(--spacing-200); padding: var(--spacing-250) var(--spacing-250) var(--spacing-200); background: var(--color-fill-surface); border-radius: var(--border-radius-large); box-shadow: var(--shadow-sm); text-decoration: none; color: inherit; transition: box-shadow 160ms var(--ease-out); }
+.jb-row.is-off { background: var(--color-fill-container); box-shadow: none; }
+.jb-row-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-200); }
+.jb-row-title { display: grid; gap: var(--spacing-050); min-width: 0; }
+.jb-row-name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-050) var(--spacing-150); }
+.jb-row-name b { font-size: var(--fs-section); line-height: var(--lh-section); font-weight: var(--font-weight-semi-bold); letter-spacing: var(--ls-section); color: var(--color-text-primary); }
+.jb-row.is-off .jb-row-name b { color: var(--color-text-secondary); }
+.jb-short { color: var(--color-text-secondary); font-size: var(--fs-body); line-height: var(--lh-body); }
+.jb-chev { width: 7px; height: 7px; flex: none; border-top: 2px solid var(--color-text-secondary); border-right: 2px solid var(--color-text-secondary); transform: rotate(45deg); margin: var(--spacing-100) var(--spacing-100) 0 0; }
+.jb-row-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-150) var(--spacing-250); padding-top: var(--spacing-150); border-top: 1px solid var(--color-boundary-border-mildest); }
+.jb-row-left, .jb-row-right { display: flex; align-items: center; gap: var(--spacing-150); min-width: 0; }
+.jb-segs { display: flex; gap: 3px; }
+.jb-segs i, .jb-key i { width: 18px; height: 8px; border-radius: 4px; background: var(--color-boundary-border-milder); }
+.jb-segs i.is-tool, .jb-key i.is-tool { background: var(--color-fill-brand); }
+.jb-segs i.is-know, .jb-key i.is-know { background: var(--color-fill-semantic-highlight-mild); }
+.jb-segs i.is-none, .jb-key i.is-none { background: var(--color-boundary-border-milder); }
+.jb-segs i.is-wait, .jb-key i.is-wait { background: var(--color-fill-semantic-warning-mildest); box-shadow: inset 0 0 0 1.5px var(--color-text-semantic-warning); }
+.jb-row-count { font-size: var(--fs-caption); font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
+.jb-row-right small { color: var(--color-text-secondary); font-size: var(--fs-caption); }
+.jb-row-right small b { color: var(--color-text-primary); font-weight: var(--font-weight-semi-bold); }
+.jb-marks { display: inline-flex; gap: 3px; }
+.jb-marks.is-stack { gap: 0; padding-left: var(--spacing-075); }
+.jb-marks.is-stack .jb-mark { margin-left: -6px; box-shadow: 0 0 0 2px var(--color-fill-surface); }
+@media (hover: hover) and (pointer: fine) { a.jb-row:hover { box-shadow: var(--shadow-md); } a.jb-marker:hover b { text-decoration: underline; text-underline-offset: 3px; } }
+
+.jb-key { display: flex; flex-wrap: wrap; gap: var(--spacing-100) var(--spacing-250); padding-left: calc(var(--spacing-500) + var(--spacing-200)); color: var(--color-text-secondary); font-size: var(--fs-caption); }
+.jb-key span { display: inline-flex; align-items: center; gap: var(--spacing-100); }
+
+.jb-foot { margin: 0; color: var(--color-text-secondary); font-size: var(--fs-body-sm); }
+
+/* App marks */
+.jb-mark { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: var(--border-radius-small); font-size: 10px; font-weight: var(--fw-bold); flex: none; }
+.jb-mark.is-empty { background: transparent; color: var(--color-text-semantic-warning); border: 1.5px dashed var(--color-text-semantic-warning); }
+.jb-mark.is-logo { background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); }
+.jb-mark.is-logo img { width: 16px; height: 16px; object-fit: contain; display: block; }
+.jb-sicon { display: grid; place-items: center; flex: none; border-radius: 8px; }
+
+/* ---- Job detail ---- */
+.jb-crumb { display: flex; align-items: center; gap: var(--spacing-100); color: var(--color-text-secondary); font-size: var(--fs-body-sm); }
+.jb-back { display: inline-flex; align-items: center; gap: var(--spacing-100); text-decoration: none; color: var(--color-text-secondary); font-weight: var(--font-weight-medium); border-radius: var(--border-radius-small); }
+.jb-back i { width: 7px; height: 7px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+.jb-dhead { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--spacing-200) var(--spacing-250); }
+.jb-dnode { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 12px; background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); font-size: var(--fs-lead); font-weight: var(--fw-bold); color: var(--color-text-secondary); }
+.jb-dnode.is-ready { background: var(--color-fill-brand); color: var(--color-text-inverse); box-shadow: none; }
+.jb-dnode.is-waiting { color: var(--color-text-semantic-warning); box-shadow: inset 0 0 0 1.5px var(--color-text-semantic-warning); }
+.jb-dnode.is-small { width: 36px; height: 36px; border-radius: var(--border-radius-large); font-size: var(--fs-section); }
+.jb-dtitle { display: grid; gap: var(--spacing-050); flex: 1 1 320px; min-width: 0; }
+.jb-dtitle-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-050) var(--spacing-150); }
+.jb-dtitle h1 { margin: 0; font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--fw-bold); letter-spacing: var(--ls-title); color: var(--color-text-primary); }
+.jb-dtitle p { margin: 0; color: var(--color-text-secondary); font-size: var(--fs-body); line-height: var(--lh-body); }
+.jb-onoff { display: inline-flex; align-items: center; gap: var(--spacing-150); padding: var(--spacing-100) var(--spacing-150) var(--spacing-100) var(--spacing-200); border-radius: var(--border-radius-large); background: var(--color-fill-surface); box-shadow: var(--shadow-sm); color: var(--color-text-primary); font-size: var(--fs-body-sm); font-weight: var(--font-weight-medium); }
+
+.jb-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--spacing-150); }
+.jb-infocard { display: flex; align-items: center; gap: var(--spacing-150); padding: var(--spacing-150) var(--spacing-200); border-radius: var(--border-radius-large); background: var(--color-fill-surface); box-shadow: var(--shadow-sm); min-width: 0; }
+.jb-infocard small { display: block; font-size: var(--fs-caption); font-weight: var(--font-weight-semi-bold); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--color-text-secondary); }
+.jb-infocard b { display: block; font-size: var(--fs-body-sm); font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
+.jb-infoicon { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: var(--border-radius-medium); background: var(--color-fill-container); color: var(--color-text-secondary); }
+.jb-wait { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-150) var(--spacing-200); padding: var(--spacing-150) var(--spacing-250); border-radius: var(--border-radius-large); background: var(--color-fill-semantic-warning-mildest); color: var(--color-text-primary); font-size: var(--fs-body-sm); }
+.jb-wait > span:nth-child(2) { flex: 1 1 280px; }
+.jb-wait-mark { width: 28px; height: 28px; border-radius: var(--border-radius-medium); border: 1.5px dashed var(--color-text-semantic-warning); background: var(--color-fill-surface); flex: none; }
+.jb-live { margin: 0; color: var(--color-text-secondary); font-size: var(--fs-body-sm); }
+.jb-live b { color: var(--color-text-primary); }
+
+.jb-skills-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--spacing-150); margin-bottom: var(--spacing-100); }
+.jb-skills-head h2 { margin: 0; font-size: var(--fs-section); line-height: var(--lh-section); font-weight: var(--font-weight-semi-bold); letter-spacing: var(--ls-section); color: var(--color-text-primary); }
+.jb-skills-head span { color: var(--color-text-secondary); font-size: var(--fs-body-sm); }
+.jb-cols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(24px, 0.25fr) minmax(0, 1fr); column-gap: var(--spacing-200); padding: var(--spacing-100) calc(var(--spacing-250) + var(--spacing-900)) var(--spacing-100) calc(var(--spacing-250) + 28px); font-size: var(--fs-caption); font-weight: var(--font-weight-semi-bold); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--color-text-secondary); }
+.jb-skills { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-150); }
+.jb-skills > li { display: flex; align-items: center; gap: var(--spacing-150); padding-right: var(--spacing-250); background: var(--color-fill-surface); border: 1.5px solid transparent; border-radius: var(--border-radius-large); box-shadow: var(--shadow-sm); }
+.jb-skills > li.is-current { border-color: var(--color-fill-brand); }
+.jb-skills > li.is-off { background: var(--color-fill-container); box-shadow: none; border-color: var(--color-boundary-border-mildest); }
+.jb-skill-btn { display: grid; grid-template-columns: 20px 36px minmax(0, 1.15fr) minmax(24px, 0.25fr) minmax(0, 1fr); align-items: center; column-gap: var(--spacing-150); flex: 1; min-width: 0; padding: var(--spacing-200) 0 var(--spacing-200) var(--spacing-250); border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: var(--border-radius-large); }
+.jb-skill-btn:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: -2px; }
+.jb-snum { text-align: right; color: var(--color-text-secondary); font-size: var(--fs-caption); font-weight: var(--font-weight-semi-bold); }
+.jb-skill-main { display: grid; gap: var(--spacing-025); min-width: 0; }
+.jb-skill-main b { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.jb-skills > li.is-off .jb-skill-main b { color: var(--color-text-secondary); }
+.jb-skill-main small { font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--color-text-secondary); }
+.jb-skill-main em { font-style: normal; font-size: var(--fs-caption); color: var(--color-text-secondary); }
+@media (hover: hover) and (pointer: fine) { .jb-skill-btn:hover .jb-skill-main b { text-decoration: underline; text-underline-offset: 3px; } }
+
+
+.jb-tool { display: flex; align-items: center; gap: var(--spacing-150); min-width: 0; padding: var(--spacing-100) var(--spacing-150) var(--spacing-100) var(--spacing-100); border-radius: var(--border-radius-large); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); font-size: var(--fs-body-sm); color: var(--color-text-secondary); }
+.jb-tool.is-wait { background: var(--color-fill-semantic-warning-mildest); box-shadow: inset 0 0 0 1.5px var(--color-text-semantic-warning); border-style: dashed; }
+.jb-tool.is-quiet { box-shadow: none; background: none; gap: var(--spacing-150); padding-left: var(--spacing-050); }
+.jb-tool .jb-mark { width: 32px; height: 32px; border-radius: 8px; font-size: 12px; }
+.jb-tool .jb-mark.is-logo img { width: 20px; height: 20px; }
+.jb-tool-mark { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 8px; }
+.jb-tool-mark.is-wait { border: 1.5px dashed var(--color-text-semantic-warning); background: var(--color-fill-surface); color: var(--color-text-semantic-warning); font-size: var(--fs-section); }
+.jb-tool-text { display: grid; min-width: 0; }
+.jb-tool-top { display: flex; align-items: center; gap: var(--spacing-100); min-width: 0; }
+.jb-tool-top b, .jb-tool-top em { white-space: nowrap; }
+.jb-tool-top b { font-size: var(--fs-body-sm); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); overflow: hidden; text-overflow: ellipsis; }
+.jb-tool-top em, .jb-toolcard b em, .jb-option b em { font-style: normal; flex: none; padding: 0 var(--spacing-100); border-radius: var(--border-radius-circular); background: var(--color-fill-container); color: var(--color-text-secondary); font-size: 12px; line-height: 16px; font-weight: var(--font-weight-medium); margin-left: var(--spacing-100); }
+.jb-tool-text small { font-size: var(--fs-caption); color: var(--color-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jb-tool-text small.is-wait { color: var(--color-text-semantic-warning); font-weight: var(--font-weight-medium); }
+
+.jb-handover { display: flex; align-items: center; gap: var(--spacing-150); margin: 0; color: var(--color-text-secondary); font-size: var(--fs-body-sm); }
+.jb-last { display: grid; gap: var(--spacing-025); padding: var(--spacing-200) var(--spacing-250); border: 1px dashed var(--color-boundary-border-milder); border-radius: var(--border-radius-large); }
+.jb-last b { font-size: var(--fs-body); color: var(--color-text-primary); }
+.jb-last span { color: var(--color-text-secondary); font-size: var(--fs-body-sm); }
+@container (max-width: 720px) {
+  .jb-cols { display: none; }
+  .jb-skill-btn { grid-template-columns: 20px 36px minmax(0, 1fr); row-gap: var(--spacing-150); }
+  .jb-conn { display: none; }
+  .jb-skill-btn .jb-tool { grid-column: 3; justify-self: start; }
+}
+
+/* ---- The skill panel: slides in, its words stream, then the rest stacks in ---- */
+@keyframes jb-slide { from { opacity: 0; transform: translateX(24px); } }
+.jb-dock { animation: jb-slide var(--dur-enter) var(--ease-out) both; }
+.jb-dock-close { width: 28px; height: 28px; flex: none; border: 0; border-radius: var(--border-radius-medium); background: var(--color-fill-container); font-size: 18px; line-height: 1; color: var(--color-text-secondary); cursor: pointer; }
+.jb-dock-close:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+.jb-dock-scroll { overflow-y: auto; min-height: 0; flex: 1; }
+.jb-dock-b { display: grid; gap: var(--spacing-150); padding: var(--spacing-200) var(--spacing-250) var(--spacing-250); }
+/* The first row: the label on the left and the close button on the right, level with each other. */
+.jb-dock-tags { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-150); min-height: 28px; }
+.jb-dock-b h3 { margin: 0; font-size: var(--fs-lead); line-height: var(--lh-lead); font-weight: var(--font-weight-semi-bold); letter-spacing: var(--ls-section); color: var(--color-text-primary); }
+.jb-dock-b h4 { margin: 0 0 var(--spacing-100); font-size: var(--fs-caption); font-weight: var(--font-weight-semi-bold); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--color-text-secondary); }
+.jb-dock-right { display: inline-flex; align-items: center; gap: var(--spacing-100); }
+.jb-dock-type { display: inline-flex; align-items: center; gap: var(--spacing-100); padding: var(--spacing-025) var(--spacing-150) var(--spacing-025) var(--spacing-025); border-radius: var(--border-radius-circular); background: var(--color-fill-container); color: var(--color-text-primary); font-size: var(--fs-caption); }
+.jb-dock-type i { color: var(--color-text-secondary); font-style: normal; }
+.jb-dock-type .jb-sicon { border-radius: var(--border-radius-circular); }
+.jb-dock-b-does { margin: 0; color: var(--color-text-secondary); font-size: var(--fs-body); line-height: var(--lh-body); }
+.jb-dock-b-rest { display: grid; gap: var(--spacing-200); }
+
+.jb-diagram { display: flex; align-items: center; padding: var(--spacing-150); border-radius: var(--border-radius-large); background: var(--color-fill-container); }
+.jb-dg-node { display: inline-flex; align-items: center; gap: var(--spacing-100); min-width: 0; padding: var(--spacing-050) var(--spacing-150) var(--spacing-050) var(--spacing-050); border-radius: 8px; background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); font-size: var(--fs-caption); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); white-space: nowrap; }
+.jb-dg-node.is-wait { background: var(--color-fill-semantic-warning-mildest); box-shadow: inset 0 0 0 1.5px var(--color-text-semantic-warning); }
+.jb-diagram > i { width: 6px; height: 6px; border-radius: 50%; background: var(--color-fill-brand); flex: none; }
+.jb-diagram > s { flex: 1 1 24px; min-width: 24px; border-top: 1.5px solid var(--color-fill-brand); }
+.jb-diagram > i.is-wait { background: var(--color-text-semantic-warning); border-color: var(--color-text-semantic-warning); }
+.jb-diagram > s.is-wait, .jb-diagram > s.is-none { border-top-style: dashed; }
+.jb-diagram > i.is-none { background: var(--color-boundary-border-milder); border-color: var(--color-boundary-border-milder); }
+
+.jb-toolcard { border-radius: var(--border-radius-large); border: 1px solid var(--color-boundary-border-mildest); overflow: clip; }
+.jb-toolcard.is-wait { background: var(--color-fill-semantic-warning-mildest); box-shadow: inset 0 0 0 1.5px var(--color-text-semantic-warning); }
+.jb-toolcard-top { display: flex; align-items: flex-start; gap: var(--spacing-150); padding: var(--spacing-200); }
+.jb-toolcard-top .jb-mark { width: 36px; height: 36px; border-radius: 8px; }
+.jb-toolcard-top .jb-mark.is-logo img { width: 22px; height: 22px; }
+.jb-toolcard-top b, .jb-option b { display: flex; align-items: center; flex-wrap: wrap; font-size: var(--fs-body); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.jb-toolcard-top small, .jb-option small { display: block; color: var(--color-text-secondary); font-size: var(--fs-caption); }
+.jb-toolcard-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-150); padding: var(--spacing-100) var(--spacing-200); background: var(--color-fill-container); font-size: var(--fs-caption); }
+.jb-toolcard-foot span { display: inline-flex; align-items: center; gap: var(--spacing-100); color: var(--color-text-semantic-success); font-weight: var(--font-weight-medium); }
+.jb-toolcard-foot span i { width: 7px; height: 7px; border-radius: 50%; background: var(--color-text-semantic-success); }
+.jb-toolcard-foot span small { color: var(--color-text-secondary); font-weight: var(--fw-regular, 400); }
+.jb-toolcard-foot button, .jb-option button, .jb-dock-actions button { height: 32px; padding: 0 var(--spacing-200); border: 0; border-radius: var(--border-radius-medium); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder); font: inherit; font-size: var(--fs-body-sm); font-weight: var(--font-weight-medium); color: var(--color-text-primary); cursor: pointer; }
+.jb-dock-actions { display: flex; gap: var(--spacing-100); }
+.jb-dock-actions button.is-primary, .jb-option button { background: var(--color-fill-brand); color: var(--color-text-inverse); box-shadow: none; font-weight: var(--font-weight-semi-bold); }
+.jb-toolcard-foot button:focus-visible, .jb-option button:focus-visible, .jb-dock-actions button:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+.jb-pickapp { display: grid; gap: var(--spacing-100); }
+.jb-dock-pick { margin: var(--spacing-100) 0 0; font-size: var(--fs-body-sm); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.jb-option { display: flex; align-items: center; gap: var(--spacing-150); padding: var(--spacing-150); border-radius: var(--border-radius-large); border: 1px solid var(--color-boundary-border-mildest); }
+.jb-option > span:not(.jb-mark) { flex: 1; min-width: 0; }
+.jb-option b em { background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); }
+.jb-sources { display: grid; gap: var(--spacing-100); }
+.jb-sources > div { display: flex; align-items: center; gap: var(--spacing-150); padding: var(--spacing-150); border-radius: var(--border-radius-large); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); font-size: var(--fs-body); color: var(--color-text-primary); }
+.jb-dock-none { margin: 0; padding: var(--spacing-200); border: 1px dashed var(--color-boundary-border-milder); border-radius: var(--border-radius-large); color: var(--color-text-secondary); font-size: var(--fs-body-sm); }
+.jb-dock-b-link, .jb-dock-b-note a { color: var(--color-fill-brand); font-size: var(--fs-body-sm); font-weight: var(--font-weight-medium); }
+.jb-dock-b-note { margin: 0; padding-top: var(--spacing-150); border-top: 1px solid var(--color-boundary-border-mildest); color: var(--color-text-secondary); font-size: var(--fs-caption); line-height: var(--lh-caption); }
+.jb-dock-back { display: inline-flex; align-items: center; gap: var(--spacing-100); justify-self: start; border: 0; background: none; padding: 0; font: inherit; font-size: var(--fs-body-sm); color: var(--color-text-secondary); cursor: pointer; }
+.jb-dock-back i { width: 7px; height: 7px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+.jb-dock-head2 p { margin: var(--spacing-050) 0 0; color: var(--color-text-secondary); font-size: var(--fs-body-sm); }
+.jb-dock-radios { border: 0; margin: 0; padding: 0; display: grid; gap: var(--spacing-100); min-width: 0; }
+.jb-dock-radios legend { padding: 0; margin-bottom: var(--spacing-100); font-size: var(--fs-caption); font-weight: var(--font-weight-semi-bold); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--color-text-secondary); }
+.jb-dock-radios label { display: flex; align-items: flex-start; gap: var(--spacing-150); padding: var(--spacing-150) var(--spacing-200); border-radius: var(--border-radius-large); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); cursor: pointer; }
+.jb-dock-radios label.is-on { box-shadow: inset 0 0 0 1.5px var(--color-fill-brand); background: var(--color-fill-container); }
+.jb-dock-radios input { margin: 3px 0 0; accent-color: var(--color-fill-brand); }
+.jb-dock-radios b { display: flex; align-items: center; gap: var(--spacing-100); font-size: var(--fs-body); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.jb-dock-radios b em { font-style: normal; padding: 0 var(--spacing-100); border-radius: var(--border-radius-circular); background: var(--color-fill-container); color: var(--color-text-secondary); font-size: 12px; font-weight: var(--font-weight-medium); }
+.jb-dock-radios small { color: var(--color-text-secondary); font-size: var(--fs-caption); }
+@media (prefers-reduced-motion: reduce) { .jb-dock { animation: m-fade var(--dur-fade) var(--ease-out) both; } }
+
+/* The skill panel is a white surface, not the grey of the assistant. */
+.dsc-assistant.jb-dock { background: var(--color-fill-surface); }
+.jb-dock .jb-diagram, .jb-dock .jb-toolcard-foot { background: var(--color-fill-container); }
+
+/* Usability pass: numbers and status marks read as quiet grey, so the one blue thing on a page is its action.
+   Cards get the design system's hairline border; shadow stays small. */
+.jb-tile.is-job, .jb-dnode { background: var(--color-fill-container); color: var(--color-text-primary); box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder); }
+.jb-tile.is-job.is-ready, .jb-dnode.is-ready { background: var(--color-fill-container); color: var(--color-text-primary); box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder); }
+.jb-tile.is-job.is-waiting, .jb-dnode.is-waiting { background: var(--color-fill-surface); color: var(--color-text-primary); box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder); }
+.jb-tile.is-job.is-off, .jb-dnode.is-off { color: var(--color-text-secondary); }
+.jb-segs i.is-tool, .jb-key i.is-tool { background: var(--color-text-secondary); }
+.jb-skills > li.is-current .jb-snum { color: var(--color-text-primary); }
+
+.jb-banner, .jb-row, .jb-infocard, .jb-skills > li, .jb-onoff { border: 1px solid var(--color-boundary-border-mildest); }
+.jb-skills > li { border-width: 1px; }
+.jb-skills > li.is-current { border-color: var(--color-text-secondary); box-shadow: 0 0 0 1px var(--color-text-secondary); }
+.jb-skills > li.is-off, .jb-row.is-off { border-color: var(--color-boundary-border-mildest); }
+.jb-row, .jb-banner, .jb-infocard, .jb-skills > li { box-shadow: var(--shadow-xs); }
+@media (hover: hover) and (pointer: fine) { a.jb-row:hover { box-shadow: var(--shadow-sm); border-color: var(--color-boundary-border-milder); } }
+
+/* Declutter pass */
+.jb-meta { display: flex; align-items: center; gap: var(--spacing-150); margin: 0; color: var(--color-text-secondary); font-size: var(--fs-body-sm); }
+.jb-meta b { color: var(--color-text-primary); font-weight: var(--font-weight-semi-bold); }
+.jb-dg-node.is-icon { padding: var(--spacing-050); }
+.jb-skills-head { display: none; }
+.jb-skill-btn { padding-right: var(--spacing-250); }
+.jb-skills > li { padding-right: 0; }
+
+/* The chosen skill: blue edge, a soft halo, and a real lift */
+.jb-skills > li.is-current { border-color: var(--color-fill-brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-fill-brand) 14%, transparent), 0 4px 12px var(--color-shadow-10); }
+.jb-skills > li.is-current .jb-snum { color: var(--color-fill-brand); }
+
+/* Connect is a secondary action, three in a row should not shout */
+.jb-option button { background: var(--color-fill-surface); color: var(--color-text-primary); box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder); font-weight: var(--font-weight-medium); }
+@media (hover: hover) and (pointer: fine) { .jb-option button:hover { background: var(--color-fill-container); } }
+.jb-diagram > s.is-wait { border-top-color: var(--color-text-semantic-warning); }
+.jb-diagram > s.is-none { border-top-color: var(--color-boundary-border-milder); }
+
+/* ---- The skill card as a selectable tab ------------------------------------
+   The card itself never moves or scales. Its edge, halo and shadow live on two overlay layers that
+   fade (opacity only), the number fills, and a small arrow slides in. Press is a quiet inset. */
+.jb-detail .jb-skills > li { position: relative; border-color: transparent; box-shadow: 0 1px 1px var(--color-shadow-5), inset 0 0 0 1px var(--color-boundary-border-mildest); border-width: 0; }
+.jb-detail .jb-skills > li.is-off { box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); }
+.jb-detail .jb-skills > li::before, .jb-detail .jb-skills > li::after { content: ''; position: absolute; inset: 0; border-radius: var(--border-radius-large); pointer-events: none; opacity: 0; transition: opacity 160ms var(--ease-out); }
+.jb-detail .jb-skills > li::before { box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder), var(--shadow-sm); }
+.jb-detail .jb-skills > li::after { box-shadow: inset 0 0 0 1.5px var(--color-fill-brand), 0 0 0 3px color-mix(in srgb, var(--color-fill-brand) 14%, transparent), 0 6px 16px color-mix(in srgb, var(--color-shadow-100) 12%, transparent); }
+.jb-detail .jb-skills > li.is-current { border-color: transparent; box-shadow: none; }
+.jb-detail .jb-skills > li.is-current::after { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .jb-detail .jb-skills > li:not(.is-current):hover::before { opacity: 1; } }
+.jb-detail .jb-skills > li:has(.jb-skill-btn:active):not(.is-current)::before { opacity: 1; box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder), inset 0 1px 3px color-mix(in srgb, var(--color-shadow-100) 12%, transparent); }
+.jb-skill-btn { position: relative; padding-right: calc(var(--spacing-250) + var(--spacing-300)); }
+.jb-skill-btn:hover .jb-skill-main b { text-decoration: none; }
+.jb-skill-btn:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: -4px; }
+.jb-skill-btn .jb-snum { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; padding: 0; transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out); }
+.jb-skills > li.is-current .jb-snum { background: var(--color-fill-brand); color: var(--color-text-inverse); }
+.jb-skill-go { position: absolute; right: var(--spacing-250); top: 50%; width: 8px; height: 8px; margin-top: -4px; border-top: 2px solid var(--color-text-secondary); border-right: 2px solid var(--color-text-secondary); transform: translateX(-4px) rotate(45deg); opacity: 0; transition: transform 200ms var(--ease-out), opacity 160ms var(--ease-out); }
+.jb-skills > li.is-current .jb-skill-go { opacity: 1; transform: translateX(0) rotate(45deg); border-color: var(--color-fill-brand); }
+@media (hover: hover) and (pointer: fine) { .jb-skills > li:not(.is-current) .jb-skill-btn:hover .jb-skill-go { opacity: 0.7; transform: translateX(0) rotate(45deg); } }
+@media (prefers-reduced-motion: reduce) { .jb-detail .jb-skills > li::before, .jb-detail .jb-skills > li::after, .jb-skill-go, .jb-skill-btn .jb-snum { transition-duration: 1ms; } }
+.jb-banner { flex-wrap: nowrap; }
+.jb-banner p { margin: 0; color: var(--color-text-primary); font-size: var(--fs-body-sm); }
+
+/* Knowledge a skill reads: a stack of marks that never widens the card */
+.jb-srcs .jb-marks.is-stack { flex: none; padding-left: var(--spacing-100); }
+.jb-srcs .jb-marks.is-stack .jb-mark { margin-left: -8px; }
+.jb-more { margin-left: -8px; display: inline-grid; place-items: center; min-width: 32px; height: 32px; padding: 0 var(--spacing-075); border-radius: 8px; background: var(--color-fill-container); box-shadow: 0 0 0 2px var(--color-fill-surface); font-size: 12px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); }
+.jb-sources > div .jb-more, .jb-sources .jb-srow { margin-left: 0; }
+.jb-srow { display: flex; align-items: center; gap: var(--spacing-150); }
+.jb-srow > .jb-srow-t { display: grid; min-width: 0; flex: 1; }
+.jb-srow > .fw-inline-flex { flex: none; }
+.jb-srow small { font-size: var(--fs-caption); color: var(--color-text-secondary); }
+.jb-srow small.is-wait { color: var(--color-text-semantic-warning); font-weight: var(--font-weight-medium); }
+.jb-srow small button { border: 0; background: none; padding: var(--spacing-050) var(--spacing-100); font: inherit; font-size: var(--fs-caption); font-weight: var(--font-weight-semi-bold); color: var(--accent, var(--color-text-brand)); cursor: pointer; border-radius: var(--border-radius-small); }
+.jb-addsrc { display: flex; flex-direction: column; align-items: stretch; gap: var(--spacing-150); margin-top: var(--spacing-100); }
+.jb-addsrc > button { align-self: flex-start; border: 0; background: none; padding: 0; font: inherit; font-size: var(--fs-body-sm); font-weight: var(--font-weight-semi-bold); color: var(--accent, var(--color-text-brand)); cursor: pointer; }
+.jb-addsrc .kn-add { display: flex; flex-direction: column; gap: var(--spacing-100); width: 100%; margin: 0; padding: 0; }
+.jb-addsrc .kn-add > button { width: 100%; justify-content: flex-start; text-align: left; }
+
+/* Source stack: squircle tiles layered with depth, first source on top */
+.jb-srcs .jb-marks.is-stack { padding-left: 0; isolation: isolate; }
+.jb-srcs .jb-marks.is-stack .jb-mark, .jb-srcs .jb-marks.is-stack .jb-more {
+  position: relative; width: 30px; height: 30px; border-radius: 8px; corner-shape: squircle; background: var(--color-fill-surface); margin-left: 5px;
+  box-shadow: 0 0 0 2px var(--color-fill-surface), 0 1px 2px color-mix(in srgb, var(--color-shadow-100) 14%, transparent), 0 6px 12px -4px color-mix(in srgb, var(--color-shadow-100) 22%, transparent);
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.jb-srcs .jb-marks.is-stack > :first-child { margin-left: 0; }
+.jb-srcs .jb-marks.is-stack > :nth-child(1) { z-index: 3; }
+.jb-srcs .jb-marks.is-stack > :nth-child(2) { z-index: 2; }
+.jb-srcs .jb-marks.is-stack > :nth-child(3) { z-index: 1; }
+.jb-srcs .jb-marks.is-stack > :nth-child(n+4) { z-index: 0; }
+.jb-srcs .jb-marks.is-stack .jb-mark.is-logo img { width: 19px; height: 19px; }
+.jb-srcs .jb-tool-top em { display: none; }
+.jb-srcs .jb-marks.is-stack .jb-more { background: var(--color-fill-container); }
+@media (prefers-reduced-motion: reduce) { .jb-srcs .jb-marks.is-stack > * { transition: none; } }
+.jb-srow.is-off b { color: var(--color-text-secondary); font-weight: var(--font-weight-medium); }
+.jb-srow.is-off .jb-mark { opacity: 0.6; }
+
+/* A read-only skill's tool is a fixed fact, not a working connection: grey, not green. */
+.jb-toolcard.is-fixed .jb-toolcard-foot span { color: var(--color-text-secondary); }
+.jb-toolcard.is-fixed .jb-toolcard-foot span i { background: var(--color-text-secondary); }
+
+/* ---- The Jobs list, to the Figma (node 391:7586): white tiles, white cards, a counted footer, no grey. ---- */
+.jb-page .jb-line { gap: 0; }
+.jb-page .jb-step { column-gap: var(--spacing-200); }
+.jb-page .jb-step-body { padding-bottom: var(--spacing-300); }
+/* The two ends get a little more air than the cards do between themselves: after "Starts when", and before "If it can't finish". */
+.jb-page .jb-line > .jb-step:first-child .jb-step-body,
+.jb-page .jb-line > .jb-step:nth-last-child(2) .jb-step-body { padding-bottom: var(--spacing-400); }
+.jb-page .jb-rail-line { width: 2px; background: var(--color-boundary-border-mildest); }
+
+/* Rail tiles. The job numbers are white, with a hairline so they read on a white page. */
+.jb-page .jb-tile { width: 40px; height: 40px; border-radius: var(--border-radius-large); font-size: 16px; line-height: 24px; font-weight: var(--font-weight-semi-bold); }
+.jb-page .jb-tile.is-job,
+.jb-page .jb-tile.is-job.is-ready,
+.jb-page .jb-tile.is-job.is-waiting,
+.jb-page .jb-tile.is-job.is-off { background: var(--color-fill-surface); color: var(--color-text-primary); box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder); }
+.jb-page .jb-tile.is-job.is-off { color: var(--color-text-secondary); }
+.jb-page .jb-tile.is-start { background: var(--color-fill-semantic-success-mildest); color: var(--color-icon-semantic-success); box-shadow: none; }
+.jb-page .jb-tile.is-end { background: var(--color-fill-semantic-warning-mildest); color: var(--color-icon-semantic-warning); box-shadow: none; }
+/* The job numbers wear the same border and shadow as the Starts when tile (.jb-sicon), here and in a job's own header. */
+.jb-page .jb-tile.is-job,
+.jb-page .jb-tile.is-job.is-ready,
+.jb-page .jb-tile.is-job.is-waiting,
+.jb-page .jb-tile.is-job.is-off,
+.jb-dnode,
+.jb-dnode.is-ready,
+.jb-dnode.is-waiting,
+.jb-dnode.is-off { background: var(--color-fill-surface); color: var(--color-text-primary); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest), 0 1px 2px color-mix(in srgb, var(--color-shadow-100) 6%, transparent), 0 4px 10px -6px color-mix(in srgb, var(--color-shadow-100) 18%, transparent); }
+.jb-page .jb-tile.is-job.is-off, .jb-dnode.is-off { color: var(--color-text-secondary); }
+
+/* Start and end: a small label over the line it stands for. */
+.jb-page .jb-marker { gap: 0; padding: 0; }
+.jb-page .jb-marker small { font-size: 12px; line-height: 20px; font-weight: var(--font-weight-medium); letter-spacing: 0.06px; text-transform: none; color: var(--color-text-secondary); }
+.jb-page .jb-marker b { display: inline-flex; align-items: center; gap: var(--spacing-075); font-size: 14px; line-height: 20px; letter-spacing: 0.04px; color: var(--color-text-primary); }
+/* The group that takes over, as a chip (Figma 391:7567), and the whole chip is the link to Handover settings.
+   At rest it is just the name. On hover the chip grows to the right and an arrow slides in: a second piece of the same
+   chip, drawn in place and revealed with clip-path and transform, so nothing around it moves. */
+.jb-page .jb-team { position: relative; display: inline-flex; align-items: center; height: 24px; padding: var(--spacing-050) var(--spacing-100); border-radius: var(--border-radius-medium); background: var(--color-fill-container); font-style: normal; font-weight: var(--font-weight-semi-bold); color: inherit; text-decoration: none; }
+.jb-page .jb-marker.is-end > b { gap: var(--spacing-075); }
+.jb-team:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+.jb-team-more {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 24px;
+  margin-left: -8px;
+  padding-left: var(--spacing-100);
+  border-radius: 0 var(--border-radius-medium) var(--border-radius-medium) 0;
+  background: var(--color-fill-container);
+  color: var(--color-text-primary);
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+  transition: clip-path 240ms var(--ease-out), opacity 160ms var(--ease-out);
+}
+.jb-team-more svg { width: 14px; height: 14px; transform: translateX(-8px); transition: transform 240ms var(--ease-out); }
+.jb-team:focus-visible .jb-team-more { clip-path: inset(0); opacity: 1; }
+.jb-team:focus-visible .jb-team-more svg { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .jb-team:hover .jb-team-more { clip-path: inset(0); opacity: 1; }
+  .jb-team:hover .jb-team-more svg { transform: none; }
+}
+/* On touch there is no hover, so the arrow is always there. */
+@media (hover: none) { .jb-team-more { position: static; width: 14px; height: auto; margin: 0 0 0 var(--spacing-050); padding: 0; background: none; clip-path: none; opacity: 1; } .jb-team-more svg { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .jb-team-more, .jb-team-more svg { transition: opacity 120ms linear; transform: none; } }
+
+/* The job card. */
+.jb-page .jb-row { gap: var(--spacing-150); padding: var(--spacing-250); border-radius: var(--border-radius-large); background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-milder); box-shadow: var(--shadow-xs); }
+.jb-page .jb-row.is-off { background: var(--color-fill-surface); box-shadow: none; }
+.jb-page .jb-row-top { align-items: center; min-height: 48px; }
+.jb-page .jb-row-title { gap: var(--spacing-050); }
+.jb-page .jb-row-name b { font-size: 16px; line-height: 24px; letter-spacing: 0.02px; color: var(--color-text-primary); }
+.jb-page .jb-row.is-off .jb-row-name b { color: var(--color-text-secondary); }
+.jb-page .jb-short { font-size: 14px; line-height: 20px; letter-spacing: 0.04px; color: var(--color-text-secondary); }
+.jb-chevron { display: grid; place-items: center; flex: none; width: 24px; height: 24px; color: var(--color-text-primary); }
+
+/* Footer: skills, knowledge and tools, each a count and its marks, split by short rules; how it is doing on the right. */
+.jb-page .jb-row-foot { gap: var(--spacing-100) var(--spacing-200); padding-top: var(--spacing-150); border-top: 1px solid var(--color-boundary-border-mildest); }
+.jb-page .jb-row-left { flex-wrap: wrap; gap: var(--spacing-100); }
+.jb-fpart { display: inline-flex; align-items: center; gap: var(--spacing-050); font-size: 12px; line-height: 18px; font-weight: var(--font-weight-medium); color: var(--color-text-secondary); white-space: nowrap; }
+.jb-fpart + .jb-fpart::before { content: ''; width: 1px; height: 14px; margin-right: var(--spacing-050); background: var(--color-boundary-border-milder); }
+.jb-fmarks { display: inline-flex; align-items: center; gap: var(--spacing-050); }
+/* Each mark sits on a small raised chip. */
+.jb-fchip,
+.jb-fmarks .jb-mark { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 4.4px; box-shadow: 0 0 0 0.5px var(--color-boundary-border-mildest), 0 4px 8px var(--color-shadow-10); font-size: 7px; }
+.jb-fchip { background: var(--color-fill-container); color: var(--color-icon-primary); box-shadow: none; } /* the same asterisk on a grey frame as each skill on its job's page */
+/* The skills glyph is a 24px admin icon; it is drawn at 12px, the size of the logos beside it. */
+.jb-fchip { overflow: hidden; }
+.jb-fchip > span { width: 12px !important; height: 12px !important; }
+.jb-fchip svg { width: 12px; height: 12px; }
+.jb-fmarks .jb-mark.is-logo { background: var(--color-fill-surface); }
+.jb-fmarks .jb-mark.is-logo img { width: 12px; height: 12px; }
+.jb-fmarks .jb-mark svg { width: 11px; height: 11px; }
+.jb-page .jb-row-right small { font-size: 12px; line-height: 18px; font-weight: var(--font-weight-medium); color: var(--color-text-secondary); white-space: nowrap; }
+.jb-page .jb-row-right small b { color: var(--color-text-primary); font-weight: var(--font-weight-medium); }
+
+/* ---- The skill card, to the Figma (node 392:9198) ------------------------------------------- */
+/* One row: the kind as a mint tile, the name and what it does, the app it works through, a chevron. */
+.jb-detail .jb-skills { gap: var(--spacing-200); }
+.jb-detail .jb-skills > li { padding-right: 0; border-radius: var(--border-radius-large); }
+.jb-detail .jb-skill-btn {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 260px 24px;
+  align-items: center;
+  /* 16px from the tile to the words, then 48px of air before the app, so the two never crowd each other. */
+  column-gap: var(--spacing-200);
+  padding: var(--spacing-250);
+}
+.jb-detail .jb-skill-btn > .jb-skill-main { margin-right: var(--spacing-400); }
+/* Each kind has its own tile, and its glyph is the same colour family, from the design. */
+/* A white tile with a fine border, like the cards around it; the glyph takes the kind's colour. */
+.jb-sicon {
+  border-radius: 30%;
+  color: var(--sk-c);
+  background: var(--color-fill-surface);
+  box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest), 0 1px 2px color-mix(in srgb, var(--color-shadow-100) 6%, transparent), 0 4px 10px -6px color-mix(in srgb, var(--color-shadow-100) 18%, transparent);
+}
+/* Centred on the tile's own middle, then scaled about it, so a 24px glyph in a smaller tile (the 20px one beside "Skill 1 of 8") still sits dead centre. */
+.jb-sicon { position: relative; }
+.jb-sicon-glyph { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 24px; height: 24px; transform: translate(-50%, -50%) scale(var(--s, 1)); }
+.jb-sicon-glyph svg, .jb-sicon-glyph img { display: block; }
+/* Each glyph clears 3:1 on white. */
+.jb-sicon.is-general { --sk-c: var(--color-icon-primary); background: var(--color-fill-container); border-radius: var(--border-radius-large); box-shadow: none; }
+.jb-sicon.is-decides { --sk-c: var(--color-fill-semantic-warning); }
+.jb-sicon.is-knowledge { --sk-c: var(--color-fill-semantic-success); }
+.jb-sicon.is-acts { --sk-c: var(--color-fill-semantic-highlight); }
+.jb-sicon.is-talks { --sk-c: var(--color-fill-semantic-info); }
+.jb-sicon.is-person { --sk-c: var(--color-fill-semantic-error); }
+.jb-sicon.is-start { --sk-c: var(--color-fill-semantic-success-bold); }
+.jb-detail .jb-skill-main { gap: var(--spacing-025); }
+.jb-detail .jb-skill-main b { font-size: 14px; line-height: 20px; font-weight: var(--font-weight-semi-bold); letter-spacing: 0.04px; color: var(--color-text-primary); }
+/* Two lines of description, then it trims: every card keeps the same height. */
+.jb-detail .jb-skill-main small {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.04px;
+  color: var(--color-text-secondary);
+}
+
+/* The app it works through: its logo on a raised tile, then the action and the app. */
+.jb-detail .jb-tool {
+  gap: var(--spacing-150);
+  /* One width for every app box, whatever it holds, so the right edge of every card lines up. */
+  width: 260px;
+  padding: var(--spacing-100) var(--spacing-150) var(--spacing-100) var(--spacing-100);
+  border-radius: var(--border-radius-large);
+  background: var(--color-fill-surface);
+  box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder);
+}
+/* A skill with no tool says so in the same column, centred in the space an app box takes. */
+.jb-detail .jb-tool.is-quiet { width: 260px; padding: var(--spacing-100) 0; justify-content: center; text-align: center; box-shadow: none; background: none; color: var(--color-text-secondary); font-size: 12px; line-height: 18px; }
+.jb-detail .jb-tool .jb-mark,
+.jb-detail .jb-tool-mark,
+.jb-detail .jb-srcs .jb-marks.is-stack .jb-mark,
+.jb-detail .jb-srcs .jb-marks.is-stack .jb-more {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  /* A fine border, not a drop shadow: the same edge the tool card on the right of a skill gives its app. */
+  box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest);
+}
+.jb-detail .jb-tool-mark.is-wait { box-shadow: none; }
+.jb-detail .jb-tool .jb-mark.is-logo { background: var(--color-fill-surface); }
+.jb-detail .jb-tool .jb-mark.is-logo img { width: 19px; height: 19px; }
+.jb-detail .jb-tool-text b { font-size: 14px; line-height: 20px; font-weight: var(--font-weight-medium); letter-spacing: 0.04px; color: var(--color-text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jb-detail .jb-tool-text small { font-size: 12px; line-height: 18px; color: var(--color-text-secondary); }
+/* More than one source: the logos sit side by side and the box grows a little. */
+.jb-detail .jb-tool.jb-srcs { padding: var(--spacing-100) var(--spacing-200); }
+.jb-detail .jb-srcs .jb-marks.is-stack { gap: var(--spacing-100); padding-left: 0; }
+.jb-detail .jb-srcs .jb-marks.is-stack .jb-mark,
+.jb-detail .jb-srcs .jb-marks.is-stack .jb-more { margin-left: 0; }
+
+/* The chevron is always there, so the row never shifts when the pointer arrives. */
+.jb-detail .jb-skill-go {
+  position: static;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 0;
+  opacity: 1;
+  transform: none;
+  color: var(--color-text-primary);
+}
+
+/* The three states of a card: at rest, under the pointer, and the one that is open. */
+.jb-detail .jb-skills > li { box-shadow: 0 1px 1.5px var(--color-shadow-10), 0 1px 1px var(--color-shadow-5), inset 0 0 0 1px var(--color-boundary-border-milder); }
+.jb-detail .jb-skills > li::before { box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder), 0 4px 8px var(--color-shadow-10); }
+.jb-detail .jb-skills > li::after { box-shadow: inset 0 0 0 1px var(--color-boundary-brand), 0 4px 8px var(--color-shadow-10); }
+/* The chevron is a drawn icon, so the old rules that rotated a CSS arrow must not reach it. */
+.jb-detail .jb-skills > li .jb-skill-go,
+.jb-detail .jb-skills > li.is-current .jb-skill-go,
+.jb-detail .jb-skills > li .jb-skill-btn:hover .jb-skill-go { opacity: 1; transform: none; border: 0; }
+
+/* The job's identity badge sits at the far right of the job header, clear of the title. */
+.jb-dhead .jb-id { margin-left: auto; align-self: flex-start; }
+
+/* A job page sits in the same frame as every other page (1040px, 976px of content), so a job and its list are the same width. Opening the
+   skill panel re-centres the page in what is left, as everywhere else the shell docks a panel. */
+
+/* The skill card never scales. The product-wide press feedback (`scale: 0.97` on every button while pressed, styles/motion.css) would
+   shrink the whole 900px card by about 27px on every tap and spring it back. A press here is the quiet inset on the card's edge. */
+.jb-detail .jb-skills > li .jb-skill-btn:active,
+.jb-detail .jb-skills > li .jb-skill-btn:not(:disabled):active { scale: none; }
+
+/* ---- The skill pane's source cards, to the Figma (node 398:11040) ----------------------------------------------------------
+   One card structure for a source: a white card with a fine border and a soft shadow, the logo on a tile, the name,
+   a line under it ("Reads it | Edit"), and a switch at the end. "Add another source" opens a second pane of the same cards. */
+.jb-dock-b h4 { text-transform: none; letter-spacing: 0.04em; font-size: 12px; line-height: 18px; color: var(--color-text-secondary); margin-bottom: 0; }
+.jb-dock .jb-sources { gap: var(--spacing-100); margin-top: var(--spacing-100); }
+.jb-dock .jb-sources > div.jb-srow,
+.jb-srccard {
+  background: var(--color-fill-surface);
+  border-radius: var(--border-radius-large);
+  box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest), 1px 1px 1px var(--color-shadow-5);
+}
+.jb-dock .jb-sources > div.jb-srow { gap: var(--spacing-150); padding: var(--spacing-150) var(--spacing-200); }
+.jb-srow .jb-mark, .jb-srccard .jb-mark { flex: none; width: 32px; height: 32px; border-radius: var(--border-radius-medium); }
+.jb-srow .jb-mark.is-logo, .jb-srccard .jb-mark.is-logo { background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); }
+.jb-srow .jb-mark.is-logo img, .jb-srccard .jb-mark.is-logo img { width: 20px; height: 20px; object-fit: contain; }
+.jb-srow b { font-size: 14px; line-height: 20px; font-weight: var(--font-weight-semi-bold); letter-spacing: 0.04px; color: var(--color-text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jb-srow small { display: flex; align-items: center; gap: var(--spacing-100); font-size: 12px; line-height: 20px; letter-spacing: 0.06px; color: var(--color-text-secondary); }
+.jb-srow small i { width: 1px; height: 16px; background: var(--color-boundary-border-milder); }
+.jb-srow small button { padding: 0; border-radius: var(--border-radius-xsmall); font-size: 12px; line-height: 20px; font-weight: var(--fw-regular, 400); color: var(--color-text-brand); }
+@media (hover: hover) and (pointer: fine) { .jb-srow small button:hover { text-decoration: underline; text-underline-offset: 3px; } }
+.jb-dock .jb-addsrc { margin-top: var(--spacing-050); }
+
+/* The list of sources to connect. */
+.jb-srccards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-100); }
+.jb-srccard { display: flex; align-items: center; gap: var(--spacing-150); padding: var(--spacing-150) var(--spacing-200); }
+.jb-srccard > span:not(.jb-mark) { flex: 1; min-width: 0; display: grid; }
+.jb-srccard b { font-size: 14px; line-height: 21px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.jb-srccard small { font-size: 12px; line-height: 18px; color: var(--color-text-secondary); }
+
+/* Freshworker: a skill is an icon, a name, what it does and a switch. Nothing opens. */
+.jb-skill-btn.is-mc { grid-template-columns: 40px minmax(0, 1fr) auto; padding: var(--spacing-200) var(--spacing-250); cursor: default; }
+
+/* The sources a skill reads are inherited from Knowledge, so the pane says so and links there instead of offering switches. */
+.jb-inherit { margin: var(--spacing-100) 0 0; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+.jb-inherit a { color: var(--color-text-link); text-decoration: none; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .jb-inherit a:hover { text-decoration: underline; text-underline-offset: 3px; } }
+
+
+/* "Add a tool" sits under the tool card, with room above it and the note below. */
+.jb-addtool { margin: var(--spacing-150) 0 0; }
+
+
+/* The connectors card in the skill pane: 4px under its heading, 8px between one connector's card and the next. */
+.jb-dock-b h4#jb-needs { margin-bottom: var(--spacing-050); }
+.jb-dock-b .jb-toolcard + .jb-toolcard { margin-top: var(--spacing-100); }
+/* A row with several connectors keeps the card's size: the names stay on one line and end in an ellipsis. Hover shows them all. */
+
+/* Knowledge Curator's workspace, shown for information only. */
+.jb-ws-ic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; }
+.jb-toolcard-top > .fw-inline-flex:last-child, .jb-toolcard-top > [data-dew='true']:last-child { margin-left: auto; }
+/* The job line is the Jobs list footer: counts with their logos, then the order. */
+.jb-meta { flex-wrap: wrap; gap: var(--spacing-100) var(--spacing-150); }
+.jb-detail .jb-meta .jb-row-left { flex-wrap: wrap; gap: var(--spacing-100); }
+.jb-meta > span:not(.jb-row-left) { font-size: 12px; line-height: 18px; font-weight: var(--font-weight-medium); }
+.jb-meta > span:not(.jb-row-left)::before { content: "·"; margin-right: var(--spacing-150); }
+
+/* The skill panel's heading and description, one step smaller (Dew section 16 and body-sm 13), and its tool cards read like the card on the left: 14 medium name, 12 grey line. */
+.jb-dock-b h3 { font-size: var(--fs-section); line-height: var(--lh-section); }
+/* The description is Dew's own: 14/20, 0.04 tracking, as under a Dew slider or modal title. 12px was tried and is too close to the labels. */
+.jb-dock-b .jb-dock-b-does { font-size: var(--fs-body); line-height: 20px; letter-spacing: 0.04px; color: var(--color-text-secondary); }
+.jb-dock .jb-toolcard-top b, .jb-dock .jb-option b { font-weight: var(--font-weight-medium); letter-spacing: 0.04px; line-height: 20px; }
+.jb-dock .jb-toolcard-top small, .jb-dock .jb-option small { line-height: 18px; }
+
+/* Skill cards take the height of what is in them: the old minimum that held every card at the same height is gone. */
+
+/* Dew radius steps only: the connector logos are 8px (medium), the small footer logos 4px (small). The connector box has 8px all round. */
+.jb-detail .jb-tool .jb-mark,
+.jb-detail .jb-tool-mark,
+.jb-detail .jb-srcs .jb-marks.is-stack .jb-mark,
+.jb-detail .jb-srcs .jb-marks.is-stack .jb-more,
+.jb-toolcard-top .jb-mark { border-radius: var(--border-radius-medium); }
+.jb-fchip,
+.jb-fmarks .jb-mark { border-radius: var(--border-radius-small); }
+.jb-detail .jb-tool:not(.jb-srcs):not(.is-quiet) { padding: var(--spacing-100); }
+
+/* Connector logos on the Dew scale: a 36px tile (avatar xl) with a 20px logo (icon medium), the same as the panel's connector card. */
+.jb-detail .jb-tool .jb-mark,
+.jb-detail .jb-tool-mark,
+.jb-detail .jb-srcs .jb-marks.is-stack .jb-mark,
+.jb-detail .jb-srcs .jb-marks.is-stack .jb-more { width: 36px; height: 36px; }
+.jb-detail .jb-tool .jb-mark.is-logo img,
+.jb-detail .jb-srcs .jb-marks.is-stack .jb-mark.is-logo img,
+.jb-toolcard-top .jb-mark.is-logo img { width: 20px; height: 20px; }
+
+/* One light border everywhere on the skill card: the connector box now uses the same lightest Dew border as its logo tile and the panel card. */
+.jb-detail .jb-tool { box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); }
+
+/* Every skill card takes Freshworker's outline and shadow: a real 1px border in Dew's lightest border colour, and Dew's smallest shadow.
+   The spacing inside each card is unchanged. The hover and current rings sit over the border, so they grow by one pixel to cover it. */
+.jb-detail .jb-skills > li { border: 1px solid var(--color-boundary-border-mildest); box-shadow: var(--shadow-xs); }
+.jb-detail .jb-skills > li.is-off { box-shadow: none; }
+.jb-detail .jb-skills > li.is-current { border-color: transparent; box-shadow: none; }
+.jb-detail .jb-skills > li::before, .jb-detail .jb-skills > li::after { inset: -1px; }
+
+/* Jobs V2 (Ticket Resolver, agentic): no numbers. The cards sit on the line, which shows in the gaps between them. */
+.jb-page .jb-marker .jb-marker-note { margin-top: var(--spacing-050); font-size: 12px; line-height: 18px; color: var(--color-text-secondary); }
+.jb-line.is-agentic > .jb-free { position: relative; padding-bottom: var(--spacing-300); }
+.jb-line.is-agentic > .jb-free:nth-last-child(2) { padding-bottom: var(--spacing-400); }
+/* The line runs behind each card, down the middle of the rail column, so it reads as one track from start to finish. */
+.jb-line.is-agentic > .jb-free::before { content: ''; position: absolute; top: 0; bottom: 0; left: 19px; width: 2px; background: var(--color-boundary-border-mildest); }
+.jb-line.is-agentic > .jb-free > .jb-row { position: relative; }
+
+/* Jobs V3 (Ticket Resolver, no line): start above, the jobs side by side as equals, the handover below. */
+.jb-pool3 { display: grid; gap: var(--spacing-300); }
+.jb-pool3-end { display: flex; align-items: flex-start; gap: var(--spacing-200); }
+.jb-pool3-end > :first-child { flex: none; }
+.jb-pool3-end > .jb-marker { padding-top: 0; }
+.jb-pool3-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-200); }
+/* Two cards a row at any normal width; one a row only when there is no room for two. */
+@media (max-width: 720px) { .jb-pool3-grid { grid-template-columns: minmax(0, 1fr); } }
+.jb-pool3-grid > li { display: grid; min-width: 0; }
+/* Jobs V4: V3's start and end, with the jobs in one column so they read top to bottom. */
+.jb-pool3.is-stack .jb-pool3-grid { grid-template-columns: minmax(0, 1fr); }
+.jb-pool3-jobs { display: grid; gap: var(--spacing-100); }
+/* Lined up with the job names inside the cards (card border plus padding), the way a grouped list's header sits. */
+/* Under .jb-page so a page-wide `.wp p { margin: 0 }` (Concierge's page sits inside .wp) cannot take the auto margin that pushes it to the right edge. */
+.jb-page .jb-pool3-label { display: flex; align-items: center; gap: var(--spacing-100); margin: 0 0 0 auto; align-self: flex-start; padding-block: var(--spacing-100); font-size: 12px; line-height: 20px; font-weight: var(--font-weight-medium); letter-spacing: 0.06px; color: var(--color-text-secondary); }
+
+/* The source chip on a skill card: 42px high (it was 54), the same as the title and description beside it, so it stops being the tallest thing in the card and the text keeps the same
+   20px of room it has on Freshworker's cards. Cards are then 84px, like Freshworker's. */
+.jb-detail .jb-skills .jb-tool:not(.is-quiet) { box-sizing: border-box; height: 42px; padding-block: 0; padding-inline: var(--spacing-100) var(--spacing-150); }
+/* One logo tile for both kinds of chip (a single app, or the stack of apps a knowledge source shows): the same 30px squircle (12px corner, drawn as a true squircle where the browser supports it), so "Freshservice knowledge base" and "Freshservice" read as the same family. The logo is 16px inside it. */
+.jb-detail .jb-skills .jb-tool .jb-mark,
+.jb-detail .jb-skills .jb-srcs .jb-marks.is-stack .jb-mark,
+.jb-detail .jb-skills .jb-srcs .jb-marks.is-stack .jb-more { width: 30px; height: 30px; border-radius: 12px !important; corner-shape: squircle; }
+.jb-detail .jb-skills .jb-tool .jb-mark.is-logo img,
+.jb-detail .jb-skills .jb-srcs .jb-marks.is-stack .jb-mark.is-logo img { width: 16px; height: 16px; }
+/* Every skill card is 76px: 16px of padding top and bottom (20px left and right), the 42px text or chip, and the hairline. Without a chip the text sets the same height. */
+.jb-detail .jb-skill-btn { padding-block: var(--spacing-200); min-height: 74px; box-sizing: border-box; }
+/* The chip's text: the title is 12px medium over a 12px subtitle, with no gap between them (32px of text in a 42px chip, 5px above and below). */
+.jb-detail .jb-skills .jb-tool .jb-tool-text { gap: 0; align-content: center; }
+.jb-detail .jb-skills .jb-tool .jb-tool-top b,
+.jb-detail .jb-skills .jb-tool .jb-tool-text > b { font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--font-weight-medium); }
+.jb-detail .jb-skills .jb-tool .jb-tool-text small { line-height: var(--lh-caption); }
+
+/* A skill's name and description each take one line, ending in an ellipsis (the full text is the tooltip), so every skill card on every
+   worker's job page is the same 76px whatever the length of its words. */
+.jb-detail .jb-skills .jb-skill-main b,
+.jb-detail .jb-skills .jb-skill-main small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* Job cards on the Jobs list: 16px above and below (20px at the sides), the same as a skill card. */
+.jb-page .jb-row { padding-block: var(--spacing-200); }
+
+/* Every stack of logos on a skill card overlaps the same way, whether it holds two, three, or more: no gap between logos, each one
+   sitting 10px over the one before it, with a ring in the card colour so the edges stay clean. */
+.jb-detail .jb-skills .jb-tool .jb-marks.is-stack { gap: 0; padding-left: 0; isolation: isolate; }
+.jb-detail .jb-skills .jb-tool .jb-marks.is-stack > * { margin-left: -10px; box-shadow: 0 0 0 2px var(--color-fill-surface), inset 0 0 0 1px var(--color-boundary-border-mildest); }
+.jb-detail .jb-skills .jb-tool .jb-marks.is-stack > :first-child { margin-left: 0; }
+.jb-detail .jb-skills .jb-tool .jb-marks.is-stack > :nth-child(1) { z-index: 4; }
+.jb-detail .jb-skills .jb-tool .jb-marks.is-stack > :nth-child(2) { z-index: 3; }
+.jb-detail .jb-skills .jb-tool .jb-marks.is-stack > :nth-child(3) { z-index: 2; }
+.jb-detail .jb-skills .jb-tool .jb-marks.is-stack > :nth-child(n+4) { z-index: 1; }
+
+.jb-row-btn { appearance: none; border: 0; margin: 0; font: inherit; text-align: left; box-sizing: border-box; width: 100%; cursor: pointer; }
+.jb-row.is-selected { box-shadow: 0 0 0 2px var(--color-fill-brand); }
+/* The icons on the job pane's cards are one size: 32 px, for skills, connectors and knowledge alike. */
+.jb-dock .jb-toolcard-top .jb-mark { width: 32px; height: 32px; }
+
+/* The job pane: 16 px all round, 8 px between a heading and its card, and a procedure card with an icon like a skill card. */
+.jb-dock-b.is-job { padding: 16px; }
+.jb-dock-b.is-job h4 { margin: 0 0 8px; }
+.jd-pic { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--border-radius-medium); background: var(--color-fill-container); color: var(--color-icon-primary); }
+
+/* The job pane slides to a connector's tools or a procedure's words, in the same pane. */
+.jb-dock-b.is-slide { animation: jd-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes jd-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .jb-dock-b.is-slide { animation: none; } }
+.jb-toolcard.is-open { all: unset; box-sizing: border-box; display: block; width: 100%; border: 1px solid var(--color-boundary-border-milder); border-radius: var(--border-radius-large); background: var(--color-fill-surface); cursor: pointer; }
+.jb-toolcard.is-open + .jb-toolcard.is-open { margin-top: var(--spacing-100); }
+.jb-toolcard.is-open .jb-toolcard-top { display: flex; align-items: center; gap: var(--spacing-150); padding: var(--spacing-200); }
+.jb-toolcard.is-open .jd-text { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: left; }
+.jb-toolcard.is-open .jd-chev { flex: none; display: inline-grid; place-items: center; width: 16px; height: 16px; color: var(--color-icon-secondary, var(--color-text-secondary)); }
+.jb-toolcard.is-open .jb-toolcard-top { padding: var(--spacing-200); }
+.jb-toolcard.is-open:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .jb-toolcard.is-open:hover { box-shadow: var(--shadow-md); } }
+.jd-title { display: flex; align-items: center; gap: var(--spacing-150); }
+.jd-title h3 { margin: 0; }
+.jd-steps { margin: 0; padding-left: var(--spacing-250); display: flex; flex-direction: column; gap: var(--spacing-100); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-primary); }
+
+/* A job card in the read-only list: no shadow at rest, a soft one on hover or keyboard focus, and it never shrinks when pressed. */
+.jb-row.jb-row-btn { box-shadow: none; transition: box-shadow 0.15s ease; }
+@media (hover: hover) and (pointer: fine) { .jb-row.jb-row-btn:hover { box-shadow: var(--shadow-md); } }
+.jb-row.jb-row-btn:focus-visible { box-shadow: var(--shadow-md); outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+.jb-row.jb-row-btn.is-selected { box-shadow: 0 0 0 2px var(--color-fill-brand); }
+@media (prefers-reduced-motion: reduce) { .jb-row.jb-row-btn { transition: none; } }
+
+/* A wide job panel keeps its text to a readable column, centred, instead of stretching lines across the screen. */
+.jb-dock-scroll { container-type: inline-size; }
+.jb-dock-scroll > .jb-dock-b, .jb-dock-scroll > * > .jb-dock-b { max-width: 760px; margin-inline: auto; width: 100%; box-sizing: border-box; }

@@ -1,0 +1,165 @@
+/* Knowledge (SPEC §7), after the v22 mockup: sources it reads, add a source, and a sheet to scope each one. Dew tokens only. */
+.kn-page { margin: 0; display: grid; gap: var(--spacing-300); width: 100%; }
+.kn-lead { margin: 0; max-width: 62ch; color: var(--color-text-secondary); font-size: var(--fs-body); line-height: var(--lh-body); }
+/* Type is the design system's: Heading 14/20 semibold for a section, Body 14/20 semibold for a name, Caption 12/20 for the lines under it. */
+.kn-page h2 { margin: 0 0 var(--spacing-150); font-size: 14px; line-height: 20px; font-weight: var(--font-weight-semi-bold); letter-spacing: 0.04px; text-transform: none; color: var(--color-text-primary); }
+.kn-list { display: grid; gap: var(--spacing-150); }
+.kn-row { display: flex; align-items: center; gap: var(--spacing-200); width: 100%; padding: var(--spacing-200) var(--spacing-250); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--kn-radius, 12px); background: var(--color-fill-surface); box-shadow: var(--shadow-xs); text-align: left; font: inherit; color: inherit; cursor: pointer; transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
+.kn-row .jb-mark { width: 40px; height: 40px; border-radius: var(--kn-tile, 8px); font-size: 13px; }
+.kn-row .jb-mark.is-logo img { width: 24px; height: 24px; }
+.kn-row-text { display: grid; gap: var(--spacing-025); flex: 1; min-width: 0; }
+.kn-row-text b { font-size: 14px; line-height: 20px; font-weight: var(--font-weight-semi-bold); letter-spacing: 0.04px; color: var(--color-text-primary); }
+.kn-row-text small { font-size: 12px; line-height: 20px; letter-spacing: 0.06px; color: var(--color-text-secondary); }
+.kn-row-text em { font-style: normal; font-size: 12px; line-height: 20px; letter-spacing: 0.06px; color: var(--color-text-secondary); }
+.kn-ready { flex: none; padding: var(--spacing-025) var(--spacing-150); border-radius: var(--border-radius-circular); font-size: var(--fs-caption); font-weight: var(--font-weight-semi-bold); }
+.kn-ready.is-ok { background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); }
+.kn-ready.is-low { background: var(--color-fill-semantic-warning-mildest); color: var(--color-text-semantic-warning); }
+.kn-ready.is-need { background: var(--color-fill-container); color: var(--color-text-secondary); }
+.kn-chev { width: 7px; height: 7px; flex: none; border-top: 2px solid var(--color-text-secondary); border-right: 2px solid var(--color-text-secondary); transform: rotate(45deg); }
+.kn-row:focus-visible, .kn-add button:focus-visible, .kn-remove:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .kn-row:hover { border-color: var(--color-boundary-border-milder); box-shadow: var(--shadow-sm); } }
+
+.kn-add { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--spacing-150); }
+.kn-add button { display: flex; align-items: center; gap: var(--spacing-150); padding: var(--spacing-150) var(--spacing-200); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--kn-radius, 12px); background: var(--color-fill-surface); box-shadow: var(--shadow-xs); text-align: left; font: inherit; color: inherit; cursor: pointer; transition: border-color 160ms var(--ease-out); }
+.kn-add .jb-mark { width: 32px; height: 32px; border-radius: var(--kn-tile, 8px); }
+.kn-add .jb-mark.is-logo img { width: 20px; height: 20px; }
+.kn-add span:last-child { display: grid; }
+.kn-add b { font-size: 14px; line-height: 20px; font-weight: var(--font-weight-semi-bold); letter-spacing: 0.04px; color: var(--color-text-primary); }
+.kn-add small { font-size: 12px; line-height: 20px; letter-spacing: 0.06px; color: var(--color-text-secondary); }
+@media (hover: hover) and (pointer: fine) { .kn-add button:hover { border-color: var(--color-boundary-border-milder); } }
+.kn-foot, .kn-empty { margin: 0; color: var(--color-text-secondary); font-size: var(--fs-body-sm); }
+
+/* The sheet */
+/* The slider's own heading wrapper already insets 32px on all sides (and the body wrapper matches it
+   horizontally); this header adds only the extra top room it needs, never its own left/right padding,
+   so the icon lines up with the folders below it instead of sitting further in. */
+.kn-sheet-head { display: flex; align-items: flex-start; gap: var(--spacing-150); padding: var(--spacing-100) 0 0; }
+.kn-sheet-head .jb-mark { width: 40px; height: 40px; border-radius: var(--kn-tile, 8px); font-size: 13px; }
+.kn-sheet-head .jb-mark.is-logo img { width: 24px; height: 24px; }
+.kn-sheet-head h3 { margin: 0; font-size: var(--fs-lead); line-height: var(--lh-lead); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.kn-sheet-head p { margin: var(--spacing-025) 0 0; color: var(--color-text-secondary); font-size: var(--fs-body-sm); }
+.kn-sheet-body { padding: var(--spacing-300) var(--spacing-300); display: grid; gap: var(--spacing-300); align-content: start; }
+.kn-sheet-body h4 { margin: 0 0 var(--spacing-150); font-size: var(--fs-caption); font-weight: var(--font-weight-semi-bold); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--color-text-secondary); }
+.kn-sheet-foot { display: flex; justify-content: flex-end; }
+.kn-tree { border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--kn-radius, 12px); overflow: clip; }
+/* No lines between rows, as in the Dew table: the rows are separated by space. */
+.kn-group-row, .kn-item-row, .kn-skills button { display: flex; align-items: center; gap: var(--spacing-150); width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.kn-group-row { padding: var(--spacing-150) var(--spacing-200); }
+.kn-group-row b { flex: 1; font-size: var(--fs-body); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.kn-group-row small, .kn-item-row small { color: var(--color-text-secondary); font-size: var(--fs-caption); }
+.kn-item-row { padding: var(--spacing-100) var(--spacing-200) var(--spacing-100) calc(var(--spacing-200) + 28px); font-size: var(--fs-body-sm); color: var(--color-text-primary); }
+.kn-item-row span { flex: 1; }
+.kn-group.is-locked { background: var(--color-fill-container); }
+.kn-group.is-locked .kn-group-row { cursor: default; color: var(--color-text-secondary); }
+.kn-group.is-locked .kn-group-row b { color: var(--color-text-secondary); font-weight: var(--font-weight-medium); }
+.kn-cb { display: grid; place-items: center; width: 16px; height: 16px; flex: none; border-radius: var(--border-radius-xsmall); box-shadow: inset 0 0 0 1.5px var(--color-boundary-border-milder); background: var(--color-fill-surface); color: var(--color-text-inverse); transition: background-color 120ms var(--ease-out), box-shadow 120ms var(--ease-out); }
+.kn-cb.is-all, .kn-cb.is-some { background: var(--color-fill-brand); box-shadow: none; }
+.kn-group-row:focus-visible, .kn-item-row:focus-visible, .kn-skills button:focus-visible, .kn-types button:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { .kn-item-row:hover, .kn-group:not(.is-locked) .kn-group-row:hover, .kn-skills button:hover { background: var(--color-fill-container); } }
+.kn-types { display: flex; flex-wrap: wrap; gap: var(--spacing-100); }
+.kn-types button { display: inline-flex; align-items: center; gap: var(--spacing-050); padding: var(--spacing-050) var(--spacing-150); border: 0; border-radius: var(--border-radius-circular); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder); font: inherit; font-size: var(--fs-body-sm); color: var(--color-text-primary); cursor: pointer; }
+.kn-types button.is-on { background: color-mix(in srgb, var(--color-fill-brand) 10%, var(--color-fill-surface)); box-shadow: inset 0 0 0 1px var(--color-fill-brand); color: var(--color-fill-brand); font-weight: var(--font-weight-medium); }
+.kn-skills { border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--kn-radius, 12px); overflow: clip; }
+.kn-skills button { padding: var(--spacing-150) var(--spacing-200); }
+
+.kn-skills span { display: grid; }
+.kn-skills b { font-size: var(--fs-body-sm); font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
+.kn-skills small { font-size: var(--fs-caption); color: var(--color-text-secondary); }
+.kn-perm { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-200); padding: var(--spacing-150) var(--spacing-200); border-radius: var(--kn-radius, 12px); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); }
+.kn-perm span { display: grid; }
+.kn-perm b { font-size: var(--fs-body); color: var(--color-text-primary); }
+.kn-perm small { color: var(--color-text-secondary); font-size: var(--fs-caption); }
+.kn-remove { justify-self: start; border: 0; background: none; padding: var(--spacing-050) 0; font: inherit; font-size: var(--fs-body-sm); font-weight: var(--font-weight-medium); color: var(--color-text-semantic-error); cursor: pointer; border-radius: var(--border-radius-xsmall); }
+@media (hover: hover) and (pointer: fine) { .kn-remove:hover { text-decoration: underline; } }
+.kn-row.is-static { cursor: default; align-items: flex-start; }
+.kn-readers { display: flex; flex-wrap: wrap; gap: var(--spacing-100); margin-top: var(--spacing-100); }
+.kn-readers a { display: inline-flex; align-items: center; gap: var(--spacing-100); padding: var(--spacing-025) var(--spacing-150); border-radius: var(--border-radius-circular); background: var(--color-fill-container); font-size: var(--fs-caption); font-weight: var(--font-weight-medium); color: var(--color-text-primary); text-decoration: none; }
+.kn-readers a em { font-style: normal; color: var(--color-text-secondary); font-weight: var(--fw-regular, 400); }
+.kn-readers a:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .kn-readers a:hover { background: var(--color-boundary-border-mildest); } }
+
+/* The Freshservice knowledge base: one IT Support workspace, a category inside it for each kind of help. */
+.kn-ws-tree { border: 0; overflow: visible; display: grid; gap: 10px; }
+.kn-ws { border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--kn-radius, 12px); background: var(--color-fill-surface); overflow: clip; box-shadow: var(--shadow-xs); }
+.kn-ws-head { display: flex; align-items: center; gap: var(--spacing-150); width: 100%; padding: 14px var(--spacing-200); border: 0; background: var(--color-fill-container); font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.kn-ws-ic { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: var(--kn-tile, 8px); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); color: var(--color-text-primary); }
+.kn-ws-t { display: grid; flex: 1; min-width: 0; }
+.kn-ws-t b { font-size: 14px; line-height: 20px; font-weight: var(--font-weight-semi-bold); letter-spacing: 0.04px; color: var(--color-text-primary); }
+.kn-ws-t small, .kn-ws-n { font-size: 12px; line-height: 20px; letter-spacing: 0.06px; color: var(--color-text-secondary); }
+.kn-ws-body { padding: var(--spacing-050) 0 var(--spacing-075); }
+
+.kn-cat-row { display: flex; align-items: center; gap: var(--spacing-150); width: 100%; padding: 10px var(--spacing-200) var(--spacing-050) 28px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.kn-cat-row b { flex: 1; font-size: 12px; line-height: 20px; font-weight: var(--font-weight-semi-bold); letter-spacing: 0.06px; color: var(--color-text-secondary); }
+.kn-cat-row small { font-size: 12px; color: var(--color-text-secondary); }
+.kn-cat-item { padding-left: var(--spacing-700); }
+.kn-ws-head:focus-visible, .kn-cat-row:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { .kn-ws-head:hover, .kn-cat-row:hover { background: var(--color-fill-container); } }
+
+/* The note at the top of a source: what is chosen here is inherited by every skill. The sheet's body normally adds 40px above it (16px outside the scroller, 24px of padding) and a 24px gap below. The body starts 12px under the title instead, and a negative bottom margin leaves 12px above the list. (A negative top margin would pull the note out of the scroller and cut it off.) */
+.kn-sheet-body.kn-sheet-body { margin-top: 0; padding-top: var(--spacing-150); }
+
+/* Knowledge Curator's Knowledge page: it keeps many places current, so it has more room than the other workers' pages. */
+.kn-page.is-kc { gap: var(--spacing-500); }
+.kn-page.is-kc h2 { margin-bottom: var(--spacing-150); }
+/* auto-fit, so the cards stretch to the same right edge as the sources above. */
+.is-kc .kn-tiles { grid-template-columns: repeat(auto-fit, minmax(232px, 1fr)); gap: var(--spacing-200); }
+.is-kc .kn-list { gap: var(--spacing-200); }
+.is-kc .kn-row { padding: var(--spacing-250) var(--spacing-300); gap: var(--spacing-200); }
+/* Knowledge Curator's workspaces, in the Freshservice sheet: four cards, and each opens to its own categories and folders. */
+.kn-spacecards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-150); }
+.kn-spacecard { display: flex; align-items: center; gap: var(--spacing-200); width: 100%; padding: var(--spacing-200) var(--spacing-250); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--kn-radius, 12px); background: var(--color-fill-surface); box-shadow: var(--shadow-xs); font: inherit; color: inherit; text-align: left; cursor: pointer; transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
+.kn-spacecard-ic { display: grid; place-items: center; width: 40px; height: 40px; flex: none; }
+.kn-spacecard-ic svg { width: 40px; height: 40px; }
+.kn-spacecard-ic.is-sm, .kn-spacecard-ic.is-sm svg { width: 32px; height: 32px; }
+.kn-spacecard-t { display: grid; flex: 1; min-width: 0; }
+.kn-spacecard-t b { font-size: 14px; line-height: 20px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.kn-spacecard-t small { font-size: 12px; line-height: 18px; color: var(--color-text-secondary); }
+.kn-spacecard-s { flex: none; padding: var(--spacing-025) 10px; border-radius: var(--border-radius-circular); background: var(--color-fill-container); font-size: 12px; line-height: 20px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); }
+.kn-spacecard-s.is-on { background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); }
+.kn-spacecard:focus-visible, .kn-back:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .kn-spacecard:hover { border-color: var(--color-boundary-border-milder); box-shadow: var(--shadow-sm); } }
+.kn-spacecard:active { transform: scale(0.99); }
+.kn-spacedetail { display: grid; gap: var(--spacing-150); }
+.kn-back { justify-self: start; display: inline-flex; align-items: center; gap: var(--spacing-075); padding: var(--spacing-050) 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: var(--font-weight-semi-bold); color: var(--color-fill-brand); cursor: pointer; border-radius: var(--border-radius-xsmall); }
+
+/* The Freshservice knowledge base is chosen by category: a plain note says so, and the rows have no folders under them. */
+.kn-bycat { margin: 0 0 var(--spacing-150); font-size: 13px; line-height: 20px; color: var(--color-text-secondary); }
+.kn-row.is-files { align-items: center; }
+
+/* ---- Files ---------------------------------------------------------------- */
+/* The Note icon from the design: 20px, in a soft 40px tile. The file rows use the same at 32px. */
+.kn-note { flex: none; display: grid; place-items: center; border-radius: var(--kn-tile, 8px); background: var(--color-fill-container); color: var(--color-text-secondary); }
+.kn-note > span { width: 20px !important; height: 20px !important; }
+.kn-row.is-files { align-items: center; }
+.kn-files-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-150); }
+.kn-files-bar b { font-size: var(--fs-body); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.kn-files { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-150); }
+.kn-file { display: flex; align-items: center; gap: var(--spacing-150); padding: var(--spacing-150) var(--spacing-200); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--kn-radius, 12px); background: var(--color-fill-surface); }
+.kn-file-text { flex: 1; min-width: 0; display: grid; gap: var(--spacing-025); }
+.kn-file-text b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-body); line-height: 20px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.kn-file-text small { font-size: 12px; line-height: 18px; color: var(--color-text-secondary); }
+
+/* The Freshservice knowledge base is chosen by category: with no folders under them, the rows get even room above and below. */
+.kn-ws-body .kn-cat-row { padding-block: var(--spacing-150); }
+.kn-ws-body .kn-cat-row b { font-size: 14px; letter-spacing: 0.04px; }
+
+/* ---- The Freshservice sheet's categories: grouped by space, not by lines --------------------------------------------- */
+/* The label and its description are one pair, 4px apart; the pair sits 24px under the note above and 12px over the list, so the three read as three things. */
+.kn-sheet-body #kn-folders { margin: 0 0 var(--spacing-050); }
+.kn-sheet-body .kn-bycat { margin: 0 0 var(--spacing-150); }
+/* Each row's title and its second line sit close together, with room above and below the pair. */
+.kn-ws-t { gap: var(--spacing-025); }
+.kn-ws-head { padding-block: 14px; }
+
+/* Built in and read only (Knowledge Curator's IT workspace): no tick boxes, nothing to select, just the list of what it reads. */
+.kn-readonly .kn-cb { display: none; }
+.kn-readonly .kn-ws-head, .kn-readonly .kn-cat-row { cursor: default; pointer-events: none; background: none; }
+.kn-readonly .kn-ws-head { background: var(--color-fill-container); }
+.kn-readonly .kn-cat-row { padding-left: var(--spacing-200); }
+
+.kn-foot-start { margin-right: auto; }
+.kn-usedby { margin-bottom: var(--spacing-250); }
+.kn-usedby h4 { margin: 0 0 var(--spacing-100); font-size: var(--fs-body); font-weight: var(--font-weight-semi-bold); }
+.kn-usedby ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-050); }
+.kn-usedby li { display: flex; justify-content: space-between; gap: var(--spacing-150); font-size: var(--fs-body); }
+.kn-usedby li small { color: var(--color-text-secondary); font-size: var(--fs-body-sm); }

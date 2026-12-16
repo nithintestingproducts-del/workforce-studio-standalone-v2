@@ -1,0 +1,158 @@
+/*
+  Chapter 2, part 3: B (set-up list) and the "All set" note.
+  Motion is transform and opacity, with one exception: the "All set" slot opens by grid rows (0fr to 1fr).
+*/
+
+/* ---- B: set-up list ---------------------------------------------------------------------- */
+
+.ps-cfg {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.ps-cfg__row {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: var(--ps-sp-2);
+  align-items: center;
+  padding: var(--ps-sp-2) var(--ps-sp-3);
+}
+
+.ps-cfg__row + .ps-cfg__row {
+  box-shadow: inset 0 1px 0 var(--ps-line);
+}
+
+.ps-cfg__body {
+  transition: color 320ms var(--ps-ease);
+}
+
+.ps-cfg__hand {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 28%;
+  background: var(--ps-chip);
+  color: var(--ps-ink2);
+  font-size: var(--ps-fs-16);
+}
+
+.ps-cfg__body {
+  margin-top: var(--ps-sp-half);
+  font-weight: var(--ps-fw-medium);
+}
+
+.ps-cfg__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ps-sp-1);
+  margin: var(--ps-sp-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ps-cfg__tags li {
+  padding: 0 var(--ps-sp-1);
+  border-radius: var(--border-radius-medium);
+  background: var(--ps-chip);
+  color: var(--ps-ink2);
+  font-size: var(--ps-fs-12);
+  line-height: 16px;
+}
+
+.ps-cfg__end {
+  display: flex;
+  align-items: center;
+  gap: var(--ps-sp-2);
+}
+
+.ps-cfg__min {
+  display: grid;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--ps-muted);
+  font-size: var(--ps-fs-12);
+  line-height: var(--ps-lh-12);
+}
+
+/* The button and the Done pill share a box, so the row keeps its height when it flips. */
+.ps-cfg__act {
+  display: grid;
+  align-items: center;
+  justify-items: end;
+  min-width: 88px;
+  min-height: 40px;
+}
+
+.ps-cfg__done {
+  animation: ps-pop 320ms var(--ps-ease) both;
+}
+
+/* A done row is muted as in the reference: only the body goes quiet (a faded avatar would drop its white initials below 4.5:1). */
+.ps-cfg__row.is-done .ps-cfg__body {
+  color: var(--ps-muted);
+}
+
+@keyframes ps-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 1000px) {
+  .ps-cfg__row {
+    grid-template-columns: 40px 1fr;
+    align-items: start;
+  }
+
+  .ps-cfg__end {
+    grid-column: 2;
+    justify-content: space-between;
+  }
+}
+
+/* ---- "All set" note: no room while idle, eases open when it appears --------------------- */
+
+.ps-allset {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--ps-dur-slow) var(--ps-ease);
+}
+
+.ps-allset.is-open {
+  grid-template-rows: 1fr;
+}
+
+/* The clip is a block formatting context, so the note's top margin stays inside it: 0 high closed, 56 high open. */
+.ps-allset__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ps-allset__note {
+  margin-top: var(--ps-sp-2);
+  padding: var(--ps-sp-1) var(--ps-sp-2);
+  border-radius: var(--ps-radius-control);
+  background: var(--ps-ok-s);
+  color: var(--ps-ok-deep);
+  opacity: 0;
+  transition: opacity var(--ps-dur-slow) var(--ps-ease);
+}
+
+.ps-allset.is-open .ps-allset__note {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-allset,
+  .ps-allset__note {
+    transition: none;
+  }
+}

@@ -1,0 +1,19 @@
+@import '@freshworks/dew-styles/colors.css';
+@import '@freshworks/dew-styles/numbers.css';
+@import '@freshworks/dew-styles/fonts.css';
+@import '@freshworks/dew-components/assets/dew-cmp-reset.css';
+@import '@freshworks/dew-components/assets/dew-cmp-lib.css';
+@import './system.css';
+@import './motion.css';
+@import '../components/ui/ui.css';
+@import 'tailwindcss';
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+}

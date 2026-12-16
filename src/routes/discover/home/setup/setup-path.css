@@ -1,0 +1,58 @@
+/*
+  Chapter 2, part 1: the chapter and its question headers (A and B).
+  Related: setup-path-relay.css (A, the relay), setup-path-list.css (B, the set-up list),
+  setup-path-skeleton.css. Uses only the foundation tokens in setup.css.
+  Motion is transform and opacity only. Draw-ins start on .is-in, which useInViewOnce
+  sets once (and always under reduced motion).
+*/
+
+.ps-path {
+  scroll-margin-top: var(--ps-sp-3);
+}
+
+/* ---- Question header: lettered chip, h3, one-line description ---------------------- */
+
+.ps-pq {
+  display: flex;
+  align-items: center;
+  gap: var(--ps-sp-2);
+  margin: var(--ps-sp-5) 0 var(--ps-sp-2);
+}
+
+.ps-chapter__lead + .ps-pq {
+  margin-top: 0;
+}
+
+.ps-pq__chip {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--ps-blue-s);
+  color: var(--ps-blue);
+  font-size: var(--ps-fs-16);
+  line-height: 1;
+  font-weight: var(--ps-fw-bold);
+}
+
+.ps-pq__text {
+  min-width: 0;
+  flex: 1;
+}
+
+.ps-pq h3 {
+  font-size: var(--ps-fs-16);
+  line-height: var(--ps-lh-16);
+  font-weight: var(--ps-fw-bold);
+}
+
+.ps-pq__text p {
+  color: var(--ps-ink2);
+}
+
+.ps-setup-count {
+  flex: none;
+  margin-left: auto;
+}

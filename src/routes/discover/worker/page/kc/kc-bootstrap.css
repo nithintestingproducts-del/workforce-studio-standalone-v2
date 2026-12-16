@@ -1,0 +1,86 @@
+/* Knowledge Curator, bootstrapping: the structure it proposes for a customer with a low or no knowledge base (Figma "Preview KB structure"). Dew tokens only. */
+.kb-page { display: grid; gap: var(--spacing-200); width: 100%; }
+/* The title and its line open the structure card, so the words and what they describe are one thing. */
+.kb-head { display: grid; gap: var(--spacing-050); padding: 0 0 var(--spacing-100); }
+/* A section under the page's own Title: Dew Callout 16/24 semibold, not a second large heading. */
+.kb-page .kb-title { margin: 0; font-size: 16px; line-height: 24px; letter-spacing: 0; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.kb-sub { margin: 0; font-size: var(--fs-body); line-height: 20px; letter-spacing: 0.04px; color: var(--color-text-secondary); }
+
+/* The structure on the left, the summary on the right. */
+/* Two cards side by side: the structure, and the summary that stays beside it. */
+.kb-main { display: grid; grid-template-columns: minmax(0, 1fr) 296px; gap: var(--spacing-200); align-items: start; }
+.kb-list { display: grid; gap: var(--spacing-150); min-width: 0; padding: var(--spacing-200); border: 1px solid var(--color-boundary-border-milder); border-radius: 12px; background: var(--color-fill-surface); }
+
+/* A category: a folder, its name, how many articles, and a chevron. Open, the articles hang under it. */
+.kb-cat { display: grid; gap: var(--spacing-150); }
+.kb-cat.is-open { margin-bottom: var(--spacing-150); }
+.kb-cat-head { display: flex; align-items: center; gap: var(--spacing-150); min-height: 48px; padding: var(--spacing-100) var(--spacing-150) var(--spacing-100) var(--spacing-100); border: 1px solid var(--color-boundary-border-milder); border-radius: 12px; background: var(--color-fill-surface); transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
+.kb-cat.is-open .kb-cat-head { border-color: var(--color-chart-category-01, var(--color-fill-brand)); box-shadow: 0 4px 8px var(--color-shadow-10); }
+.kb-cat-head b { flex: 1; min-width: 0; font-size: var(--fs-body); line-height: 20px; letter-spacing: 0.04px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.kb-count { flex: none; font-size: var(--fs-caption); line-height: 20px; letter-spacing: 0.06px; font-weight: var(--font-weight-medium); color: var(--color-text-secondary); }
+.kb-ic { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--border-radius-medium); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest), var(--shadow-xs); color: var(--color-icon-primary); }
+.kb-ic.is-sm { background: var(--color-fill-surface); }
+
+.kb-articles { list-style: none; margin: 0 0 var(--spacing-050) var(--spacing-300); padding: 0 0 0 var(--spacing-200); display: grid; gap: var(--spacing-100); border-left: 1px dashed var(--color-boundary-border-mild); }
+.kb-article { display: flex; align-items: center; gap: var(--spacing-150); min-height: 40px; padding: var(--spacing-050) var(--spacing-150); border-radius: var(--border-radius-medium); background: var(--color-fill-container); }
+.kb-more { padding: 0 var(--spacing-150); }
+.kb-article-t { flex: 1; min-width: 0; font-size: var(--fs-body); line-height: 20px; letter-spacing: 0.04px; color: var(--color-text-primary); }
+@media (prefers-reduced-motion: no-preference) { .kb-articles { animation: kb-in 200ms var(--ease-out) both; } }
+@keyframes kb-in { from { opacity: 0; transform: translateY(-4px); } }
+
+/* The summary card. */
+/* It stays in view while the structure scrolls, and scrolls inside itself if the window is short. */
+.kb-summary { position: sticky; top: var(--spacing-200); max-height: calc(100vh - var(--fs-top, 0px) - 168px); overflow-y: auto; display: grid; gap: var(--spacing-150); padding: var(--spacing-200); border: 1px solid var(--color-boundary-border-milder); border-radius: 12px; background: var(--color-fill-surface); }
+.kb-sum-top { display: flex; align-items: center; gap: var(--spacing-150); }
+.kb-sum-top .kb-ic { color: var(--color-icon-semantic-highlight); }
+.kb-sum-top b, .kb-after-h { font-size: var(--fs-body); line-height: 20px; letter-spacing: 0.04px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.kb-sum-line { margin: 0; font-size: var(--fs-caption); line-height: 20px; letter-spacing: 0.06px; color: var(--color-text-primary); }
+.kb-sum-line b { font-weight: var(--font-weight-semi-bold); }
+.kb-bullets { margin: 0; padding-left: var(--spacing-250); display: grid; gap: var(--spacing-150); font-size: var(--fs-caption); line-height: 20px; letter-spacing: 0.06px; color: var(--color-text-primary); }
+.kb-bullets b { font-weight: var(--font-weight-semi-bold); }
+.kb-after { margin: 0; display: grid; gap: var(--spacing-150); padding: var(--spacing-150); border: 1px solid var(--color-boundary-border-milder); border-radius: var(--border-radius-medium); }
+.kb-after > div { display: flex; align-items: center; gap: var(--spacing-200); font-size: var(--fs-caption); line-height: 20px; letter-spacing: 0.06px; }
+.kb-after > div + div { padding-top: var(--spacing-150); border-top: 1px solid var(--color-boundary-border-mildest); }
+.kb-after dt { flex: none; min-width: 72px; white-space: nowrap; color: var(--color-text-secondary); }
+.kb-after dd { margin: 0; white-space: nowrap; display: inline-grid; place-items: center; color: var(--color-text-secondary); }
+.kb-after dd.is-good { font-weight: var(--font-weight-semi-bold); color: var(--color-text-semantic-success); }
+
+@media (max-width: 900px) { .kb-main { grid-template-columns: minmax(0, 1fr); } }
+
+/* Verify and publish. */
+.kb-dlg { display: grid; gap: var(--spacing-250); }
+.kb-dlg-h { margin: 0 0 var(--spacing-150); font-size: var(--fs-body); line-height: 20px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.kb-checks { list-style: none; margin: 0; padding: var(--spacing-150); display: grid; gap: var(--spacing-150); border-radius: var(--border-radius-medium); background: var(--color-fill-container); }
+.kb-checks li { display: flex; align-items: flex-start; gap: var(--spacing-150); }
+.kb-check-ic { flex: none; display: grid; place-items: center; width: 20px; height: 20px; color: var(--color-icon-semantic-success); }
+.kb-checks li > span:last-child { display: grid; gap: var(--spacing-025); }
+.kb-checks b { font-size: var(--fs-body); line-height: 20px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.kb-checks small { font-size: var(--fs-caption); line-height: 20px; color: var(--color-text-secondary); }
+
+.kb-review { display: flex; align-items: center; gap: var(--spacing-150); font-size: var(--fs-body); line-height: 20px; color: var(--color-text-primary); cursor: pointer; }
+
+/* The checkbox is always there, at the far left of its row, so nothing is hidden and the icon never moves. */
+.kb-box { flex: none; display: grid; place-items: center; width: 24px; height: 24px; }
+.kb-tix { flex: none; display: inline-flex; border-radius: var(--border-radius-medium); cursor: default; }
+.kb-tix:focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: 2px; }
+.kb-article.is-picked { background: var(--color-fill-semantic-info-mildest); }
+
+/* The proof under a title: where the draft came from. */
+.kb-article-t { display: grid; gap: var(--spacing-025); }
+.kb-proof { display: inline-flex; align-items: center; gap: var(--spacing-050); font-size: var(--fs-caption); line-height: 16px; color: var(--color-text-secondary); }
+.kb-view-lead { margin: 0; font-size: var(--fs-body); line-height: 24px; color: var(--color-text-primary); }
+.kb-proof.is-lg { font-size: var(--fs-body-sm); line-height: 20px; }
+
+/* View article. */
+.kb-view { display: grid; gap: var(--spacing-150); align-content: start; }
+.kb-view-cat { margin: 0; font-size: var(--fs-caption); line-height: 16px; color: var(--color-text-secondary); }
+.kb-view-t { margin: 0; font-size: 18px; line-height: 28px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.kb-view-h { margin: var(--spacing-150) 0 0; font-size: var(--fs-body); line-height: 20px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.kb-how { list-style: decimal; margin: 0; padding-left: var(--spacing-250); display: grid; gap: var(--spacing-100); font-size: var(--fs-body-sm); line-height: 20px; color: var(--color-text-secondary); }
+.kb-ev { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-100); }
+.kb-ev li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--spacing-150); padding: var(--spacing-100) var(--spacing-150); border-radius: var(--border-radius-medium); background: var(--color-fill-container); font-size: var(--fs-body-sm); line-height: 20px; }
+.kb-ev b { font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.kb-ev span { color: var(--color-text-secondary); }
+.kb-view-more { margin: 0; font-size: var(--fs-caption); color: var(--color-text-secondary); }
+
+.kb-sum-tag { display: inline-block; padding: 0 var(--spacing-075); border-radius: var(--border-radius-medium); background: var(--color-fill-container); color: var(--color-text-secondary); font-size: var(--fs-caption); line-height: 18px; white-space: nowrap; }

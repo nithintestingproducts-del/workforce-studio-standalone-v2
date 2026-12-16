@@ -1,0 +1,529 @@
+/*
+  Value (/discover/value, /discover/value/:worker, /discover/value/:worker/:work).
+  Dew tokens only, no raw colours. Two breakpoints: 1100px (cards stack) and 980px (the by-worker table drops Spend and Net).
+  Motion is transform and opacity only, and off under reduced motion.
+*/
+
+.val-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-300);
+  min-width: 0;
+}
+
+.val-muted {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.val-small {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.val-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-100);
+}
+
+.val-back {
+  color: var(--color-text-secondary);
+  font-size: var(--fs-body);
+  font-weight: var(--font-weight-semi-bold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.val-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--spacing-200);
+  align-items: start;
+}
+
+.val-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-150);
+  min-width: 0;
+}
+
+.val-section h3 {
+  margin: 0;
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+  font-weight: var(--font-weight-semi-bold);
+  letter-spacing: var(--ls-title);
+  color: var(--color-text-primary);
+}
+
+/* ---- Breadcrumb ---------------------------------------------------------------- */
+
+.val-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-100);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--color-text-secondary);
+}
+
+.val-crumb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-100);
+}
+
+.val-crumb a {
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-semi-bold);
+  text-decoration: none;
+}
+
+/* ---- Tables: real <table>s that scroll inside their card ------------------------------ */
+
+.val-table-card {
+  overflow: hidden;
+}
+
+.val-table-head {
+  padding: var(--spacing-200) var(--spacing-250) 0;
+}
+
+.val-scroll {
+  overflow-x: auto;
+}
+
+.val-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--color-text-primary);
+}
+
+.val-table th,
+.val-table td {
+  padding: var(--spacing-150) var(--spacing-200);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.val-table thead th {
+  font-size: var(--fs-caption);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-label);
+  white-space: nowrap;
+  border-bottom: 1px solid var(--color-boundary-border-mildest);
+}
+
+.val-table tbody td,
+.val-table tbody th {
+  border-top: 1px solid var(--color-boundary-border-mildest);
+}
+
+.val-table tbody tr:first-child td { border-top: 0; }
+
+.val-table .n {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.val-table .is-gain,
+.val-unit-costs .is-gain {
+  color: var(--color-text-semantic-success);
+}
+
+.val-link-row {
+  cursor: pointer;
+}
+
+.val-link-row:focus-visible {
+  outline: 2px solid var(--color-fill-brand);
+  outline-offset: -2px;
+}
+
+.val-link-row:active {
+  background: var(--color-fill-container);
+}
+
+.val-total th,
+.val-total td {
+  border-top: 2px solid var(--color-boundary-border-milder);
+  background: var(--color-fill-container);
+}
+
+/* The worker icon beside a name in the By worker table. */
+.val-avatar {
+  margin-right: var(--spacing-100);
+}
+
+/* ---- Where the value came from ------------------------------------------------------------ */
+
+.val-rows,
+.val-spend-rows,
+.val-notes,
+.val-formulas,
+.val-log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.val-source {
+  display: grid;
+  grid-template-columns: minmax(190px, 1.8fr) minmax(40px, 1fr) 84px;
+  align-items: center;
+  gap: var(--spacing-150);
+  padding: var(--spacing-100) var(--spacing-100);
+  border-radius: var(--border-radius-medium);
+  color: inherit;
+  text-decoration: none;
+}
+
+.val-source:focus-visible {
+  outline: 2px solid var(--color-fill-brand);
+}
+
+.val-source b {
+  font-size: var(--fs-body);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.val-source small,
+.val-spend-label small,
+.val-unit-costs small {
+  display: block;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--color-text-secondary);
+}
+
+.val-source-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.val-source-name b { display: block; }
+
+.val-bar,
+.val-budget {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--border-radius-circular);
+  background: var(--color-fill-container);
+}
+
+.val-bar { height: 10px; }
+.val-budget { height: 14px; }
+
+.val-bar i,
+.val-budget i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-fill-brand);
+  transform-origin: left center;
+  transition: transform var(--dur-hover, 200ms) var(--ease-out, ease-out);
+}
+
+.val-budget.is-ok i { background: var(--color-fill-semantic-success); }
+.val-budget.is-warn i { background: var(--color-fill-semantic-warning); }
+.val-budget.is-over i { background: var(--color-text-semantic-error); }
+
+.val-budget-note { margin-top: var(--spacing-100); }
+
+@media (hover: hover) and (pointer: fine) {
+  .val-link-row:hover { background: var(--color-fill-container); }
+  .val-source:hover { background: var(--color-fill-container); }
+  .val-back:hover,
+  .val-crumb a:hover { color: var(--color-text-primary); }
+}
+
+/* ---- Where the spend goes --------------------------------------------------------------------- */
+
+.val-stack {
+  display: flex;
+  height: 12px;
+  margin: var(--spacing-100) 0 var(--spacing-150);
+  overflow: hidden;
+  border-radius: var(--border-radius-circular);
+  background: var(--color-fill-container);
+}
+
+.val-stack i { display: block; height: 100%; }
+.val-stack .is-conc { background: var(--color-fill-brand); }
+.val-stack .is-tr { background: var(--color-fill-semantic-success); }
+.val-stack .is-kc { background: var(--color-fill-semantic-highlight); }
+
+.val-spend-rows li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-150);
+  padding: var(--spacing-100) 0;
+  font-size: var(--fs-body);
+}
+
+.val-spend-label { flex: 1; min-width: 0; }
+.val-spend-label b { display: block; font-weight: var(--font-weight-medium); }
+
+/* The worker icon carries the bar colour as a ring, so each row still maps to its slice of the stack. */
+.val-spend-icon {
+  outline: 2px solid transparent;
+  outline-offset: 1px;
+}
+
+.val-spend-icon.is-conc { outline-color: var(--color-fill-brand); }
+.val-spend-icon.is-tr { outline-color: var(--color-fill-semantic-success); }
+.val-spend-icon.is-kc { outline-color: var(--color-fill-semantic-highlight); }
+
+.val-chain {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-050) var(--spacing-100);
+}
+
+.val-chain-step {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-100);
+}
+
+.val-unit-costs {
+  display: flex;
+  gap: var(--spacing-150);
+  margin: var(--spacing-150) 0 var(--spacing-100);
+}
+
+.val-unit-costs > div {
+  flex: 1;
+  padding: var(--spacing-150);
+  border-radius: var(--border-radius-large);
+  background: var(--color-fill-container);
+}
+
+.val-unit-costs b {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  letter-spacing: var(--ls-title);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Notes ------------------------------------------------------------------------------------------ */
+
+.val-notes-title {
+  margin: 0 0 var(--spacing-100);
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-primary);
+}
+
+.val-notes li,
+.val-formulas li {
+  padding: var(--spacing-050) 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text-secondary);
+}
+
+.val-notes b,
+.val-formulas b { color: var(--color-text-primary); }
+
+.val-note {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-150);
+}
+
+.val-note > div { flex: 1; }
+.val-note b { display: block; }
+.val-note span { font-size: var(--fs-body); color: var(--color-text-secondary); }
+
+/* ---- KPIs ------------------------------------------------------------------------------------------ */
+
+.val-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--spacing-150);
+}
+
+.val-kpis .ui-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-050);
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.val-kpis b {
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Assumptions dialog ------------------------------------------------------------------------- */
+
+/* The panel never outgrows the screen. Header and footer stay put; only the body scrolls. */
+dialog.val-dialog {
+  gap: 0;
+  max-height: calc(100vh - 128px);
+  overflow: hidden;
+}
+
+dialog.val-dialog > * {
+  flex: none;
+}
+
+/* A scroll area you can see: bordered top and bottom, with a classic (always-visible) scrollbar. */
+dialog.val-dialog .val-dialog-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-top: var(--spacing-100);
+  border-top: 1px solid var(--color-boundary-border-mildest);
+  border-bottom: 1px solid var(--color-boundary-border-mildest);
+}
+
+.val-dialog-body:focus-visible {
+  outline: 2px solid var(--color-fill-brand);
+  outline-offset: -2px;
+}
+
+.val-dialog-body::-webkit-scrollbar {
+  width: 12px;
+}
+
+.val-dialog-body::-webkit-scrollbar-track {
+  background: var(--color-fill-container);
+}
+
+.val-dialog-body::-webkit-scrollbar-thumb {
+  background: var(--color-boundary-border-milder);
+  border: 3px solid var(--color-fill-container);
+  border-radius: var(--border-radius-small);
+}
+
+.val-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px auto;
+  align-items: center;
+  gap: var(--spacing-150);
+  padding: var(--spacing-100) 0;
+  font-size: var(--fs-body);
+}
+
+/* Dew InputField owns the border, radius, focus ring and disabled look. */
+.val-input input { text-align: right; }
+.val-field > span { min-width: 64px; color: var(--color-text-secondary); font-size: var(--fs-caption); }
+
+.val-formulas { margin: var(--spacing-150) 0; }
+
+.val-eyebrow {
+  margin: var(--spacing-150) 0 var(--spacing-050);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.val-log li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-150);
+  padding: var(--spacing-050) 0;
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.val-log li span:last-child { text-align: right; color: var(--color-text-primary); }
+
+/* ---- Narrow screens ------------------------------------------------------------------------------ */
+
+@media (max-width: 1100px) {
+  .val-table { font-size: var(--fs-caption); }
+}
+
+@media (max-width: 980px) {
+  .val-table .col-spend,
+  .val-table .col-net { display: none; }
+  .val-unit-costs { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .val-bar i,
+  .val-budget i { transition: none; }
+}
+
+/* ---- Worker icons beside names ----------------------------------------------------------- */
+
+/* Caption-size text gets the icon at the same scale. */
+.val-crumb .wa,
+.val-source small .wa {
+  --wa-size: 16px;
+}
+
+.val-source-name small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--spacing-050);
+}
+
+.val-source-name small .wl {
+  white-space: nowrap;
+}
+
+/* The worker icon beside a worker page title lines up with the middle of title and lede. */
+.val-page .ui-page-head.has-mark .ui-page-mark {
+  align-self: center;
+}
+
+.val-field label .wl {
+  vertical-align: middle;
+}
+
+/* The "Export for finance" preview: one image, no file, full height end to end. */
+dialog.val-export-dialog {
+  gap: 0;
+  width: min(92vw, 820px);
+  height: calc(100vh - 64px);
+  max-height: calc(100vh - 64px);
+}
+
+dialog.val-export-dialog > * {
+  flex: none;
+}
+
+dialog.val-export-dialog .val-export-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.val-export-image {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}

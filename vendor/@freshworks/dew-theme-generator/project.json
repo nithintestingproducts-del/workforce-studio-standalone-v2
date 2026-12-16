@@ -1,0 +1,30 @@
+{
+	"name": "@freshworks/dew-theme-generator",
+	"$schema": "../../node_modules/nx/schemas/project-schema.json",
+	"sourceRoot": "packages/dew-theme-generator/src",
+	"projectType": "library",
+	"targets": {
+		"bundlesize-check": {
+			"metadata": {
+				"description": "Invocation: 'nx run dew-theme-generator:bundlesize-check'. Runs bundlesize check to ensure bundle size limits are not exceeded."
+			},
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "bundlesize",
+				"cwd": "packages/dew-theme-generator",
+				"config": "bundlesize.config.json"
+			}
+		},
+		"analyze-bundle": {
+			"metadata": {
+				"description": "Invocation: 'nx run dew-theme-generator:analyze-bundle'. Helps analyze the bundle size with visualizer using 'vite-bundle-analyzer'"
+			},
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "ANALYZE=true vite build",
+				"cwd": "packages/dew-theme-generator",
+				"config": "vite.config.ts"
+			}
+		}
+	}
+}

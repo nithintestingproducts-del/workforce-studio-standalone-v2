@@ -1,0 +1,492 @@
+/* Figma 205:23067 — Insights hub */
+
+.ws-insights-hub {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-fill-surface);
+}
+
+/* Sidebar 272px */
+.ws-insights-hub__sidebar {
+  box-sizing: border-box;
+  flex: 0 0 272px;
+  width: 272px;
+  min-width: 272px;
+  max-width: 272px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border-right: 1px solid var(--color-boundary-border-mildest);
+  background: var(--color-fill-surface);
+}
+
+.ws-insights-hub__sidebar-head {
+  flex-shrink: 0;
+  padding: 10px;
+}
+
+.ws-insights-hub__sidebar-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--spacing-050) 10px var(--spacing-150);
+}
+
+.ws-insights-hub__new-chat {
+  width: 100%;
+  min-height: 42px;
+  justify-content: flex-start;
+  padding: 10px var(--spacing-150) !important;
+  border: 1px solid var(--color-boundary-border-mildest) !important;
+  border-radius: var(--border-radius-large) !important;
+  background: var(--color-fill-surface) !important;
+  box-shadow: 0 1px 1px rgb(18 51 76 / 5%);
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 20px !important;
+  color: var(--color-text-primary) !important;
+}
+
+.ws-insights-hub__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ws-insights-hub__search-field {
+  width: 100%;
+}
+
+.ws-insights-hub__search-field.fw-flex {
+  gap: 0;
+}
+
+.ws-insights-hub__search-field [class*='fw-h-150'] {
+  min-height: 32px;
+  height: 32px;
+  border-radius: var(--border-radius-medium);
+  border-color: var(--color-boundary-border-mildest);
+}
+
+.ws-insights-hub__search-field input {
+  height: 30px;
+  min-height: 30px;
+  font-size: 14px;
+  line-height: normal;
+}
+
+.ws-insights-hub__search-field [class*='fw-ps-25'] img {
+  display: block;
+}
+
+.ws-insights-hub__section-label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  min-width: 0;
+  padding: var(--spacing-200) var(--spacing-150) var(--spacing-075);
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  line-height: 16px;
+  color: var(--color-text-placeholder);
+}
+
+.ws-insights-hub__section-label > span {
+  flex-shrink: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ws-insights-hub__section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-fill-container);
+}
+
+.ws-insights-hub__empty {
+  margin: 0;
+  padding: 0 var(--spacing-150) var(--spacing-100);
+  font-size: 12px;
+  line-height: 19.5px;
+  color: #b0bcc7;
+}
+
+.ws-insights-hub__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-075);
+  flex-shrink: 0;
+  padding: 10px var(--spacing-150);
+  border-top: 1px solid var(--color-boundary-border-mildest);
+}
+
+.ws-insights-hub__filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-075);
+  min-height: 24px;
+  padding: 0 10px;
+  border-radius: var(--border-radius-circular);
+  background: var(--color-fill-container);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-text-disabled);
+}
+
+/* Main column */
+.ws-insights-hub__main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-fill-surface);
+}
+
+.ws-insights-hub__toolbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 44px;
+  padding: 0 var(--spacing-200);
+}
+
+.ws-insights-hub__more {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border-radius: var(--border-radius-medium);
+}
+
+.ws-insights-hub__main-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-100) var(--spacing-400) var(--spacing-600);
+}
+
+.ws-insights-hub__center-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 879px;
+}
+
+/* Hero — 768px */
+.ws-insights-hub__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 768px;
+}
+
+.ws-insights-hub__logo {
+  width: 27px;
+  height: 27px;
+}
+
+.ws-insights-hub__greeting {
+  margin: 0;
+  font-size: 24px;
+  font-weight: var(--font-weight-semi-bold);
+  line-height: 32px;
+  color: var(--color-text-primary);
+  text-align: center;
+}
+
+.ws-insights-hub__subgreeting-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 561px;
+  min-height: 60px;
+  padding: 10px 0 28px;
+}
+
+.ws-insights-hub__subgreeting {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-disabled);
+  text-align: center;
+}
+
+.ws-insights-hub__prompt-block {
+  width: 100%;
+}
+
+/* Figma 263:29840 — one prompt bar, Grad stroke */
+.ws-insights-hub-prompt {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-100);
+  width: 100%;
+  min-height: 60px;
+  padding: 14px;
+  border: 1.5px solid transparent;
+  border-radius: 11.5px;
+  background: linear-gradient(var(--color-fill-surface), var(--color-fill-surface)) padding-box,
+    linear-gradient(90deg, var(--color-fill-semantic-info-mild) 0%, #b1a9e8 50%, #c4a8e4 100%) border-box;
+  box-shadow: 0 1px 2px rgb(18 51 76 / 8%);
+}
+
+.ws-insights-hub-prompt:focus-within {
+  box-shadow:
+    0 1px 2px rgb(18 51 76 / 8%),
+    0 0 0 1px rgb(157 189 240 / 35%);
+}
+
+.ws-insights-hub-prompt__input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  font-family: var(--font-family-body, Inter, system-ui, sans-serif);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22.75px;
+  color: var(--color-text-primary);
+}
+
+.ws-insights-hub-prompt__input::placeholder {
+  color: var(--color-text-placeholder);
+}
+
+.ws-insights-hub-prompt__input:focus {
+  outline: none;
+}
+
+.ws-insights-hub-prompt__send {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: var(--border-radius-small);
+}
+
+.ws-insights-hub-prompt__send img {
+  width: 17px;
+  height: 17px;
+}
+
+.ws-insights-hub__prompt-spacer {
+  width: 100%;
+  height: 16px;
+  margin-top: var(--spacing-075);
+}
+
+/* Body — 879px, pt 40 (Figma 205:23179) */
+.ws-insights-hub__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-200);
+  width: 100%;
+  padding-top: var(--spacing-500);
+}
+
+.ws-insights-hub__metrics-wrap {
+  position: relative;
+  min-height: 108px;
+  padding-top: var(--spacing-300);
+}
+
+.ws-insights-hub__metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 204px);
+  gap: var(--spacing-250);
+  margin-top: -31px;
+}
+
+.ws-insights-hub__metric {
+  box-sizing: border-box;
+  height: 115px;
+  padding: 14px var(--spacing-200);
+  border: 1px solid var(--color-boundary-border-milder);
+  border-radius: var(--border-radius-large);
+  background: var(--color-fill-surface);
+}
+
+.ws-insights-hub__metric-label {
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-text-placeholder);
+}
+
+.ws-insights-hub__metric-headline {
+  margin: var(--spacing-050) 0 0;
+  font-size: 18px;
+  font-weight: var(--font-weight-semi-bold);
+  line-height: 27px;
+  letter-spacing: -0.45px;
+  color: var(--color-text-primary);
+}
+
+.ws-insights-hub__metric-subline {
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-text-placeholder);
+}
+
+.ws-insights-hub__metric--compact-sub .ws-insights-hub__metric-subline {
+  font-size: 12px;
+  line-height: 15.813px;
+}
+
+.ws-insights-hub__attention-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: var(--font-weight-semi-bold);
+  line-height: 21px;
+  color: var(--color-text-primary);
+}
+
+.ws-insights-hub__attention-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-150);
+}
+
+/* Figma 205:23240 normal · 205:23207 hover */
+.ws-attention-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin: 0;
+  padding: 14px var(--spacing-200);
+  border: 1px solid var(--color-boundary-border-milder);
+  border-radius: var(--border-radius-large);
+  background: var(--color-fill-surface);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.ws-attention-card__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--border-radius-medium);
+  background: var(--color-fill-semantic-highlight-mildest);
+}
+
+.ws-attention-card__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ws-attention-card__title {
+  font-size: 14px;
+  font-weight: var(--font-weight-semi-bold);
+  line-height: 22.5px;
+  color: var(--color-text-primary);
+}
+
+.ws-attention-card__subtitle {
+  margin-top: var(--spacing-025);
+  font-size: 12px;
+  line-height: 18.75px;
+  color: var(--color-text-placeholder);
+}
+
+.ws-attention-card__chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.ws-attention-card__action {
+  display: none;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--spacing-100);
+}
+
+.ws-attention-card__action-label {
+  font-size: 14px;
+  font-weight: var(--font-weight-semi-bold);
+  line-height: 20px;
+  letter-spacing: 0.04px;
+  color: var(--color-text-brand);
+  white-space: nowrap;
+}
+
+.ws-attention-card:hover {
+  border-color: var(--color-boundary-semantic-info-mild);
+  box-shadow: 0 6px 24px -12px rgb(37 99 235 / 35%);
+}
+
+.ws-attention-card:hover .ws-attention-card__chevron {
+  display: none;
+}
+
+.ws-attention-card:hover .ws-attention-card__action {
+  display: inline-flex;
+}
+
+@media (max-width: 1200px) {
+  .ws-insights-hub__metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 0;
+  }
+
+  .ws-insights-hub__metrics-wrap {
+    min-height: 0;
+    padding-top: 0;
+  }
+
+  .ws-insights-hub__metric {
+    height: auto;
+    min-height: 115px;
+  }
+}
+
+@media (max-width: 960px) {
+  .ws-insights-hub__sidebar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-attention-card {
+    transition: none;
+  }
+}

@@ -1,0 +1,207 @@
+/* Worker spotlight: one hero character with its name and job, and a row of all workers as the picker.
+   Dew tokens only; every animation is transform/opacity. */
+.onb-spot {
+  /* Hero height follows the viewport so the whole composition fits 1024x768 and fills 1440x900. */
+  --spot-hero: clamp(196px, min(calc(100vh - 510px), 70vw), 352px);
+  --spot-tile: clamp(44px, 11vw, 84px);
+  width: 100%;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(var(--spacing-150), 2.6vh, var(--spacing-300));
+}
+
+/* Hero: a soft pool of brand light behind one large character. */
+.onb-spot-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, calc(var(--spot-hero) * 1.3));
+  height: var(--spot-hero);
+}
+
+.onb-spot-stage::before {
+  content: '';
+  position: absolute;
+  inset: 8% 0 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-fill-brand) 13%, transparent),
+    transparent
+  );
+}
+
+.onb-spot-canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Flat fallback hero. */
+.onb-spot-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  animation: onb-spot-pop 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.onb-spot .onb-spot-art .wa {
+  --wa-size: calc(var(--spot-hero) * 0.95);
+}
+
+/* The one place the selected name and job are printed. */
+.onb-spot-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-050);
+  width: min(100%, 560px);
+  min-height: 60px;
+  text-align: center;
+  animation: onb-spot-rise 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.onb-spot-name {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+
+.onb-spot-job {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-text-secondary);
+  text-wrap: balance;
+}
+
+@keyframes onb-spot-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes onb-spot-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* Picker: seven equal tiles. In GL mode the row canvas is stacked over them and its seven columns line up with the tiles. */
+.onb-spot-pick {
+  position: relative;
+  width: min(100%, calc(var(--spot-tile) * 7));
+}
+
+.onb-spot-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.onb-spot-opt {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: calc(var(--spot-tile) * 1.3);
+  border-radius: 16px;
+  cursor: pointer;
+  outline: none;
+}
+
+/* The tile's plate and selection ring fade and scale in; nothing else moves. */
+.onb-spot-opt::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-text-primary) 5%, transparent);
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.onb-spot-opt.is-selected::before {
+  background: color-mix(in srgb, var(--color-fill-brand) 8%, transparent);
+  box-shadow: inset 0 0 0 2px var(--color-boundary-brand);
+  opacity: 1;
+  transform: none;
+}
+
+.onb-spot-opt:focus-visible {
+  outline: 2px solid var(--color-boundary-brand);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .onb-spot-opt:hover::before {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.onb-spot-opt:active::before {
+  transform: scale(0.97);
+}
+
+.onb-spot .onb-spot-opt .wa {
+  --wa-size: calc(var(--spot-tile) * 0.8);
+}
+
+.onb-spot-rowcanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.onb-spot-sr,
+.onb-spot-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .onb-spot-copy {
+    min-height: 84px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onb-spot-art,
+  .onb-spot-copy {
+    animation: none;
+  }
+
+  .onb-spot-opt::before {
+    transition: none;
+    transform: none;
+  }
+
+  .onb-spot-opt:active::before {
+    transform: none;
+  }
+}

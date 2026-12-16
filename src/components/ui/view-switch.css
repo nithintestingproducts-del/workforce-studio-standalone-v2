@@ -1,0 +1,5 @@
+.vs { display: inline-flex; gap: var(--spacing-050); padding: var(--spacing-050); border: 1px solid var(--color-boundary-border-milder); border-radius: var(--border-radius-large); background: var(--color-fill-surface); }
+.vs button { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: var(--border-radius-medium); background: none; color: var(--color-icon-secondary, var(--color-text-secondary)); cursor: pointer; }
+.vs button[aria-pressed='true'] { background: var(--color-fill-semantic-info-mildest); color: var(--color-text-semantic-info); }
+@media (hover: hover) and (pointer: fine) { .vs button[aria-pressed='false']:hover { background: var(--color-fill-container); } }
+.vs button:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }

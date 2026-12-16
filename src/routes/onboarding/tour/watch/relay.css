@@ -1,0 +1,411 @@
+/*
+  The relay stage: story picker, relay map and live thread on one screen.
+  Reuses the existing watch.css vocabulary (.card, .ln, .lav, .pill, .msg) and
+  its palette variables. Only transform, opacity and filter animate here.
+*/
+
+/* ---- Story picker --------------------------------------------------------- */
+
+.onb-watch .rl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-100);
+  margin-bottom: var(--spacing-200);
+}
+
+.onb-watch .rl-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--spacing-100);
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 1px solid var(--color-boundary-border-milder);
+  border-radius: var(--border-radius-circular);
+  background: var(--color-fill-surface);
+  color: var(--ink);
+  transition: border-color 160ms var(--onb-ease-out), background-color 160ms var(--onb-ease-out),
+    transform 160ms var(--onb-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .onb-watch .rl-chip:not(.is-on):hover {
+    border-color: var(--color-boundary-border-mild);
+    background: var(--color-fill-container);
+  }
+}
+
+.onb-watch .rl-chip:active {
+  transform: scale(0.97);
+}
+
+.onb-watch .rl-chip.is-on {
+  border-color: var(--blue);
+}
+
+/* The tinted highlight that slides from one request to the next. */
+.onb-watch .rl-chip-pill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--blue-s);
+}
+
+.onb-watch .rl-chip-title,
+.onb-watch .rl-chip-tag {
+  position: relative;
+  z-index: 1;
+}
+
+.onb-watch .rl-chip-title {
+  font-size: 14px;
+  font-weight: var(--font-weight-semi-bold);
+  line-height: 20px;
+}
+
+.onb-watch .rl-chip.is-on .rl-chip-title {
+  color: var(--blue);
+}
+
+.onb-watch .rl-chip-tag {
+  font-size: 12px;
+  color: var(--ink2);
+}
+
+/* ---- Stage layout --------------------------------------------------------- */
+
+.onb-watch .rl-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--spacing-200);
+  align-items: start;
+}
+
+.onb-watch .card {
+  border-radius: var(--onb-radius-card, 14px);
+}
+
+.onb-watch .rl-map {
+  overflow: hidden;
+}
+
+.onb-watch .rl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-150);
+  padding: 14px var(--spacing-250);
+  border-bottom: 1px solid var(--color-boundary-border-mildest);
+}
+
+.onb-watch .rl-channel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  font-size: 14px;
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.onb-watch .rl-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+.onb-watch .rl-clock {
+  font-size: 14px;
+  font-weight: var(--font-weight-semi-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink2);
+  padding: var(--spacing-025) 10px;
+  border-radius: var(--border-radius-circular);
+  background: var(--color-fill-container);
+}
+
+.onb-watch .rl-lanes {
+  margin: var(--spacing-100) var(--spacing-250) 0;
+}
+
+/* The token sits at the right edge of the map, so lanes reserve room for it. */
+.onb-watch .rl-map .ln {
+  padding-right: 224px;
+}
+
+/* ---- Lanes ---------------------------------------------------------------- */
+
+/* The lane holding the ticket gets a ring that breathes while it works. */
+.onb-watch .rl-map .ln .lav {
+  position: relative;
+  transition: transform 220ms var(--onb-ease-out);
+}
+
+.onb-watch .rl-map .ln.cur .lav::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--blue);
+  opacity: 0;
+  animation: rl-ring 1.8s var(--onb-ease-out) infinite;
+}
+
+@keyframes rl-ring {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.9);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+/* The lane that just handed the ticket on gives a short nod. */
+.onb-watch .rl-map .ln.is-pass .lav {
+  animation: rl-pass 650ms var(--onb-ease-out);
+}
+
+@keyframes rl-pass {
+  35% {
+    transform: scale(1.14);
+  }
+}
+
+/* ---- Hop arcs ------------------------------------------------------------- */
+
+/* Drawn by motion (pathLength), so with reduced motion they simply appear.
+   The old CSS version used a dash offset that left them invisible. */
+.onb-watch .rl-hop {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2;
+  opacity: 0.35;
+  transition: opacity 300ms var(--onb-ease-out), stroke-width 300ms var(--onb-ease-out);
+}
+
+.onb-watch .rl-hop.back {
+  stroke: var(--vio);
+}
+
+.onb-watch .rl-hop.cur {
+  opacity: 1;
+  stroke-width: 2.5;
+}
+
+/* ---- Ticket token --------------------------------------------------------- */
+
+.onb-watch .rl-token {
+  position: absolute;
+  top: 12px;
+  right: 0;
+  width: 212px;
+  z-index: 2;
+  will-change: transform;
+}
+
+.onb-watch .rl-token-body {
+  position: relative;
+  z-index: 1;
+  padding: 11px 14px;
+  border: 1.5px solid #c9d6fb;
+  border-radius: var(--onb-radius-card, 14px);
+  background: var(--color-fill-surface);
+  box-shadow: var(--sh-card);
+  transition: border-color 280ms var(--onb-ease-out);
+}
+
+.onb-watch .rl-token.is-person .rl-token-body {
+  border-color: #f0d49a;
+}
+
+.onb-watch .rl-token-body > b {
+  display: block;
+  margin: var(--spacing-025) 0 var(--spacing-075);
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.onb-watch .rl-token .pill {
+  transition: background-color 280ms var(--onb-ease-out), color 280ms var(--onb-ease-out);
+}
+
+.onb-watch .rl-token .tkg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-075);
+  min-height: 22px;
+}
+
+.onb-watch .rl-ghost {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid #c9d6fb;
+  border-radius: var(--onb-radius-card, 14px);
+  background: var(--color-fill-surface);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow-100) 6%, transparent);
+}
+
+/* ---- Caption and beats ---------------------------------------------------- */
+
+.onb-watch .rl-caption {
+  min-height: 84px;
+  padding: 14px var(--spacing-250) var(--spacing-075);
+}
+
+.onb-watch .rl-hand {
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--ink);
+}
+
+.onb-watch .rl-hand b {
+  color: var(--blue);
+}
+
+.onb-watch .rl-hand.back b {
+  color: var(--vio);
+}
+
+.onb-watch .rl-step {
+  margin: var(--spacing-025) 0 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ink2);
+}
+
+.onb-watch .rl-skip {
+  display: inline-block;
+  margin-top: var(--spacing-075);
+  padding: var(--spacing-025) 10px;
+  border-radius: var(--border-radius-circular);
+  background: var(--warn-s);
+  color: var(--warn);
+  font-size: 12px;
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.onb-watch .rl-beats {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-025);
+  padding: var(--spacing-050) var(--spacing-250) 14px;
+}
+
+.onb-watch .rl-beats button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--border-radius-circular);
+  background: transparent;
+}
+
+.onb-watch .rl-beats button::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: var(--border-radius-circular);
+  background: var(--color-fill-base-bold);
+  transition: width 220ms var(--onb-ease-out), background-color 220ms var(--onb-ease-out);
+}
+
+.onb-watch .rl-beats button.is-done::before {
+  background: color-mix(in srgb, var(--blue) 45%, transparent);
+}
+
+.onb-watch .rl-beats button.is-on::before {
+  width: 22px;
+  background: var(--blue);
+}
+
+/* ---- Responsive ----------------------------------------------------------- */
+
+@media (max-width: 1120px) {
+  .onb-watch .rl-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .onb-watch .rl-lanes {
+    margin-inline: var(--spacing-150);
+  }
+
+  /* Phones have little room beside the lanes, so the ticket shrinks to a chip
+     (id and status only). The title and tags are in the thread and caption. */
+  .onb-watch .rl-map .ln {
+    padding-right: 150px;
+  }
+
+  .onb-watch .rl-token {
+    width: 116px;
+  }
+
+  .onb-watch .rl-token-body {
+    padding: var(--spacing-100) 10px;
+  }
+
+  .onb-watch .rl-token-body > b,
+  .onb-watch .rl-token .tkg {
+    display: none;
+  }
+
+  .onb-watch .rl-token .tkh {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-050);
+  }
+
+  .onb-watch .rl-map .ln .lacts {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onb-watch .rl-map .ln.cur .lav::after,
+  .onb-watch .rl-map .ln.is-pass .lav {
+    animation: none;
+  }
+
+  .onb-watch .rl-map .ln.cur .lav::after {
+    opacity: 0.6;
+  }
+
+  .onb-watch .rl-chip,
+  .onb-watch .rl-hop,
+  .onb-watch .rl-token-body,
+  .onb-watch .rl-token .pill,
+  .onb-watch .rl-beats button::before {
+    transition: none;
+  }
+}
+
+/* ---- The explainer film, above the five requests ------------------------- */
+
+.onb-watch .onb-watch-film {
+  margin: 0 0 var(--spacing-500);
+}
+
+.onb-watch .onb-watch-film .xp {
+  /* The whole player fits between the step heading and the footer: about 290px of page
+     chrome plus the 72px control bar, with the stage at 16:9. At least 560px, but never wider
+     than the column, so phones get a scaled-down film instead of a clipped one. */
+  width: min(100%, max(560px, calc((100dvh - 362px) * 16 / 9)));
+  margin-inline: auto;
+  box-shadow: 0 24px 48px -32px rgba(58, 44, 120, 0.35), 0 1px 2px color-mix(in srgb, var(--color-shadow-100) 6%, transparent);
+}
+
+.onb-watch .onb-watch-more {
+  margin: 0 0 var(--spacing-200);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-primary);
+}

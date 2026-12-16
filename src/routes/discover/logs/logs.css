@@ -1,0 +1,176 @@
+/* Conversation logs: the list, and one conversation read as a back-and-forth. Dew tokens and the Dew type scale only. */
+
+/* ---- The list ---------------------------------------------------------------------------------------------------- */
+.lg-list { display: grid; gap: var(--spacing-200); }
+.lg-list > :first-child { justify-self: start; }
+/* Status tabs on the left, search at the right end of the same row. */
+.lg-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-150); width: 100%; }
+.lg-list > .lg-bar { justify-self: stretch; }
+.lg-bar > :first-child { flex: 0 0 auto; width: fit-content; }
+.lg-search { flex: 0 0 220px; width: 220px; min-width: 0; margin-left: auto; }
+/* The placeholder is longer than the field: it is cut with an ellipsis, not wrapped or squeezed. */
+.lg-search input { text-overflow: ellipsis; }
+.lg-table-wrap { overflow-x: auto; }
+.lg-table { width: 100%; border-collapse: collapse; font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); }
+.lg-table th { padding: var(--spacing-150) var(--spacing-200); text-align: left; font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--font-weight-semi-bold); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--color-text-secondary); border-bottom: 1px solid var(--color-boundary-border-mildest); white-space: nowrap; }
+.lg-table td { padding: var(--spacing-200); border-bottom: 1px solid var(--color-boundary-border-mildest); color: var(--color-text-secondary); vertical-align: middle; }
+.lg-table tr:last-child td { border-bottom: 0; }
+.lg-table tbody tr { cursor: pointer; }
+.lg-table td.is-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lg-table td.is-title { color: var(--color-text-primary); font-weight: var(--font-weight-medium); }
+.lg-table td a { color: var(--color-fill-brand); font-weight: var(--font-weight-semi-bold); text-decoration: none; }
+.lg-table td a:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; border-radius: var(--border-radius-small); }
+@media (hover: hover) and (pointer: fine) { .lg-table tbody tr:hover td { background: var(--color-fill-container); } .lg-table td a:hover { text-decoration: underline; } }
+
+/* ---- One conversation -------------------------------------------------------------------------------------------- */
+.lg-page { width: min(760px, 100%); margin: 0 auto; padding: 0 var(--spacing-200) var(--spacing-600); display: grid; gap: var(--spacing-250); }
+
+.lg-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-200); }
+.lg-head-main { display: grid; gap: var(--spacing-075); min-width: 0; }
+.lg-head h1 { margin: 0; font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--fw-bold); letter-spacing: var(--ls-title); color: var(--color-text-primary); text-wrap: balance; }
+.lg-head-meta { margin: 0; display: flex; flex-wrap: wrap; gap: var(--spacing-050) var(--spacing-150); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-secondary); }
+.lg-head-meta span + span::before { content: '·'; margin-right: var(--spacing-150); color: var(--color-text-secondary); }
+
+.lg-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-200); padding-bottom: var(--spacing-200); border-bottom: 1px solid var(--color-boundary-border-mildest); }
+.lg-crew { display: inline-flex; align-items: center; gap: var(--spacing-150); min-width: 0; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+.lg-crew-icons { display: inline-flex; align-items: center; flex: none; }
+/* The link between two workers: a short line with a dot at each end, so they read as joined. */
+.lg-crew-link { width: 12px; height: 2px; border-radius: 2px; background: var(--color-boundary-border-milder); flex: none; }
+/* Each worker in the same tile as the timeline's: 32px, white, a fine border. */
+.lg-crew-tile { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 8px; background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); }
+.lg-crew-tile.is-more { background: var(--color-fill-container); font-size: var(--fs-caption); font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); }
+.lg-crew > span:last-child { margin-left: 0; color: var(--color-text-primary); font-weight: var(--font-weight-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/*
+  The timeline: one rail down the left, one node per moment. The node says who (the channel the employee wrote on, the worker that
+  replied, or the AI mark for work done out of sight). Messages are the loudest thing; the work is one quiet line until it is opened.
+*/
+.lg-tl { list-style: none; margin: 0; padding: 0; display: grid; }
+.lg-node { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: var(--spacing-200); padding-bottom: var(--spacing-300); }
+/* The rail: from under this node's mark to the next node. The last node has none. */
+.lg-node::before { content: ''; position: absolute; left: 15.5px; top: 36px; bottom: 4px; width: 1px; background: var(--color-boundary-border-mildest); }
+.lg-node:last-child { padding-bottom: 0; }
+.lg-node:last-child::before { display: none; }
+
+.lg-dot { position: relative; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); }
+.lg-dot .jb-mark { width: 20px; height: 20px; border-radius: 6px; font-size: 10px; background: transparent; }
+.lg-dot .jb-mark.is-logo img { width: 16px; height: 16px; }
+.lg-dot.is-end { width: 32px; height: 20px; box-shadow: none; background: none; }
+.lg-dot.is-end i { width: 8px; height: 8px; border-radius: 50%; background: var(--color-boundary-border-milder); }
+.lg-node.is-resolved .lg-dot.is-end i { background: var(--color-text-semantic-success); }
+
+.lg-node-body { min-width: 0; display: grid; gap: var(--spacing-100); align-content: start; padding-top: 6px; }
+.lg-node-head { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--spacing-100); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+.lg-node-head b { font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.lg-node-head time { font-variant-numeric: tabular-nums; }
+.lg-node-head time::before { content: '·'; margin-right: var(--spacing-100); }
+
+/* The messages: the employee's on a tint, the worker's on white. Both start at the same left edge. */
+.lg-bubble { justify-self: start; max-width: 100%; padding: var(--spacing-150) var(--spacing-200); border-radius: 4px 12px 12px 12px; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-primary); overflow-wrap: anywhere; }
+/* Received and sent read apart at a glance: what the employee sent is grey, what a worker sent back is the Studio's light blue. */
+.lg-node.is-employee .lg-bubble { background: var(--color-fill-container); }
+.lg-node.is-worker .lg-bubble { background: var(--color-fill-semantic-info-mildest); box-shadow: inset 0 0 0 1px var(--color-boundary-semantic-info-mildest); }
+/* The employee's mark is the channel's logo, at full size, so Slack, Teams or the portal reads first. */
+.lg-dot.is-channel .jb-mark { width: 22px; height: 22px; }
+.lg-dot.is-channel .jb-mark.is-logo img { width: 20px; height: 20px; }
+
+/* The work: one line on the rail. */
+.lg-node.is-work .lg-node-body { padding-top: 0; }
+.lg-node.is-work .lg-dot { margin-top: 4px; }
+.lg-work-line { display: flex; align-items: center; gap: var(--spacing-200); width: 100%; min-height: 40px; padding: var(--spacing-100) var(--spacing-150) var(--spacing-100) var(--spacing-200); border: 0; border-radius: var(--border-radius-large); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); font: inherit; font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); text-align: left; color: var(--color-text-secondary); cursor: pointer; transition: box-shadow 150ms var(--ease-out), background-color 150ms var(--ease-out); }
+.lg-work-line:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+.lg-work-line:active { transform: scale(0.995); }
+@media (hover: hover) and (pointer: fine) { .lg-work-line:hover { box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder), 0 1px 3px color-mix(in srgb, var(--color-shadow-100) 6%, transparent); } .lg-work-line:hover .lg-work-cta { color: var(--color-fill-brand); } }
+.lg-node.is-open .lg-work-line { background: var(--color-fill-container); box-shadow: none; }
+.lg-work-main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.lg-work-text { min-width: 0; }
+.lg-work-text b { font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.lg-work-text em { font-style: normal; font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
+/* What is inside, before it is opened: the step titles on one line. */
+.lg-work-peek { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+.lg-work-cta { flex: none; display: inline-flex; align-items: center; gap: var(--spacing-075); font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); transition: color 150ms var(--ease-out); }
+.lg-caret { flex: none; width: 7px; height: 7px; margin-bottom: 3px; border-right: 1.75px solid currentColor; border-bottom: 1.75px solid currentColor; transform: rotate(45deg); transition: transform 200ms var(--ease-out); }
+.lg-node.is-open .lg-caret { transform: rotate(225deg); margin-bottom: -3px; }
+
+/* Opened: numbered steps, read like a person explaining what they did. Generous space between steps, little inside them. */
+.lg-steps { list-style: none; margin: var(--spacing-150) 0 0; padding: 0; display: grid; gap: var(--spacing-300); }
+@media (prefers-reduced-motion: no-preference) { .lg-steps { animation: m-enter var(--dur-enter) var(--ease-out) both; } }
+.lg-step { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: var(--spacing-150); }
+.lg-step-n { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--color-fill-container); font-size: var(--fs-caption); line-height: 1; font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.lg-step.is-handoff .lg-step-n { background: var(--color-fill-semantic-warning-mildest); color: var(--color-text-semantic-warning); }
+.lg-step-body { min-width: 0; display: grid; gap: var(--spacing-050); }
+.lg-step-title { margin: 0; font-size: var(--fs-body); line-height: 20px; font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
+.lg-step-who { margin: 0; display: flex; align-items: center; gap: var(--spacing-075); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+
+/* The tool, under the step, in small type and with no box: which app, internal or external, what it did, then what came back. */
+/*
+  The tool, as one box under its step: a header strip that names it (which app, internal or external, what it did), then what it
+  was given and what came back, as a two-column list. The box tells the eye where this tool's facts begin and end.
+*/
+.lg-tool { display: grid; margin-top: var(--spacing-150); border-radius: var(--border-radius-large); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); overflow: hidden; }
+.lg-tool + .lg-tool { margin-top: var(--spacing-200); }
+.lg-tool-head { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: var(--spacing-075) var(--spacing-100); padding: var(--spacing-100) var(--spacing-200); background: var(--color-fill-container); border-bottom: 1px solid var(--color-boundary-border-mildest); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+.lg-tool-head .jb-mark { width: 16px; height: 16px; border-radius: 4px; font-size: 10px; }
+.lg-tool-head .jb-mark.is-logo img { width: 12px; height: 12px; }
+.lg-tool-head b { font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.lg-tool-action::before { content: '·'; margin-right: var(--spacing-075); }
+.lg-meta { margin: 0; display: grid; gap: var(--spacing-100); padding: var(--spacing-150) var(--spacing-200); }
+.lg-meta div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--spacing-150); font-size: var(--fs-caption); line-height: var(--lh-caption); }
+.lg-meta dt { color: var(--color-text-secondary); }
+.lg-meta dd { margin: 0; color: var(--color-text-primary); overflow-wrap: anywhere; }
+
+
+.lg-end { margin: 0; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+.lg-node.is-end .lg-node-body { padding-top: 2px; }
+
+@media (max-width: 640px) {
+  .lg-node { column-gap: var(--spacing-150); }
+}
+
+/* ---- The chat view: messages only, with the work as a pill under the reply it led to ---------------------------- */
+.cv-page { gap: var(--spacing-300); }
+.cv-thread { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-300); }
+.cv-msg { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: var(--spacing-150); }
+.cv-mark { display: grid; place-items: center; width: 28px; height: 28px; }
+.cv-mark .jb-mark { width: 22px; height: 22px; border-radius: 6px; background: transparent; }
+.cv-mark .jb-mark.is-logo img { width: 20px; height: 20px; }
+.cv-body { min-width: 0; display: grid; gap: var(--spacing-075); justify-items: start; }
+.cv-who { margin: 0; display: flex; align-items: baseline; gap: var(--spacing-100); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+.cv-who b { font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.cv-who time { font-variant-numeric: tabular-nums; }
+.cv-who time::before { content: '·'; margin-right: var(--spacing-100); }
+.cv-msg.is-employee .cv-bubble { background: var(--color-fill-container); }
+.cv-msg.is-worker .cv-bubble { background: var(--color-fill-semantic-info-mildest); box-shadow: inset 0 0 0 1px var(--color-boundary-semantic-info-mildest); }
+
+/* The pill: small, under the reply, saying what it opens to. */
+.cv-how { display: grid; gap: var(--spacing-150); width: 100%; margin-top: var(--spacing-050); }
+.cv-pill { justify-self: start; display: inline-flex; align-items: center; gap: var(--spacing-075); height: 26px; padding: 0 var(--spacing-150) 0 var(--spacing-100); border: 0; border-radius: var(--border-radius-circular); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); font: inherit; font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--font-weight-medium); color: var(--color-text-secondary); cursor: pointer; }
+.cv-pill .lg-caret { width: 6px; height: 6px; margin: 0 0 2px var(--spacing-025); }
+.cv-how.is-open .cv-pill .lg-caret { transform: rotate(225deg); margin-bottom: -2px; }
+.cv-pill:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+.cv-pill:active { transform: scale(0.98); }
+@media (hover: hover) and (pointer: fine) { .cv-pill:hover { color: var(--color-text-primary); box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder); } }
+
+/* Opened: numbered, one sentence each, then who and with what, then only the facts that came back. */
+.cv-steps { list-style: none; margin: 0; padding: var(--spacing-200); border-radius: var(--border-radius-large); background: var(--color-fill-container); display: grid; gap: var(--spacing-250); }
+@media (prefers-reduced-motion: no-preference) { .cv-steps { animation: m-enter var(--dur-enter) var(--ease-out) both; } }
+.cv-steps > li { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: var(--spacing-150); }
+.cv-step-n { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--color-fill-surface); font-size: var(--fs-caption); line-height: 1; font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); }
+.cv-steps > li > div { min-width: 0; display: grid; gap: var(--spacing-075); }
+.cv-step-title { margin: 0; font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
+.cv-step-who { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: var(--spacing-075) var(--spacing-100); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+.cv-tool { display: inline-flex; align-items: center; gap: var(--spacing-050); }
+.cv-tool::before { content: '·'; margin-right: var(--spacing-050); }
+.cv-tool .jb-mark { width: 14px; height: 14px; border-radius: 4px; font-size: 7px; }
+.cv-tool .jb-mark.is-logo img { width: 10px; height: 10px; }
+.cv-fact { margin: 0; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--spacing-150); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-primary); }
+.cv-fact span { color: var(--color-text-secondary); }
+
+.cv-end { margin: 0; padding-top: var(--spacing-200); border-top: 1px solid var(--color-boundary-border-mildest); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+@media (max-width: 640px) { .cv-fact { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+
+/* A logo inside a timeline tile has no border of its own: the tile's border is the only one. */
+.lg-dot .jb-mark, .lg-dot .jb-mark.is-logo { box-shadow: none; }
+
+/* The pages under the table: right-aligned, with room above it. */
+.lg-pages { margin-top: var(--spacing-200); }

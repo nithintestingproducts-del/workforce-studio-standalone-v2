@@ -1,0 +1,159 @@
+/* Versions (Figma 424:2494): the Live label in the worker card, the docked card, and the publish dialog. */
+.vs-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* "● Live V3": the status row's left side, a small white label like Identity on the right. */
+.vs-live-btn {
+  display: inline-flex; align-items: center; gap: var(--spacing-100); height: 24px; padding: var(--spacing-025) var(--spacing-075);
+  border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--border-radius-small); background: var(--color-fill-surface);
+  box-shadow: var(--shadow-xs);
+  font: inherit; font-size: 12px; font-weight: var(--font-weight-semi-bold); line-height: 20px; letter-spacing: 0.06px; color: var(--color-text-primary); cursor: pointer;
+  transition: background-color 120ms ease-out;
+}
+.vs-live-btn img { flex: none; }
+.vs-live-btn:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+.vs-live-btn:active { transform: scale(0.98); }
+@media (hover: hover) and (pointer: fine) { .vs-live-btn:hover { background: var(--color-fill-container); } }
+
+/* The docked card (Figma 424:2547): plain white, at the foot of the navigation, until the changes are published or thrown away. */
+/* The card sits as far from the foot of the navigation as the worker card is from its top (17px: left, right and bottom). The dock's own foot is 13px above the navigation's edge, so it takes that much less padding. */
+.vs-dock { flex: none; padding: 0 var(--spacing-200) calc(var(--spacing-200) - var(--spacing-150)); }
+/* The card's 1px edge is the Dew light border, with no green. Orange is for hover only: the edge turns orange when the pointer is on the card. */
+.vs-card { position: relative; border-radius: 8px; overflow: hidden; padding: 1px; background: var(--color-boundary-border-mildest); isolation: isolate; transition: background-color 160ms var(--ease-out); /* Lifted off the navigation, like the worker card above it: a tight edge shadow and a soft one beneath. */ box-shadow: 0 1px 0.75px var(--color-shadow-10), 0 3px 8px -2px color-mix(in srgb, var(--color-shadow-100) 16%, transparent), 0 8px 16px -8px color-mix(in srgb, var(--color-shadow-100) 22%, transparent); }
+/* The travelling orange stroke is not drawn: the card is calm at rest. */
+.vs-card-flow { display: none; }
+.vs-card-face { position: relative; display: grid; gap: 10px; padding: 11px; border-radius: 8px; background: var(--color-fill-surface); }
+.vs-card-dot { position: absolute; top: 15px; left: 11px; width: 8px; height: 8px; border-radius: var(--border-radius-xsmall); background: var(--color-fill-semantic-warning-mild); pointer-events: none; }
+.vs-card-text { position: relative; display: grid; gap: var(--spacing-025); padding-left: var(--spacing-200); pointer-events: none; }
+.vs-card-text b { font-size: 13px; line-height: 18px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.vs-card-text span { font-size: 12px; line-height: 17px; color: var(--color-text-secondary); }
+.vs-card-actions { position: relative; z-index: 1; display: flex; align-items: center; gap: var(--spacing-150); padding-left: var(--spacing-200); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* It rises from the foot of the navigation when the first change lands.  */
+  .vs-dock { animation: vs-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+}
+@keyframes vs-rise { from { opacity: 0; transform: translateY(24px); } }
+@media (hover: hover) and (pointer: fine) { .vs-card:hover { background: var(--color-boundary-semantic-warning-mild); } }
+
+/* Icon rail: the card is just its dot, and the Live button is just "V3". A peek (hover or focus) puts the full ones back. */
+@media (max-width: 1099px) {
+  .dsc-sidebar:not(.is-peek) .vs-dock { padding: 0 var(--spacing-100) var(--spacing-150); display: grid; place-items: center; }
+  .dsc-sidebar:not(.is-peek) .vs-card { width: 40px; height: 40px; border-radius: 8px; }
+  .dsc-sidebar:not(.is-peek) .vs-card-face { width: 100%; height: 100%; padding: 0; place-items: center; }
+  .dsc-sidebar:not(.is-peek) .vs-card-dot { position: static; width: 10px; height: 10px; }
+  .dsc-sidebar:not(.is-peek) .vs-card-text, .dsc-sidebar:not(.is-peek) .vs-card-actions { display: none; }
+  .dsc-sidebar:not(.is-peek) .vs-live-word, .dsc-sidebar:not(.is-peek) .vs-live-btn > :nth-child(3) { display: none; }
+  .dsc-sidebar:not(.is-peek) .vs-live-btn { gap: var(--spacing-050); padding: var(--spacing-025) var(--spacing-075); }
+}
+
+/* Dialogs: the same shape as Disconnect. */
+.vs-dlg { display: grid; gap: var(--spacing-150); justify-items: start; }
+.vs-dlg-lead, .vs-dlg-sub { margin: 0; font-size: 14px; line-height: 20px; color: var(--color-text-primary); }
+.vs-dlg-sub { font-size: 13px; color: var(--color-text-secondary); }
+.vs-dlg-box { width: 100%; display: grid; gap: var(--spacing-100); padding: var(--spacing-150) var(--spacing-200); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--border-radius-large); background: var(--color-fill-container); }
+.vs-dlg-box small { font-size: 12px; font-weight: var(--font-weight-semi-bold); text-transform: uppercase; letter-spacing: 0.4px; color: var(--color-text-secondary); }
+.vs-dlg-box ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--spacing-100); }
+.vs-dlg-box li { display: grid; gap: var(--spacing-025); font-size: 13px; line-height: 19px; }
+.vs-dlg-box li b { font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.vs-dlg-box li span { color: var(--color-text-secondary); }
+
+/* A live worker with updates waiting: a small dot on its version label, and a more prominent card with a full-width button. */
+.vs-live-btn.has-pending { gap: var(--spacing-075); }
+.vs-live-pending { flex: none; width: 6px; height: 6px; border-radius: var(--border-radius-xsmall); background: var(--color-fill-semantic-warning-mild); }
+.vs-card-face { gap: var(--spacing-150); padding: var(--spacing-200); }
+.vs-card-dot { top: 25px; left: 16px; }
+.vs-card-text b { font-size: var(--fs-body); line-height: 20px; }
+.vs-card-text span { font-size: var(--fs-caption); line-height: var(--lh-caption); }
+
+/* The update dialog follows Disconnect on Connectors: the mark and the title in one row, the description 8px under it, the changes in a grey box. */
+.vs-dlg-title { display: flex; align-items: center; gap: var(--spacing-150); }
+.vs-dlg-head { gap: var(--spacing-100) !important; }
+.vs-dlg-box { background: var(--color-fill-container); border: 1px solid var(--color-boundary-border-mildest); }
+.vs-dlg-box li b { font-weight: var(--font-weight-semi-bold); }
+.vs-dlg-box li span { font-weight: var(--font-weight-regular, 400); }
+
+/* ---- Waiting: the worker asks for its changes -------------------------------------------------------------------------------------------- */
+/* The worker's own icon where the dot was, a turning star by the title (one glyph at a time), and an amber stretch running round the edge.
+   On send: the star becomes a tick, the edge turns green and runs one fast lap, the worker hops, then the card drops away. */
+.vs-dock.is-waiting .vs-card { background: var(--color-boundary-border-mildest); }
+.vs-dock.is-waiting .vs-card-flow { display: block; position: absolute; inset: -60%; z-index: 0; background: conic-gradient(from 0deg, transparent 0 62%, color-mix(in srgb, var(--color-icon-semantic-warning) 35%, transparent) 76%, var(--color-chart-category-18) 86%, transparent 94%); animation: vs-orbit 3.6s linear infinite; pointer-events: none; }
+.vs-dock.is-waiting .vs-card-face { z-index: 1; }
+.vs-dock.is-waiting .vs-card-dot { display: none; }
+/* Top to bottom: the worker's expression, the title (14, semi-bold), what it means, then the one button. */
+.vs-dock.is-waiting .vs-card-face { display: grid; justify-items: start; gap: var(--spacing-100); }
+.vs-card-who { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-bottom: var(--spacing-050); border-radius: var(--border-radius-large); background: color-mix(in srgb, var(--color-chart-category-04) 22%, var(--color-fill-surface)); }
+.vs-dock.is-waiting .vs-card-text { gap: var(--spacing-050); padding-left: 0; }
+.vs-dock.is-waiting .vs-card-text b { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--font-weight-semi-bold); }
+.vs-dock.is-waiting .vs-card-actions { padding-left: 0; margin-top: var(--spacing-050); }
+.vs-dock.is-waiting.is-sent .vs-card-who { background: color-mix(in srgb, var(--color-chart-category-06) 26%, var(--color-fill-surface)); transition: background-color 240ms ease-out; }
+.vs-dock.is-waiting.is-sent .vs-card-flow { background: conic-gradient(from 0deg, transparent 0 55%, color-mix(in srgb, var(--color-icon-semantic-success) 40%, transparent) 72%, var(--color-chart-category-06) 86%, transparent 95%); animation-duration: 700ms; }
+.vs-dock.is-waiting.is-sent { animation: vs-leave 420ms cubic-bezier(0.55, 0, 0.75, 0) 1350ms both; }
+@keyframes vs-orbit { to { transform: rotate(1turn); } }
+@keyframes vs-wait { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-2px) rotate(-4deg); } 50% { transform: translateY(0) rotate(0); } 75% { transform: translateY(-2px) rotate(4deg); } }
+@keyframes vs-hop { 0% { transform: none; } 40% { transform: translateY(-7px) scale(1.08); } 70% { transform: translateY(1px) scale(0.98); } 100% { transform: none; } }
+@keyframes vs-leave { to { opacity: 0; transform: translateY(16px) scale(0.98); } }
+@media (prefers-reduced-motion: reduce) {
+  .vs-dock.is-waiting .vs-card-flow, .vs-dock.is-waiting.is-sent { animation: none; }
+  .vs-dock.is-waiting .vs-card-flow { display: none; }
+}
+/* Icon rail: just the worker's icon, waiting. */
+@media (max-width: 1099px) {
+  .dsc-sidebar:not(.is-peek) .vs-dock.is-waiting .vs-card-who { width: 32px; height: 32px; margin: 0; }
+}
+
+/* The send-off's confetti starts at the middle of the card's foot and goes up. */
+.vs-card-face > .confetti { left: 50%; top: auto; bottom: var(--spacing-100); }
+
+/* ---- The update summary: what goes live, grouped by area, each change open to its before and after ------------------------------------- */
+.vs-dlg .cs { width: 100%; }
+.cs { display: grid; gap: var(--spacing-200); padding: var(--spacing-200); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--border-radius-large); background: var(--color-fill-container); max-height: min(56vh, 520px); overflow-y: auto; overscroll-behavior: contain; }
+.chs-head { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-100); }
+.chs-head small { font-size: 12px; font-weight: var(--font-weight-semi-bold); text-transform: uppercase; letter-spacing: 0.4px; color: var(--color-text-secondary); }
+.chs-group { display: grid; gap: var(--spacing-075, 6px); }
+.chs-group-head { display: flex; align-items: center; gap: var(--spacing-100); }
+.chs-group-mark { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: var(--border-radius-medium, 6px); background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-mildest); color: var(--color-icon-secondary); }
+.chs-group-head b { font-size: 14px; line-height: 20px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.chs-count { min-width: 20px; padding: 0 var(--spacing-075, 6px); border-radius: 999px; background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-mildest); font-size: 12px; line-height: 18px; font-weight: var(--font-weight-medium); color: var(--color-text-secondary); text-align: center; }
+/* The rows sit on a white card, indented under the group's mark, divided by hairlines. */
+.chs-list { margin: 0 0 0 32px; padding: 0; list-style: none; border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--border-radius-medium, 8px); background: var(--color-fill-surface); overflow: hidden; }
+.chs-item + .chs-item { border-top: 1px solid var(--color-boundary-border-mildest); }
+.chs-row { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: var(--spacing-100); min-height: 40px; padding: var(--spacing-050) var(--spacing-075, 6px) var(--spacing-050) var(--spacing-150); }
+.chs-effect { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; }
+.chs-item.is-added .chs-effect { background: var(--color-fill-semantic-success-mildest); color: var(--color-icon-semantic-success); }
+.chs-item.is-removed .chs-effect { background: var(--color-fill-semantic-error-mildest); color: var(--color-icon-semantic-error); }
+.chs-item.is-changed .chs-effect { background: var(--color-fill-container); color: var(--color-icon-secondary); }
+.chs-title { min-width: 0; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; line-height: 19px; font-weight: var(--font-weight-medium); color: var(--color-text-primary); text-align: left; overflow-wrap: anywhere; }
+.chs-title.is-button { cursor: pointer; }
+.chs-title.is-button:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; border-radius: 2px; }
+.chs-tools { display: inline-flex; align-items: center; gap: 2px; height: 24px; line-height: 0; }
+/* Each icon button sits in Dew's tooltip wrapper; keep every layer exactly button-sized so no row grows taller than its text. */
+.chs-tools > *, .chs-tool { display: inline-flex; height: 24px; }
+/* The expand toggle: pressed while everything is open. */
+.chs-all[aria-pressed='true']:not(#x) { background: color-mix(in srgb, var(--color-fill-brand) 8%, var(--color-fill-surface)); border-color: color-mix(in srgb, var(--color-fill-brand) 35%, transparent); color: var(--color-text-brand); }
+/* An app's own logo stands in for the plus or minus. */
+.chs-effect.is-logo { position: relative; border-radius: var(--border-radius-small, 4px); }
+.chs-effect.is-logo img { display: block; width: 20px; height: 20px; object-fit: contain; border-radius: 4px; }
+.chs-effect-badge { position: absolute; right: -4px; bottom: -4px; display: inline-grid; place-items: center; width: 12px; height: 12px; border-radius: 50%; background: var(--color-fill-semantic-error-mildest); color: var(--color-icon-semantic-error); box-shadow: 0 0 0 1.5px var(--color-fill-surface); }
+/* Undo stays quiet until the row is pointed at or focused; on touch it is always there. */
+@media (hover: hover) and (pointer: fine) {
+  .chs-undo { opacity: 0; transition: opacity 120ms ease; }
+  .chs-item:hover .chs-undo, .chs-undo:focus-within { opacity: 1; }
+  .chs-item:hover { background: color-mix(in srgb, var(--color-fill-container) 50%, var(--color-fill-surface)); }
+}
+.chs-fields { display: grid; gap: var(--spacing-075, 6px); margin: 0 var(--spacing-150) var(--spacing-150) 40px; padding: var(--spacing-100) var(--spacing-150); border-radius: var(--border-radius-medium, 6px); background: var(--color-fill-container); animation: chs-open 160ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes chs-open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .chs-fields { animation: none; } }
+.chs-field { display: grid; grid-template-columns: minmax(96px, 30%) 1fr; gap: var(--spacing-150); align-items: baseline; font-size: 13px; line-height: 19px; }
+.chs-field dt { color: var(--color-text-secondary); }
+.chs-field dd { margin: 0; min-width: 0; color: var(--color-text-primary); }
+.chs-diff { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-075, 6px); }
+.chs-was { color: var(--color-text-secondary); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--color-text-secondary) 50%, transparent); }
+.chs-arrow { display: inline-flex; color: var(--color-icon-secondary); }
+.chs-now { font-weight: var(--font-weight-medium); }
+.chs-chips { display: inline-flex; flex-wrap: wrap; gap: var(--spacing-050); }
+.chs-chip { display: inline-flex; align-items: center; gap: 3px; padding: 0 var(--spacing-075, 6px) 0 var(--spacing-050); border-radius: var(--border-radius-small, 4px); font-size: 12px; line-height: 20px; font-weight: var(--font-weight-medium); }
+.chs-chip.is-added { background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); }
+.chs-chip.is-removed { background: var(--color-fill-semantic-error-mildest); color: var(--color-text-semantic-error); }
+.chs-chip s { text-decoration-thickness: 1px; }
+/* A logo stands on its own: no tinted circle behind it. */
+.chs-item .chs-effect.is-logo { background: none; border-radius: 0; }

@@ -1,0 +1,1020 @@
+/*
+  Shared UI: card, tabs, segmented control, badge, page header and template,
+  stat tile, empty/error/loading states, toast.
+
+  Built only from tokens in styles/system.css and styles/motion.css.
+  Product screens use these classes through the components in this folder;
+  they do not carry their own one-off versions.
+*/
+
+/* ---- Card ----------------------------------------------------------------- */
+
+.ui-card {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  background: var(--surface-card);
+  border-radius: var(--r-card);
+}
+
+.ui-card.pad-md {
+  padding: var(--pad-card);
+}
+
+.ui-card.pad-sm {
+  padding: var(--pad-card-sm);
+}
+
+.ui-card.is-raised {
+  border: 1px solid var(--line);
+  box-shadow: var(--elev-raised);
+}
+
+.ui-card.is-flat {
+  background: var(--surface-sunken);
+}
+
+.ui-card.is-outline {
+  border: 1px solid var(--line);
+}
+
+/* A card inside a card goes flat, so surfaces never box inside boxes. */
+.ui-card .ui-card.is-raised,
+.ui-card .ui-card.is-outline {
+  border-color: transparent;
+  box-shadow: var(--elev-flat);
+  background: var(--surface-sunken);
+}
+
+/* Interactive cards lift 2px. The deeper shadow is a layer that fades in,
+   so no box-shadow is ever animated. */
+.ui-card.is-interactive {
+  cursor: pointer;
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+.ui-card.is-interactive::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--elev-raised-hover);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-hover) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-card.is-interactive:hover {
+    transform: translateY(-2px);
+  }
+
+  .ui-card.is-interactive:hover::after {
+    opacity: 1;
+  }
+}
+
+.ui-card.is-interactive:active {
+  transform: scale(0.99);
+  transition-duration: var(--dur-press);
+}
+
+.ui-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-4);
+}
+
+.ui-card-head-copy {
+  min-width: 0;
+}
+
+.ui-card-title {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-semibold);
+  color: var(--text-strong);
+}
+
+.ui-card-meta {
+  margin: 0;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--text-muted);
+}
+
+.ui-card-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex: none;
+}
+
+/* ---- Tabs ----------------------------------------------------------------- */
+
+.ui-tabs {
+  position: relative;
+  display: flex;
+  gap: var(--sp-6);
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* The hairline is a static inset shadow, so the indicator sits right on it. */
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+
+.ui-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.ui-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  gap: var(--sp-2);
+  font: var(--fw-medium) var(--fs-body) / var(--lh-body) var(--base-font-family);
+  color: var(--text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--dur-hover) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-tab:hover {
+    color: var(--text-strong);
+  }
+}
+
+.ui-tab[data-active='true'] {
+  color: var(--text-strong);
+}
+
+.ui-tab:focus-visible,
+.ui-seg-option:focus-visible {
+  outline: 2px solid var(--color-boundary-brand);
+  outline-offset: 2px;
+  border-radius: var(--r-tag);
+}
+
+.ui-tab-badge {
+  margin-left: var(--sp-2);
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-pill);
+  background: var(--surface-sunken);
+  font-style: normal;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+}
+
+.ui-tab-badge.is-ok {
+  background: var(--status-success-bg);
+  color: var(--status-success-fg);
+}
+
+.ui-tab-badge.is-warn {
+  background: var(--status-warning-bg);
+  color: var(--status-warning-fg);
+}
+
+/* One indicator for the whole bar. width is 1px; scaleX stretches it to the tab. */
+.ui-tabs-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 2px;
+  background: var(--color-fill-brand);
+  transform-origin: left center;
+}
+
+.ui-tabs.is-ready .ui-tabs-indicator {
+  transition: transform var(--dur-panel) var(--ease-in-out);
+}
+
+@media (max-width: 640px) {
+  .ui-tabs {
+    gap: var(--sp-5);
+    /* A soft edge says "this scrolls". */
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+  }
+}
+
+/* ---- Segmented control ---------------------------------------------------- */
+
+.ui-seg {
+  position: relative;
+  display: inline-flex;
+  gap: 2px;
+  padding: var(--sp-1);
+  border-radius: var(--r-card);
+  background: var(--surface-sunken);
+}
+
+.ui-seg.is-fill {
+  display: flex;
+  width: 100%;
+}
+
+.ui-seg.is-fill .ui-seg-option {
+  flex: 1;
+}
+
+.ui-seg-pill {
+  position: absolute;
+  top: var(--sp-1);
+  bottom: var(--sp-1);
+  left: 0;
+  border-radius: var(--r-control);
+  background: var(--surface-card);
+  box-shadow: var(--elev-raised);
+}
+
+.ui-seg.is-ready .ui-seg-pill {
+  transition: transform var(--dur-panel) var(--ease-in-out);
+}
+
+.ui-seg-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  position: relative;
+  z-index: 1;
+  min-height: 32px;
+  padding: var(--sp-1) var(--sp-3);
+  border: 0;
+  border-radius: var(--r-control);
+  background: none;
+  font: var(--fw-medium) var(--fs-body-sm) / var(--lh-body-sm) var(--base-font-family);
+  color: var(--text-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--dur-hover) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-seg-option[data-active='false']:hover {
+    color: var(--text-strong);
+  }
+}
+
+.ui-seg-option[data-active='true'] {
+  color: var(--text-strong);
+}
+
+.ui-seg-option:active {
+  transform: scale(0.97);
+}
+
+/* ---- Badge ---------------------------------------------------------------- */
+
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: 2px var(--sp-2);
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+  background: var(--status-neutral-bg);
+  color: var(--status-neutral-fg);
+}
+
+.ui-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.ui-badge.is-success {
+  background: var(--status-success-bg);
+  color: var(--status-success-fg);
+}
+
+.ui-badge.is-warning {
+  background: var(--status-warning-bg);
+  color: var(--status-warning-fg);
+}
+
+.ui-badge.is-danger {
+  background: var(--status-danger-bg);
+  color: var(--status-danger-fg);
+}
+
+.ui-badge.is-info {
+  background: var(--status-info-bg);
+  color: var(--status-info-fg);
+}
+
+.ui-badge.is-highlight {
+  background: var(--status-highlight-bg);
+  color: var(--status-highlight-fg);
+}
+
+.ui-badge.is-dark {
+  background: var(--color-fill-neutral-bold);
+  color: var(--color-text-on-brand);
+}
+
+.ui-badge.is-outline {
+  background: transparent;
+  border-color: var(--line-strong);
+}
+
+.ui-badge.is-outline.is-success {
+  border-color: var(--status-success-line);
+}
+
+.ui-badge.is-outline.is-warning {
+  border-color: var(--status-warning-line);
+}
+
+.ui-badge.is-outline.is-danger {
+  border-color: var(--status-danger-line);
+}
+
+.ui-badge.is-dashed {
+  background: transparent;
+  border: 1px dashed var(--line-strong);
+}
+
+/* ---- Page header and template -------------------------------------------- */
+
+.ui-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  min-width: 0;
+}
+
+.ui-page-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-5);
+  min-width: 0;
+}
+
+.ui-page-mark {
+  flex: none;
+}
+
+.ui-page-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.ui-page-eyebrow {
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.ui-page-title {
+  margin: 0;
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-title);
+  color: var(--text-strong);
+  text-wrap: balance;
+}
+
+.ui-page-head.is-compact .ui-page-title {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  letter-spacing: var(--ls-section);
+}
+
+.ui-page-head.is-compact .ui-page-lede {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.ui-page-lede {
+  max-width: 64ch;
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.ui-page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+
+.ui-page-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.ui-page-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-6);
+  align-items: start;
+}
+
+.ui-page-main {
+  min-width: 0;
+}
+
+@media (min-width: 1180px) {
+  .ui-page-body.has-aside {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+
+  .ui-page-aside {
+    position: sticky;
+    top: var(--sp-6);
+  }
+}
+
+@media (max-width: 720px) {
+  .ui-page-head {
+    flex-wrap: wrap;
+    gap: var(--sp-4);
+  }
+
+  .ui-page-title {
+    font-size: var(--fs-lead);
+    line-height: var(--lh-lead);
+  }
+
+  .ui-page-actions {
+    width: 100%;
+  }
+}
+
+/* ---- Stat tile ------------------------------------------------------------ */
+
+.ui-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.ui-stat-label {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+}
+
+.ui-stat-value {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  font-size: var(--fs-title);
+  line-height: 32px;
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-title);
+  color: var(--text-strong);
+}
+
+.ui-stat-delta {
+  font-style: normal;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0;
+  color: var(--status-success-fg);
+}
+
+.ui-stat-note {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--text-muted);
+}
+
+.ui-stat.is-warning .ui-stat-value {
+  color: var(--status-warning-fg);
+}
+
+.ui-stat.is-danger .ui-stat-value {
+  color: var(--status-danger-fg);
+}
+
+/* ---- Empty, error and loading --------------------------------------------- */
+
+.ui-state {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-10) var(--sp-6);
+  text-align: center;
+}
+
+.ui-state.is-compact {
+  padding: var(--sp-6) var(--sp-4);
+}
+
+.ui-state-title {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-semibold);
+  color: var(--text-strong);
+}
+
+.ui-state-body {
+  max-width: 44ch;
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.ui-state-action {
+  margin-top: var(--sp-3);
+}
+
+.ui-state.is-danger {
+  border-radius: var(--r-card);
+  background: var(--status-danger-bg);
+}
+
+.ui-state.is-danger .ui-state-title {
+  color: var(--status-danger-fg);
+}
+
+.ui-skeleton {
+  position: relative;
+  display: block;
+  height: var(--sp-3);
+  overflow: hidden;
+  border-radius: var(--r-tag);
+  background: var(--surface-sunken);
+}
+
+/* The shimmer is a highlight sliding across; transform only. */
+.ui-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--surface-card) 75%, transparent),
+    transparent
+  );
+  animation: m-shimmer 1400ms var(--ease-in-out) infinite;
+}
+
+.ui-skeleton-lines {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-skeleton::after {
+    animation: none;
+    transform: none;
+    opacity: 0.5;
+  }
+
+  .ui-tabs.is-ready .ui-tabs-indicator,
+  .ui-seg.is-ready .ui-seg-pill {
+    transition: none;
+  }
+}
+
+@keyframes ui-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, var(--dist-enter));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-toast {
+    animation: m-fade var(--dur-fade) var(--ease-out) both;
+  }
+}
+
+/* ---- Toast ---------------------------------------------------------------- */
+
+.ui-toast {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: ui-toast-in var(--dur-panel) var(--ease-out) both;
+  bottom: var(--sp-6);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  max-width: 92vw;
+  padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4);
+  border-radius: var(--r-card);
+  background: var(--color-fill-neutral-bold);
+  color: var(--color-text-on-brand);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  box-shadow: var(--elev-overlay);
+}
+
+.ui-toast button {
+  padding: var(--sp-1) var(--sp-3);
+  border: 0;
+  border-radius: var(--r-control);
+  background: color-mix(in srgb, var(--color-text-on-brand) 16%, transparent);
+  color: inherit;
+  font: inherit;
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+  transition: background-color var(--dur-hover) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+
+.ui-toast button:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-toast button:hover {
+    background: color-mix(in srgb, var(--color-text-on-brand) 26%, transparent);
+  }
+}
+
+/* ---- Worker mark ---------------------------------------------------------- */
+
+.ui-mark {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: var(--surface-sunken);
+}
+
+.ui-mark-sprite {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.ui-mark-sprite img {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+.ui-chip-logo {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+@media (max-width: 720px) {
+  .ui-mark {
+    width: 48px;
+    height: 48px;
+  }
+
+  .ui-mark-sprite {
+    transform: scale(0.75);
+    transform-origin: bottom center;
+  }
+}
+
+/* ---- Header actions ------------------------------------------------------- */
+
+.ui-actions-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--sp-2);
+}
+
+.ui-actions-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.ui-actions-hint {
+  margin: 0;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--text-muted);
+}
+
+.ui-page {
+  padding-bottom: var(--sp-12);
+}
+
+/* ---- Small shared pieces --------------------------------------------------- */
+
+.ui-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--sp-4);
+}
+
+.ui-stat-unit {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+
+.ui-page-lede-line {
+  display: block;
+  margin-top: var(--sp-1);
+}
+
+.ui-page-note {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--text-muted);
+}
+
+/* ---- Compact list rows ----------------------------------------------------- */
+
+.ui-rows {
+  overflow: hidden;
+}
+
+.ui-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-5);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--dur-hover) var(--ease-out);
+}
+
+.ui-row + .ui-row {
+  border-top: 1px solid var(--line);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.ui-row:hover {
+    background: var(--surface-sunken);
+  }
+}
+
+.ui-row:focus-visible {
+  outline: 2px solid var(--color-boundary-brand);
+  outline-offset: -2px;
+}
+
+.ui-row-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ui-row-name {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-semibold);
+  color: var(--text-strong);
+}
+
+.ui-row-desc {
+  overflow: hidden;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-row-action {
+  flex: none;
+}
+
+.ui-row-note {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--text-muted);
+}
+
+.ui-mark.is-sm {
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+
+.ui-mark.is-sm .ui-mark-sprite {
+  transform: scale(0.55);
+  transform-origin: bottom center;
+  align-self: flex-end;
+}
+
+@media (max-width: 640px) {
+  .ui-row-desc {
+    white-space: normal;
+  }
+}
+
+/* ---- Switch ---------------------------------------------------------------- */
+
+.ui-switch {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--color-fill-base-bold);
+  cursor: pointer;
+  transition: background-color var(--dur-hover) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+
+/* The visible track is 24px tall; this makes the tap target 44px. */
+.ui-switch::before {
+  content: '';
+  position: absolute;
+  inset: -10px -4px;
+}
+
+.ui-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--surface-card);
+  box-shadow: var(--elev-raised);
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+.ui-switch[aria-checked='true'] {
+  background: var(--color-fill-brand);
+}
+
+.ui-switch[aria-checked='true']::after {
+  transform: translateX(20px);
+}
+
+.ui-switch:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.ui-switch:focus-visible {
+  outline: 2px solid var(--color-boundary-brand);
+  outline-offset: 2px;
+}
+
+.ui-switch:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* ---------- The one change chip ----------
+   Shared by Monitor and Value, so a delta looks and reads the same on both. Lives here rather than
+   in a page stylesheet because the component is shared; the tones come from the global status
+   tokens. A flat or missing movement stays neutral, so only a real rise or fall takes colour, and
+   the arrow carries the direction whatever the colour does. */
+.dv-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+  background: var(--surface-sunken);
+  color: var(--text-strong);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dv-delta.is-ok { background: var(--status-success-bg); color: var(--status-success-fg); }
+.dv-delta.is-bad { background: var(--status-danger-bg); color: var(--status-danger-fg); }
+.dv-delta.is-none { background: var(--surface-sunken); color: var(--text-muted); font-weight: var(--fw-medium); }
+.dv-delta > b { font-weight: var(--fw-semibold); }
+.dv-delta-vs { font-weight: var(--fw-regular); opacity: 0.85; white-space: normal; }
+
+
+/* ---------- Chart mark states ----------
+   One appearance per state, on every mark that has them: a treemap tile, a bar segment, a donut
+   arc, a funnel node, a legend entry, a table row. Hover is a 2px surface ring then a brand ring
+   outside it, never an opacity or brightness change, because dimming reads as disabled rather than
+   pointed at. Selecting a mark dims its siblings so the chart answers "which one" at a glance.
+
+   .dv-mark is for HTML marks (box-shadow); .dv-smark is for SVG marks, which cannot take one and
+   use a painted-behind stroke instead. */
+.dv-mark {
+  cursor: pointer;
+  transition: box-shadow 140ms var(--ease-out, ease-out), opacity 140ms var(--ease-out, ease-out);
+}
+.dv-mark:focus-visible,
+.dv-smark:focus-visible {
+  outline: 2px solid var(--color-boundary-brand);
+  outline-offset: 2px;
+}
+.dv-mark[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--color-fill-brand); }
+.dv-mark:active { transform: scale(0.99); }
+.dv-smark { cursor: pointer; transition: opacity 140ms var(--ease-out, ease-out); }
+/* Two dims, because they answer different questions. .dv-dim is for the siblings of a SELECTED
+   mark, which is a state the reader chose and that persists, so it goes far back. .dv-dim-soft is
+   for the siblings of a column the pointer happens to be over, which changes as the mouse moves, so
+   it only steps back; taking it to 0.25 would strobe. */
+.dv-dim { opacity: 0.25; }
+.dv-dim-soft { opacity: 0.55; }
+@media (hover: hover) and (pointer: fine) {
+  .dv-mark:hover { box-shadow: inset 0 0 0 2px var(--surface-card), inset 0 0 0 3px var(--color-fill-brand); }
+  .dv-mark[aria-pressed='true']:hover { box-shadow: inset 0 0 0 2px var(--color-fill-brand); }
+  .dv-smark:hover { stroke: var(--color-fill-brand); stroke-width: 2; paint-order: stroke; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dv-mark, .dv-smark { transition: none; }
+  .dv-mark:active { transform: none; }
+}
+
+
+/* ---------- The one chart tooltip ----------
+   Shared by Monitor and Value. An HTML panel inside the plot wrapper, so the text wraps, the
+   swatches are real elements and the action is focusable. It sits clear of the mark and flips past
+   60% of the width, so it never covers what it describes. */
+.dv-tip {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 190px;
+  max-width: min(300px, 90%);
+  padding: 10px 12px;
+  margin-left: 14px;
+  border-radius: var(--r-control);
+  background: var(--surface-card);
+  box-shadow: inset 0 0 0 1px var(--line), var(--elev-overlay, var(--elev-raised));
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+/* Only a tooltip with something to open needs to be reachable; the rest stay out of the way. */
+.dv-tip.has-action { pointer-events: auto; }
+.dv-tip.is-left { transform: translateX(calc(-100% - 28px)); }
+.dv-tip-when {
+  color: var(--text-strong);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-body-sm);
+}
+.dv-tip-row { display: flex; align-items: center; gap: 7px; }
+.dv-tip-row > i { flex: none; width: 9px; height: 9px; border-radius: 3px; }
+.dv-tip-lbl { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dv-tip-row > b { margin-left: auto; color: var(--text-strong); font-weight: var(--fw-semibold); }
+/* The value leads: a single-row tooltip is read as a figure, not a list. */
+.dv-tip-row:only-of-type > b { font-size: var(--fs-section); line-height: 1.15; }
+.dv-tip-row.is-muted { opacity: 0.7; }
+.dv-tip-note { color: var(--status-warning-fg); white-space: normal; }
+.dv-tip-act {
+  margin-top: 2px;
+  padding: 4px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  font: inherit;
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-brand, var(--color-fill-brand));
+  text-align: left;
+  cursor: pointer;
+}
+.dv-tip-act:focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .dv-tip-act:hover { text-decoration: underline; text-underline-offset: 2px; } }

@@ -1,0 +1,70 @@
+/* The Freshservice frame: a 64px product rail on the left and a 64px top bar. Values from the Figma frames 435:10782 / 435:11466. */
+.dsc { --fs-rail: 0px; --fs-top: 0px; }
+.dsc.is-fs { --fs-rail: 64px; --fs-top: 64px; position: relative; box-sizing: border-box; padding: var(--fs-top) 0 0 var(--fs-rail); background: var(--color-fill-container); }
+
+/* The page moves over and down to make room. Panes sit flush against the frame, as in the design. */
+.dsc.is-fs .dsc-shell { height: 100%; padding: 0 var(--spacing-100) var(--spacing-150) 0; }
+
+.fs-rail { position: absolute; z-index: 20; left: 0; top: 0; bottom: 0; width: var(--fs-rail); display: flex; flex-direction: column; align-items: center; background: var(--color-fill-container); }
+.fs-rail-logo { display: flex; align-items: center; justify-content: center; padding: var(--spacing-200); width: 100%; box-sizing: border-box; }
+.fs-rail-menu { flex: 1; min-height: 0; margin: 0; padding: var(--spacing-150); list-style: none; display: flex; flex-direction: column; align-items: center; gap: var(--spacing-100); width: 100%; box-sizing: border-box; overflow: hidden; }
+.fs-rail-item { position: relative; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: none; border-radius: var(--border-radius-large, var(--border-radius-large)); box-sizing: border-box; }
+.fs-rail-item.is-on { background: var(--color-fill-semantic-info-mildest); border: 1px solid var(--color-fill-semantic-info-mild); }
+/* The three dots mark a sub-menu and run vertically (the design turns them a quarter turn). */
+.fs-rail-more { position: absolute; left: 41px; top: 15px; transform: rotate(90deg); }
+.fs-rail-foot { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-100); padding: var(--spacing-150); width: 100%; box-sizing: border-box; }
+.fs-rail-rule { display: block; width: 24px; height: 1px; background: var(--color-boundary-border-mildest); }
+.fs-rail-link { display: grid; place-items: center; width: 100%; height: 100%; border-radius: inherit; }
+.fs-rail-toggle { position: absolute; left: 53px; top: 56px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 12px; background: var(--color-fill-surface); filter: drop-shadow(2px 2px 4px var(--color-shadow-10)); }
+
+.fs-top { position: absolute; z-index: 20; left: var(--fs-rail); right: 0; top: 0; height: var(--fs-top); box-sizing: border-box; padding: 0 var(--spacing-200); display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-200); background: var(--color-fill-container); }
+.fs-top-left { display: flex; align-items: center; gap: var(--spacing-250); flex: 1 1 0; min-width: 0; height: 32px; }
+.fs-top-crumbs { display: flex; align-items: center; gap: var(--spacing-050); min-width: 0; }
+.fs-top-crumbs > :first-child { min-width: 0; }
+.fs-still { display: contents; }
+.fs-top-right { display: flex; align-items: center; gap: var(--spacing-300); flex: none; }
+.fs-top-search { display: flex; align-items: center; gap: var(--spacing-050); width: clamp(160px, 26vw, 380px); height: 32px; padding: 0 var(--spacing-100); box-sizing: border-box; border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--border-radius-medium); background: var(--color-fill-surface); font-size: 14px; line-height: 20px; letter-spacing: 0.04px; color: var(--color-text-placeholder); }
+.fs-top-search span { flex: 1; min-width: 0; }
+.fs-top-search kbd { padding: 0 var(--spacing-075); border-radius: var(--border-radius-xsmall); background: var(--color-fill-container); font: inherit; }
+.fs-top-icons { display: flex; align-items: center; gap: var(--spacing-200); }
+.fs-top-bell { position: relative; display: inline-flex; width: 20px; height: 20px; }
+.fs-top-bell i { position: absolute; left: 12px; top: 2px; width: 6px; height: 6px; border-radius: 50%; background: var(--color-fill-semantic-error); border: 1px solid var(--color-boundary-border-inverse); box-sizing: content-box; }
+.fs-top-avatar { width: 32px; height: 32px; border-radius: 100px; object-fit: cover; }
+
+/* Freshservice mode is tighter than standalone, so the navigation, the page and a panel fit side by side: a slimmer navigation and panel, and a little less air around the page. */
+.dsc.is-fs { --dsc-sidebar: 240px; }
+/* While a panel is open the navigation gives way first: the page keeps at least 720px, and the navigation takes whatever is left, between 200px and 240px. */
+.dsc.is-fs:has(.dsc-shell.is-assistant-open) { --dsc-sidebar: clamp(200px, calc(100vw - 1148px), 240px); }
+.dsc.is-fs .dsc-shell { --dsc-assistant: 360px; }
+.dsc.is-fs .dsc-shell.is-assistant-open .dsc-center-inner { --page-pad-x: 24px; }
+/* The navigation is white on the grey frame, so it stands off it; standalone keeps it grey. */
+.dsc.is-fs .dsc-sidebar { background: var(--color-fill-surface); }
+/* From 1280px the panel is a real column here (standalone floats it below 1416px), so the navigation and the page both stay in view. */
+@media (min-width: 1280px) and (max-width: 1415px) {
+  .dsc.is-fs .dsc-shell.is-assistant-open { grid-template-columns: var(--dsc-sidebar) minmax(0, 1fr) var(--dsc-assistant); }
+  .dsc.is-fs .dsc-dock { display: block; min-width: 0; height: 100%; overflow: clip; overflow-clip-margin: 10px; }
+  .dsc.is-fs .dsc-dock > .dsc-assistant { position: static; inset: auto; z-index: auto; width: var(--dsc-assistant); box-shadow: var(--shadow-sm); }
+}
+
+/* A phone already has its own top bar: the frame stays out of the way. */
+@media (max-width: 640px) {
+  .fs-rail, .fs-top { display: none; }
+  .dsc.is-fs { --fs-rail: 0px; --fs-top: 0px; padding: 0; }
+  .dsc.is-fs .dsc-shell { padding: var(--spacing-150) var(--spacing-100); }
+}
+/* On a narrower window the breadcrumb gets the room: a smaller search box and tighter gaps. */
+@media (max-width: 1280px) {
+  .fs-top { gap: var(--spacing-150); padding: 0 var(--spacing-150); }
+  .fs-top-left { gap: var(--spacing-150); }
+  .fs-top-right { gap: var(--spacing-200); }
+  .fs-top-search { width: clamp(120px, 16vw, 200px); }
+  .fs-top-icons { gap: var(--spacing-150); }
+}
+
+/* Standalone to Freshservice and back: the page changes in one step. Without this the grid columns and margins ease over 0.42s and the content drifts about 8px sideways. */
+.dsc.is-switching, .dsc.is-switching * { transition: none !important; }
+
+.fs-top-search { font: inherit; text-align: left; cursor: text; }
+.fs-top-search:focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .fs-top-search:hover { border-color: var(--color-boundary-border-mild, var(--color-boundary-border-mildest)); } }
+.fs-top-right > .fs-still { display: contents; }

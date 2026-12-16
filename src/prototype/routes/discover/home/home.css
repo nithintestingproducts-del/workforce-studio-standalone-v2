@@ -1,0 +1,100 @@
+/*
+  Home (/discover/overview).
+
+  The page itself is styled by overview/ (overview.css, before.css, after.css).
+  What is left here: the shared `Swap` crossfade, the page gap, and the small
+  pieces of the page's own Modal and Sheet content. Tokens only.
+*/
+
+.dsc-studio-home {
+  gap: var(--sp-6);
+}
+
+/* Old and new text share one grid cell, so they crossfade in place and never jump. */
+.dsc-hm-swap {
+  display: inline-grid;
+}
+
+.dsc-hm-swap > * {
+  grid-area: 1 / 1;
+}
+
+/* ---- "Start your crew" summary (Modal) -------------------------------------------- */
+
+.dsc-hm-kv {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.dsc-hm-kv > div {
+  display: grid;
+  grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
+  gap: var(--sp-4);
+  padding: var(--sp-3) 0;
+  border-top: 1px solid var(--line);
+}
+
+.dsc-hm-kv > div:first-child {
+  border-top: 0;
+}
+
+.dsc-hm-kv dt {
+  color: var(--text-muted);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.dsc-hm-kv dd {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-body);
+}
+
+/* ---- Help article and "How we calculate this" (Sheet) ------------------------------ */
+
+.dsc-hm-sheet-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-2);
+  color: var(--text-muted);
+  font-size: var(--fs-body);
+}
+
+.dsc-hm-sheet-title {
+  margin: 0 0 var(--sp-3);
+  color: var(--text-strong);
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-lead);
+}
+
+.dsc-hm-sheet-list {
+  margin: 0 0 var(--sp-3);
+  padding-left: var(--sp-5);
+}
+
+.dsc-hm-sheet-list li {
+  margin-bottom: var(--sp-2);
+}
+
+.dsc-hm-sheet-video {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-3);
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-panel);
+  background: var(--wash);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text-muted);
+  font-size: var(--fs-body);
+}
+
+.dsc-hm-sheet-actions {
+  margin-top: var(--sp-5);
+}

@@ -1,0 +1,124 @@
+/* Drag handle: hidden until the row, section or widget is hovered (or the grip has focus). Dew tokens only. */
+.ovl-sort, .dsh-widget { position: relative; }
+.ovl-grip {
+  position: absolute; z-index: 3; top: var(--spacing-150); left: -26px; width: 22px; height: 28px;
+  display: grid; place-items: center; border-radius: 8px; cursor: grab; touch-action: none; user-select: none;
+  color: var(--color-text-secondary); opacity: 0; transition: opacity 0.14s var(--ease-out, ease-out), background 0.14s var(--ease-out, ease-out);
+}
+.dsh-widget > .ovl-grip { top: var(--spacing-150); left: var(--spacing-050); }
+.ovl-grip:active { cursor: grabbing; }
+.ovl-grip:focus-visible { opacity: 1; outline: 2px solid var(--color-boundary-brand); outline-offset: 1px; }
+@media (hover: none) { .ovl-grip { opacity: 0.55; } }
+@media (hover: hover) and (pointer: fine) {
+  [data-reorder]:hover > .ovl-grip { opacity: 0.8; }
+  [data-reorder] > .ovl-grip:hover { opacity: 1; background: var(--color-fill-container); }
+}
+@media (max-width: 960px) { .ovl-sort > .ovl-grip { left: var(--spacing-050); top: var(--spacing-050); background: var(--color-fill-surface); } }
+@media (prefers-reduced-motion: reduce) { .ovl-grip { transition: none; } }
+
+/* While dragging: the picked item fades, and a line marks where it will land. */
+[data-reorder][data-dragging] { opacity: 0.45; }
+[data-reorder][data-drop] { box-shadow: 0 -3px 0 0 var(--color-fill-brand); }
+[data-reorder][data-drop='after'] { box-shadow: 0 3px 0 0 var(--color-fill-brand); }
+
+/* My dashboard */
+.dsh { display: grid; gap: var(--spacing-200); }
+.dsh .ovl-cardhead { margin-bottom: 0; }
+.dsh-tools { display: flex; align-items: center; gap: var(--spacing-100); }
+.dsh-empty { padding: var(--spacing-400); border: 1px dashed var(--color-boundary-border-mild, var(--color-boundary-border-mildest)); border-radius: 20px; text-align: center; color: var(--color-text-secondary); font-size: 14px; line-height: 1.5; }
+.dsh-empty p { margin: 0 auto; max-width: 520px; }
+.dsh-empty b { color: var(--color-text-primary); }
+.dsh-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-200); }
+.dsh-widget { grid-column: span 1; display: grid; align-content: start; gap: var(--spacing-100); min-width: 0; padding: var(--spacing-250) var(--spacing-300) var(--spacing-250) var(--spacing-400); background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-mildest); border-radius: 20px; box-shadow: var(--shadow-sm); }
+.dsh-widget.is-full { grid-column: 1 / -1; }
+.dsh-whead { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-150); min-height: 28px; }
+.dsh-whead h3 { margin: 0; font-size: 16px; line-height: 24px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); overflow-wrap: anywhere; }
+.dsh-wtools { display: flex; align-items: center; gap: var(--spacing-050); flex: none; }
+.dsh-title-input { flex: 1; min-width: 0; font: inherit; font-size: 16px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); padding: var(--spacing-050) var(--spacing-100); border: 1px solid var(--color-boundary-border-mild, var(--color-boundary-border-mildest)); border-radius: 8px; background: var(--color-fill-surface); }
+.dsh-title-input:focus { outline: 2px solid var(--color-boundary-brand); outline-offset: 1px; }
+/* Inside a widget the card is the widget: no second border or shadow. */
+.dsh-widget .ask-card.is-widget { padding: 0; border: 0; box-shadow: none; background: none; }
+.dsh-widget .ask-metricswrap { min-width: 0; }
+@media (max-width: 760px) { .dsh-grid { grid-template-columns: minmax(0, 1fr); } .dsh-widget.is-full { grid-column: auto; } }
+
+/* The copilot: a column of the page layout beside the Overview (like Conversations on the left), so the page squeezes rather than being covered. */
+.dsh-copilot {
+  position: sticky; top: 0; flex: none; box-sizing: border-box; width: min(var(--dsh-w, 480px), 60%); align-self: flex-start;
+  height: calc(100dvh - var(--fs-top, 0px) - 64px); display: grid; grid-template-rows: auto 1fr;
+  background: var(--color-fill-surface); border-left: 1px solid var(--color-boundary-border-mildest);
+}
+.dsh-copilot-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-150); padding: var(--spacing-250) var(--spacing-250) var(--spacing-200); border-bottom: 1px solid var(--color-boundary-border-mildest); }
+.dsh-copilot-head h2 { margin: 0; font-size: 16px; line-height: 24px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.dsh-copilot-head p { margin: var(--spacing-050) 0 0; font-size: var(--fs-body-sm, 13px); line-height: 1.45; color: var(--color-text-secondary); }
+.dsh-copilot-body { overflow: auto; padding: var(--spacing-250) var(--spacing-250) 0; min-height: 0; }
+.dsh-copilot .ask { min-height: 100%; }
+.dsh-copilot .ask-spacer { height: 12vh; }
+.dsh-copilot .ask-bubble { max-width: 90%; }
+.dsh-copilot .ask-tablewrap table { min-width: 720px; }
+.dsh-copilot .ask-dock { padding-bottom: var(--spacing-250); }
+.dsh-copilot .ask-metrics { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+@media (max-width: 900px) { .dsh-copilot { position: fixed; z-index: 40; top: 0; right: 0; bottom: 0; height: auto; width: min(var(--dsh-w, 480px), 100vw); box-shadow: -12px 0 32px rgba(18, 51, 76, 0.14); } }
+
+/* Keep the thread inside the column: a chart or table scrolls or shrinks, it never pushes the column wider. */
+.dsh-copilot .ask { grid-template-columns: minmax(0, 1fr); }
+.dsh-copilot .ask-thread, .dsh-copilot .ask-pair, .dsh-copilot .ask-turn, .dsh-copilot .ask-body { min-width: 0; }
+.dsh-empty { display: grid; gap: var(--spacing-200); justify-items: center; }
+.dsh-copilot .ask-turn.is-assistant { grid-template-columns: 32px minmax(0, 1fr); }
+.dsh-copilot .ask-metrics { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+.dsh-copilot .ask-body { grid-template-columns: minmax(0, 1fr); }
+
+/* The drag edge on the panel's left side: a wide hit area with a thin line that shows on hover, focus and while dragging. */
+.dsh-copilot { grid-template-columns: minmax(0, 1fr); }
+.dsh-resize { position: absolute; z-index: 4; top: 0; bottom: 0; left: -4px; width: 9px; cursor: col-resize; touch-action: none; }
+.dsh-resize::after { content: ''; position: absolute; top: 0; bottom: 0; left: 4px; width: 2px; background: transparent; transition: background 0.14s var(--ease-out, ease-out); }
+.dsh-resize:focus-visible { outline: none; }
+.dsh-resize:focus-visible::after, body.dsh-resizing .dsh-resize::after { background: var(--color-fill-brand); }
+@media (hover: hover) and (pointer: fine) { .dsh-resize:hover::after { background: var(--color-fill-brand); } }
+body.dsh-resizing { cursor: col-resize; user-select: none; }
+@media (prefers-reduced-motion: reduce) { .dsh-resize::after { transition: none; } }
+
+/* Copilot: the card's tools stay on one row, and the composer is compact. "Add to My dashboard" sits under the card, not inside it. */
+.dsh-copilot .ask-cardhead { flex-direction: column; align-items: stretch; gap: var(--spacing-150); }
+.dsh-copilot .ask-cardtools { width: 100%; flex-wrap: nowrap; align-items: center; gap: var(--spacing-100); }
+.dsh-copilot .ask-card { padding: var(--spacing-200); gap: var(--spacing-150); }
+.dsh-copilot .ask-dock .ovl-ask { min-height: 44px; padding: var(--spacing-050) var(--spacing-050) var(--spacing-050) var(--spacing-200); border-radius: 14px; box-shadow: var(--shadow-sm); }
+.dsh-copilot .ask-composer textarea { font-size: 14px; line-height: 20px; padding: var(--spacing-100) 0; }
+.dsh-copilot .ask-dock .ovl-ask button { width: 36px; height: 36px; border-radius: 10px; }
+.dsh-copilot .ask-dock .ovl-note { font-size: var(--fs-body-sm, 13px); line-height: 1.4; }
+
+/* Copilot empty state: centred, one line of copy, six prompts to tap. */
+.dsh-copilot-head { align-items: center; }
+.dsh-empty-state { display: grid; justify-items: center; text-align: center; gap: var(--spacing-100); padding: min(12vh, 96px) 0 var(--spacing-200); }
+.dsh-empty-mark { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; color: #fff; margin-bottom: var(--spacing-100);
+  background: linear-gradient(135deg, var(--color-fill-semantic-highlight-bold), var(--color-fill-semantic-info-bold)); box-shadow: var(--shadow-sm); }
+.dsh-empty-state h3 { margin: 0; font-size: 20px; line-height: 1.3; font-weight: var(--font-weight-semi-bold); letter-spacing: -0.015em; color: var(--color-text-primary); text-wrap: balance; }
+.dsh-empty-state p { margin: 0; font-size: 14px; color: var(--color-text-secondary); }
+.dsh-prompts { margin-top: var(--spacing-250); width: 100%; max-width: 440px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-100); }
+.dsh-prompt { display: flex; align-items: center; gap: var(--spacing-125, 10px); text-align: left; padding: var(--spacing-125, 10px) var(--spacing-150); min-height: 56px; box-sizing: border-box; font: inherit; font-size: 13.5px; line-height: 1.3; font-weight: var(--font-weight-medium, 500); color: var(--color-text-primary);
+  background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-mildest); border-radius: 14px; cursor: pointer; transition: border-color 0.14s var(--ease-out, ease-out), box-shadow 0.14s var(--ease-out, ease-out), transform 0.1s var(--ease-out, ease-out); }
+.dsh-prompt-ico { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; color: var(--color-text-brand); background: color-mix(in srgb, var(--color-fill-brand) 10%, var(--color-fill-surface)); }
+.dsh-prompt:active { transform: scale(0.98); }
+.dsh-prompt:focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .dsh-prompt:hover { border-color: var(--color-fill-brand); box-shadow: var(--shadow-sm); } }
+@media (max-width: 420px) { .dsh-prompts { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .dsh-prompt { transition: none; } }
+
+/* Element picker: outline what the pointer is over, keep the pick outlined, and show it as a chip in the box. */
+[data-pick-hover] { outline: 2px solid var(--color-fill-brand); outline-offset: 3px; border-radius: 14px; }
+[data-picked] { outline: 2px solid var(--color-fill-brand); outline-offset: 3px; border-radius: 14px; box-shadow: 0 0 0 7px color-mix(in srgb, var(--color-fill-brand) 14%, transparent); }
+html.is-picking, html.is-picking * { cursor: crosshair !important; }
+html.is-picking [data-pick-ui], html.is-picking [data-pick-ui] * { cursor: auto !important; }
+html.is-picking [data-pick-ui] button, html.is-picking [data-pick-ui] button * { cursor: pointer !important; }
+.dsh-head-actions { display: flex; align-items: center; gap: var(--spacing-100); }
+.dsh-pickbtn { display: inline-flex; align-items: center; gap: var(--spacing-075, 6px); padding: 5px var(--spacing-150); font: inherit; font-size: 12.5px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-mild, var(--color-boundary-border-mildest)); border-radius: 999px; cursor: pointer; }
+.dsh-pickbtn.is-on { color: var(--color-text-brand); border-color: var(--color-fill-brand); background: color-mix(in srgb, var(--color-fill-brand) 10%, var(--color-fill-surface)); }
+.dsh-pickbtn:focus-visible { outline: 2px solid var(--color-boundary-focus, var(--color-fill-brand)); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .dsh-pickbtn:hover { background: var(--color-fill-container); } .dsh-pickbtn.is-on:hover { background: color-mix(in srgb, var(--color-fill-brand) 14%, var(--color-fill-surface)); } }
+.dsh-pickhint { margin: 0; padding: var(--spacing-100) var(--spacing-250); font-size: 12.5px; color: var(--color-text-brand); background: color-mix(in srgb, var(--color-fill-brand) 8%, var(--color-fill-surface)); border-bottom: 1px solid var(--color-boundary-border-mildest); }
+.ovl-ask:has(.ask-chiprow) { flex-wrap: wrap; row-gap: 0; padding-top: var(--spacing-100); }
+.ask-chiprow { flex: 0 0 100%; display: flex; padding: 0 0 var(--spacing-050); }
+.ask-chip { max-width: 100%; display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px 3px 9px; border-radius: 999px; font-size: 12.5px; color: var(--color-text-secondary); background: var(--color-fill-container); }
+.ask-chip b { min-width: 0; font-weight: var(--font-weight-semi-bold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ask-chip button { flex: none; width: 18px; height: 18px; display: grid; place-items: center; padding: 0; font: inherit; font-size: 15px; line-height: 1; color: inherit; background: none; border: 0; border-radius: 50%; cursor: pointer; }
+.ask-chip button:focus-visible { outline: 2px solid var(--color-boundary-focus, var(--color-fill-brand)); }
+@media (hover: hover) and (pointer: fine) { .ask-chip button:hover { background: color-mix(in srgb, var(--color-fill-brand) 18%, transparent); } }

@@ -1,0 +1,219 @@
+/* The crew tree (CrewTree.tsx): a Classic spine and a By levels row, the same nodes in both. */
+.ct-classic, .ct-levels {
+  --ct-ink: var(--color-text-primary);
+  --ct-mute: var(--color-text-secondary);
+  --ct-line: var(--color-boundary-border-mildest);
+  --ct-wire: #CDD3DC;
+  --ct-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---- A card --------------------------------------------------------------- */
+.ct-card {
+  position: relative; box-sizing: border-box; display: flex; align-items: center; gap: var(--spacing-150); min-width: 0;
+  padding: var(--spacing-150) 14px; border: 1px solid var(--ct-line); border-radius: 12px; background: var(--color-fill-surface);
+  color: var(--ct-ink); text-decoration: none;
+  transition: border-color 0.2s var(--ct-ease), box-shadow 0.2s var(--ct-ease), transform 0.2s var(--ct-ease);
+}
+a.ct-card:focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: 2px; }
+.ct-copy { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: var(--spacing-025); }
+.ct-copy b { font-size: 14px; font-weight: 650; line-height: 1.3; letter-spacing: -0.005em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ct-copy small { font-size: 12px; line-height: 1.4; color: var(--ct-mute); }
+.ct-mark { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--border-radius-large); background: color-mix(in srgb, var(--ct-tint, var(--color-fill-surface)) 11%, var(--color-fill-surface)); }
+
+.ct-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--color-text-placeholder); }
+.ct-dot.is-live { background: var(--color-fill-semantic-success-bold); }
+.ct-dot.is-ready { background: var(--color-fill-brand); }
+.ct-dot.is-setup { background: var(--color-fill-surface); box-shadow: inset 0 0 0 2px var(--color-boundary-border); }
+.ct-mark .ct-dot { position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; border: 2px solid var(--color-boundary-border-inverse); box-sizing: border-box; }
+.ct-mark .ct-dot.is-setup { box-shadow: inset 0 0 0 2px var(--color-boundary-border); }
+
+.ct-tag { flex: none; padding: var(--spacing-025) var(--spacing-100); border-radius: var(--border-radius-circular); background: var(--color-fill-container); color: var(--ct-mute); font-size: 12px; font-style: normal; font-weight: var(--font-weight-semi-bold); line-height: 18px; white-space: nowrap; }
+.ct-tag.is-off { background: transparent; box-shadow: inset 0 0 0 1px var(--color-boundary-border-mild); }
+.ct-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.ct-card.is-off { background: var(--color-fill-container); border-style: dashed; }
+.ct-card.is-off :is(.ct-mark, .ct-art, .ct-copy) { opacity: 0.55; filter: grayscale(1); }
+/* Not ready yet: only the mark and the words go quiet. The border, the switch's place and the action row (the way to finish) stay as they are. */
+.ct-card.is-muted :is(.ct-mark, .ct-copy) { opacity: 0.5; filter: grayscale(1); transition: opacity 200ms var(--ease-out), filter 200ms var(--ease-out); }
+
+@media (hover: hover) and (pointer: fine) {
+  a.ct-card:hover { border-color: var(--color-boundary-border-mild); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  a.ct-card:hover .ct-art > * { transform: scale(1.05); }
+}
+a.ct-card:active { transform: scale(0.985); }
+
+/* ---- Classic: a spine with a branch to each card ------------------------- */
+.ct-classic { --ct-x: 35px; display: flex; flex-direction: column; align-items: flex-start; }
+.ct-classic .ct-card { width: min(100%, 380px); }
+.ct-classic .ct-card.is-root { padding: var(--spacing-200) 18px var(--spacing-200) 14px; }
+.ct-classic .ct-card.is-root .ct-copy b { font-size: 15.5px; }
+.ct-spine-top { position: relative; display: flex; align-items: center; height: 40px; margin-left: calc(var(--ct-x) - 10px); }
+/* One unbroken line from the root down, behind the button, on the same x as the branches below. */
+.ct-spine-top::before { content: ''; position: absolute; left: 10px; top: 0; bottom: -1px; border-left: 2px solid var(--ct-wire); }
+.ct-toggle, .ct-knot { position: relative; z-index: 1; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mild); color: var(--ct-mute); }
+.ct-toggle { padding: 0; border: 0; cursor: pointer; transition: color 0.15s ease, box-shadow 0.15s ease; }
+.ct-knot { width: 10px; height: 10px; margin-left: var(--spacing-075); }
+.ct-toggle:focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .ct-toggle:hover { color: var(--ct-ink); box-shadow: inset 0 0 0 1px var(--color-boundary-border); } }
+.ct-toggle[aria-expanded='false'] + .ct-hidden-note, .ct-hidden-note { margin-left: 10px; font-size: 12px; color: var(--ct-mute); }
+.ct-spine-top:has(.ct-toggle[aria-expanded='false'])::before { bottom: 50%; }
+
+.ct-branches { width: 100%; margin: 0 0 0 var(--ct-x); padding: 0; list-style: none; }
+.ct-branches li { position: relative; display: flex; padding: var(--spacing-075) 0 var(--spacing-075) var(--spacing-800); }
+.ct-branches li::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ct-wire); }
+.ct-branches li:last-child::before { bottom: 50%; }
+.ct-branches li:first-child::before { top: -1px; }
+.ct-elbow { position: absolute; left: 0; top: 50%; width: 60px; height: 0; border-top: 2px solid var(--ct-wire); color: #A8B0BC; }
+.ct-branches li:last-child .ct-elbow { border-bottom-left-radius: 0; }
+.ct-arrow { position: absolute; right: -5px; top: -7px; }
+.ct-branches .ct-card { flex: 1; max-width: 380px; }
+
+/* ---- By levels: the root card over a row of portrait cards --------------- */
+.ct-levels { --ct-w: 184px; --ct-gap: 18px; --ct-drop: 24px; container-type: inline-size; display: flex; flex-direction: column; align-items: center; }
+.ct-level.is-root { position: relative; margin-bottom: calc(var(--ct-drop) * 2); }
+.ct-level.is-root::after { content: ''; position: absolute; left: 50%; bottom: calc(var(--ct-drop) * -1 - 1px); height: var(--ct-drop); border-left: 2px solid var(--ct-wire); transform: translateX(-1px); }
+.ct-level.is-kids { display: grid; grid-template-columns: repeat(var(--ct-n), minmax(0, var(--ct-w))); justify-content: center; gap: var(--ct-gap); width: 100%; margin: 0; padding: 0; list-style: none; }
+.ct-level.is-kids li { position: relative; display: flex; min-width: 0; }
+/* Each card draws its own drop and its share of the bar, so the wires follow the cards at any width. */
+.ct-level.is-kids li::before { content: ''; position: absolute; left: 50%; top: calc(var(--ct-drop) * -1); height: var(--ct-drop); border-left: 2px solid var(--ct-wire); transform: translateX(-1px); }
+.ct-level.is-kids li::after { content: ''; position: absolute; top: calc(var(--ct-drop) * -1); left: calc(var(--ct-gap) / -2); right: calc(var(--ct-gap) / -2); border-top: 2px solid var(--ct-wire); }
+.ct-level.is-kids li:first-child::after { left: 50%; }
+.ct-level.is-kids li:last-child::after { right: 50%; }
+
+.ct-card.is-portrait { width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: var(--spacing-075) var(--spacing-075) 10px; border-radius: 12px; }
+/* The portrait: a small Digit in the middle, with thin rings around it that follow its own outline and fade as they go out. The shape of the rings is set per Digit below. */
+.ct-art { --ab: color-mix(in srgb, var(--ct-tint, var(--color-fill-surface)) 9%, var(--color-fill-surface)); --rc: var(--ct-tint, #6a7a8c); position: relative; display: grid; place-items: center; aspect-ratio: 1 / 0.82; border-radius: 8px; overflow: hidden; background: var(--ab); }
+.ct-art::before { content: ""; position: absolute; left: 50%; top: 50%; width: var(--rw, 56px); height: var(--rh, 56px); transform: translate(-50%, -50%); border-radius: var(--rr, 34%); background: var(--ab);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--rc) 15%, transparent), 0 0 0 13px var(--ab),
+    0 0 0 14px color-mix(in srgb, var(--rc) 12%, transparent), 0 0 0 26px var(--ab),
+    0 0 0 27px color-mix(in srgb, var(--rc) 9%, transparent), 0 0 0 39px var(--ab),
+    0 0 0 40px color-mix(in srgb, var(--rc) 7%, transparent), 0 0 0 52px var(--ab),
+    0 0 0 53px color-mix(in srgb, var(--rc) 5%, transparent), 0 0 0 65px var(--ab),
+    0 0 0 66px color-mix(in srgb, var(--rc) 4%, transparent), 0 0 0 78px var(--ab),
+    0 0 0 79px color-mix(in srgb, var(--rc) 3%, transparent), 0 0 0 130px var(--ab); }
+.ct-art > * { position: relative; z-index: 1; }
+.ct-art[data-w="wc"] { --rr: 50% 16% 50% 50%; }
+.ct-art[data-w="tr"] { --rw: 66px; --rh: 44px; --rr: 10px; }
+.ct-art[data-w="sh"] { --rr: 40%; }
+.ct-art[data-w="hh"] { --rr: 22% 22% 14% 14%; }
+.ct-art[data-w="kc"] { --rw: 60px; --rh: 48px; --rr: 10px; }
+.ct-art[data-w="mc"] { --rr: 50%; }
+.ct-art[data-w="if"] { --rw: 52px; --rh: 56px; --rr: 50% 50% 26% 26% / 62% 62% 26% 26%; }
+.ct-art > * { transition: transform 0.3s var(--ct-ease); }
+.ct-card.is-portrait .ct-copy { padding: 10px var(--spacing-075) 0; }
+.ct-card.is-portrait .ct-copy small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.8em; }
+.ct-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-075); min-height: 22px; padding: var(--spacing-100) var(--spacing-075) 0; }
+.ct-state { display: inline-flex; align-items: center; gap: var(--spacing-075); font-size: 12px; font-weight: 550; color: var(--ct-mute); }
+
+/* Too narrow for one row: two columns under one bar. */
+@container (max-width: 600px) {
+  .ct-level.is-kids { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--ct-gap); padding-top: 0; }
+  .ct-level.is-kids li::before, .ct-level.is-kids li::after { display: none; }
+  .ct-level.is-kids { border-top: 2px solid var(--ct-wire); padding-top: var(--ct-drop); }
+  .ct-level.is-root { margin-bottom: var(--ct-drop); }
+  .ct-level.is-root::after { bottom: calc(var(--ct-drop) * -1); }
+}
+.ct-level.is-root .ct-card.is-portrait { width: var(--ct-w); }
+
+/* ---- Supporting: a worker on its own, below the ones doing the work ----- */
+/* Not on the tree: it takes no work from Concierge. It learns from the tickets the crew closes. */
+.ct-support { align-self: stretch; display: flex; flex-direction: column; gap: 14px; margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--ct-line); }
+.ct-support-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--spacing-050) 10px; margin: 0; }
+.ct-support-h b { font-size: 13px; font-weight: 650; color: var(--ct-ink); }
+.ct-support-h span { font-size: 12px; line-height: 1.45; color: var(--ct-mute); }
+.ct-support-row { display: flex; flex-wrap: wrap; gap: var(--ct-gap, var(--spacing-150)); margin: 0; padding: 0; list-style: none; }
+.ct-levels .ct-support { align-items: center; text-align: center; }
+.ct-levels .ct-support-h { justify-content: center; }
+.ct-levels .ct-support-row { justify-content: flex-start; text-align: left; width: calc(var(--ct-w) * 3 + var(--ct-gap) * 2); max-width: 100%; }
+.ct-levels .ct-support-row .ct-copy { text-align: left; }
+.ct-levels .ct-support-row li { width: var(--ct-w); }
+.ct-classic .ct-support { margin-top: 28px; }
+.ct-classic .ct-support-row li { width: min(100%, 380px); }
+.ct-classic .ct-support-row .ct-card { width: 100%; }
+
+/* ---- Entrance: the branches arrive after the root, in order -------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .ct-branches li, .ct-level.is-kids li, .ct-support-row li { animation: ct-in 0.42s var(--ct-ease) both; animation-delay: calc(80ms + var(--ct-i, 0) * 55ms); }
+}
+@keyframes ct-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* ---- The Crews page ------------------------------------------------------ */
+.cw-page { display: flex; flex-direction: column; gap: 28px; }
+.cw-stage { padding: var(--spacing-500) var(--spacing-300) 44px; border: 1px solid var(--color-boundary-border-mildest); border-radius: 12px; background-color: var(--color-fill-surface); background-image: radial-gradient(var(--color-fill-semantic-success-mildest) 1px, transparent 1px); background-size: 18px 18px; }
+.cw-stage.is-classic { padding: var(--spacing-400) var(--spacing-400) 36px; }
+.cw-rows { margin: 0; padding: 0; list-style: none; border: 1px solid var(--color-boundary-border-mildest); border-radius: 12px; background: var(--color-fill-surface); overflow: hidden; }
+.cw-rows li + li { border-top: 1px solid var(--color-boundary-border-mildest); }
+.cw-rows a { display: grid; grid-template-columns: 40px minmax(0, 1fr) 120px 110px 16px; align-items: center; gap: 14px; padding: 14px 18px; color: var(--color-text-primary); text-decoration: none; transition: background-color 0.15s ease; }
+.cw-rows a:focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { .cw-rows a:hover { background: var(--color-fill-container); } }
+.cw-rows .ct-copy b { white-space: normal; }
+.cw-rows .ct-tag { justify-self: start; }
+.cw-rows svg { color: #A8B0BC; }
+@media (max-width: 640px) {
+  .cw-stage, .cw-stage.is-classic { padding: var(--spacing-250) 14px var(--spacing-300); }
+  .cw-rows a { grid-template-columns: 40px minmax(0, 1fr) 16px; }
+  .cw-rows a > :is(.ct-tag, .ct-state) { display: none; }
+}
+
+/* ---- Marketplace: the same cards, on shelves, one horizontal row each ------ */
+.cw-market { --ct-ink: var(--color-text-primary); --ct-mute: var(--color-text-secondary); --ct-line: var(--color-boundary-border-mildest); --ct-ease: cubic-bezier(0.22, 1, 0.36, 1); display: flex; flex-direction: column; gap: var(--spacing-400); }
+.cw-shelf-h h2 { margin: 0; font-size: 18px; line-height: 24px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.cw-shelf-h p { margin: 2px 0 0; font-size: 14px; color: var(--color-text-secondary); }
+.cw-shelf-row { list-style: none; margin: var(--spacing-200) 0 0; padding: 4px 4px var(--spacing-150); display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x proximity; }
+.cw-shelf-row li { flex: none; width: 184px; scroll-snap-align: start; }
+.cw-shelf-row .ct-card.is-portrait { height: 100%; }
+
+/* A role Tag beside the worker's name. */
+.ct-copy b { display: flex; align-items: center; gap: var(--spacing-100); }
+.ct-copy b > span:first-child:not([class]) { min-width: 0; }
+
+/* ---- The worker you were sent here for: "this one" ------------------------------------------------------------------------------------ */
+/* Apple's order: arrive, one focused beat, release. Nothing plays until the page adds .is-focus to the crew (after the card has opened and
+   scrolled). Arrivals ease out, travel eases in and out, the lift is a small spring, the release is gentle. Dew's brand blue only.
+   Timed from .is-focus: dim and lift at 0, the trace from 120ms for 1200ms, two pings from 1300ms, release when .is-focus goes. */
+.dp-crew .ct-card { transition: opacity 500ms cubic-bezier(0.25, 0.1, 0.25, 1), border-color 500ms cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 500ms cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.2s var(--ct-ease); }
+
+/* 1. The others step back, smoothly, and come back the same way. */
+.dp-crew.is-focus .ct-card:not(.is-pick) { opacity: 0.45; transition-duration: 400ms; transition-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+
+/* 2. The card lifts on a small spring, its border and glow come up in brand blue, and fade out on release. */
+.dp-crew.is-focus .ct-card.is-pick {
+  z-index: 1;
+  border-color: color-mix(in srgb, var(--color-fill-brand) 45%, var(--ct-line));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-fill-brand) 35%, transparent), 0 12px 28px -14px color-mix(in srgb, var(--color-fill-brand) 45%, transparent);
+  animation: ct-lift 560ms cubic-bezier(0.34, 1.36, 0.64, 1) both;
+}
+@keyframes ct-lift { 0% { transform: none; } 40% { transform: translateY(-3px) scale(1.01); } 100% { transform: none; } }
+
+/* 3. The trace: one lap of the card's real outline at an even speed, clockwise from the top left. Each stroke's dash ends at the same point
+   (offset = its length, moving by 100), so the head leads and the tail fades out behind it. */
+.ct-trace { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; opacity: 0; }
+.ct-trace rect { x: 0.5px; y: 0.5px; width: calc(100% - 1px); height: calc(100% - 1px); rx: 11.5px; ry: 11.5px; fill: none; stroke: var(--color-fill-brand); stroke-linecap: round; }
+.ct-trace .is-tail { stroke-width: 2px; stroke-opacity: 0.18; stroke-dasharray: 30 70; stroke-dashoffset: 30; }
+.ct-trace .is-mid { stroke-width: 2px; stroke-opacity: 0.45; stroke-dasharray: 14 86; stroke-dashoffset: 14; }
+.ct-trace .is-head { stroke-width: 2.5px; stroke-opacity: 1; stroke-dasharray: 5 95; stroke-dashoffset: 5; }
+.dp-crew.is-focus .ct-card.is-pick .ct-trace { animation: ct-trace-show 1200ms cubic-bezier(0.45, 0, 0.55, 1) 120ms both; }
+.dp-crew.is-focus .ct-card.is-pick .ct-trace .is-tail { animation: ct-run-30 1200ms cubic-bezier(0.45, 0, 0.55, 1) 120ms both; }
+.dp-crew.is-focus .ct-card.is-pick .ct-trace .is-mid { animation: ct-run-14 1200ms cubic-bezier(0.45, 0, 0.55, 1) 120ms both; }
+.dp-crew.is-focus .ct-card.is-pick .ct-trace .is-head { animation: ct-run-5 1200ms cubic-bezier(0.45, 0, 0.55, 1) 120ms both; }
+@keyframes ct-trace-show { 0% { opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ct-run-30 { from { stroke-dashoffset: 30; } to { stroke-dashoffset: -70; } }
+@keyframes ct-run-14 { from { stroke-dashoffset: 14; } to { stroke-dashoffset: -86; } }
+@keyframes ct-run-5 { from { stroke-dashoffset: 5; } to { stroke-dashoffset: -95; } }
+
+/* 4. As the trace lands, the switch pings twice: strong while it grows, then it lets go. Only a switch that can be used. */
+.dp-crew.is-focus .ct-card.is-pick [role="switch"][aria-checked="false"]:not([disabled]) { border-radius: var(--border-radius-circular); animation: ct-ping 800ms cubic-bezier(0, 0, 0.2, 1) 1300ms 2 both; }
+@keyframes ct-ping {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-fill-brand) 60%, transparent); }
+  45% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-fill-brand) 35%, transparent); }
+  100% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--color-fill-brand) 0%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dp-crew .ct-card { transition: none; }
+  .dp-crew.is-focus .ct-card:not(.is-pick) { opacity: 1; }
+  .dp-crew.is-focus .ct-card.is-pick { animation: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-fill-brand) 45%, transparent); border-color: var(--color-fill-brand); }
+  .ct-trace { display: none; }
+  .dp-crew.is-focus .ct-card.is-pick [role="switch"] { animation: none; }
+}

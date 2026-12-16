@@ -1,0 +1,97 @@
+---
+description: {{LIBRARY_DISPLAY_NAME}} UI Component Documentation Rules
+globs:
+alwaysApply: false
+---
+
+# {{LIBRARY_DISPLAY_NAME}} UI Component Documentation Generator
+
+Scan this Storybook file, component(s) file(s), tests folder inside the component folder and generate a markdown file with below mentioned sections
+
+## Component Name
+
+## Description
+
+A clear 3-4 line description explaining:
+
+- What the component does
+- When to use it
+- Key features/capabilities
+- Primary use cases
+- Understandable by LLMs and MCP clients to pick.
+
+## TypeScript Types
+
+Document all types/interfaces that consumers need to use the component and its subcomponents. Get all the types required for this component and its subcomponents. Imagine You're a consumer who's trying to use {ComponentName} component along with its subcomponent so in order for you to know what {ComponentName} accepts as props and what props its subcomponents accepts you need to have all the types to be in one place for reference. scan the types in {ComponentName}'s file and also subcomponents' file of {ComponentName} for types or **in the types file inside the component**.
+
+For each prop:
+
+- What it does and when to use it
+- Expected values and their impact
+- Required vs optional status
+- Example values showing common usage
+- Any constraints or dependencies
+
+All the component related type info will be finally be exported from `{{COMPONENTS_PACKAGE}}`.
+
+Do not:
+
+- Generate or infer types
+- Include private types (starting with \_)
+- Include story-specific types
+- Include internal implementation types
+
+## Setup
+
+1. Import styles:
+
+```typescript
+import '{{CSS_PATH}}';
+```
+
+2. Import component:
+
+```typescript
+import { ComponentName } from '{{COMPONENTS_PACKAGE}}';
+```
+
+## Examples
+
+Create usage examples by clubbing multiple use cases like prop variations with all the props for {ComponentName} component.
+Follow best coding practices.
+
+Create code that follows accessibility guidelines and uses the right accessibility props defined by components.
+
+Create ONE comprehensive example per distinct use case, with each example showing multiple props combined in practical ways. Focus on showing how different prop combinations work together in real-world scenario for example: default selection, disabled cases, prefix prop, suffix prop, type prop, sizes prop, formatting props, color prop, variant prop, accessibility props etc in single clubbed examples so we don't bloat examples. Put core features and props in one example component and not multiple components within one example component. Do not ever use comments `{/* some comment *}` or headings to merge variations in one example. Split examples whenever necessary in their own sections with heading and short description of what each example does. All the examples must show the import statements too required for creating that example. Focus on comprehensive usage rather than isolated prop demonstrations. Create examples that focuses more on this components use cases and use other components only as supporting components whenever required. This will be fed to LLMs in future when the user ask to build something that involves this component. This example will just act as the blueprint and then referring the types and prompt of user the LLMs will be able to create the required example prompted by a user. Do not pick components that start with `_something` those are private components and never exposed to consumer and meant for internal purposes.
+
+Ensure all examples and stories present in the *.stories.tsx for the components and examples in the component folder are covered in the knowledge base.
+
+If the component exposes render-prop, slot or style-override APIs, include an 'Advanced Customization' subsection with one consolidated example.
+
+If the component supports virtualisation / lazy-loading, document the performance-related props.
+
+Do this only for {ComponentName} component right now and save it under a directory {{DOCS_OUTPUT_PATH}}/{ComponentName}.md. Do not touch any other file/directory in this project.
+
+Please re-verify - component by component, example by example and check if all variants, types, examples are covered.
+
+## Usecases
+
+Focus on 2-3 detailed examples for the usecases that show:
+
+- Core functionality
+- Common prop combinations
+- Variants options
+- Real-world scenarios
+- Integration patterns
+- Create code that follows accessibility guidelines and uses the right accessibility props defined by components.
+
+List additional use cases without examples for LLM reference.
+
+Save the markdown file under {{DOCS_OUTPUT_PATH}}/{ComponentName}.md
+
+**Essential Setup Prerequisites**
+
+1. For all {{LIBRARY_NAME}} component / type imports: Use `{{COMPONENTS_PACKAGE}}`. They are exported as named exports.
+2. **Always** import types from only `{{COMPONENTS_PACKAGE}}` for types related to `{{LIBRARY_NAME}}`.
+
+ 

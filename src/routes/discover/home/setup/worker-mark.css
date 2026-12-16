@@ -1,0 +1,31 @@
+/* The shared worker avatar. White bold initials on the worker colour (every colour is 4.5:1 or better on white). Prefixed with .ps so a `span` rule in a parent card cannot recolour it. */
+.ps .ps-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 28%;
+  color: var(--ps-white);
+  font-weight: var(--font-weight-bold, 700);
+  line-height: 1;
+  letter-spacing: 0;
+  font-variant-numeric: normal;
+  user-select: none;
+}
+
+.ps .ps-mark--sm {
+  width: 22px;
+  height: 22px;
+  font-size: var(--ps-fs-12);
+}
+
+.ps .ps-mark--md {
+  width: 28px;
+  height: 28px;
+  font-size: var(--ps-fs-12);
+}
+
+.ps .ps-mark--lg {
+  width: 40px;
+  height: 40px;
+  font-size: var(--ps-fs-14);
+}

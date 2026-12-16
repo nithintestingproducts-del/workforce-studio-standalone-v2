@@ -1,0 +1,675 @@
+/*
+  Home overview, after launch: ValueStrip, WorkerShareCards, NextSteps (NudgeCard),
+  GrowCrew, OutcomesBars, FirstWeek. Builds on overview.css (.ovw-wash, .ovw-section,
+  .ovw-grid-3, .ovw-strip, .ovw-row). Dew tokens only. One 980px breakpoint.
+*/
+
+/* ---- Crew block: hero, "What your crew saved", "Who saved what" ------------------
+   One story, three tiers. 32px between tiers; 16px between a label row and its card.
+   The block ends with extra air so "What would help next" starts a new idea.      */
+
+.ovw-crew {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+  margin-bottom: var(--sp-2);
+}
+
+.ovw-saved {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+/* The label and the toggle share one centre line (the base row bottom-aligns for label + subtitle). */
+.ovw-saved-head {
+  align-items: center;
+}
+
+/* ---- Period toggle: one pill glides under 7, 30 and 90 ---------------------------- */
+
+/* Equal slots, so the pill only translates and never changes width mid-slide. */
+.ovw-period .ui-seg-option {
+  min-width: 76px;
+}
+
+/* beautifului.dev sidebar glide: 220ms on a strong ease-out, instead of the base ease-in-out. */
+.ovw-period.ui-seg.is-ready .ui-seg-pill {
+  transition-duration: 220ms;
+  transition-timing-function: var(--ease-out);
+}
+
+/* ---- Value strip -------------------------------------------------------------- */
+
+.ovw-value {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.ovw-value-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+/* Two text actions, one family: same 32px box, same radius, same quiet hover wash.
+   "See Value" leads (brand colour, semibold, arrow); "How we calculate this" is a footnote. */
+.ovw-value-links {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  /* The text, not the hover wash, lines up with the card's inner edge. */
+  margin-right: calc(-1 * var(--sp-3));
+}
+
+.ovw-link,
+.ovw-value .ovw-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  height: 32px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--r-control);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-decoration: none;
+  transition: background-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out);
+}
+
+.ovw-link {
+  color: var(--color-text-brand);
+  font-weight: var(--fw-semibold);
+}
+
+.ovw-value .ovw-quiet {
+  color: var(--text-muted);
+  font-weight: var(--fw-medium);
+}
+
+.ovw-link-arrow {
+  flex: none;
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+.ovw-link:focus-visible {
+  outline: 2px solid var(--color-boundary-brand);
+  outline-offset: 2px;
+}
+
+.ovw-link:active,
+.ovw-value .ovw-quiet:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ovw-link:hover,
+  .ovw-value .ovw-quiet:hover {
+    background-color: var(--color-fill-container);
+  }
+
+  .ovw-value .ovw-quiet:hover {
+    color: var(--text-strong);
+  }
+
+  .ovw-link:hover .ovw-link-arrow {
+    transform: translateX(2px);
+  }
+}
+
+/* Four tiles, one rhythm: label (13/20), value (32/36), note (12/16), 4px apart. A hairline divides them. */
+.ovw-strip > .ui-stat {
+  gap: var(--sp-1);
+}
+
+.ovw-value .ui-stat-label {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+}
+
+.ovw-value .ui-stat-value {
+  flex-wrap: wrap;
+  column-gap: var(--sp-2);
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+}
+
+@media (min-width: 981px) {
+  .ovw-strip {
+    gap: 0;
+  }
+
+  .ovw-strip > .ui-stat {
+    padding-left: var(--sp-5);
+    border-left: 1px solid var(--line);
+  }
+
+  .ovw-strip > .ui-stat:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* "↑ 16%" reads as a change: a small success chip on the value's baseline. */
+.ovw-value .ui-stat-delta {
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-pill);
+  background: var(--status-success-bg);
+  white-space: nowrap;
+}
+
+/* ---- Worker share cards --------------------------------------------------------- */
+
+.ovw-workers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+
+/* One card is a column: head, hours, bar, stats, action. The action sits at the bottom. */
+.ovw-worker {
+  container: ovw-worker / inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-3);
+}
+
+/* Where subgrid exists the three cards share five rows, so heads, bars and actions line up
+   across the row even when one head wraps or one stats line runs to two lines. */
+@supports (grid-template-rows: subgrid) {
+  .ovw-workers {
+    grid-template-rows: repeat(5, auto);
+  }
+
+  .ovw-worker {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--sp-3);
+    align-items: start;
+    justify-items: start;
+  }
+
+  .ovw-worker-head {
+    grid-row: 1;
+  }
+
+  .ovw-worker-big {
+    grid-row: 2;
+  }
+
+  .ovw-share {
+    grid-row: 3;
+  }
+
+  .ovw-worker-stats {
+    grid-row: 4;
+  }
+
+  .ovw-worker .ovw-worker-action {
+    grid-row: 5;
+    align-self: end;
+  }
+}
+
+.ovw-worker-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'icon name pill';
+  align-items: center;
+  column-gap: var(--sp-3);
+  width: 100%;
+  min-width: 0;
+}
+
+.ovw-worker-head .wa {
+  grid-area: icon;
+}
+
+.ovw-worker-head b {
+  grid-area: name;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-semibold);
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+
+.ovw-worker-status {
+  grid-area: pill;
+  justify-self: end;
+}
+
+/* Tight cards, or any worker "Live · with limits": name over pill, beside the icon. Every head in the
+   row switches together, so the three stay one height and the rows below line up. */
+.ovw-workers.has-limits .ovw-worker-head {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'icon name'
+    'icon pill';
+  row-gap: var(--sp-1);
+}
+
+.ovw-workers.has-limits .ovw-worker-status {
+  justify-self: start;
+}
+
+@container ovw-worker (max-width: 262px) {
+  .ovw-worker-head {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'icon name'
+      'icon pill';
+    row-gap: var(--sp-1);
+  }
+
+  .ovw-worker-status {
+    justify-self: start;
+  }
+}
+
+/* The sprite sits in a roomier tile so the glyph reads at its own size, with a hairline to hold the edge. */
+.ovw-worker .wa.is-md {
+  --wa-size: 40px;
+  border-radius: var(--r-card);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.ovw-worker-big {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-2);
+  margin: 0;
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-title);
+  color: var(--text-strong);
+}
+
+.ovw-worker-big small {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  font-weight: var(--fw-regular);
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+
+/* Volume and quality sit on their own lines, so a phrase is never split and no word is left alone.
+   The "·" between them is only for plain-text reading. */
+.ovw-worker-stats {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--text-muted);
+}
+
+.ovw-worker-stats .ovw-sep {
+  display: none;
+}
+
+/* The share bar: the track clips, the fill is a full-width pill that slides in from the left. */
+.ovw-share {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--surface-sunken);
+  overflow: hidden;
+}
+
+.ovw-share i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--color-fill-brand);
+  transition: transform var(--dur-enter) var(--ease-out);
+}
+
+/* "Open {worker}" is flush with the card text, and its box stretches to make the card one target. */
+.ovw-worker .ovw-worker-action,
+.ovw-worker .ovw-worker-action:is(:hover, :active, :focus-visible) {
+  height: 32px;
+  margin-top: var(--sp-1);
+  padding-inline: 0;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  outline: none;
+}
+
+.ovw-worker .ovw-worker-action::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-card);
+}
+
+.ovw-worker .ovw-worker-action svg {
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+/* Press: the card gives a little. Hover lift and its shadow layer come from .ui-card.is-interactive. */
+.ovw-worker.ui-card.is-interactive:active {
+  transform: scale(0.98);
+}
+
+/* The button's own ring is replaced by one on the whole card, because the whole card is the target. */
+.ovw-worker.ui-card:has(.ovw-worker-action:focus-visible) {
+  outline: 2px solid var(--color-boundary-brand);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ovw-worker:hover .ovw-worker-action svg {
+    transform: translateX(2px);
+  }
+}
+
+/* First visit only: cards rise 8px and fade in 48ms apart (280 + 2 x 48 = 376ms); each bar then fills. */
+@keyframes ovw-share-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+.ovw-workers.is-intro > .ovw-worker {
+  animation: m-enter var(--dur-enter) var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+.ovw-workers.is-intro .ovw-share i {
+  animation: ovw-share-in var(--dur-enter) var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * var(--stagger) + 120ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ovw-workers.is-intro > .ovw-worker {
+    animation: m-fade var(--dur-fade) var(--ease-out) backwards;
+    animation-delay: 0ms;
+  }
+
+  .ovw-workers.is-intro .ovw-share i {
+    animation: none;
+  }
+
+  .ovw-share i,
+  .ovw-link-arrow,
+  .ovw-worker .ovw-worker-action svg {
+    transition: none;
+  }
+
+  .ovw-worker.ui-card.is-interactive:hover,
+  .ovw-worker.ui-card.is-interactive:active,
+  .ovw-link:active,
+  .ovw-value .ovw-quiet:active,
+  .ovw-period .ui-seg-option:active {
+    transform: none;
+  }
+
+  .ovw-link:hover .ovw-link-arrow,
+  .ovw-worker:hover .ovw-worker-action svg {
+    transform: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .ovw-workers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- Bars (outcomes). Fill is a token; width is data -------------------------- */
+
+.ovw-bar {
+  width: 100%;
+  height: 12px;
+  border-radius: var(--r-pill);
+  background: var(--surface-sunken);
+  overflow: hidden;
+}
+
+.ovw-bar i {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--color-fill-brand);
+}
+
+.ovw-bar.is-success i {
+  background: var(--color-fill-semantic-success);
+}
+
+.ovw-bar.is-info i {
+  background: var(--color-fill-brand);
+}
+
+.ovw-bar.is-warning i {
+  background: var(--color-fill-semantic-warning);
+}
+
+.ovw-bar.is-neutral i {
+  /* Neutral grey (Dew's neutral-* fills are navy). */
+  background: var(--color-fill-base-bold);
+}
+
+/* ---- Next steps --------------------------------------------------------------- */
+
+.ovw-nudges {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.ovw-nudge {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.ovw-rank {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-pill);
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px var(--tint-line);
+  color: var(--color-text-brand);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-bold);
+}
+
+.ovw-nudge-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.ovw-eyebrow {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.ovw-nudge-copy b {
+  margin-top: 2px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-semibold);
+  color: var(--text-strong);
+}
+
+.ovw-nudge-copy p {
+  margin: 2px 0 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--text-muted);
+}
+
+.ovw-gain {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--status-success-fg);
+}
+
+/* ---- Grow your crew ----------------------------------------------------------- */
+
+.ovw-card-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Outcomes ----------------------------------------------------------------- */
+
+.ovw-outcomes {
+  display: flex;
+  flex-direction: column;
+}
+
+.ovw-outcome {
+  display: grid;
+  grid-template-columns: minmax(120px, 170px) minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2) 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-strong);
+}
+
+.ovw-outcome b {
+  text-align: right;
+  font-weight: var(--fw-semibold);
+}
+
+.ovw-outcomes-note {
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--text-muted);
+}
+
+/* ---- First week --------------------------------------------------------------- */
+
+.ovw-firstweek {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.ovw-firstweek-head h3,
+.ovw-today h4,
+.ovw-checklist h4 {
+  margin: 0;
+  color: var(--text-strong);
+}
+
+.ovw-firstweek-head h3 {
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-title);
+}
+
+.ovw-firstweek-head p {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-muted);
+}
+
+.ovw-firstweek-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--sp-8);
+}
+
+.ovw-today h4,
+.ovw-checklist h4 {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-semibold);
+}
+
+.ovw-today-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-4);
+  margin-top: var(--sp-3);
+}
+
+.ovw-checklist-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.ovw-checklist ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin: var(--sp-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ovw-checklist li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-strong);
+}
+
+.ovw-checklist li.is-done {
+  color: var(--text-muted);
+}
+
+.ovw-tick {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--r-pill);
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+  color: var(--color-text-on-brand);
+}
+
+.ovw-checklist li.is-done .ovw-tick {
+  background: var(--color-fill-semantic-success);
+  box-shadow: none;
+}
+
+/* ---- Narrow: 980px ------------------------------------------------------------ */
+
+@media (max-width: 980px) {
+  .ovw-nudge {
+    flex-wrap: wrap;
+  }
+
+  .ovw-outcome {
+    grid-template-columns: 110px minmax(0, 1fr) 48px;
+  }
+
+  .ovw-firstweek-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

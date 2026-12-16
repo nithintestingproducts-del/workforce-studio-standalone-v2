@@ -1,0 +1,128 @@
+/*
+  Setup Overview page shell: the label row, staggered reveal, loading and error.
+  Chapter styles live in the other setup-*.css files; tokens come from setup.css.
+*/
+
+/* ---- Label row: the "Example data" chip above the hero ------------------------------------ */
+
+.ps-top {
+  margin-bottom: var(--ps-sp-3);
+}
+
+/* ---- Reveal: sections fade up one after another on the first view --------------------- */
+
+.ps-reveal {
+  animation: ps-fade-up var(--ps-dur-slow) var(--ps-ease) both;
+  animation-delay: calc(var(--ps-i, 0) * 80ms);
+}
+
+/* ---- Jump target: focus lands on the heading, without a ring on a non-control --------- */
+
+.ps [tabindex='-1']:focus {
+  outline: none;
+}
+
+/* The toast sits in a live region; the region itself takes no space. */
+.ps-toast-region {
+  display: contents;
+}
+
+/* ---- Loading: the hero block and the closing bar (the chapters bring their own skeletons) -----
+   Each block has the height the real section measures, so nothing jumps when the page loads. ----- */
+
+.ps-hero-sk {
+  padding: var(--ps-sp-5) var(--ps-sp-5) var(--ps-sp-4);
+  margin-bottom: var(--ps-chapter-gap);
+}
+
+.ps-hero-sk__pill {
+  width: 200px;
+  height: 24px;
+  border-radius: var(--ps-radius-pill);
+}
+
+.ps-hero-sk__title {
+  width: min(640px, 90%);
+  height: 80px;
+  margin-top: var(--ps-sp-2);
+}
+
+.ps-hero-sk__lead {
+  width: min(560px, 80%);
+  height: 72px;
+  margin-top: var(--ps-sp-2);
+}
+
+.ps-hero-sk__demo {
+  height: 192px;
+  margin-top: var(--ps-sp-4);
+}
+
+.ps-hero-sk__facts {
+  height: 140px;
+  margin-top: var(--ps-sp-4);
+}
+
+.ps-sk--cta {
+  height: 96px;
+  border-radius: var(--ps-radius-card);
+}
+
+@media (max-width: 1000px) {
+  .ps-hero-sk__title {
+    height: 120px;
+  }
+
+  .ps-hero-sk__lead {
+    height: 96px;
+  }
+
+  .ps-hero-sk__demo {
+    height: 392px;
+  }
+
+  .ps-hero-sk__facts {
+    height: 396px;
+  }
+}
+
+@media (max-width: 820px) {
+  .ps-sk--cta {
+    height: 160px;
+  }
+}
+
+/* ---- Error ----------------------------------------------------------------------------- */
+
+.ps-error {
+  display: grid;
+  justify-items: start;
+  gap: var(--ps-sp-2);
+  padding: var(--ps-sp-5);
+}
+
+.ps .ps-error__title {
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+}
+
+.ps .ps-error__body {
+  max-width: 480px;
+  color: var(--ps-ink2);
+}
+
+@media (max-width: 560px) {
+  .ps-hero-sk {
+    padding: var(--ps-sp-3) var(--ps-sp-2);
+  }
+
+  .ps-error {
+    padding: var(--ps-sp-3) var(--ps-sp-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-reveal {
+    animation: none;
+  }
+}

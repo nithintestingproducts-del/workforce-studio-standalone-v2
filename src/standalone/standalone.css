@@ -1,0 +1,118 @@
+/* The standalone Studio reuses the Studio's own shell (discover.css) and setup checklist (launch.css).
+   Only the few pieces that checklist does not have live here. Dew tokens only. */
+
+.sa { height: 100%; }
+.sa-soon { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-secondary); }
+
+/* The page card already pads, so the checklist page keeps only the Studio's top space. */
+.sa-home { padding: var(--spacing-250) 0 var(--spacing-600); max-width: none; }
+
+/* A quiet text link in the Studio's brand blue. */
+.sa-link { padding: 0; border: 0; background: none; font: inherit; font-weight: var(--font-weight-medium); color: var(--color-text-brand); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .sa-link:hover { text-decoration: underline; } }
+
+.sa-articles { display: grid; gap: var(--spacing-100); justify-items: start; }
+.sa-articles ul { display: grid; gap: var(--spacing-050); padding: var(--spacing-150) var(--spacing-200); border-radius: var(--border-radius-large); background: var(--color-fill-container); width: 100%; box-sizing: border-box; font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); }
+.sa-more { color: var(--color-text-secondary); }
+
+.sa-digits { display: grid; gap: var(--spacing-100); }
+.sa-digit { display: flex; align-items: center; gap: var(--spacing-150); padding: var(--spacing-150); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--border-radius-large); }
+.sa-digit-pick { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--spacing-150); cursor: pointer; }
+.sa-digit-pick:active { transform: scale(0.99); }
+.sa-digit.is-on { border-color: var(--color-boundary-brand); background: var(--tint); }
+.sa-digit input { width: 16px; height: 16px; margin: 0; accent-color: var(--color-fill-brand); flex: none; }
+.sa-digit-copy { display: grid; gap: 2px; font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); }
+.sa-digit-copy b { font-size: var(--fs-body); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.sa-digit-copy span { color: var(--color-text-secondary); }
+
+.sa-run { display: grid; gap: var(--spacing-100); }
+.sa-run p { font-size: var(--fs-body-sm); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+
+.sa-cta { display: inline-flex; align-items: center; height: 32px; padding: 0 var(--spacing-200); border-radius: var(--border-radius-medium); background: var(--color-fill-brand); color: var(--color-text-inverse); font-size: var(--fs-body); font-weight: var(--font-weight-medium); text-decoration: none; }
+.sa-reset { margin-top: var(--spacing-300); text-align: center; font-size: var(--fs-body-sm); }
+
+@media (prefers-reduced-motion: reduce) { .sa * { transition: none !important; animation: none !important; } }
+
+/* The helpdesk switch wraps rather than run off the card at narrow widths. */
+.sa-home .ss-seg { flex-wrap: wrap; max-width: 100%; }
+
+/* The welcome, after eesel's Home: a warm greeting, one line under it, and the way into how Digits work at the right. */
+.sa-hello { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-200); margin-bottom: var(--spacing-200); }
+.sa-hello-title { font-size: var(--fs-display); line-height: var(--lh-display); font-weight: var(--fw-bold); color: var(--color-text-primary); }
+.sa-hello-sub { margin-top: var(--spacing-050); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-secondary); }
+.sa-how { margin-top: var(--spacing-500); scroll-margin-top: var(--spacing-200); }
+.sa-how .lc-goal-main { gap: var(--spacing-200); align-items: flex-start; }
+@media (max-width: 760px) { .sa-hello { flex-direction: column; } }
+
+/* The Meet pane sits in the shell's right-hand column, as Studio's does; this wrapper only passes the grid cell through. */
+.sa-dock { display: contents; }
+
+/* Studio's Digit shelves scroll sideways. Beside the details pane that hides cards, so here they wrap onto a new line. */
+.sa-digits-page .cw-shelf-row { flex-wrap: wrap; overflow: visible; }
+
+/* Settings is a button in the navigation that looks like every other item. */
+.sa-nav-btn { width: 100%; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; }
+.sa-example { margin-top: var(--spacing-200); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+
+/* ---- Settings dialog: sections on the left, the chosen one on the right (Claude, Cursor). ---- */
+.sd { width: min(880px, calc(100vw - 48px)) !important; max-width: none !important; padding: 0 !important; overflow: hidden; }
+.sd-shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); height: min(600px, calc(100vh - 96px)); }
+.sd-nav { background: var(--color-fill-container); border-right: 1px solid var(--color-boundary-border-mildest); padding: var(--spacing-250) var(--spacing-150); }
+.sd-nav-title { margin: 0 0 var(--spacing-150); padding: 0 var(--spacing-100); font-size: var(--fs-section); line-height: var(--lh-section); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.sd-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.sd-nav-item { display: flex; align-items: center; gap: var(--spacing-100); width: 100%; height: 34px; padding: 0 var(--spacing-100); border: 0; border-radius: var(--border-radius-medium); background: none; font: inherit; font-size: var(--fs-body); color: var(--color-text-secondary); text-align: left; cursor: pointer; }
+.sd-nav-item.is-on { background: var(--color-fill-surface); color: var(--color-text-primary); font-weight: var(--font-weight-medium); box-shadow: var(--shadow-xs); }
+@media (hover: hover) and (pointer: fine) { .sd-nav-item:not(.is-on):hover { color: var(--color-text-primary); background: color-mix(in srgb, var(--color-fill-surface) 60%, transparent); } }
+.sd-nav-item:focus-visible, .sd-close:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 1px; }
+.sd-panel { min-width: 0; display: flex; flex-direction: column; }
+.sd-panel-head { display: flex; justify-content: space-between; gap: var(--spacing-200); padding: var(--spacing-250) var(--spacing-300) var(--spacing-150); border-bottom: 1px solid var(--color-boundary-border-mildest); }
+.sd-panel-head h2 { margin: 0; font-size: var(--fs-lead); line-height: var(--lh-lead); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.sd-panel-head p { margin: 0; font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--color-text-secondary); }
+.sd-close { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 0; border-radius: var(--border-radius-medium); background: none; color: var(--color-text-secondary); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .sd-close:hover { background: var(--color-fill-container); } }
+.sd-panel-body { flex: 1; overflow: auto; padding: var(--spacing-100) var(--spacing-300) var(--spacing-300); animation: sd-in 160ms ease-out; }
+@keyframes sd-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.sd-row { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-300); padding: var(--spacing-200) 0; border-bottom: 1px solid var(--color-boundary-divider-mildest); }
+.sd-row-copy { min-width: 0; }
+.sd-row-title { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
+.sd-row-line { margin: 0; font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--color-text-secondary); }
+.sd-row-control { flex: none; min-width: 0; display: flex; justify-content: flex-end; }
+.sd-select { width: 220px; }
+.sd-select.is-sm { width: 140px; }
+.sd-value { font-size: var(--fs-body); color: var(--color-text-primary); }
+.sd-group { margin: var(--spacing-250) 0 0; font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--font-weight-medium); color: var(--color-text-secondary); }
+.sd-head-row { display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-150) 0; }
+.sd-people { list-style: none; margin: 0; padding: 0; }
+.sd-people li { display: flex; align-items: center; gap: var(--spacing-150); padding: var(--spacing-150) 0; border-bottom: 1px solid var(--color-boundary-divider-mildest); }
+.sd-people li > :last-child { margin-left: auto; }
+.sd-avatar { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--border-radius-circular); background: var(--tint); color: var(--color-text-brand); font-weight: var(--font-weight-semi-bold); font-size: var(--fs-body-sm); }
+.sd-person { display: grid; font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); }
+.sd-person b { font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
+.sd-person small { font-size: var(--fs-caption); color: var(--color-text-secondary); }
+.sd-roles { margin: var(--spacing-250) 0 0; display: grid; gap: var(--spacing-075); font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); }
+.sd-roles div { display: flex; gap: var(--spacing-150); }
+.sd-roles dt { width: 64px; flex: none; font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
+.sd-roles dd { margin: 0; color: var(--color-text-secondary); }
+.sd-plan { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-200); margin-top: var(--spacing-150); padding: var(--spacing-200); border: 1px solid var(--tint-line); border-radius: var(--border-radius-large); background: var(--tint); }
+.sd-tokens { list-style: none; margin: var(--spacing-100) 0 0; padding: 0; display: grid; gap: var(--spacing-075); }
+.sd-tokens li { display: grid; padding: var(--spacing-100) var(--spacing-150); border-radius: var(--border-radius-medium); background: var(--color-fill-container); font-size: var(--fs-body-sm); }
+.sd-tokens small { font-size: var(--fs-caption); color: var(--color-text-secondary); }
+.sd-empty { margin: var(--spacing-100) 0 0; font-size: var(--fs-body-sm); color: var(--color-text-secondary); }
+.sd .st { padding-top: var(--spacing-150); }
+@media (max-width: 700px) { .sd-shell { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); } .sd-nav { border-right: 0; border-bottom: 1px solid var(--color-boundary-border-mildest); } .sd-nav ul { display: flex; overflow-x: auto; } .sd-nav-item { white-space: nowrap; } }
+@media (prefers-reduced-motion: reduce) { .sd-panel-body { animation: none; } }
+
+.sd .st-sec:first-child { border-top: 0; margin-top: 0; }
+.sa-nav-btn .dsc-nav-link-label { font-size: var(--fs-body); line-height: var(--lh-body); }
+
+/* Digits */
+.sa-digits-page { display: flex; flex-direction: column; gap: var(--spacing-300); }
+.sa-shelves { display: flex; flex-direction: column; gap: var(--spacing-400); }
+.sa-shelf { display: grid; gap: var(--spacing-150); }
+.sa-shelf-h { margin: 0; font-size: var(--fs-section); line-height: var(--lh-section); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+
+/* New chat: the first thing in the navigation, a full-width secondary button. */
+.sa-newchat { padding: var(--spacing-150) var(--spacing-150) var(--spacing-050); }
+.sa-newchat > button { width: 100%; justify-content: center; }
+.dsc.is-rail .sa-newchat { display: flex; justify-content: center; padding-inline: 0; }
+.dsc.is-rail .sa-newchat > button { width: auto; }

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Microsoft Intune">
+  <rect width="32" height="32" rx="8" fill="#0078D4"/>
+  <rect x="8" y="7" width="16" height="11" rx="1.5" fill="#fff"/>
+  <path fill="#0078D4" d="M10 9h12v7H10z"/>
+  <path fill="#fff" d="M12 20h8v1.5c0 .8-.7 1.5-1.5 1.5h-5c-.8 0-1.5-.7-1.5-1.5V20z"/>
+  <rect x="14" y="23" width="4" height="1.5" rx="0.5" fill="#fff"/>
+</svg>

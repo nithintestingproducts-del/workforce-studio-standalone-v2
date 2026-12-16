@@ -1,0 +1,26 @@
+/* The list card, after the AI Agent Studio agents grid: white, a mildest-plus border, 16px radius, 20px padding, 16px between rows. */
+.mc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--spacing-300); }
+.mc-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-200); min-width: 0; padding: var(--spacing-250); background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-milder); border-radius: 16px; transition: box-shadow 160ms ease-out, border-color 160ms ease-out; }
+@media (hover: hover) and (pointer: fine) { .mc-card:hover { border-color: var(--color-boundary-border-mild); box-shadow: var(--shadow-sm); } }
+.mc-card:has(.mc-open:active) { transform: scale(0.995); }
+.mc-open { position: absolute; inset: 0; z-index: 0; border: 0; padding: 0; background: none; border-radius: inherit; cursor: pointer; }
+.mc-open:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+.mc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mc-mark { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; pointer-events: none; }
+/* Studio's app marks, at the card's 40px. */
+.mc-mark .jb-mark { width: 40px; height: 40px; border-radius: var(--border-radius-medium); font-size: var(--fs-body-sm); }
+.mc-mark .jb-mark.is-logo img { width: 28px; height: 28px; }
+.mc-title { max-width: calc(100% - 32px); font-size: var(--fs-section); line-height: var(--lh-section); font-weight: var(--font-weight-semi-bold, 600); color: var(--color-text-primary); pointer-events: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mc-tags { display: flex; flex-wrap: wrap; gap: var(--spacing-100); pointer-events: none; }
+.mc-tags > * { display: inline-flex; align-items: center; height: 22px; padding: 0 var(--spacing-075); font-size: var(--fs-caption); line-height: 20px; font-weight: var(--font-weight-medium); border-radius: var(--border-radius-xsmall); }
+.mc-dot { display: inline-block; width: 8px; height: 8px; margin-right: var(--spacing-050); border-radius: 50%; vertical-align: middle; flex: none; }
+.mc-dot.is-green { background: var(--color-fill-semantic-success-bold); }
+.mc-dot.is-amber { background: var(--color-fill-semantic-warning-bold); }
+.mc-dot.is-red { background: var(--color-fill-semantic-error-bold); }
+.mc-dot.is-blue { background: var(--color-fill-brand); }
+.mc-dot.is-gray { background: var(--color-boundary-border-mild); }
+.mc-meta { max-width: 100%; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); pointer-events: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mc-more { position: absolute; top: var(--spacing-200); right: var(--spacing-200); z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .mc-card { transition: none; } }
+/* Dew's Tag sets its own small type on the inner label; the agents grid uses 12px medium. */
+.mc-tags > * * { font-size: var(--fs-caption) !important; line-height: 20px !important; }

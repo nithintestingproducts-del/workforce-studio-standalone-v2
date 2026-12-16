@@ -1,0 +1,42 @@
+/* Assign an insight to a person: the form, and the ticket it creates. Dew tokens only. */
+.ka-head h3 { margin: 0; font-size: 20px; font-weight: var(--font-weight-bold, 700); line-height: 28px; color: var(--color-text-primary); }
+.ka-head p { margin: 4px 0 0; font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
+.ka-body { display: flex; flex-direction: column; gap: 20px; }
+.ka-field { display: flex; flex-direction: column; gap: 6px; }
+.ka-field label, .ka-lab { font-size: 12px; font-weight: var(--font-weight-medium); letter-spacing: 0.06px; color: var(--color-text-secondary); }
+.ka-field i, .ka-lab i { font-style: normal; color: var(--color-text-semantic-error); margin-left: 2px; }
+.ka-desc { border: 1px solid var(--color-boundary-border-milder); border-radius: 8px; background: var(--color-fill-surface); overflow: hidden; }
+.ka-desc:focus-within { border-color: var(--color-fill-brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-fill-brand) 16%, transparent); }
+.ka-desc.is-read { border-color: transparent; background: var(--color-fill-container); }
+.ka-note { margin: 0; padding: 12px 16px; font-size: 14px; line-height: 20px; color: var(--color-text-primary); }
+.ka-attach { margin: 0 16px 16px; padding: 16px; border-radius: 12px; background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-mildest); display: flex; flex-direction: column; gap: 16px; }
+.ka-ai { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--color-text-secondary); }
+.ka-ai b { font-size: 14px; color: var(--color-text-primary); font-weight: var(--font-weight-semi-bold); }
+.ka-ai svg, .ka-ai [data-dew] { color: #7651c3; }
+.ka-art { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--color-boundary-border-milder); border-radius: 8px; text-decoration: none; color: inherit; box-shadow: 1px 1px 2px var(--color-shadow-5); }
+.ka-art-ic { flex: none; width: 36px; height: 36px; border-radius: 8px; display: inline-grid; place-items: center; background: var(--color-fill-container); color: var(--color-text-secondary); }
+.ka-art b { display: block; font-size: 14px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.ka-art small { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--color-text-secondary); }
+@media (hover: hover) and (pointer: fine) { .ka-art:hover { border-color: var(--color-boundary-border-mild); } }
+.ka-art:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+.ka-tix { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid var(--color-boundary-border-mildest); }
+.ka-tix b { font-size: 14px; color: var(--color-text-primary); }
+.ka-tix small { align-self: flex-start; padding: 0 6px; border-radius: 4px; font-size: 12px; background: var(--color-fill-base); color: var(--color-text-secondary); }
+.ka-tix ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ka-tix li { padding: 2px 8px; border: 1px solid var(--color-boundary-border-milder); border-radius: 6px; font-size: 12px; font-weight: var(--font-weight-medium); color: var(--color-text-brand); }
+.ka-foot { display: flex; justify-content: flex-end; gap: 8px; }
+.ka-ticket { gap: 16px; }
+.ka-crumb { margin: 0; font-size: 12px; color: var(--color-text-secondary); }
+.ka-crumb b { color: var(--color-text-primary); }
+.ka-crumb i { font-style: normal; margin: 0 4px; }
+.ka-t-top { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.ka-t-top h3 { margin: 0; font-size: 20px; font-weight: var(--font-weight-bold, 700); line-height: 28px; color: var(--color-text-primary); }
+.ka-t-top p { margin: 0; font-size: 12px; color: var(--color-text-secondary); }
+.ka-props { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding: 16px; border: 1px solid var(--color-boundary-border-milder); border-radius: 12px; }
+.ka-props div { display: flex; flex-direction: column; gap: 2px; }
+.ka-props dt { font-size: 12px; color: var(--color-text-secondary); }
+.ka-props dd { margin: 0; font-size: 14px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.ka-t-h { margin: 8px 0 0; font-size: 14px; font-weight: var(--font-weight-semi-bold); }
+
+.ka-note-top { margin: 0; display: flex; align-items: flex-start; gap: 8px; padding: 8px 12px; border-radius: 8px; background: var(--color-fill-semantic-info-mildest); color: var(--color-text-semantic-info); font-size: 12px; line-height: 18px; }
+.ka-note-top svg, .ka-note-top [data-dew] { flex: none; margin-top: 1px; }

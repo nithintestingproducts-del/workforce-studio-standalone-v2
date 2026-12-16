@@ -1,0 +1,309 @@
+/*
+  Home overview (/discover/overview): base styles shared by its components.
+  Dew tokens only (styles/system.css, motion.css). One light wash card, one
+  980px breakpoint, hover under (hover: hover), motion respects reduced motion.
+*/
+
+.ovw {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-300);
+}
+
+.ovw-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- The light wash card (hero, savings estimate, value strip) ---------------- */
+
+.ovw-wash {
+  padding: var(--spacing-400);
+  border-radius: var(--r-panel);
+  background: var(--wash);
+  box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest), var(--shadow-sm);
+}
+
+/* ---- Sections ----------------------------------------------------------------- */
+
+.ovw-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-150);
+  min-width: 0;
+}
+
+.ovw-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-150);
+}
+
+.ovw-section-head h3 {
+  margin: 0;
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+  font-weight: var(--font-weight-semi-bold);
+  letter-spacing: var(--ls-title);
+  color: var(--color-text-primary);
+}
+
+.ovw-section-head p {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text-secondary);
+}
+
+/* ---- Grids -------------------------------------------------------------------- */
+
+.ovw-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-200);
+}
+
+.ovw-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-200);
+}
+
+/* ---- Rows (apps, grow your crew) ---------------------------------------------- */
+
+.ovw-list {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-100) var(--spacing-250);
+  border-radius: var(--r-panel);
+  background: var(--color-fill-surface);
+  box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest), var(--shadow-sm);
+}
+
+.ovw-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-150);
+  padding: var(--spacing-150) 0;
+  border-bottom: 1px solid var(--color-boundary-border-mildest);
+}
+
+.ovw-row:last-child {
+  border-bottom: 0;
+}
+
+.ovw-row-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.ovw-row-copy b {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-primary);
+}
+
+.ovw-row-copy span {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.ovw-logo {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--onb-radius-control, 8px);
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest);
+}
+
+.ovw-logo b {
+  font-size: var(--fs-body);
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-secondary);
+}
+
+.ovw-logo img {
+  display: block;
+}
+
+/* ---- Progress ring ------------------------------------------------------------ */
+
+.ovw-ring {
+  flex: none;
+}
+
+.ovw-ring circle {
+  fill: none;
+  stroke-width: 5;
+}
+
+.ovw-ring-track {
+  stroke: var(--color-boundary-border-mildest);
+}
+
+.ovw-ring-bar {
+  stroke: var(--color-fill-brand);
+  stroke-linecap: round;
+}
+
+.ovw-ring.is-done .ovw-ring-bar {
+  stroke: var(--color-text-semantic-success);
+}
+
+.ovw-ring-text {
+  fill: var(--color-text-primary);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--font-weight-semi-bold);
+}
+
+/* ---- Help article card -------------------------------------------------------- */
+
+.ovw-help {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-100);
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ovw-help b {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-primary);
+}
+
+.ovw-help-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-050);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-secondary);
+}
+
+.ovw-help-blurb {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.ovw-help:focus-visible {
+  outline: 2px solid var(--color-fill-brand);
+  outline-offset: 2px;
+}
+
+/* ---- Attention banner (amber) ------------------------------------------------- */
+
+.ovw-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-150);
+  padding: var(--spacing-150) var(--spacing-200);
+  border-radius: var(--r-panel);
+  background: var(--color-fill-semantic-warning-mildest);
+  color: var(--color-text-semantic-warning);
+}
+
+.ovw-banner-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.ovw-banner-copy b {
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.ovw-banner-copy span {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text-semantic-warning);
+}
+
+/* ---- Sheet content ------------------------------------------------------------ */
+
+/* The sheet is portalled to <body>, outside `.dsc`, so it sets the app font and text colour itself. */
+.ovw-sheet-body {
+  font-family: var(--base-font-family);
+  color: var(--color-text-primary);
+}
+
+/* ---- Sidebar: Improve badge --------------------------------------------------- */
+
+.dsc-nav-link .dsc-nav-count {
+  flex: none;
+}
+
+/* The icon never gives up its width to a label or badge. */
+.dsc-nav-link > svg {
+  flex: none;
+}
+
+/* ---- Hover (pointer devices only). Press feedback is the shared .m-press -------- */
+
+@media (hover: hover) and (pointer: fine) {
+  .ovw-help:hover {
+    box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder), var(--shadow-md);
+  }
+}
+
+/* ---- Narrow: 980px ------------------------------------------------------------ */
+
+@media (max-width: 980px) {
+  .ovw-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ovw-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ovw-wash {
+    padding: var(--spacing-300);
+  }
+
+  .ovw-banner {
+    flex-wrap: wrap;
+  }
+}
+
+/* The sidebar collapses to icons at 1099px, so its badge goes with the labels. The selector needs the
+   extra class: `.ui-badge` (ui.css, loaded later) sets display and would otherwise win, leaving the pill
+   to squeeze the icon out of the 40px collapsed link. */
+@media (max-width: 1099px) {
+  .dsc-nav-link .dsc-nav-count {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ovw-help {
+    transition: none;
+  }
+
+  .ovw-help:active {
+    transform: none;
+  }
+}

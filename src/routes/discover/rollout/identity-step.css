@@ -1,0 +1,41 @@
+/* Identity step on a worker Overview: what a non-human identity is, which ones this worker has, and the consent. */
+.wo-body-copy.is-identity { justify-content: center; gap: 14px; }
+.is-review { display: grid; gap: var(--spacing-025); }
+.is-review span { color: var(--wo-2); }
+
+/* Consent: one button, then a compact confirmed state. */
+.is-consent { width: 100%; max-width: 560px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 10px var(--spacing-200); padding: var(--spacing-150) 14px; border: 1px solid var(--wo-line); border-radius: var(--border-radius-large); background: var(--wo-soft); }
+.is-consent.is-ask { padding: 0; border: 0; background: none; }
+.is-consent.is-done { justify-content: flex-start; flex-wrap: nowrap; border-color: var(--color-boundary-border-mild); background: var(--color-fill-container); animation: is-pop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.is-consent.is-done .is-consent-text { flex: 1; min-width: 0; }
+.is-consent-ic { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--wo-green); color: var(--color-text-inverse); }
+.is-consent-text { display: grid; gap: 1px; }
+.is-consent-text b { font-size: 14px; font-weight: var(--font-weight-semi-bold); color: var(--wo-green); }
+.is-consent-text small { font-size: 12px; color: var(--wo-2); }
+@keyframes is-pop { from { opacity: 0; transform: translateY(4px) scale(0.99); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .is-consent.is-done { animation: none; } }
+
+
+/*
+  The Fingerprint icon beside the step: the same one the Identity button carries, large, with two slow rings, centred in
+  the card, and the "Non-human identity" tag pinned to the bottom. Dew draws its icon inside a fixed-size box, so the box
+  is what gets resized here, never the svg, or the glyph slides off centre.
+*/
+.wsa.is-print { position: relative; justify-content: center; min-height: 190px; padding: 0; }
+.ip { position: relative; display: grid; place-items: center; width: 112px; height: 112px; color: var(--wo-ink); }
+.ip-ring { position: absolute; width: 92px; height: 92px; border-radius: 50%; border: 1px solid var(--color-boundary-border-milder); opacity: 0.9; }
+.ip-ring.is-2 { width: 112px; height: 112px; border-color: var(--color-boundary-border-milder); }
+.ip-tile { position: relative; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 24px; background: var(--color-fill-surface); box-shadow: var(--shadow-sm); }
+.ip-tile > span { width: 40px !important; height: 40px !important; }
+.ip-who { position: absolute; left: calc(50% + 22px); top: calc(50% + 20px); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--color-fill-surface); box-shadow: var(--shadow-sm); }
+.ip-mark { background: var(--wo-soft); color: var(--wo-ink); }
+.ip-mark > span { width: 11px !important; height: 11px !important; }
+.ip-tag { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); white-space: nowrap; display: inline-flex; align-items: center; gap: var(--spacing-075); height: 22px; padding: 0 10px 0 var(--spacing-050); border: 1px solid var(--color-boundary-border-milder); border-radius: var(--border-radius-circular); background: var(--color-fill-surface); color: var(--wo-ink); font-size: 12px; font-weight: var(--font-weight-semi-bold); }
+@media (prefers-reduced-motion: no-preference) {
+  .wo-item > section[data-state='open'] .ip-tile { animation: ip-pop 0.5s var(--wo-ease) 100ms both; }
+  .wo-item > section[data-state='open'] .ip-who { animation: ip-pop 0.5s var(--wo-ease) 260ms both; }
+  .wo-item > section[data-state='open'] .ip-ring { animation: ip-ring 3.2s ease-out 400ms infinite both; }
+  .wo-item > section[data-state='open'] .ip-ring.is-2 { animation-delay: 1.4s; }
+}
+@keyframes ip-pop { from { opacity: 0; transform: scale(0.92); } }
+@keyframes ip-ring { 0% { opacity: 0; transform: scale(0.8); } 30% { opacity: 0.9; } 100% { opacity: 0; transform: scale(1.12); } }

@@ -1,0 +1,152 @@
+/*
+  The Try pane, after the finalised Figma test frames (My Work area Studio, 600:29049 empty, 600:30579 conversation, 600:30931 attachments).
+  Scoped to .tp-pane so the procedure assistant, which shares try.css, keeps its own look. Dew tokens only; the two values Dew does
+  not ship (a 16px radius and the AI violet) are made here from Dew's own.
+*/
+.tp-pane {
+  --tp-r-xl: 16px;
+  /* Figma's AI variables (My Work area Studio, input 600:30863). Dew has no equivalents, so they live here under Figma's names. */
+  --tp-blue-medium: #6aa8ff80;
+  --tp-violet-medium: #a987fc80;
+  --tp-soft-pink-medium: #ffc2cb80;
+  --tp-hot-pink-medium: #fb64b680;
+  --tp-violet-mild: #a987fc1a;
+  /* AI/Border/Border-Two Tone: the input's hover edge, blue at the top left through violet into pink at the bottom right. */
+  --tp-border-two-tone: linear-gradient(135deg, var(--tp-blue-medium) 0%, var(--tp-violet-medium) 38%, var(--tp-soft-pink-medium) 72%, var(--tp-hot-pink-medium) 100%);
+  /* AI/Glow FX - Default: two Violet Mild halos, (-4, -2) and (4, 2), blur 4, spread 2. */
+  --tp-glow: -4px -2px 4px 2px var(--tp-violet-mild), 4px 2px 4px 2px var(--tp-violet-mild);
+  /* The same halos in Dew's neutral shadow, for the starting prompts: no purple there. */
+  --tp-glow-neutral: -4px -2px 4px 2px var(--color-shadow-5), 4px 2px 4px 2px var(--color-shadow-5);
+}
+.dsc-assistant.tr-pane.tp-pane { background: var(--color-fill-surface); }
+
+/* Header: 16px down, 20px in, 4px under. The worker shows once a test starts; Clear and Minimize sit together on the right. */
+.tp-pane .tp-head { padding: var(--spacing-200) var(--spacing-250) var(--spacing-050); background: var(--color-fill-surface); }
+.tp-pane .tp-head .tr-head-actions { gap: 0; }
+.tp-pane .tp-head .tr-settle { gap: var(--spacing-100); }
+.tp-pane .tp-head .tr-settle b { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--font-weight-semi-bold); letter-spacing: 0.04px; color: var(--color-text-primary); }
+
+/* The log: 20px in at the sides, 24px between turns. */
+.tp-pane .tr-log { position: relative; overflow-anchor: none; padding: var(--spacing-300) var(--spacing-250) var(--spacing-100); gap: var(--spacing-300); }
+/* Holds the room under a new question so the answer arrives in place. Its height is set from TryPane; it never takes a gap of its own. */
+.tp-spacer { flex: none; margin-top: calc(-1 * var(--spacing-300)); pointer-events: none; }
+.tp-pane .tr-log:has(> .tp-start) { padding-top: var(--spacing-100); }
+
+/* ---- Empty state ---- */
+.tp-start { display: flex; flex-direction: column; gap: var(--spacing-300); min-height: 100%; }
+.tp-hero { flex: 1 0 auto; min-height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-150); text-align: center; }
+.tp-hero-mark { display: block; animation: tr-float 4s ease-in-out infinite; }
+.tp-hero-t { display: grid; gap: var(--spacing-050); width: 248px; max-width: 100%; }
+.tp-hero-t h2 { margin: 0; font-size: var(--fs-section); line-height: var(--lh-section); font-weight: var(--font-weight-semi-bold); letter-spacing: 0.02px; color: var(--color-text-primary); text-wrap: balance; }
+.tp-hero-t p { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-secondary); text-wrap: pretty; }
+.tp-hero .tr-linked-hero { margin-top: var(--spacing-050); }
+
+/* The starting prompts: white rows, 16px corners, a speech-bubble mark, 12px text. The AI glow on hover. */
+.tp-suggest { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-150); }
+.tp-suggest button { display: flex; align-items: center; gap: var(--spacing-075); width: 100%; padding: var(--spacing-100) var(--spacing-150); border: 1px solid var(--color-boundary-border-milder); border-radius: var(--tp-r-xl); background: var(--color-fill-surface); font: inherit; font-size: var(--fs-caption); line-height: var(--lh-body); letter-spacing: 0.06px; color: var(--color-text-primary); text-align: left; cursor: pointer; transition: border-color 160ms var(--ease-out), box-shadow 200ms var(--ease-out), transform 120ms var(--ease-out); }
+.tp-suggest button img { display: block; flex: none; width: 14px; height: 12px; margin: 2px 1px; }
+.tp-suggest button span { min-width: 0; overflow-wrap: anywhere; }
+.tp-suggest button:active { transform: scale(0.99); }
+.tp-suggest button:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; }
+/* Hover: the grey border stays; only the shadow comes in. */
+@media (hover: hover) and (pointer: fine) { .tp-suggest button:hover { box-shadow: var(--tp-glow-neutral); } }
+
+/* ---- The AI input box ---- */
+.tp-composer { flex: none; padding: var(--spacing-150) var(--spacing-250); background: var(--color-fill-surface); animation: tr-prompt-in 220ms var(--ease-out) both; }
+.tp-box { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: var(--spacing-075); max-height: 400px; padding: var(--spacing-150) var(--spacing-100) var(--spacing-100); border: 1px solid var(--color-boundary-border-milder); border-radius: var(--tp-r-xl); background: var(--color-fill-surface); transition: border-color 160ms var(--ease-out), box-shadow 200ms var(--ease-out); }
+.tp-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--spacing-100); }
+.tp-box textarea { display: block; width: 100%; min-height: 20px; margin: 0; padding: 0 var(--spacing-100); border: 0; outline: 0; resize: none; overflow: hidden; background: none; font: inherit; font-size: var(--fs-body); line-height: var(--lh-body); letter-spacing: 0.04px; color: var(--color-text-primary); caret-color: var(--color-fill-brand); }
+.tp-box textarea::placeholder { color: var(--color-text-placeholder); }
+.tp-tools { flex: none; display: flex; align-items: center; justify-content: space-between; }
+/* Attach with small controls beside it (the assistant's Plan and Auto-approve): one group on the left, Send alone on the right. */
+.tp-left { display: flex; align-items: center; gap: var(--spacing-100); min-width: 0; }
+.tp-left .pr-modes { display: inline-flex; align-items: center; gap: var(--spacing-050); }
+.tp-picker { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+/* Empty, under the pointer: the two-tone glow. With something in it: a 2px brand edge (1px border and 1px ring, so nothing moves). */
+/* The two-tone edge is a layer under the box (its own 1px gradient border around a white face) that fades in while the grey border fades out. */
+.tp-box::before { content: ''; position: absolute; inset: -1px; z-index: -1; border: 1px solid transparent; border-radius: inherit; background: linear-gradient(var(--color-fill-surface), var(--color-fill-surface)) padding-box, var(--tp-border-two-tone) border-box; opacity: 0; transition: opacity 200ms var(--ease-out); pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  .tp-composer:not(.has-content):not(.is-over) .tp-box:hover { border-color: transparent; box-shadow: var(--tp-glow); }
+  .tp-composer:not(.has-content):not(.is-over) .tp-box:hover::before { opacity: 1; }
+}
+.tp-composer.has-content .tp-box, .tp-composer.is-over .tp-box { border-color: var(--color-boundary-brand); box-shadow: 0 0 0 1px var(--color-boundary-brand); }
+.tp-composer.is-over .tp-box { background: var(--tint); }
+
+/* Images waiting to send: 40px tiles, 4px corners, a spinner under a white veil while each one loads, a cross to take it off. */
+.tp-images { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0 2px; }
+.tp-images li { position: relative; width: 40px; height: 40px; animation: m-enter 220ms var(--ease-out) both; }
+.tp-images img { display: block; width: 40px; height: 40px; border-radius: var(--border-radius-xsmall); object-fit: cover; box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); }
+.tp-veil { position: absolute; inset: 0; display: grid; place-items: center; border-radius: var(--border-radius-xsmall); background: color-mix(in srgb, var(--color-fill-surface) 60%, transparent); }
+.tp-x { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 16px; height: 16px; padding: 0; border: 0; border-radius: var(--border-radius-circular); background: color-mix(in srgb, var(--color-fill-surface) 88%, transparent); box-shadow: var(--shadow-xs); color: var(--color-text-primary); cursor: pointer; transition: transform 120ms var(--ease-out); }
+.tp-x:active { transform: scale(0.92); }
+.tp-x:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 1px; }
+.tp-images li.is-loading .tp-x { display: none; }
+
+/* Files: a chip with its type mark and name. Inside the box each one is full width with a cross; in a sent message it hugs its name. */
+.tp-docs { list-style: none; display: grid; gap: var(--spacing-100); margin: 0; padding: 0 2px; }
+.tp-file { display: inline-flex; align-items: center; gap: var(--spacing-100); max-width: 100%; padding: 6px var(--spacing-150) 6px var(--spacing-100); border: 1px solid var(--color-boundary-border-milder); border-radius: var(--border-radius-medium); background: var(--color-fill-surface); box-shadow: var(--shadow-xs); font-size: var(--fs-caption); line-height: var(--lh-body); font-weight: var(--font-weight-medium); letter-spacing: 0.06px; color: var(--color-text-primary); }
+.tp-file.is-wide { display: flex; width: 100%; padding-right: var(--spacing-050); animation: m-enter 220ms var(--ease-out) both; }
+.tp-file-ic { display: grid; place-items: center; width: 16px; height: 16px; flex: none; color: var(--color-icon-secondary); }
+.tp-file > svg { flex: none; color: var(--color-icon-secondary); }
+.tp-file-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .tp-file.is-wide:hover .tp-file-name { color: var(--color-text-brand); text-decoration: underline; text-underline-offset: 2px; } }
+
+/* ---- The conversation ---- */
+/* What was sent: a grey bubble, 16px in, 20px corners with the top right tucked in, the images and files right-aligned under it. */
+.tp-user { display: flex; flex-direction: column; align-items: flex-end; gap: var(--spacing-150); }
+.tp-bubble { margin: 0; max-width: 304px; padding: var(--spacing-200); border-radius: 20px 4px 20px 20px; background: var(--color-fill-container); font-size: var(--fs-body); line-height: var(--lh-body); letter-spacing: 0.04px; color: var(--color-text-primary); white-space: pre-wrap; overflow-wrap: anywhere; }
+.tp-sent-images { list-style: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 13.6px; margin: 0; padding: 0; }
+.tp-sent-images img { display: block; width: 68px; height: 68px; border-radius: var(--border-radius-medium); object-fit: cover; box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); }
+.tp-sent-files { list-style: none; display: flex; flex-direction: column; align-items: flex-end; gap: var(--spacing-150); max-width: 100%; margin: 0; padding: 0; }
+
+/* The run line: the AI mark, "Analysing details" with the text shine while it works, and a chevron that opens one straight rail of steps. */
+.tp-run { display: grid; }
+.tp-run-head { display: inline-flex; align-items: center; gap: var(--spacing-100); width: fit-content; padding: 0 0 var(--spacing-100); border: 0; background: none; font: inherit; color: var(--color-text-primary); text-align: left; cursor: pointer; }
+.tp-run-head:disabled { cursor: default; }
+.tp-run-head:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; border-radius: var(--border-radius-small); }
+.tp-ai { display: grid; place-items: center; width: 20px; height: 20px; flex: none; }
+.tp-run-label { font-size: var(--fs-body); line-height: var(--lh-body); letter-spacing: 0.04px; color: var(--color-text-primary); }
+/* AI/Motion/Text Shine: a light band passing over the words. */
+.tp-shine {
+  background: linear-gradient(90deg, var(--color-text-primary) 0%, var(--color-text-primary) 24%, var(--color-text-placeholder) 46%, color-mix(in srgb, var(--color-text-placeholder) 50%, var(--color-text-secondary)) 54%, var(--color-text-primary) 72%, var(--color-text-primary) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: tp-shine 1.8s linear infinite;
+}
+@keyframes tp-shine { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+.tp-run-chev { display: grid; place-items: center; width: 24px; height: 24px; flex: none; color: var(--color-icon-secondary); transition: transform 200ms var(--ease-out), color 120ms var(--ease-out); }
+.tp-run-chev.is-open { transform: rotate(90deg); }
+@media (hover: hover) and (pointer: fine) { .tp-run-head:not(:disabled):hover .tp-run-chev { color: var(--color-text-primary); } }
+.tp-run .tr-trace .ch-rail { padding: 0 0 var(--spacing-100) 2px; }
+.tp-run .tr-fix { margin: 0 0 var(--spacing-200); }
+
+/*
+  The answer: one plain white card with a grey border, so it reads as the reply and not as more of the thread. The user's bubble is
+  grey with its top right tucked in; the answer mirrors it with its top left tucked in. Inside: the answer as a 16px semibold line,
+  then the detail in plain secondary text, both written a word at a time. Sources sit under it.
+*/
+.tp-bot { display: grid; justify-items: start; gap: var(--spacing-150); margin-top: calc(-1 * var(--spacing-300)); }
+.tp-answer {
+  display: grid; gap: var(--spacing-100); justify-self: stretch;
+  padding: var(--spacing-200);
+  border: 1px solid var(--color-boundary-border-milder);
+  border-radius: 4px var(--tp-r-xl) var(--tp-r-xl) var(--tp-r-xl);
+  background: var(--color-fill-surface);
+  animation: m-fade 200ms var(--ease-out) both;
+}
+.tp-answer .tp-headline { margin: 0; font-size: var(--fs-section); line-height: var(--lh-section); font-weight: var(--font-weight-semi-bold); letter-spacing: 0.02px; color: var(--color-text-primary); overflow-wrap: anywhere; }
+.tp-answer .tp-rest { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); letter-spacing: 0.04px; color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.tp-bot .ch-cites { justify-self: stretch; }
+/* After the text: the source number and the Sources button fade in together once the answer is written. */
+.tp-sources { justify-self: stretch; animation: m-fade 240ms var(--ease-out) both; }
+.tp-cite { visibility: hidden; opacity: 0; }
+.tp-cite.is-in { visibility: visible; opacity: 1; transition: opacity 240ms var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-hero-mark, .tp-composer, .tp-images li, .tp-file.is-wide, .tp-answer, .tp-sources { animation: none; }
+  .tp-cite.is-in { transition: none; }
+  .tp-shine { animation: none; background: none; color: var(--color-text-secondary); }
+  .tp-run-chev, .tp-suggest button, .tp-box, .tp-box::before { transition: none; }
+}

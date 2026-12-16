@@ -1,0 +1,236 @@
+/* The value hero: two facts and a ledger that adds up to what was saved. Dew tokens only.
+   Figma "What your crew saved": 976 wide, 24/36 padding, left column 482, panel 380, gap 40. */
+.vh-root { display: flex; flex-direction: column; min-width: 0; }
+
+/* Badge and links sit above the card, not in it. */
+.vh-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-100) var(--spacing-200);
+  margin-bottom: var(--spacing-150);
+}
+
+.vh {
+  /* The one gradient on the card, from Dew text tokens (same idea as --wash in system.css). */
+  --vh-fact-gradient: linear-gradient(106.6deg, var(--color-text-semantic-info) 3.7%, var(--color-text-semantic-highlight) 54.6%, var(--color-text-semantic-success) 96.3%);
+  --vh-fact-size: 40px;
+  /* The sidebar changes how wide this card is at a given viewport width, so the layout reads
+     the card's own width, not the window's. */
+  container-type: inline-size;
+  position: relative;
+  overflow: clip;
+  /* Figma: 24 top and bottom, 36 left and right. 36 is not on the 4px scale. */
+  padding: var(--spacing-300) 36px;
+  background: var(--color-fill-surface);
+  border: 1px solid var(--color-boundary-border-mildest);
+  border-radius: var(--r-panel);
+}
+
+/* The small brand glow at the top-left. Decoration only, so it never takes a click. */
+.vh::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: -6%;
+  width: 60%;
+  height: 110%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-fill-brand) 10%, transparent), transparent);
+  pointer-events: none;
+}
+
+.vh > * { position: relative; }
+
+/* Left column and panel side by side; the panel stretches to the column height. */
+.vh-body { display: flex; align-items: stretch; gap: var(--spacing-500); }
+
+/* Facts at the top, the link at the bottom, level with the panel's bottom edge. */
+.vh-main {
+  flex: 1 1 482px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-200);
+}
+
+.vh-facts-wrap { margin-block: auto; width: 100%; }
+
+.vh-facts-row { display: flex; align-items: flex-start; }
+
+.vh-fact { display: flex; flex-direction: column; gap: var(--spacing-150); min-width: 0; }
+
+/* The hero block is 252 wide. */
+.vh-fact:first-child { flex: 0 1 252px; }
+
+/* The second block starts 24px to the right, 10.5px lower, 206 wide. */
+.vh-fact + .vh-fact {
+  flex: 0 1 230px;
+  padding-left: var(--spacing-300);
+  margin-top: 10.5px;
+}
+
+.vh-fact-figure {
+  font-size: var(--vh-fact-size);
+  line-height: var(--lh-fact);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-title);
+  font-variant-numeric: tabular-nums;
+  /* Guard: a figure wraps inside its column, and breaks mid-word as a last resort, so no string can overflow or clip. */
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--color-text-primary);
+}
+
+/* The second fact: 28/28 SemiBold in solid ink. */
+.vh-fact + .vh-fact .vh-fact-figure {
+  font-size: var(--fs-title);
+  line-height: 1;
+  font-weight: var(--font-weight-semi-bold);
+}
+
+/* The money fact: the sign is tinted and a weight lighter, so the dollars are found before they are read. */
+.vh-fact-sign {
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-semantic-info);
+  padding-right: 0.04em;
+}
+
+/* Plain colour is the default; the gradient is the enhancement. */
+.vh-fact-figure.is-gradient { color: var(--color-text-primary); }
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .vh-fact-figure.is-gradient {
+    background-image: var(--vh-fact-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.vh-fact-caption {
+  max-width: 212px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text-secondary);
+}
+
+.vh-fact + .vh-fact .vh-fact-caption { max-width: 181px; }
+
+/* Secondary text link. The Dew button carries its own 12px inset and brand colour, so the
+   selector is doubled to win, and the inset is pulled back so the text lines up with the facts. */
+.vh .vh-link {
+  margin-left: calc(-1 * var(--spacing-150));
+  letter-spacing: 0.04px;
+  font-weight: var(--fw-regular);
+  color: var(--color-text-secondary);
+}
+
+/* The panel: fixed 380 (340 inside), so the left column, not the panel, flexes. */
+.vh-ledger-panel {
+  flex: 0 0 380px;
+  box-sizing: border-box;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--spacing-250);
+  background: var(--color-fill-container);
+  border-radius: var(--r-panel);
+}
+
+.vh-ledger { display: flex; flex-direction: column; gap: var(--spacing-200); width: 100%; margin: 0; }
+
+.vh-ledger-row { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-200); }
+
+.vh-ledger-row dt {
+  min-width: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.vh-ledger-row dt small {
+  display: block;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--fw-regular);
+  color: var(--color-text-secondary);
+}
+
+/* 20/28 SemiBold, tabular, the title tracking. */
+.vh-ledger-row dd {
+  margin: 0;
+  flex: none;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  font-weight: var(--font-weight-semi-bold);
+  letter-spacing: var(--ls-title);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+/* The sum: the rule is a border on the row itself, not a divider node. */
+.vh-ledger-row.is-sum { border-top: 1px solid var(--color-boundary-border-milder); padding-top: var(--spacing-200); }
+.vh-ledger-row.is-sum dt { font-weight: var(--font-weight-semi-bold); }
+
+.vh-ledger-row.is-sum dd {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  font-weight: var(--fw-bold);
+  color: var(--color-text-semantic-success);
+}
+
+/* ROI and payback: a slim line under the card, outside it. */
+.vh-meta {
+  margin: var(--spacing-150) 0 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text-secondary);
+}
+
+/* Read by screen readers only; the animated figures above are hidden from them. */
+.vh-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Below about 900px of card the panel drops full width under the left column. The container's
+   content box is the card minus its 72px of padding. */
+@container (max-width: 830px) {
+  .vh-body { flex-direction: column; gap: var(--spacing-300); }
+  .vh-main { flex: none; }
+  .vh-ledger-panel { flex: none; width: 100%; }
+}
+
+/* Below about 560px the two facts stack; the second loses its indent and offset. */
+@container (max-width: 490px) {
+  .vh-facts-row { flex-direction: column; gap: var(--spacing-200); }
+  .vh-fact:first-child, .vh-fact + .vh-fact { flex: none; }
+  .vh-fact + .vh-fact { padding-left: 0; margin-top: 0; }
+  .vh-body { --vh-fact-size: 34px; }
+}
+
+@media (max-width: 640px) {
+  .vh { padding: var(--spacing-250) var(--spacing-200); }
+}
+
+/* A transparent gradient figure would vanish in high contrast, so use the system text colour. */
+@media (forced-colors: active) {
+  .vh-fact-figure.is-gradient {
+    background-image: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+}

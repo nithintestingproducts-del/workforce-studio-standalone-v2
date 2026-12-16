@@ -1,0 +1,358 @@
+/* V3 Service quality. One verdict up top, then where, why and what to look at. Colour is kept for meaning: the band, the paths, Met and Failed. */
+.pf .v3 { display: flex; flex-direction: column; gap: var(--sp-5, 20px); }
+.pf .v3-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 0; font-size: var(--fs-body-sm); color: var(--text-muted); }
+.pf .v3-meta b { color: var(--text-strong); font-weight: var(--fw-semibold); }
+.pf .v3-unit { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 10px; border-radius: var(--r-pill, 999px); background: var(--surface-sunken); color: var(--text-strong); font-weight: var(--fw-semibold); }
+.pf .v3-unit i { width: 10px; height: 10px; border: 2px solid currentColor; border-radius: 3px; box-sizing: border-box; }
+
+.pf .v3-card { display: flex; flex-direction: column; gap: var(--sp-5, 20px); padding: 22px 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface-card); box-shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 8px 24px -18px rgb(16 24 40 / 0.18); min-width: 0; }
+.pf .v3-head { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pf .v3-head h3 { margin: 0; font-size: 16px; line-height: 24px; font-weight: var(--fw-semibold); color: var(--text-strong); letter-spacing: -0.01em; }
+.pf .v3-head p { margin: 0; font-size: var(--fs-caption); color: var(--text-muted); max-width: 72ch; }
+.pf .v3-sechead { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; }
+.pf .v3-link { padding: 0; border: 0; background: none; font: inherit; font-size: var(--fs-body-sm); font-weight: var(--fw-semibold); color: var(--pf-brand-text); cursor: pointer; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .pf .v3-link:hover { text-decoration: underline; } }
+.pf .v3-link:focus-visible, .pf .v3-node:focus-visible, .pf .v3-clear:focus-visible, .pf .v3-more:focus-visible { outline: 2px solid var(--color-boundary-focus, currentColor); outline-offset: 2px; }
+
+/* C: path to score */
+.pf .v3-clear { display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px 5px 12px; border: 1px solid var(--color-fill-brand, #1f5fe0); border-radius: var(--r-pill, 999px); background: color-mix(in srgb, var(--color-fill-brand, #1f5fe0) 8%, var(--surface-card)); font: inherit; font-size: var(--fs-body-sm); font-weight: var(--fw-semibold); color: var(--text-strong); cursor: pointer; }
+.pf .v3-clear span[aria-hidden] { font-size: 16px; line-height: 1; color: var(--text-muted); }
+.pf .v3-flowscroll { overflow-x: auto; }
+.pf .v3-flow { position: relative; min-width: 720px; margin-top: 44px; margin-bottom: 16px; }
+.pf .v3-col { position: absolute; top: -30px; left: 0; font-size: 11px; font-weight: var(--fw-semibold); letter-spacing: .07em; text-transform: uppercase; color: var(--text-muted); }
+.pf .v3-col.is-r { left: auto; right: 0; width: 34%; }
+.pf .v3-bands { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pf .v3-bands path { transition: stroke-opacity 160ms ease; }
+.pf .v3-node { position: absolute; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-card); color: var(--text-strong); font: inherit; text-align: left; box-shadow: 0 1px 2px rgb(16 24 40 / 0.05); transition: opacity 160ms ease, border-color 160ms ease, box-shadow 160ms ease; }
+.pf .v3-node.is-path { left: 0; width: 36%; cursor: pointer; }
+.pf .v3-node.is-band { right: 0; width: 34%; }
+.pf .v3-node.is-base { border-style: dashed; background: var(--surface-sunken); }
+.pf .v3-node.is-sel { border-color: var(--color-fill-brand, #1f5fe0); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-fill-brand, #1f5fe0) 16%, transparent); }
+.pf .v3-node.is-dim { opacity: .45; }
+@media (hover: hover) and (pointer: fine) { .pf .v3-node.is-path:not(.is-sel):hover { border-color: color-mix(in srgb, var(--color-fill-brand, #1f5fe0) 45%, var(--line)); } }
+.pf .v3-nt { display: flex; align-items: center; gap: 8px; font-size: var(--fs-body-sm); font-weight: var(--fw-semibold); }
+.pf .v3-nt i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.pf .v3-nt small { font-weight: 400; color: var(--text-muted); }
+.pf .v3-nv { display: flex; align-items: baseline; gap: 6px; }
+.pf .v3-nv b { font-size: 26px; line-height: 1.1; font-weight: var(--fw-bold); letter-spacing: -0.02em; }
+.pf .v3-nv span { font-size: var(--fs-caption); color: var(--text-muted); }
+.pf .v3-ns { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: var(--fs-caption); color: var(--text-muted); }
+.pf .v3-ns .v3-link { font-size: var(--fs-caption); }
+.pf .v3-foot { display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--fs-caption); color: var(--text-muted); }
+.pf .v3-dash { width: 22px; height: 0; border-top: 2px dashed var(--line-strong, var(--line)); flex: none; }
+
+
+
+@media (prefers-reduced-motion: reduce) { .pf .v3-node, .pf .v3-bands path { transition: none; } }
+
+
+/* The score card: one container, the score and its target on the left, the trend for the picked dates on the right. Ink and one green; nothing else is coloured. */
+.pf .v3-scorecard { display: grid; grid-template-columns: minmax(250px, 0.8fr) minmax(0, 1.5fr); gap: 0; padding: 0; overflow: hidden; }
+.pf .v3-sc-l { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px 24px; border-right: 1px solid var(--line); }
+.pf .v3-sc-r { display: flex; flex-direction: column; gap: 8px; padding: 18px 22px 14px; min-width: 0; }
+.pf .v3-eyebrow { font-size: var(--fs-caption); font-weight: var(--fw-semibold); letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+.pf .v3-score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.pf .v3-score > b { font-size: 56px; line-height: 1; font-weight: var(--fw-bold); letter-spacing: -0.03em; color: var(--text-strong); }
+.pf .v3-score > span { font-size: 18px; color: var(--text-muted); }
+.pf .v3-score > em { font-style: normal; font-size: 18px; font-weight: var(--fw-semibold); color: var(--po-ok); }
+.pf .v3-score.is-warn > em { color: var(--po-warn); }
+.pf .v3-facts { display: grid; gap: 6px; width: 100%; margin: 6px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); }
+.pf .v3-facts > div { display: flex; justify-content: space-between; gap: 12px; font-size: var(--fs-body-sm); }
+.pf .v3-facts dt { color: var(--text-muted); }
+.pf .v3-facts dd { margin: 0; font-weight: var(--fw-semibold); color: var(--text-strong); text-align: right; }
+.pf .v3-scored { display: inline-flex; align-items: center; gap: 4px; margin-top: auto; font-size: var(--fs-caption); color: var(--text-muted); }
+.pf .v3-scored b { color: var(--text-strong); }
+.pf .v3-eyebrow { display: inline-flex; align-items: center; gap: 4px; }
+.pf .v3-scored { flex-wrap: wrap; }
+.pf .v3-ns-btn { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; padding: 3px 10px; border: 1px solid var(--line-strong, var(--line)); border-radius: var(--r-pill, 999px); background: var(--surface-card); font: inherit; font-size: var(--fs-caption); color: var(--text-strong); cursor: pointer; }
+.pf .v3-ns-btn i { font-style: normal; color: var(--text-muted); }
+@media (hover: hover) and (pointer: fine) { .pf .v3-ns-btn:hover { background: var(--surface-sunken); } }
+.pf .v3-ns-btn:focus-visible { outline: 2px solid var(--color-boundary-focus, currentColor); outline-offset: 2px; }
+
+/* D: what pulls the score down. One bar for the gap, one row for each metric. Blue is the only colour; the weakest is the deepest. */
+.pf .v3-why { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5, 20px); align-items: start; }
+.pf .v3-why.is-open { grid-template-columns: minmax(340px, 1.1fr) minmax(0, 0.9fr); }
+.pf .v3-why.is-open .v3-bul-ax, .pf .v3-why.is-open .v3-bul-row { grid-template-columns: minmax(110px, 0.8fr) minmax(0, 1.4fr) 64px 16px; gap: 12px; }
+.pf .v3-gapcol { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pf .v3-bul { display: flex; flex-direction: column; gap: 6px; }
+.pf .v3-bul-ax, .pf .v3-bul-row { display: grid; grid-template-columns: minmax(150px, 0.8fr) minmax(0, 2fr) 76px 16px; gap: 14px; align-items: center; }
+.pf .v3-bul-ax { padding: 0 16px; }
+.pf .v3-axis { position: relative; display: block; height: 38px; font-size: 13px; font-weight: var(--fw-semibold); color: var(--text-muted); }
+.pf .v3-axis em.is-n { top: 20px; transform: translateX(-50%); }
+.pf .v3-axis em.is-n:first-child { transform: translateX(-50%); }
+.pf .v3-axis em { position: absolute; top: 0; font-style: normal; transform: translateX(-50%); white-space: nowrap; }
+.pf .v3-axis em.is-t { top: 0; padding: 1px 8px; border-radius: 99px; background: color-mix(in srgb, var(--po-ok) 14%, transparent); color: var(--po-ok); font-size: 12px; }
+.pf .v3-bul-row { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-card, 12px); background: var(--surface-card); text-align: left; font: inherit; color: var(--text-strong); cursor: pointer; transition: border-color 140ms ease, box-shadow 140ms ease; }
+.pf .v3-bul-row.is-sel { border-color: var(--color-fill-brand, #1f5fe0); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-fill-brand, #1f5fe0) 14%, transparent); }
+.pf .v3-track { position: relative; height: 12px; border-radius: 99px; background: var(--surface-sunken); }
+.pf .v3-track i { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: var(--po-ok); }
+.pf .v3-bul-row.is-under .v3-track i { background: color-mix(in srgb, var(--po-warn) 78%, #f59e0b); }
+/* The distance still to go: a pale stretch from the score up to the target line. */
+.pf .v3-track::after { content: ''; position: absolute; inset: 0; border-radius: 99px; pointer-events: none; background: linear-gradient(90deg, transparent calc(20% - 1px), var(--surface-card) calc(20% - 1px) calc(20% + 1px), transparent calc(20% + 1px), transparent calc(40% - 1px), var(--surface-card) calc(40% - 1px) calc(40% + 1px), transparent calc(40% + 1px), transparent calc(60% - 1px), var(--surface-card) calc(60% - 1px) calc(60% + 1px), transparent calc(60% + 1px), transparent calc(80% - 1px), var(--surface-card) calc(80% - 1px) calc(80% + 1px), transparent calc(80% + 1px)); }
+.pf .v3-track u { position: absolute; top: 0; bottom: 0; border-radius: 0 99px 99px 0; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--po-warn) 30%, transparent) 0 4px, transparent 4px 8px); }
+.pf .v3-st { font-weight: var(--fw-semibold); color: var(--po-ok); }
+.pf .v3-bul-row.is-under .v3-st { color: var(--po-warn); }
+.pf .v3-hint { margin: 0; font-size: var(--fs-caption); color: var(--text-muted); text-align: right; align-self: center; }
+.pf .v3-track em { position: absolute; top: -5px; bottom: -5px; width: 0; border-left: 2px solid var(--po-ok); }
+.pf .v3-mn { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; }
+.pf .v3-mn b { font-size: var(--fs-body-sm); font-weight: var(--fw-semibold); }
+.pf .v3-mn small { flex-basis: 100%; font-size: var(--fs-caption); color: var(--text-muted); }
+.pf .v3-ms small { font-size: var(--fs-caption); font-weight: 400; letter-spacing: 0; color: var(--text-muted); }
+.pf .v3-chev { color: var(--text-muted); transition: transform 140ms ease, color 140ms ease; }
+.pf .v3-bul-row.is-sel .v3-chev { color: var(--color-fill-brand, #1f5fe0); }
+.pf .v3-ms { justify-self: end; font-size: 22px; font-weight: var(--fw-bold); letter-spacing: -0.02em; }
+.pf .v3-tag { flex: none; padding: 1px 8px; border-radius: var(--r-pill, 999px); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line-strong, var(--line)); font-size: 11px; font-weight: var(--fw-semibold); color: var(--text-strong); }
+@media (hover: hover) and (pointer: fine) { .pf .v3-bul-row:hover { background: var(--surface-sunken); } .pf .v3-bul-row:not(.is-sel):hover { border-color: var(--line-strong, var(--line)); } .pf .v3-bul-row:hover .v3-chev { transform: translateX(2px); color: var(--text-strong); } }
+.pf .v3-bul-row:focus-visible, .pf .v3-x:focus-visible { outline: 2px solid var(--color-boundary-focus, currentColor); outline-offset: -2px; }
+.pf .v3-rpanel { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: var(--r-card, 12px); background: var(--surface-sunken); animation: v3-in 160ms ease-out; }
+.pf .v3-rhd { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.pf .v3-x { width: 28px; height: 28px; border: 0; border-radius: 50%; background: none; font-size: 20px; line-height: 1; color: var(--text-muted); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .pf .v3-x:hover { background: color-mix(in srgb, var(--text-strong) 8%, transparent); color: var(--text-strong); } }
+.pf .v3-head h4 { margin: 0; font-size: var(--fs-body); font-weight: var(--fw-semibold); color: var(--text-strong); }
+.pf .v3-rub { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-card); }
+.pf .v3-rt { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: var(--fs-body-sm); }
+.pf .v3-rt b { font-weight: var(--fw-semibold); color: var(--text-strong); }
+.pf .v3-meter { display: block; height: 8px; border-radius: 99px; background: var(--surface-sunken); overflow: hidden; }
+.pf .v3-rub .v3-meter { background: color-mix(in srgb, var(--text-muted) 14%, var(--surface-card)); }
+.pf .v3-meter i { display: block; height: 100%; border-radius: 99px; background: var(--po-ok); }
+.pf .v3-rub small { font-size: var(--fs-caption); color: var(--text-muted); }
+.pf .v3-rub small b { color: var(--text-strong); }
+@keyframes v3-in { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 1000px) { .pf .v3-scorecard, .pf .v3-why.is-open { grid-template-columns: minmax(0, 1fr); } .pf .v3-sc-l { border-right: 0; border-bottom: 1px solid var(--line); } }
+@media (prefers-reduced-motion: reduce) { .pf .v3-chev { transition: none; } .pf .v3-bul-row { transition: none; } .pf .v3-rpanel { animation: none; } }
+
+/* Which path the flow scores: All scored, or one path. */
+.pf .v3-focus { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 10px; background: var(--surface-sunken); }
+.pf .v3-focus button { padding: 6px 12px; border: 0; border-radius: 8px; background: none; font: inherit; font-size: var(--fs-body-sm); color: var(--text-muted); cursor: pointer; white-space: nowrap; }
+.pf .v3-focus button[aria-pressed='true'] { background: var(--surface-card); color: var(--text-strong); font-weight: var(--fw-semibold); box-shadow: 0 1px 2px rgb(16 24 40 / 0.16); }
+.pf .v3-focus button:focus-visible { outline: 2px solid var(--color-boundary-focus, currentColor); outline-offset: 1px; }
+
+.pf .v3-nt i { border-radius: 50%; }
+.pf .v3-flowscroll { padding: 6px 2px 12px; }
+.pf .v3-facts dd .num { margin-left: 6px; color: var(--text-muted); font-weight: var(--fw-regular, 400); }
+
+.pf .v3-node .v3-ns { margin-top: 2px; }
+.pf .v3-foot { margin-top: 4px; }
+
+.pf .v3-desc { display: block; margin: 0; font-size: var(--fs-caption); line-height: 1.5; color: var(--text-muted); white-space: nowrap; }
+.pf .v3-desc .eco-info { vertical-align: middle; margin-left: 2px; }
+
+/* The weakest category and path are links to where they are explained. */
+.pf .v3-fact { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; font: inherit; font-weight: var(--fw-semibold); color: var(--text-strong); cursor: pointer; text-align: right; }
+.pf .v3-fact .num { font-weight: 400; color: var(--text-muted); }
+.pf .v3-fact i { font-style: normal; color: var(--text-muted); font-size: 16px; line-height: 1; transition: transform 140ms ease; }
+@media (hover: hover) and (pointer: fine) { .pf .v3-fact:hover { color: var(--pf-brand-text); text-decoration: underline; } .pf .v3-fact:hover i { transform: translateX(2px); color: inherit; } }
+.pf .v3-fact:focus-visible { outline: 2px solid var(--color-boundary-focus, currentColor); outline-offset: 2px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { .pf .v3-fact i { transition: none; } }
+
+/* Heading and its hint on one line, the hint right beside the heading. */
+.pf .v3-sechead.is-inline { justify-content: flex-start; align-items: baseline; gap: 2px 14px; }
+.pf .v3-sechead.is-inline .v3-hint { text-align: left; align-self: baseline; }
+
+/* Under the date range row: what the score is, and which tickets count. */
+.pf .v3-scope { display: flex; align-items: flex-start; gap: 8px; margin: 14px 0 18px; font-size: var(--fs-body-sm); line-height: 1.5; color: var(--text-muted); }
+.pf .v3-scope .eco-info { flex: none; margin: -1px 0 0 -4px; }
+.pf .v3-learn { color: var(--pf-brand-text); font-weight: var(--fw-semibold); text-decoration: none; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .pf .v3-learn:hover { text-decoration: underline; } }
+.pf .v3-learn:focus-visible { outline: 2px solid var(--color-boundary-focus, currentColor); outline-offset: 2px; border-radius: 3px; }
+.pf .v3-scope b { font-weight: var(--fw-semibold); color: var(--text-strong); }
+
+/* How tickets ended and Score by category share one card: the category scores follow the path picked above. */
+.pf .v3-merged { gap: 0; padding: 0; }
+.pf .v3-part { display: flex; flex-direction: column; gap: var(--sp-5, 20px); padding: 22px 24px; min-width: 0; }
+.pf .v3-part + .v3-part { border-top: 1px solid var(--line); }
+
+/* The band name on the score card opens the band ranges. */
+.pf .v3-bandbtn { padding: 0; border: 0; border-bottom: 1.5px dotted currentColor; background: none; font: inherit; font-size: 18px; font-weight: var(--fw-semibold); color: var(--po-ok); cursor: pointer; }
+.pf .v3-score.is-warn .v3-bandbtn { color: var(--po-warn); }
+.pf .v3-score.is-brand .v3-bandbtn { color: var(--pf-brand-text); }
+.pf .v3-bandbtn:focus-visible { outline: 2px solid var(--color-boundary-focus, currentColor); outline-offset: 3px; border-radius: 3px; }
+.v3-bandpop { display: grid; gap: 8px; min-width: 250px; font-size: 13px; color: var(--text-muted, #5a7185); }
+.v3-bandpop .v3-bp-t { margin: 0; font-size: 14px; font-weight: 600; color: var(--text-strong, #12334c); }
+.v3-bandpop .v3-bp-r { display: flex; justify-content: space-between; gap: 16px; padding: 6px 8px; border-radius: 8px; }
+.v3-bandpop .v3-bp-r.is-here { background: var(--surface-sunken, #f3f4f6); color: var(--text-strong, #12334c); }
+.v3-bandpop .v3-bp-r span { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.v3-bandpop .v3-bp-r i { width: 8px; height: 8px; border-radius: 50%; }
+.v3-bandpop .v3-bp-r em { font-style: normal; font-weight: 400; color: var(--text-muted, #5a7185); }
+.v3-bandpop .v3-bp-n { margin: 0; font-size: 12px; }
+.v3-bandpop .v3-link { justify-self: start; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--pf-brand-text, #1f5fe0); cursor: pointer; }
+
+/* The path to start with. */
+.pf .v3-weak { margin-left: 4px; padding: 1px 8px; border-radius: var(--r-pill, 999px); background: color-mix(in srgb, var(--po-warn) 14%, transparent); font-size: 11px; font-weight: var(--fw-semibold); color: var(--po-warn); }
+
+/* Flow with a written summary in each band node, and a See why link on every node. */
+.pf .v3-flow { min-width: 760px; }
+.pf .v3-node.is-path { width: 30%; justify-content: center; gap: 6px; }
+.pf .v3-node.is-band { width: 40%; gap: 6px; }
+.pf .v3-col.is-r { width: 40%; }
+.pf .v3-nsel { padding: 0; border: 0; background: none; font: inherit; font-size: var(--fs-body-sm); font-weight: var(--fw-semibold); color: var(--text-strong); cursor: pointer; text-align: left; }
+.pf .v3-nsel:focus-visible { outline: 2px solid var(--color-boundary-focus, currentColor); outline-offset: 2px; border-radius: 4px; }
+.pf .v3-bsum { margin: 0; font-size: var(--fs-caption); line-height: 1.5; color: var(--text-muted); }
+/* A tighter flow card: smaller nodes, the count and its button on one line. */
+.pf .v3-flow { margin-top: 30px; margin-bottom: 4px; }
+.pf .v3-flowscroll { padding: 2px; }
+.pf .v3-node { padding: 11px 14px; gap: 4px; border-radius: 12px; }
+.pf .v3-node .v3-nv b { font-size: 22px; }
+.pf .v3-node.is-path .v3-nv { flex-wrap: wrap; gap: 4px 8px; }
+.pf .v3-nrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pf .v3-see { align-self: flex-start; font-size: var(--fs-caption); }
+.pf .v3-node.is-path .v3-see { margin-top: auto; }
+.pf .v3-col { top: -24px; }
+.pf .v3-bsum { font-size: 12px; line-height: 1.45; }
+
+/* What is going well and what needs attention: two plain cards with a grey outline. Colour is only the small label and its mark. */
+.pf .v3-gb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-card); }
+.pf .v3-gb-c { position: relative; display: grid; gap: 2px; align-content: start; padding: 12px 14px; }
+/* The pipe between the two halves stops short of the container's top and bottom edges. */
+.pf .v3-gb-c + .v3-gb-c::before { content: ''; position: absolute; left: 0; top: 16px; bottom: 16px; width: 1px; background: var(--line); }
+.pf .v3-gb-l { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: var(--fw-semibold); letter-spacing: .06em; text-transform: uppercase; }
+.pf .is-good .v3-gb-l { color: var(--po-ok); } .pf .is-bad .v3-gb-l { color: var(--po-warn); }
+.pf .v3-gb-l i { display: grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; font-style: normal; font-size: 9px; line-height: 1; color: var(--surface-card); }
+.pf .is-good .v3-gb-l i { background: var(--po-ok); } .pf .is-bad .v3-gb-l i { background: var(--po-warn); }
+.pf .v3-gb-c h4 { margin: 2px 0 0; font-size: 14px; line-height: 20px; font-weight: var(--fw-semibold); color: var(--text-strong); }
+.pf .v3-gb-c p { margin: 0; font-size: var(--fs-caption); line-height: 1.5; color: var(--text-muted); }
+.pf .v3-gb-c p b { font-weight: var(--fw-semibold); color: var(--text-strong); }
+@media (max-width: 760px) { .pf .v3-gb { grid-template-columns: minmax(0, 1fr); } .pf .v3-gb-c + .v3-gb-c::before { left: 14px; right: 14px; top: 0; bottom: auto; width: auto; height: 1px; } }
+
+/* The path switch sits at the far right of the card title. */
+.pf .v3-titlebar { flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.pf .v3-titlebar .v3-head { flex: 0 1 auto; }
+.pf .v3-titlebar .v3-head h3 { white-space: nowrap; }
+@media (max-width: 520px) { .pf .v3-titlebar .v3-head h3 { white-space: normal; } }
+.pf .v3-titlebar > .v3-sw { flex: none; margin-left: auto; width: max-content; max-width: 100%; }
+
+.pf .v3-see { white-space: nowrap; }
+
+/* See why shows when the card is hovered or focused. Touch screens and keyboards always get it, so it is never out of reach. */
+@media (hover: hover) and (pointer: fine) {
+  .pf .v3-node .v3-see { opacity: 0; transition: opacity 140ms ease; }
+  .pf .v3-node:hover .v3-see, .pf .v3-node:focus-within .v3-see, .pf .v3-node.is-sel .v3-see { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .pf .v3-node .v3-see { transition: none; } }
+
+/* Type sizes inside the cards: nothing under 12px, body text at 14px, secondary text at 13px. */
+.pf .v3-gb-l { font-size: 12px; }
+.pf .v3-gb-c p { font-size: var(--fs-body); }
+.pf .v3-col { font-size: 12px; }
+.pf .v3-nt { font-size: var(--fs-body); }
+.pf .v3-nt small, .pf .v3-nv span, .pf .v3-ns { font-size: var(--fs-body-sm); }
+.pf .v3-nv b { font-size: 24px; }
+.pf .v3-see, .pf .v3-ns .v3-link { font-size: var(--fs-body-sm); }
+.pf .v3-weak { font-size: 12px; }
+.pf .v3-eyebrow { font-size: var(--fs-body-sm); }
+.pf .v3-scored, .pf .v3-ns-btn { font-size: var(--fs-body-sm); }
+.pf .v3-facts > div { font-size: var(--fs-body); }
+.pf .v3-mn b { font-size: var(--fs-body); }
+.pf .v3-mn small, .pf .v3-ms small, .pf .v3-rub small, .pf .v3-head p { font-size: var(--fs-body-sm); }
+.pf .v3-tag { font-size: 12px; }
+.pf .v3-axis { font-size: 13px; }
+.pf .v3-axis em.is-t { font-size: 13px; }
+.pf .v3-rt { font-size: var(--fs-body); }
+.v3-bandpop { font-size: 14px; }
+.v3-bandpop .v3-bp-n { font-size: 13px; }
+
+/* Going well / Needs attention: sentence case labels, and room to breathe. */
+.pf .v3-gb { gap: 0; border-radius: 14px; }
+.pf .v3-gb-c { gap: 0; padding: 16px 18px 18px; }
+.pf .v3-gb-l { gap: 6px; margin-bottom: 8px; font-size: 12px; font-weight: var(--fw-semibold); letter-spacing: 0; text-transform: none; }
+.pf .v3-gb-l i { width: 14px; height: 14px; font-size: 9px; }
+.pf .v3-gb-c h4 { margin: 0 0 4px; font-size: 14px; line-height: 20px; }
+.pf .v3-gb-c p { line-height: 1.55; }
+
+/* Fewer coloured marks: the path nodes carry no dot, the score on a node is plain coloured text, and the cards' labels carry colour in their words alone. */
+.pf .v3-node .po-chip.po-chip { padding: 0; background: none; outline: 0; font-size: var(--fs-body-sm); }
+.pf .v3-gb-l { gap: 0; }
+
+/* Flow layout: path cards grow with their notes, the band cards share the same height, and the lines are drawn from the measured cards. */
+.pf .v3-flow { display: grid; grid-template-columns: 34% minmax(0, 1fr) 36%; height: auto; min-width: 760px; }
+.pf .v3-bands { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pf .v3-lcol { display: flex; flex-direction: column; gap: 12px; position: relative; }
+.pf .v3-rcol { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; position: relative; }
+.pf .v3-node.is-path, .pf .v3-node.is-band { position: relative; left: auto; right: auto; top: auto; width: auto; height: auto; min-height: 92px; justify-content: flex-start; }
+.pf .v3-gb.is-stack { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 4px; border: 0; border-radius: 0; background: none; }
+.pf .v3-node .v3-gb-c + .v3-gb-c::before { display: none; }
+.pf .v3-node .v3-gb-c, .pf .v3-node .v3-gb-c + .v3-gb-c { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 12px 0 4px; background: none; }
+.pf .v3-node .v3-gb-c + .v3-gb-c { margin-top: 4px; }
+@media (max-width: 760px) { .pf .v3-flow { min-width: 0; grid-template-columns: minmax(0, 1fr); gap: 10px; } .pf .v3-bands, .pf .v3-col { display: none; } }
+
+/* Band popover: even padding on every side, and the highlighted row lines its text up with the heading. */
+.v3-bandpop { box-sizing: border-box; display: grid; gap: 4px; min-width: 300px; padding: 18px 20px 16px; }
+.v3-bandpop .v3-bp-t { margin: 0 0 6px; }
+.v3-bandpop .v3-bp-r { margin: 0 -12px; padding: 9px 12px; border-radius: 8px; }
+.v3-bandpop .v3-bp-n { margin: 10px 0 2px; }
+.v3-bandpop .v3-link { margin-top: 4px; }
+
+
+/* Top summary: Value's summary card, with Going well and Needs attention as two labelled lines. */
+.pf .v3-topsum { margin-bottom: var(--sp-4); }
+.pf .v3-topsum-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.pf .v3-topsum-list li { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.pf .v3-topsum-list li > span { font-size: var(--fs-body-sm); font-weight: var(--fw-semibold); }
+.pf .v3-topsum-list li.is-good > span { color: var(--po-ok); }
+.pf .v3-topsum-list li.is-bad > span { color: var(--po-warn-text, var(--po-warn)); }
+.pf .v3-topsum .v3-link { font-size: inherit; }
+@media (max-width: 640px) { .pf .v3-topsum-list li { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+
+/* Score card facts: the change, scored and not scored, in one plain style. */
+.pf .v3-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: auto 0 0; padding: 0; list-style: none; font-size: var(--fs-body-sm); color: var(--text-muted); }
+.pf .v3-meta li { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.pf .v3-meta li + li::before { content: ''; width: 3px; height: 3px; margin: 0 10px; border-radius: 50%; background: var(--line-strong, var(--line)); }
+.pf .v3-meta b { color: var(--text-strong); font-weight: var(--fw-semibold); }
+.pf .v3-meta-btn { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .pf .v3-meta-btn:hover { color: var(--pf-brand-text); text-decoration: underline; } }
+.pf .v3-meta-btn:focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: 2px; border-radius: 4px; }
+.pf .v3-chg { display: inline-flex; align-items: baseline; gap: 4px; font-size: var(--fs-body-sm); color: var(--text-muted); }
+.pf .v3-chg b { font-weight: var(--fw-semibold); color: var(--text-strong); }
+.pf .v3-chg.is-up b { color: var(--po-ok); }
+.pf .v3-chg.is-down b { color: var(--po-bad); }
+
+/* Summary halves: icon and label, then the score and who it is for as the main line, then one short detail. The full sentence is the tooltip. */
+.pf .v3-gb-c { gap: 6px; outline-offset: -2px; }
+.pf .v3-gb-l { margin-bottom: 0; gap: 6px; font-size: 12px; }
+.pf .v3-gb-i { flex: none; }
+.pf .is-good .v3-gb-i { color: var(--po-ok); } .pf .is-bad .v3-gb-i { color: var(--po-warn); }
+.pf .v3-gb-main { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.pf .v3-gb-main b { font-size: 24px; line-height: 28px; font-weight: var(--fw-semibold); color: var(--text-strong); }
+.pf .v3-gb-main span { font-size: 14px; line-height: 20px; font-weight: var(--fw-semibold); color: var(--text-strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf .v3-gb-sub { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-width: 0; font-size: var(--fs-caption); line-height: 1.4; color: var(--text-muted); }
+.pf .v3-gb-sub span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf .v3-gb-sub b { flex: none; font-weight: var(--fw-semibold); color: var(--text-strong); }
+.pf .v3-gb-c[data-tip]::after { content: attr(data-tip); position: absolute; left: 14px; right: 14px; bottom: calc(100% - 6px); z-index: 5; padding: 8px 10px; border-radius: 8px; background: var(--text-strong); color: var(--surface-card); font-size: 12px; line-height: 1.45; opacity: 0; transform: translateY(2px); pointer-events: none; transition: opacity .12s, transform .12s; }
+@media (hover: hover) and (pointer: fine) { .pf .v3-gb-c[data-tip]:hover::after { opacity: 1; transform: none; } }
+.pf .v3-gb-c[data-tip]:focus-visible::after { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .pf .v3-gb-c[data-tip]::after { transition: none; } }
+
+/* Flow cards: a clear order. Name first, then the number, then what it is a share of, with room between. */
+.pf .v3-node { padding: 16px 20px; gap: 12px; }
+.pf .v3-node .v3-nt { font-size: var(--fs-body); font-weight: var(--fw-semibold); color: var(--text-strong); }
+.pf .v3-node .v3-nt small { font-size: var(--fs-body-sm); font-weight: 400; color: var(--text-muted); margin-left: 2px; }
+.pf .v3-node .v3-nv { gap: 8px; }
+.pf .v3-node .v3-nv b { font-size: 20px; line-height: 1.2; font-weight: var(--fw-semibold); letter-spacing: -0.01em; }
+.pf .v3-node .v3-nv span { font-size: var(--fs-body-sm); color: var(--text-muted); }
+.pf .v3-node.is-path, .pf .v3-node.is-band { min-height: 96px; }
+.pf .v3-node .v3-nv b { font-size: 16px; line-height: 1.3; }
+/* A path card that holds its summary keeps the earlier spacing exactly: the spacing change above is for the cards without one. */
+.pf .v3-node:has(.v3-gb) { padding: 11px 14px; gap: 4px; }
+/* Value's summary keeps its second line on one row from 1100px up. These sentences are longer, so they wrap inside the card. */
+.pf .v3-topsum .eco-summary-text { white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
+.pf .v3-topsum .eco-summary-copy, .pf .v3-topsum-list li > p { min-width: 0; }
+
+/* A Digital Worker is on, and its first scores wait for the next run. Quiet on purpose: a clock and one sentence. */
+.v3-lock-wait { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0; font-size: 14px; line-height: 1.4; color: var(--po-mute, #4a5a6a); }
+.v3-lock-wait b { color: var(--po-ink, #12263f); font-weight: 600; }
+.v3-clock { flex: none; margin-top: 1px; color: var(--pf-brand, #2c5cc5); }
+
+.pf .v3-missed { margin-bottom: var(--sp-4); }
+
+/* Top summary: a lead sentence, then "Going well" and "Needs attention" as two plain columns split by a divider. */
+.pf .v3-s2.ui-card { padding: 20px 24px; border: 0; box-shadow: none; background: linear-gradient(115deg, color-mix(in srgb, var(--color-fill-semantic-highlight-bold) 5%, var(--color-fill-surface)) 0%, color-mix(in srgb, var(--color-fill-brand) 5%, var(--color-fill-surface)) 100%); }
+.pf .v3-s2 h3 { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: var(--fs-body); line-height: 20px; font-weight: var(--fw-semibold); }
+.pf .v3-s2 p { margin: 0; font-size: var(--fs-body); line-height: 22px; color: var(--text-muted); overflow-wrap: anywhere; }
+.pf .v3-s2 .is-good > h3 { color: var(--po-ok); }
+.pf .v3-s2 .is-bad > h3 { color: var(--po-warn-text, var(--po-warn)); }
+.pf .v3-s2-lead { margin: 0 0 16px !important; font-size: 18px !important; line-height: 26px !important; font-weight: var(--fw-semibold); color: var(--text-strong) !important; }
+.pf .v3-s2-cols { display: grid; grid-template-columns: 1fr 1fr; }
+.pf .v3-s2-cols > div { padding: 0 24px; min-width: 0; }
+.pf .v3-s2-cols > div:first-child { padding-left: 0; border-right: 1px solid var(--border-subtle, #e3e7ee); }
+.pf .v3-s2-cols > div:last-child { padding-right: 0; }
+@media (max-width: 760px) { .pf .v3-s2-cols { grid-template-columns: 1fr; gap: 16px; } .pf .v3-s2-cols > div { padding: 0 !important; border: 0 !important; } }

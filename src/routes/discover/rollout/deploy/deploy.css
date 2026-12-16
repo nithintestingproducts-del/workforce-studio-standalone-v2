@@ -1,0 +1,365 @@
+/* Concierge's Deploy page. It borrows the go-live flow's values (.lc) so the channel cards and pickers look the same here. */
+.lc.dp { max-width: 1120px; margin: 0; padding: var(--spacing-050) 0 0; }
+
+.dp-state { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px; color: var(--lc-2); }
+
+/* Three numbered steps down a thin rail: they are a real sequence, so the numbers earn their place. */
+.dp-steps { margin-top: var(--spacing-150); display: flex; flex-direction: column; gap: 18px; }
+.dp-steps > li { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 18px; }
+.dp-steps > li:not(:last-child)::before { content: ''; position: absolute; left: 16px; top: 40px; bottom: -14px; width: 2px; border-radius: var(--border-radius-2xsmall); background: var(--lc-line); }
+.dp-n { position: relative; z-index: 1; display: grid; place-items: center; width: 34px; height: 34px; margin-top: var(--spacing-250); border-radius: 50%; background: var(--color-fill-surface); box-shadow: inset 0 0 0 1.5px var(--color-boundary-border-mild); font-size: 14px; font-weight: var(--font-weight-bold, 700); color: var(--lc-mute); }
+.dp-n.is-done { background: var(--lc-ok); color: var(--color-text-inverse); box-shadow: none; }
+.dp-card { padding: var(--spacing-300) 26px; min-width: 0; }
+.dp-sh h2 { text-wrap: balance; }
+.dp-sh p { margin-top: var(--spacing-075); font-size: 14px; line-height: 1.5; color: var(--lc-2); }
+.dp-card .lc-chcards { margin-top: 18px; }
+.dp .dp-tip { display: flex; align-items: flex-start; gap: 10px; margin: var(--spacing-200) 0 0; padding: var(--spacing-150) var(--spacing-200); border-radius: var(--border-radius-large); background: var(--color-fill-container); color: var(--color-text-primary); font-size: 13px; line-height: 20px; }
+.dp-tip > svg, .dp-tip > span:first-child { flex: none; width: 20px; height: 20px; color: var(--color-icon-secondary); }
+.dp-empty { margin-top: var(--spacing-200); padding: 14px var(--spacing-200); border-radius: var(--border-radius-large); background: var(--color-fill-container); font-size: 14px; color: var(--lc-2); }
+
+/*
+  The crew tree inside the deploy card. Same spine and arrows as the Crew page, with tighter
+  branches and rows that run the full width, because each row carries a switch on its right.
+*/
+.dp-crew { margin-top: var(--spacing-300); } /* the same 24px the card has above its title */
+.dp-crew .ct-classic { --ct-x: 26px; width: 100%; --ct-wire: var(--color-boundary-border-milder); } /* the branches take the cards' own border colour */
+.dp-crew .ct-elbow, .dp-crew .ct-arrow { color: var(--color-boundary-border-milder); }
+.dp-crew { --dp-mid: 31px; } /* the middle of a card's first row, where the branch meets it */
+.dp-crew .ct-branches li { padding: 10px 0 10px 46px; }
+/* 20px between every card in the crew: 10px each side of a row, and the spine under Concierge is one row's padding tall. */
+.dp-crew .ct-spine-top { height: 10px; }
+/* The dot under the front door is gone; the line stays. */
+.dp-crew .ct-knot { display: none; }
+
+/*
+  The branch curves off the spine instead of turning a square corner: an L of 12px, rounded, whose
+  left edge sits on the spine and whose foot runs into the card with the arrowhead on its end.
+*/
+.dp-crew .ct-elbow {
+  top: calc(10px + var(--dp-mid) - 12px);
+  width: 42px;
+  height: 12px;
+  border-top: 0;
+  border-left: 2px solid var(--ct-wire);
+  border-bottom: 2px solid var(--ct-wire);
+  border-bottom-left-radius: var(--border-radius-large);
+}
+.dp-crew .ct-arrow { top: auto; bottom: -7px; }
+
+/*
+  The branches start --ct-x in from the left, so at full width they would run --ct-x past the right
+  edge of the Concierge card. Take the indent off the width, and every card ends on the same line.
+*/
+.dp-crew .ct-branches { width: calc(100% - var(--ct-x)); }
+
+/*
+  The last branch's spine stops where its curve begins. The curve is the elbow's own left border,
+  so a spine that ran on to the middle of the row would draw a straight line through the bend.
+*/
+.dp-crew .ct-branches li:last-child::before { bottom: auto; height: calc(10px + var(--dp-mid) - 12px); }
+
+/* The Crew page squares off its last branch. Here every branch curves, the last one included. */
+.dp-crew .ct-branches li:last-child .ct-elbow { border-bottom-left-radius: var(--border-radius-large); }
+.dp-crew :is(.ct-card, .ct-branches .ct-card, .ct-support-row li, .ct-support-row .ct-card) { width: 100%; max-width: none; }
+.dp-crew .ct-support { margin-top: var(--spacing-250); padding-top: var(--spacing-200); }
+
+/* Where it stands, then the one control that changes it. */
+.dp-act { flex: none; display: inline-flex; align-items: center; gap: 10px; }
+.dp-act small { font-size: 12px; font-weight: 400; line-height: 1.4; color: var(--color-text-secondary); white-space: nowrap; }
+/* The status word: Included and Not included are both ready, so they read in full ink; Not ready is the quiet one. */
+.dp-act small { color: var(--color-text-primary); }
+.dp-act small.is-quiet { color: var(--color-text-secondary); }
+/* The not-ready switch sits in a wrapper so hovering it says why it is off. */
+.dp-tgl-wrap { display: inline-flex; border-radius: var(--border-radius-circular); cursor: not-allowed; }
+
+@media (max-width: 640px) {
+  .dp-crew .ct-branches li { padding-left: 30px; }
+  .dp-crew .ct-elbow { width: 26px; }
+  .dp-act small { display: none; }
+}
+
+.dp-person { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--lc-amberbg); color: var(--lc-amberink); }
+.dp-person.is-lg { width: 40px; height: 40px; border-radius: var(--border-radius-large); }
+
+/* The bar that follows you: what this deploy is, and the one button. */
+.dp-bar { position: sticky; bottom: 12px; z-index: 5; margin: var(--spacing-250) 0 var(--spacing-100) 52px; display: flex; align-items: center; gap: var(--spacing-150) 18px; flex-wrap: wrap; padding: var(--spacing-150) 14px var(--spacing-150) var(--spacing-200); border-radius: 12px; background: rgba(255, 255, 255, 0.96); border: 1px solid var(--lc-line); box-shadow: var(--shadow-xl); }
+.dp-bar-sum { display: flex; align-items: center; gap: var(--spacing-150); min-width: 0; }
+.dp-bar-sum > span:last-child { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.dp-bar-sum b { font-size: 14px; font-weight: 650; }
+.dp-bar-sum small { font-size: 12px; color: var(--lc-mute); }
+.dp-bar-note { flex: 1 1 200px; text-align: right; }
+.dp-stack { display: inline-flex; padding-left: var(--spacing-075); }
+.dp-stack > * { margin-left: -6px; border-radius: 50%; box-shadow: 0 0 0 2px var(--color-boundary-border-inverse); }
+.dp-stack.is-lg { padding-left: var(--spacing-100); }
+.dp-stack.is-lg > * { margin-left: -8px; }
+
+/* The confirmation: the package as a picture, then the story in four lines. */
+.dp-confirm { display: flex; flex-direction: column; gap: var(--spacing-200); color: var(--lc-ink, var(--color-text-primary)); }
+.dp-c-lead { font-size: 14px; line-height: 1.55; color: var(--color-text-secondary); text-wrap: pretty; }
+.dp-c-lead b { color: var(--color-text-primary); font-weight: 650; }
+.dp-pkg { display: flex; align-items: stretch; gap: var(--spacing-100); padding: 18px var(--spacing-200); border-radius: 12px; background: linear-gradient(135deg, var(--color-fill-container) 0%, var(--color-fill-container) 50%, var(--color-fill-container) 100%); }
+.dp-pkg-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: var(--spacing-100); text-align: center; }
+.dp-pkg-col.is-wide { flex-grow: 1.4; }
+.dp-pkg-col small { font-size: 12px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); }
+.dp-pkg-k { font-size: 12px; font-weight: 650; color: var(--color-text-secondary); }
+.dp-pkg-marks { display: flex; gap: var(--spacing-100); flex-wrap: wrap; justify-content: center; }
+.dp-pkg-ch { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-050); }
+.dp-pkg-ch b { font-size: 12px; font-weight: 650; color: var(--color-text-primary); }
+.dp-pkg-ch small { font-size: 12px; font-weight: var(--font-weight-medium); color: var(--color-text-secondary); }
+.dp-pkg-ch .jb-mark { width: 36px; height: 36px; border-radius: 12px; }
+.dp-pkg-ch .jb-mark.is-logo { background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--color-boundary-border-milder); }
+.dp-pkg-ch .jb-mark.is-logo img { width: 22px; height: 22px; }
+.dp-pkg-none { display: grid; place-items: center; height: 36px; font-size: 12px; color: var(--color-text-secondary); }
+.dp-arrow { flex: none; align-self: center; color: var(--color-text-placeholder); margin-top: 18px; }
+.dp-c-h { font-size: 14px; font-weight: 650; }
+.dp-c-steps { margin: -6px 0 0; padding: 0; list-style: none; counter-reset: dpc; display: flex; flex-direction: column; gap: var(--spacing-100); }
+.dp-c-steps li { position: relative; padding-left: var(--spacing-400); font-size: 14px; line-height: 1.5; color: var(--color-text-secondary); counter-increment: dpc; }
+.dp-c-steps li::before { content: counter(dpc); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--color-fill-container); color: var(--color-text-brand); font-size: 12px; font-weight: var(--font-weight-bold, 700); }
+.dp-c-steps b { color: var(--color-text-primary); font-weight: 650; }
+.dp-c-checks { margin: 0; padding: var(--spacing-150) 0 0; list-style: none; border-top: 1px solid var(--color-boundary-border-mildest); display: flex; flex-direction: column; gap: var(--spacing-075); }
+.dp-c-checks li { display: flex; align-items: flex-start; gap: var(--spacing-100); font-size: 13px; line-height: 1.45; color: var(--color-text-secondary); }
+.dp-c-checks li svg { flex: none; margin-top: var(--spacing-025); }
+.dp-c-checks .is-ok svg { color: var(--color-text-semantic-success); }
+.dp-c-checks .is-warn svg { color: #C26A00; }
+.dp-c-checks .is-mute svg { color: var(--color-text-placeholder); }
+.dp-c-checks .is-info svg { color: var(--color-text-brand); }
+
+@media (max-width: 720px) {
+  .dp-steps > li { grid-template-columns: minmax(0, 1fr); }
+  .dp-steps > li::before, .dp-n { display: none; }
+  .dp-card { padding: var(--spacing-250) var(--spacing-200); }
+  .dp-bar { margin-left: 0; }
+  .dp-bar-note { text-align: left; }
+  .dp-pkg { flex-direction: column; align-items: center; }
+  .dp-arrow { transform: rotate(90deg); margin: 0; }
+}
+
+/* Inside a worker page, .wp resets every non-Dew button's font and colour. Put back the ones this page draws itself. */
+
+@media (max-width: 640px) { .dp-bar { gap: 10px; bottom: 8px; } .dp-bar-note { display: none; } }
+
+/* Step 3: one line, then the crew tree with this deploy on it. */
+.dp-how { margin-top: var(--spacing-200); display: flex; flex-direction: column; gap: var(--spacing-200); }
+.dp-lead { max-width: 62ch; font-size: 14px; line-height: 1.5; color: var(--lc-2); text-wrap: pretty; }
+.dp-tree { min-width: 0; padding: 28px 28px 30px; border: 1px solid var(--lc-hair); border-radius: 12px; background-color: var(--color-fill-surface); background-image: radial-gradient(var(--color-fill-semantic-success-mildest) 1px, transparent 1px); background-size: 18px 18px; }
+.dp-tree .dp-person.is-lg { width: 36px; height: 36px; border-radius: 8px; }
+@media (max-width: 640px) { .dp-tree { padding: 18px var(--spacing-150) var(--spacing-250); } }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .dp-chcard { transition: none; }
+}
+
+/*
+  A worker's card follows the design (Figma 416:11407): its own row on top, then, while a step is left, a fine line and one
+  row under it: an amber marker, how many steps remain, and a link to finish them. A finished worker is just its own row.
+*/
+.dp-crew .ct-card { flex-wrap: wrap; align-items: center; background: var(--color-fill-surface); border-color: var(--color-boundary-border-milder); }
+/* Every card, Concierge included, is 12px from its top edge to its row and 12px from its last row to its bottom edge. */
+.dp-crew .ct-classic .ct-card, .dp-crew .ct-classic .ct-card.is-root { padding: var(--spacing-150) 14px; row-gap: 0; }
+.dp-crew .ct-more { flex: 1 1 100%; display: flex; align-items: center; gap: 10px; min-width: 0; margin-top: var(--spacing-150); padding-top: var(--spacing-150); border-top: 1px solid var(--color-boundary-border-mildest); }
+/* Dew's Circle, Error icon at its small size (16px): a thin outline, so the hint stays quiet. No tile behind it, no colour of its own. */
+.dp-crew .ct-action-mark { display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; color: var(--color-icon-secondary); }
+/* The words and the icon beside them share one quiet colour: Dew's secondary text and secondary icon, which are the same value. */
+.dp-crew .ct-action-t { font-size: 12px; line-height: 20px; letter-spacing: 0.06px; color: var(--color-text-secondary); }
+.dp-crew .ct-action-t.is-info { display: inline-flex; align-items: center; gap: var(--spacing-075); color: var(--color-text-secondary); }
+.dp-crew .ct-action-t.is-info svg { flex: none; }
+
+/* Step 3, Try it first: a title with a quiet "Optional", one button, and where it stands. */
+.dp-opt { margin-left: var(--spacing-100); font-size: 12px; font-weight: var(--font-weight-medium); color: var(--lc-mute); }
+.dp-try { display: flex; align-items: center; gap: var(--spacing-150); margin-top: var(--spacing-200); }
+.dp-try-s { font-size: 13px; color: var(--lc-mute); }
+.dp-try-s.is-ok { color: var(--lc-ok); font-weight: var(--font-weight-semi-bold); }
+
+/* Changes since the last deploy: one row each, with its own Undo. */
+.dpc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border: 1px solid var(--color-boundary-border-milder); border-radius: 12px; overflow: hidden; }
+.dpc-row { display: flex; align-items: center; gap: var(--spacing-150); padding: var(--spacing-150) var(--spacing-200); background: var(--color-fill-surface); }
+.dpc-row + .dpc-row { border-top: 1px solid var(--color-boundary-border-mildest); }
+.dpc-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.dpc-t b { font-size: 14px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.dpc-t small { font-size: 12px; color: var(--color-text-secondary); }
+.dpc-empty { margin: 0; color: var(--color-text-secondary); }
+.dpc-foot { display: flex; justify-content: flex-end; gap: var(--spacing-100); }
+
+/* ---- Deploy in two steps ------------------------------------------------------------------------------------------------ */
+/* Dew's wizard across the top, then one step at a time below it. */
+.dp-wizard { margin: var(--spacing-100) 0 var(--spacing-300); max-width: 560px; }
+.dp-stage { display: flex; flex-direction: column; gap: var(--spacing-200); } /* the same 16px the cards have between them */
+.dp-sh h2:focus { outline: none; }
+.dp-sh h2:focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: 4px; border-radius: 4px; }
+/* What step 1 chose, one line above the channels, with Change beside it. */
+.dp-recap { display: flex; align-items: center; flex-wrap: wrap; gap: var(--spacing-050) var(--spacing-150); margin: var(--spacing-200) 0 0; padding: var(--spacing-100) var(--spacing-150); border-radius: var(--border-radius-large); background: var(--color-fill-container); font-size: 13px; line-height: 20px; color: var(--color-text-secondary); }
+.dp-recap b { font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+
+/* ---- Once live: one page, what is live on top, then the workers and the channels ---------------------------------------- */
+.dp-now { display: flex; align-items: center; flex-wrap: wrap; gap: var(--spacing-100) var(--spacing-150); margin: var(--spacing-100) 0 0; padding: var(--spacing-150) var(--spacing-200); border: 1px solid var(--color-boundary-border-milder); border-radius: 12px; background: var(--color-fill-surface); }
+.dp-now p { margin: 0; font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
+.dp-now b { font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.dp-now-pill { display: inline-flex; align-items: center; gap: var(--spacing-075); padding: 2px var(--spacing-100); border-radius: var(--border-radius-circular); background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); font-size: 12px; font-weight: var(--font-weight-semi-bold); line-height: 18px; }
+.dp-now-pill i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+/* ---- V2: summaries ---- */
+.dp-sh-row { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-200); }
+.dp-sh-row > :first-child { min-width: 0; }
+.dp-sum { margin-top: var(--spacing-200); }
+.dp-pills { display: flex; flex-wrap: wrap; gap: var(--spacing-100); list-style: none; margin: 0; padding: 0; }
+.dp-tick { flex: none; display: grid; place-items: center; width: var(--spacing-250); height: var(--spacing-250); border-radius: 50%; background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); }
+
+/* ---- V2 steps: one open at a time ---- */
+.dp-steps > li.dp-step { align-items: start; }
+.dp-card.is-done { padding-block: var(--spacing-250); }
+.dp-card.is-upcoming { padding-block: var(--spacing-200); background: transparent; box-shadow: none; border-style: dashed; }
+.dp-card.is-upcoming h2 { color: var(--color-text-secondary); }
+.dp-step.is-upcoming .dp-n { margin-top: var(--spacing-150); color: var(--color-text-secondary); }
+.dp-step.is-done .dp-n { margin-top: var(--spacing-200); }
+.dp-sh-row { align-items: center; }
+.dp-card.is-active .dp-sh-row { align-items: flex-start; }
+.dp-card.is-done .dp-sum { margin-top: var(--spacing-150); }
+.dp-done { margin-top: var(--spacing-300); padding-top: var(--spacing-200); border-top: 1px solid var(--color-boundary-border-mildest); display: flex; align-items: center; justify-content: flex-start; }
+
+/* Summary pills: they only report (Change is the way in). */
+.dp-pills > li.dp-pill { display: inline-flex; align-items: center; gap: var(--spacing-100); min-height: var(--spacing-400); padding: var(--spacing-050) var(--spacing-150); border-radius: var(--border-radius-medium); border: 1px solid var(--color-boundary-border-milder); background: var(--color-fill-surface); font-size: 14px; line-height: 20px; color: var(--color-text-primary); cursor: default; }
+.dp-pill-ic { display: inline-flex; }
+.dp-pill .wg { width: var(--spacing-250); height: var(--spacing-250); flex: none; }
+.dp-pill .wg .wa { width: 100%; height: 100%; display: grid; place-items: center; }
+.dp-pill .wg .wa img { width: 100%; height: 100%; max-width: none; object-fit: contain; }
+
+/* What was left out, as one quiet count. */
+.dp-rest { margin: 0; padding-top: var(--spacing-100); font-size: 13px; line-height: 20px; color: var(--color-text-secondary); }
+
+/* Channels you picked: a settings list. One hairline-separated line per channel: name left, where and who right. */
+.dp-chlist { list-style: none; margin: 0; padding: 0; border: 1px solid var(--color-boundary-border-milder); border-radius: var(--border-radius-medium); }
+.dp-chlist > li { display: flex; }
+.dp-chlist-row:not(#x) { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--spacing-150); min-height: var(--spacing-600); padding: 0 var(--spacing-150) 0 var(--spacing-200); border: 0; background: transparent; font: inherit; font-size: 14px; line-height: 20px; color: var(--color-text-primary); text-align: left; cursor: pointer; transition: background-color 0.15s ease; }
+.dp-chlist > li:first-child .dp-chlist-row { border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0; }
+.dp-chlist > li:last-child .dp-chlist-row { border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium); }
+.dp-chlist > li:only-child .dp-chlist-row { border-radius: var(--border-radius-medium); }
+.dp-chlist-row:focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: calc(var(--spacing-025) * -1); }
+.dp-chlist-row:active { background: var(--color-fill-container); }
+.dp-chlist-chev { flex: none; color: var(--color-icon-secondary, var(--color-text-secondary)); }
+@media (hover: hover) and (pointer: fine) {
+  .dp-chlist-row:hover { background: var(--color-fill-container); }
+}
+.dp-chlist > li + li { border-top: 1px solid var(--color-boundary-border-mildest); }
+.dp-chlist-ic { flex: none; display: grid; place-items: center; width: var(--spacing-300); height: var(--spacing-300); }
+.dp-chlist-ic img, .dp-chlist-ic svg { width: var(--spacing-250); height: var(--spacing-250); }
+.dp-chlist b { font-weight: var(--font-weight-semi-bold); }
+.dp-chlist-v { margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text-secondary); text-align: right; }
+@media (max-width: 480px) { .dp-chlist-row:not(#x) { flex-wrap: wrap; padding-block: var(--spacing-150); } .dp-chlist-v { margin-left: calc(var(--spacing-300) + var(--spacing-150)); flex-basis: 100%; text-align: left; } }
+
+/* Try it first: a normal card, but outside the numbered rail, lined up with the step cards. */
+.dp-extra { margin-top: var(--spacing-400); margin-left: calc(34px + 18px); }
+.dp-extra .dp-sh-row { align-items: center; }
+@media (max-width: 640px) { .dp-extra { margin-left: 0; } }
+
+/* ---- Readiness: the one line beside Deploy ---- */
+.rd { display: inline-flex; align-items: center; gap: var(--spacing-100); font-size: 13px; line-height: 20px; color: var(--color-text-primary); }
+.rd b { font-weight: var(--font-weight-semi-bold); }
+.rd-ok { display: grid; place-items: center; width: var(--spacing-250); height: var(--spacing-250); border-radius: 50%; background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); }
+.rd-dot { flex: none; width: var(--spacing-100); height: var(--spacing-100); border-radius: 50%; background: var(--color-fill-semantic-warning); }
+.rd-trigger:not(#x) { padding: var(--spacing-050) var(--spacing-100); margin-left: calc(var(--spacing-100) * -1); border: 0; border-radius: var(--border-radius-medium); background: transparent; font: inherit; font-size: 13px; color: var(--color-text-primary); cursor: pointer; transition: background-color 0.15s ease; }
+.rd-trigger:focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: var(--spacing-025); }
+.rd-trigger[aria-expanded='true'] { background: var(--color-fill-container); }
+.rd-chev { color: var(--color-text-secondary); transition: transform 0.2s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .rd-trigger:hover { background: var(--color-fill-container); }
+}
+.rd-pop:not(#x) { width: min(420px, calc(100vw - var(--spacing-400))); padding: var(--spacing-150); border: 0; border-radius: var(--border-radius-large); background: var(--color-fill-surface); box-shadow: var(--shadow-lg); }
+.rd-head { display: flex; flex-direction: column; gap: var(--spacing-025); padding-bottom: var(--spacing-150); margin-bottom: var(--spacing-150); border-bottom: 1px solid var(--color-boundary-border-milder); }
+.rd-head b { font-size: 14px; line-height: 20px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.rd-head small { font-size: 12px; line-height: 16px; color: var(--color-text-secondary); }
+.rd-pop-h { margin: 0; font-size: 12px; line-height: 16px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); }
+.rd-group + .rd-group { margin-top: var(--spacing-150); padding-top: var(--spacing-150); border-top: 1px solid var(--color-boundary-border-milder); }
+.rd-foot { display: flex; justify-content: flex-start; margin-top: var(--spacing-150); padding-top: var(--spacing-100); border-top: 1px solid var(--color-boundary-border-milder); }
+.rd-pop:not(#x):has(.rd-foot) { padding-bottom: var(--spacing-100); }
+.rd-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-050); }
+.rd-item:not(#x) { width: 100%; display: flex; align-items: center; gap: var(--spacing-150); padding: var(--spacing-100); border: 0; border-radius: var(--border-radius-medium); background: transparent; font: inherit; text-align: left; color: var(--color-text-primary); cursor: pointer; transition: background-color 0.15s ease; }
+.rd-item:focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: calc(var(--spacing-025) * -1); }
+.rd-item:active { background: var(--color-fill-container); }
+.rd-ic { flex: none; display: grid; place-items: center; width: var(--spacing-500); height: var(--spacing-500); border-radius: var(--border-radius-medium); background: var(--color-fill-container); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); color: var(--color-icon-secondary, var(--color-text-secondary)); }
+.rd-ic .wg, .rd-ic > img { width: var(--spacing-250); height: var(--spacing-250); }
+.rd-ic .wg .wa { width: 100%; height: 100%; display: grid; place-items: center; }
+.rd-ic .wg .wa img { width: 100%; height: 100%; max-width: none; object-fit: contain; }
+.rd-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.rd-t b { font-size: 14px; line-height: 20px; font-weight: var(--font-weight-semi-bold); }
+.rd-t small { font-size: 12px; line-height: 16px; color: var(--color-text-secondary); }
+.rd-go { flex: none; display: inline-flex; align-items: center; gap: var(--spacing-050); font-size: 13px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-brand); }
+@media (hover: hover) and (pointer: fine) {
+  .rd-item:hover { background: var(--color-fill-container); }
+}
+.rd-list { list-style: none; margin: 0; padding: 0; }
+.rd-list > li { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-150); padding-block: var(--spacing-100); font-size: 13px; line-height: 20px; }
+.rd-list > li + li { border-top: 1px solid var(--color-boundary-border-mildest); }
+@media (prefers-reduced-motion: reduce) { .rd-chev, .rd-trigger { transition: none; } }
+
+/* ---- Live: the same cards, no numbers ---- */
+.dp-steps.is-live { margin-top: 0; gap: var(--spacing-200); }
+.dp-steps > li.dp-step.is-plain { grid-template-columns: minmax(0, 1fr); }
+.dp-steps > li.dp-step.is-plain::before { display: none; }
+.dp-pending { display: flex; align-items: center; gap: var(--spacing-100); }
+.dp-pending i { flex: none; width: var(--spacing-100); height: var(--spacing-100); border-radius: 50%; background: currentColor; }
+.dp-pending.is-on { color: var(--color-text-semantic-success); }
+.dp-pending.is-off { color: var(--color-text-semantic-error); }
+.dp-pending.is-changed { color: var(--color-text-secondary); }
+.dp-chlist-chg { flex: none; padding: 0 var(--spacing-075); border-radius: var(--border-radius-small); background: var(--color-fill-container); font-style: normal; font-size: 12px; line-height: 20px; color: var(--color-text-secondary); }
+.dp-chlist-chg.is-on { background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); }
+.dp-chlist-chg.is-off { background: var(--color-fill-semantic-error-mildest, var(--color-fill-semantic-error-mild)); color: var(--color-text-semantic-error); }
+
+/* Cards on this page take Dew's radius and Dew's smallest shadow: the Live line, the workers, the channels and Try it first. */
+.dp .dp-card, .dp .dp-now { border-radius: var(--border-radius-large); box-shadow: var(--shadow-xs); }
+.dp .dp-card.is-upcoming { box-shadow: none; }
+
+/* An open step card lifts with Dew's large shadow, the same as every other card that opens. */
+.dp .dp-card.is-active { box-shadow: var(--shadow-lg); }
+
+/* A change in the "not live yet" list: a coloured dot, the name, and what the update will do. */
+.rd-trigger span { color: var(--color-text-secondary); }
+.rd-pop .rd-pop-h + .rd-list + .rd-pop-h { margin-top: var(--spacing-150); }
+.rd-chg { display: flex; align-items: flex-start; gap: var(--spacing-100); min-width: 0; }
+.rd-chg i { flex: none; width: var(--spacing-100); height: var(--spacing-100); margin-top: 6px; border-radius: 50%; background: var(--color-text-secondary); }
+.rd-chg.is-on i { background: var(--color-text-semantic-success); }
+.rd-chg.is-off i { background: var(--color-text-semantic-error); }
+.rd-chg > span { display: flex; flex-direction: column; min-width: 0; }
+.rd-chg b { font-weight: var(--font-weight-semi-bold); }
+.rd-chg small { font-size: 12px; line-height: 16px; color: var(--color-text-secondary); }
+.dp-pending a { color: var(--color-fill-brand); font-weight: var(--font-weight-medium); text-decoration: none; }
+.dp-pending a:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; border-radius: var(--border-radius-xsmall); }
+@media (hover: hover) and (pointer: fine) {
+  .dp-pending a:hover { text-decoration: underline; }
+}
+
+/* A worker that comes back with changes made while it was off: one line, in the info colour, so it is read before Deploy. */
+.dp-crew .ct-action-t.is-rejoin { display: flex; align-items: flex-start; gap: var(--spacing-100); margin-top: var(--spacing-050); padding: var(--spacing-100) var(--spacing-150); border-radius: var(--border-radius-medium); background: var(--color-fill-semantic-info-mildest); color: var(--color-text-semantic-info); font-weight: var(--font-weight-medium); }
+.dp-crew .ct-action-t.is-rejoin svg { flex: none; margin-top: 2px; }
+
+
+.dp-tipwrap { display: inline-flex; }
+
+/* Review (demo, Ticket Resolver): Deploy is the commit. Which version it makes, and an optional note, beside the button. */
+/* The change list inside the popover is the shared update summary; it sits flush, without its own frame. */
+.rd-pop:not(#x):has(.cs) { width: min(480px, calc(100vw - var(--spacing-400))); }
+.rd-pop .cs { margin-top: var(--spacing-150); padding: 0; border: 0; background: none; max-height: min(52vh, 460px); }
+
+/* Live workers card: the header row is the way in and out, with a chevron that turns. No Edit, no Done. */
+.dp-disc-h { display: flex; align-items: center; gap: var(--spacing-100); margin: 0; }
+.dp-disc { all: unset; box-sizing: border-box; outline: revert; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-200); flex: 1; min-width: 0; cursor: pointer; border-radius: var(--border-radius-small); font: inherit; color: inherit; }
+.dp-sh-row:has(.dp-disc) > :first-child { flex: 1; }
+.dp-disc:focus-visible { outline: 2px solid var(--color-boundary-brand); outline-offset: 4px; }
+.dp-disc-chev { flex: none; color: var(--color-icon-secondary); transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+.dp-disc[aria-expanded="true"] .dp-disc-chev { transform: rotate(180deg); }
+.dp-disc[aria-disabled="true"] { cursor: not-allowed; }
+.dp-disc[aria-disabled="true"] .dp-disc-chev { opacity: 0.4; }
+@media (hover: hover) and (pointer: fine) {
+  .dp-disc:not([aria-disabled="true"]):hover .dp-disc-chev { color: var(--color-icon-primary); }
+}
+@media (prefers-reduced-motion: reduce) { .dp-disc-chev { transition: none; } }
+/* Save and Cancel, side by side, sliding in once a switch is flipped. */
+.dp-done:has(#dp-save) { gap: var(--spacing-150); animation: dp-done-in 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes dp-done-in { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .dp-done:has(#dp-save) { animation: none; } }
+/* A long press on the header row must not move it: no press shrink (the page gives every button one), no text selection, no callout. */
+.dp .dp-disc.dp-disc:active { scale: none; transform: none; }
+.dp-disc { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+
+/* The closed card's waiting line: the same sentence and link as the worker's row, the link right after the sentence. */
+.dp-waiting { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--spacing-150); }

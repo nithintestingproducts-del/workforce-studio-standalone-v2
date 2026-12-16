@@ -1,0 +1,823 @@
+/*
+  Shared UI that Dew does not have: badge adapter, page header and template, stat tile, sticky footer,
+  empty/error/loading states. Cards, tabs, the segmented control, toggles, toasts and banners are Dew's own.
+
+  Built only from tokens in styles/system.css and styles/motion.css.
+  Product screens use these classes through the components in this folder;
+  they do not carry their own one-off versions.
+*/
+
+/* ---- Card header (Dew's Card has none) ------------------------------------ */
+
+.ui-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-200);
+  margin-bottom: var(--spacing-200);
+}
+
+.ui-card-head-copy {
+  min-width: 0;
+}
+
+.ui-card-title {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-primary);
+}
+
+.ui-card-meta {
+  margin: 0;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--color-text-secondary);
+}
+
+.ui-card-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  flex: none;
+}
+
+
+/* ---- Card ----------------------------------------------------------------- */
+
+/* A card inside a card goes flat, so surfaces never box inside boxes. */
+
+/* Interactive cards lift 2px. The deeper shadow is a layer that fades in,
+   so no box-shadow is ever animated. */
+
+/* ---- Tabs ----------------------------------------------------------------- */
+
+/* One indicator for the whole bar. width is 1px; scaleX stretches it to the tab. */
+
+/* ---- Segmented control ---------------------------------------------------- */
+
+/* ---- Badge ---------------------------------------------------------------- */
+
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-050);
+  padding: var(--spacing-025) var(--spacing-100);
+  border-radius: var(--border-radius-circular);
+  border: 1px solid transparent;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--font-weight-semi-bold);
+  white-space: nowrap;
+  background: var(--color-fill-container);
+  color: var(--color-text-secondary);
+}
+
+.ui-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.ui-badge.is-success {
+  background: var(--color-fill-semantic-success-mildest);
+  color: var(--color-text-semantic-success);
+}
+
+.ui-badge.is-warning {
+  background: var(--color-fill-semantic-warning-mildest);
+  color: var(--color-text-semantic-warning);
+}
+
+.ui-badge.is-danger {
+  background: var(--color-fill-semantic-error-mildest);
+  color: var(--color-text-semantic-error);
+}
+
+.ui-badge.is-info {
+  background: var(--color-fill-semantic-info-mildest);
+  color: var(--color-text-semantic-info);
+}
+
+.ui-badge.is-highlight {
+  background: var(--color-fill-semantic-highlight-mildest);
+  color: var(--color-text-semantic-highlight);
+}
+
+.ui-badge.is-dark {
+  background: var(--color-fill-neutral-bold);
+  color: var(--color-text-on-brand);
+}
+
+.ui-badge.is-outline {
+  background: transparent;
+  border-color: var(--color-boundary-border-milder);
+}
+
+.ui-badge.is-outline.is-success {
+  border-color: var(--color-boundary-semantic-success-mild);
+}
+
+.ui-badge.is-outline.is-warning {
+  border-color: var(--color-boundary-semantic-warning-mild);
+}
+
+.ui-badge.is-outline.is-danger {
+  border-color: var(--color-boundary-semantic-error-mild);
+}
+
+.ui-badge.is-dashed {
+  background: transparent;
+  border: 1px dashed var(--color-boundary-border-milder);
+}
+
+/* ---- Page header and template -------------------------------------------- */
+
+.ui-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-300);
+  min-width: 0;
+}
+
+.ui-page-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-250);
+  min-width: 0;
+}
+
+.ui-page-mark {
+  flex: none;
+}
+
+.ui-page-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.ui-page-eyebrow {
+  margin: 0 0 var(--spacing-050);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--font-weight-semi-bold);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.ui-page-title {
+  margin: 0;
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-title);
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.ui-page-head.is-compact .ui-page-lede {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.ui-page-lede {
+  max-width: 64ch;
+  margin: var(--spacing-050) 0 0;
+  /* The description under a page title is body text: 14px, as in the design system. */
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+.ui-page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-100);
+  margin-top: var(--spacing-150);
+}
+
+.ui-page-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--spacing-100);
+}
+
+.ui-page-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-300);
+  align-items: start;
+}
+
+.ui-page-main {
+  min-width: 0;
+}
+@media (min-width: 1180px) {
+  .ui-page-body.has-aside {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+
+  .ui-page-aside {
+    position: sticky;
+    top: var(--spacing-300);
+  }
+
+}
+@media (max-width: 720px) {
+  .ui-page-head {
+    flex-wrap: wrap;
+    gap: var(--spacing-200);
+  }
+
+  .ui-page-actions {
+    width: 100%;
+  }
+
+}
+
+/* ---- Stat tile ------------------------------------------------------------ */
+
+.ui-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-050);
+  min-width: 0;
+}
+
+.ui-stat-label {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.ui-stat-value {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-100);
+  font-size: var(--fs-title);
+  line-height: 32px;
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-title);
+  color: var(--color-text-primary);
+}
+
+.ui-stat-delta {
+  font-style: normal;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--font-weight-semi-bold);
+  letter-spacing: 0;
+  color: var(--color-text-semantic-success);
+}
+
+.ui-stat-note {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--color-text-secondary);
+}
+
+.ui-stat.is-warning .ui-stat-value {
+  color: var(--color-text-semantic-warning);
+}
+
+.ui-stat.is-danger .ui-stat-value {
+  color: var(--color-text-semantic-error);
+}
+
+/* ---- Empty, error and loading --------------------------------------------- */
+
+.ui-state {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-050);
+  padding: var(--spacing-500) var(--spacing-300);
+  text-align: center;
+}
+
+.ui-state.is-compact {
+  padding: var(--spacing-300) var(--spacing-200);
+}
+
+.ui-state-title {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-primary);
+}
+
+.ui-state-body {
+  max-width: 44ch;
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+.ui-state-action {
+  margin-top: var(--spacing-150);
+}
+
+.ui-state.is-danger {
+  border-radius: var(--border-radius-large);
+  background: var(--color-fill-semantic-error-mildest);
+}
+
+.ui-state.is-danger .ui-state-title {
+  color: var(--color-text-semantic-error);
+}
+
+.ui-skeleton {
+  position: relative;
+  display: block;
+  height: var(--spacing-150);
+  overflow: hidden;
+  border-radius: var(--border-radius-xsmall);
+  background: var(--color-fill-container);
+}
+
+/* The shimmer is a highlight sliding across; transform only. */
+
+.ui-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-fill-surface) 75%, transparent),
+    transparent
+  );
+  animation: m-shimmer 1400ms var(--ease-in-out) infinite;
+}
+
+.ui-skeleton-lines {
+  display: grid;
+  gap: var(--spacing-100);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-skeleton::after {
+    animation: none;
+    transform: none;
+    opacity: 0.5;
+  }
+
+}
+
+@keyframes ui-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, var(--dist-enter));
+  }
+}
+
+/* ---- Toast ---------------------------------------------------------------- */
+
+/* ---- Worker mark ---------------------------------------------------------- */
+
+.ui-mark {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: var(--border-radius-large);
+  background: var(--color-fill-container);
+}
+
+/* The tile clips its contents, so the avatar's drop shadow would be cut off at the edge. */
+
+.ui-mark .wa {
+  filter: none;
+}
+
+.ui-chip-logo {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+@media (max-width: 720px) {
+  .ui-mark {
+    width: 48px;
+    height: 48px;
+  }
+
+  .ui-mark .wa.is-xl {
+    --wa-size: 48px;
+  }
+
+}
+
+/* ---- Header actions ------------------------------------------------------- */
+
+.ui-actions-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing-100);
+}
+
+.ui-actions-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+}
+
+.ui-actions-hint {
+  margin: 0;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--color-text-secondary);
+}
+
+.ui-page {
+  padding-bottom: var(--spacing-600);
+}
+
+/* ---- Small shared pieces --------------------------------------------------- */
+
+.ui-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-200);
+}
+
+.ui-stat-unit {
+  font-size: var(--fs-body);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0;
+  color: var(--color-text-secondary);
+}
+
+.ui-page-lede-line {
+  display: block;
+  margin-top: var(--spacing-050);
+}
+
+.ui-page-note {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--color-text-secondary);
+}
+
+/* ---- Compact list rows ----------------------------------------------------- */
+
+.ui-rows {
+  overflow: hidden;
+}
+
+.ui-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-200);
+  padding: var(--spacing-150) var(--spacing-250);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--dur-hover) var(--ease-out);
+}
+
+.ui-row + .ui-row {
+  border-top: 1px solid var(--color-boundary-border-mildest);
+}
+@media (hover: hover) and (pointer: fine) {
+  a.ui-row:hover {
+    background: var(--color-fill-container);
+  }
+
+}
+
+.ui-row:focus-visible {
+  outline: 2px solid var(--color-boundary-brand);
+  outline-offset: -2px;
+}
+
+.ui-row-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ui-row-name {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-primary);
+}
+
+.ui-row-desc {
+  overflow: hidden;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--color-text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-row-action {
+  flex: none;
+}
+
+.ui-row-note {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--color-text-secondary);
+}
+
+.ui-mark.is-sm {
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+@media (max-width: 640px) {
+  .ui-row-desc {
+    white-space: normal;
+  }
+
+}
+
+/* ---- Sticky page tabs ------------------------------------------------------
+   Guideline: docs/sticky_tabs_guideline.md. One sticky layer: a slim worker row over the tab bar.
+   The bar overlaps the header's empty space by the row's height, so the page below never moves when it sticks. */
+
+.ui-page-marker {
+  height: 1px;
+  /* Sits where the tabs sit unstuck, and takes no room of its own. */
+  margin-bottom: -25px;
+  pointer-events: none;
+}
+
+.ui-page-tabs {
+  --lead-h: 0px;
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky, 20);
+  margin-top: calc(-1 * var(--lead-h));
+  /* Bleed to the edges of the pane so content never shows beside the bar. */
+  margin-inline: calc(-1 * var(--page-pad-x, var(--spacing-400)));
+  padding-inline: var(--page-pad-x, var(--spacing-400));
+}
+
+/* With a worker row, the bar reaches up over the header's empty space by the row's height. */
+
+.ui-page-tabs.has-lead {
+  --lead-h: 40px;
+}
+
+/* The glass and its edge are a layer of their own, so they can fade in without touching the content. */
+
+.ui-page-tabs::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* Near-opaque: blurred content shows through, but text behind it stays unreadable. */
+  background: color-mix(in srgb, var(--color-fill-surface) 92%, transparent);
+  box-shadow: 0 1px 0 var(--color-boundary-border-mildest), 0 8px 12px -10px rgb(0 0 0 / 0.18);
+  opacity: 0;
+  transition: opacity var(--dur-panel) var(--ease-out);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .ui-page-tabs::before {
+    backdrop-filter: blur(12px) saturate(1.2);
+  }
+}
+
+.ui-page-tabs.is-stuck::before {
+  opacity: 1;
+}
+
+.ui-page-tabs {
+  isolation: isolate;
+}
+
+/* The slim worker row. Same worker, smaller: 24px icon, name, channels, status. Empty space until the bar sticks. */
+
+.ui-page-lead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-200);
+  height: var(--lead-h);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  /* Opacity settles first; the rise takes a little longer, on an exponential ease-out. */
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.is-stuck > .ui-page-lead {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.ui-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.ui-mini b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--fs-body);
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-text-primary);
+  margin-right: var(--spacing-050);
+}
+
+/* Chips shrink a step so the row stays one slim line. */
+
+.ui-mini .ui-badge {
+  font-size: 12px;
+  line-height: 16px;
+  padding-block: 0;
+}
+@media (max-width: 760px) {
+  .ui-mini .ui-badge {
+    display: none;
+  }
+
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ui-page-tabs::before {
+    background: var(--color-fill-surface);
+    backdrop-filter: none;
+  }
+
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-page-tabs::before,
+  .ui-page-lead {
+    transition: none;
+  }
+
+}
+
+/* Setup progress: a segment per required step. Sits under the header actions, and beside them in the slim row. */
+
+.ui-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  justify-content: flex-end;
+}
+
+.ui-progress-bar {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.ui-progress-bar i {
+  width: 18px;
+  height: 4px;
+  border-radius: var(--border-radius-2xsmall);
+  background: var(--color-boundary-border-milder);
+  transition: background-color var(--dur-panel) var(--ease-out);
+}
+
+.ui-progress-bar i.is-on {
+  background: var(--color-fill-brand);
+}
+
+.ui-progress.is-ready .ui-progress-bar i {
+  background: var(--color-text-semantic-success);
+}
+
+.ui-progress-text {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.ui-progress.is-ready .ui-progress-text {
+  color: var(--color-text-semantic-success);
+  font-weight: var(--font-weight-medium);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-progress-bar i {
+    transition: none;
+  }
+
+}
+
+/* A thin divider between the worker's state and where it is reachable. */
+
+.ui-meta-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--color-boundary-border-milder);
+}
+
+/* The same actions as the header, one step smaller. The hint line ("3 steps left") stays in the header. */
+
+.ui-mini-actions {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ui-mini-actions .ui-actions-stack {
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: var(--spacing-150);
+}
+
+.ui-mini-actions button {
+  min-height: 28px;
+  height: 28px;
+  padding-block: 0;
+  font-size: 13px;
+}
+@media (max-width: 640px) {
+  .ui-mini-actions .dsc-ask-ai {
+    display: none;
+  }
+
+}
+
+/* The banner that replaces post-live data while the SKU is under discussion. */
+
+.ui-sku-page { display: grid; gap: var(--spacing-250); }
+
+/* The sticky footer: across the middle area, pinned to the bottom while the page scrolls. Buttons first, lined up with the content. */
+
+.sf-bar {
+  --page-pad-x: 32px;
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: var(--color-fill-surface);
+  border-top: 1px solid var(--color-boundary-border-mildest);
+}
+
+.sf-in {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--spacing-150) var(--page-pad-x);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-150) var(--spacing-200);
+}
+
+.sf-actions { display: inline-flex; align-items: center; gap: var(--spacing-100); }
+
+.sf-note { display: inline-flex; align-items: center; gap: var(--spacing-150); min-width: 0; flex: 1 1 200px; font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--color-text-secondary); }
+
+.sf-note i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--color-fill-semantic-warning); }
+
+.sf-note b { color: var(--color-text-primary); font-weight: var(--font-weight-semi-bold); font-size: var(--fs-body); }
+
+/* A short page: the bar still goes to the bottom of the screen, not straight under the content. Only where a bar exists, so no other page changes. */
+
+.dsc-center:has(> .sf-bar) { display: flex; flex-direction: column; }
+
+.dsc-center:has(> .sf-bar) > .dsc-center-inner { flex: 1 0 auto; width: 100%; box-sizing: border-box; }
+
+/* Between the last thing on the page and the bar: 54px, once. The page, the worker page and the shell each add their own space below, which stacked to 184px. */
+
+.dsc-center:has(> .sf-bar) .dsc-center-inner { padding-bottom: 0; }
+
+.dsc-center:has(> .sf-bar) .wp { padding-bottom: 0; }
+
+.dsc-center:has(> .sf-bar) .ui-page { padding-bottom: 54px; }
+@media (max-width: 900px) { .sf-bar { --page-pad-x: 16px; }
+
+ }
+@media (prefers-reduced-motion: no-preference) { .sf-bar { animation: sf-in var(--dur-panel) var(--ease-out) both; }
+
+ }
+
+@keyframes sf-in { from { opacity: 0; transform: translateY(var(--dist-enter, 8px)); } }
+
+/* The Undo in a toast: plain text, so the message stays the loudest thing. */
+
+/* The leading dot some tags carry: the tag's own text colour, so it follows the variant. */
+
+.ui-tag-dot { display: inline-block; width: 6px; height: 6px; margin-right: var(--spacing-075); border-radius: 50%; background: currentColor; vertical-align: middle; }
+
+
+.sf-trailing { margin-inline-start: auto; display: inline-flex; align-items: center; flex: none; }
+
+/* Dew's tooltip wraps its trigger in an inline-block box. Around text that truncates, the box must be as wide as the room it has, or the text stops truncating. */
+[data-testid='tooltip-trigger']:has(> [data-trunc]) { display: block; min-width: 0; max-width: 100%; }
+/* Truncating text must be a block for its ellipsis to work. A class that sets its own display (a line clamp) still wins. */
+:where([data-trunc]) { display: block; min-width: 0; }

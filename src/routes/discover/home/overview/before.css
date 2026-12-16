@@ -1,0 +1,37 @@
+/*
+  Home overview: HomeHero and AppsList. Builds on overview.css (.ovw-wash,
+  .ovw-section, .ovw-list, .ovw-row-copy, .ovw-logo). Dew tokens only, one 980px
+  breakpoint, hover under (hover: hover).
+*/
+
+/* ---- Hero ----------------------------------------------------------------------- */
+
+.ovw-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-200);
+}
+
+.ovw-hero-copy h1 {
+  margin: 0;
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-title);
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.ovw-hero-copy p {
+  margin: var(--spacing-050) 0 0;
+  max-width: 64ch;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+/* ---- Narrow: 980px -------------------------------------------------------------- */
+

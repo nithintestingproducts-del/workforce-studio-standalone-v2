@@ -1,0 +1,279 @@
+.meet-digits {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-fill-surface);
+  color: var(--color-text-primary);
+  overflow: hidden;
+}
+
+.meet-digits__header {
+  height: 56px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 26px;
+  border-bottom: 1px solid var(--color-boundary-border-mildest);
+  background: var(--color-fill-surface);
+}
+
+.meet-digits__mark {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.meet-digits__wordmark {
+  margin: 0;
+  font-size: 14px;
+  font-weight: var(--font-weight-bold, 700);
+  line-height: 20.925px;
+  letter-spacing: -0.2025px;
+  color: #1a1a1a;
+}
+
+.meet-digits__scroller {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.meet-digits__section {
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--spacing-300);
+  overflow: hidden;
+}
+
+.meet-digits__frame {
+  width: min(100%, 1000px);
+  display: grid;
+  grid-template-columns: 23px minmax(0, 1fr);
+  column-gap: var(--spacing-150);
+  align-items: start;
+}
+
+.meet-digits__rail {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.meet-digits__step-badge {
+  width: 23px;
+  height: 23px;
+  border-radius: var(--border-radius-circular);
+  border: 1px solid var(--color-boundary-border-milder);
+  background: var(--color-fill-surface);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: var(--font-weight-semi-bold);
+  line-height: 18px;
+  color: #000;
+  position: relative;
+  z-index: 1;
+}
+
+.meet-digits__rail-line {
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  background: var(--color-fill-semantic-success-mildest);
+  transform: translateX(-50%);
+}
+
+.meet-digits__rail-line--down {
+  top: 23px;
+  height: 50vh;
+}
+
+.meet-digits__rail-line--up {
+  bottom: 100%;
+  height: 50vh;
+}
+
+.meet-digits__section-body {
+  min-width: 0;
+  max-width: 1120px;
+}
+
+.meet-digits__title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: var(--font-weight-bold, 700);
+  line-height: 40px;
+  color: var(--color-text-primary);
+}
+
+.meet-digits__lede {
+  margin: var(--spacing-200) 0 0;
+  max-width: 725px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-text-secondary);
+}
+
+.meet-digits__workers {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.meet-digits__worker {
+  width: 125px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-100);
+}
+
+.meet-digits__worker-ring {
+  width: 125px;
+  height: 125px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.meet-digits__worker-ring-img {
+  position: absolute;
+  inset: 0;
+  width: 125px;
+  height: 125px;
+}
+
+.meet-digits__worker-sprite {
+  position: relative;
+  z-index: 1;
+  width: 78px;
+  height: 78px;
+  background-image: url('../../assets/v23/meet-digits/workers-sprite.png');
+  background-repeat: no-repeat;
+  background-size: 600% auto;
+  display: block;
+}
+
+.meet-digits__worker-name {
+  font-size: 12px;
+  line-height: 18.75px;
+  color: #000;
+  text-align: center;
+}
+
+.meet-digits__kicker {
+  margin: 0 0 var(--spacing-100);
+  font-size: 12px;
+  font-weight: var(--font-weight-bold, 700);
+  line-height: 16px;
+  letter-spacing: 1.92px;
+  text-transform: uppercase;
+  color: #0b5fe6;
+}
+
+.meet-digits__sub,
+.meet-digits__group-label {
+  margin: var(--spacing-100) 0 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-text-disabled);
+}
+
+.meet-digits__group-label {
+  margin-top: var(--spacing-200);
+}
+
+.meet-digits__baseline {
+  margin-top: var(--spacing-150);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-200);
+  max-width: 960px;
+}
+
+.meet-digits__stat,
+.meet-digits__projected {
+  background: var(--color-fill-surface);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--color-boundary-border-mildest);
+}
+
+.meet-digits__stat {
+  padding: var(--spacing-200) var(--spacing-250);
+  min-height: 83px;
+  box-sizing: border-box;
+}
+
+.meet-digits__stat-value {
+  margin: 0;
+  font-size: 24px;
+  font-weight: var(--font-weight-bold, 700);
+  line-height: 26px;
+  letter-spacing: -0.65px;
+  color: var(--color-text-primary);
+}
+
+.meet-digits__stat-label {
+  margin: var(--spacing-075) 0 0;
+  font-size: 12px;
+  line-height: 18.75px;
+  color: var(--color-text-disabled);
+}
+
+.meet-digits__projected {
+  margin-top: var(--spacing-150);
+  max-width: 960px;
+  min-height: 83px;
+  padding: var(--spacing-200) var(--spacing-250);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-300);
+}
+
+.meet-digits__projected-stat {
+  flex: 1;
+  min-width: 0;
+}
+
+.meet-digits__simulate {
+  flex: none;
+  height: 32px;
+  border: 0;
+  border-radius: var(--border-radius-medium);
+  padding: 0 var(--spacing-150);
+  background: var(--color-fill-brand);
+  color: var(--color-text-inverse);
+  font-size: 14px;
+  font-weight: var(--font-weight-semi-bold);
+  line-height: 20px;
+  letter-spacing: 0.04px;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .meet-digits__baseline {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .meet-digits__projected {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meet-digits__scroller {
+    scroll-behavior: auto;
+  }
+}

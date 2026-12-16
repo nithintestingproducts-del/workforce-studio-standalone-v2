@@ -1,0 +1,150 @@
+/* Chapter 2: A (relay diagram). Connectors slide in once, then the loop line fades up. */
+
+/* ---- A: relay diagram ------------------------------------------------------------- */
+
+.ps-relay {
+  padding: var(--ps-sp-3);
+}
+
+.ps-relay__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--ps-sp-3);
+}
+
+.ps-relay__node {
+  position: relative;
+}
+
+.ps-relay__who {
+  position: relative;
+  display: inline-block;
+  margin-bottom: var(--ps-sp-1);
+}
+
+.ps-relay__you {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 28%;
+  background: var(--ps-chip);
+  color: var(--ps-ink2);
+  font-size: var(--ps-fs-12);
+  font-weight: var(--ps-fw-bold);
+}
+
+.ps-relay__n {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ps-navy);
+  color: var(--ps-white);
+  font-size: var(--ps-fs-12);
+  line-height: 1;
+  font-weight: var(--ps-fw-bold);
+  box-shadow: 0 0 0 2px var(--ps-surface);
+}
+
+.ps-relay__text strong {
+  display: block;
+  margin-bottom: var(--ps-sp-half);
+}
+
+.ps-relay__text p {
+  color: var(--ps-ink2);
+}
+
+/* Connector: a fixed dashed strip inside a clip. The strip slides in, so the dashes never stretch. */
+.ps-relay__link {
+  position: absolute;
+  top: 19px;
+  left: 56px;
+  right: -16px;
+  height: 2px;
+  overflow: hidden;
+}
+
+.ps-relay__link i {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--ps-faint-deco) 0 6px, transparent 6px 11px);
+  transform: translateX(-100%);
+  transition: transform 600ms var(--ps-ease);
+  transition-delay: calc(var(--i, 0) * 240ms + 120ms);
+}
+
+.ps-relay.is-in .ps-relay__link i {
+  transform: none;
+}
+
+/* The loop line arrives after the last connector. */
+.ps-relay__loop {
+  display: flex;
+  align-items: center;
+  gap: var(--ps-sp-1);
+  margin-top: var(--ps-sp-3);
+  padding: var(--ps-sp-1) var(--ps-sp-2);
+  border-radius: var(--ps-radius-control);
+  background: var(--ps-wash-ok);
+  color: var(--ps-ok-deep);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 500ms var(--ps-ease) 1000ms, transform 500ms var(--ps-ease) 1000ms;
+}
+
+.ps-relay__loop .ps-icon {
+  color: var(--ps-ok);
+}
+
+.ps-relay.is-in .ps-relay__loop {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 1000px) {
+  .ps-relay__list {
+    grid-template-columns: 1fr;
+  }
+
+  .ps-relay__node {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: var(--ps-sp-2);
+  }
+
+  .ps-relay__who {
+    margin: 0;
+    align-self: start;
+  }
+
+  /* The dashed line goes vertical, from under one avatar to the next. */
+  .ps-relay__link {
+    top: 56px;
+    bottom: -16px;
+    left: 19px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .ps-relay__link i {
+    background: repeating-linear-gradient(180deg, var(--ps-faint-deco) 0 6px, transparent 6px 11px);
+    transform: translateY(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-relay__loop {
+    opacity: 1;
+    transform: none;
+  }
+}

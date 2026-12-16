@@ -1,0 +1,63 @@
+/* AI preferences in the Studio's Settings: our settings rows, plus the small "See how it works" examples and the questions. Dew tokens only. */
+.aip-title { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--spacing-100); }
+.aip-locked { display: inline-flex; cursor: not-allowed; }
+.aip-learning { display: grid; gap: var(--spacing-150); }
+.aip-learning.is-off { opacity: 0.6; }
+.aip-see { display: grid; gap: var(--spacing-100); justify-items: start; }
+.aip-link { display: inline-flex; align-items: center; gap: var(--spacing-050); padding: 0; border: 0; background: none; font: inherit; font-size: var(--fs-body-sm); font-weight: var(--font-weight-medium); color: var(--color-text-brand); cursor: pointer; }
+.aip-link:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; border-radius: 2px; }
+/* The "See how it works" panel. */
+.aip-panel { display: grid; gap: var(--spacing-200); }
+.aip-intro { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-secondary); }
+.aip-compare { display: grid; gap: var(--spacing-150); justify-items: start; padding: var(--spacing-200); border: 1px solid var(--color-boundary-border-milder); border-radius: var(--border-radius-large); background: var(--color-fill-surface); }
+.aip-compare.is-current { border-color: var(--color-fill-brand); background: color-mix(in srgb, var(--color-fill-brand) 4%, var(--color-fill-surface)); }
+.aip-compare header { display: flex; align-items: center; gap: var(--spacing-100); }
+.aip-compare header b { font-size: var(--fs-body); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.aip-compare > p { margin: 0; font-size: var(--fs-body-sm); line-height: var(--lh-body); color: var(--color-text-secondary); }
+.aip-tag { padding: 0 var(--spacing-075, 6px); border-radius: var(--border-radius-small, 4px); background: var(--color-fill-brand); color: var(--color-text-inverse, var(--color-fill-surface)); font-size: var(--fs-caption); font-weight: var(--font-weight-semi-bold); }
+/* One ticket traced step by step, down a rail. */
+.aip-trace { display: grid; gap: 0; width: 100%; margin: 0; padding: 0; list-style: none; }
+.aip-trace li { position: relative; display: grid; grid-template-columns: 128px 1fr; gap: var(--spacing-150); padding: var(--spacing-100) 0 var(--spacing-100) var(--spacing-250, 20px); font-size: var(--fs-body-sm); line-height: var(--lh-body); }
+.aip-trace li::before { content: ''; position: absolute; left: 4px; top: calc(var(--spacing-100) + 6px); width: 8px; height: 8px; border-radius: 50%; background: var(--color-boundary-border-mild); }
+.aip-trace li:not(:last-child)::after { content: ''; position: absolute; left: 7.5px; top: calc(var(--spacing-100) + 16px); bottom: calc(-1 * var(--spacing-100) + 6px); width: 1px; background: var(--color-boundary-border-milder); }
+.aip-trace b { font-weight: var(--font-weight-medium); color: var(--color-text-secondary); }
+.aip-trace span { color: var(--color-text-primary); }
+.aip-trace li.is-added::before { background: var(--color-fill-brand); }
+.aip-trace li.is-added b { color: var(--color-text-brand); }
+.aip-trace li.is-result::before { background: var(--color-fill-semantic-success, var(--color-fill-brand)); }
+.aip-trace li.is-result span { font-weight: var(--font-weight-semi-bold); }
+/* What depends on what, under the AI training heading. */
+.aip-learn { color: var(--color-text-brand); font-weight: var(--font-weight-medium); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .aip-learn:hover { text-decoration: underline; } }
+/* Synthetic data: a real ticket next to its synthetic copy, then what changes and what stays. */
+.aip-rewrite { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: var(--spacing-150); }
+.aip-ticket { display: grid; align-content: start; gap: var(--spacing-100); padding: var(--spacing-150) var(--spacing-200); border: 1px solid var(--color-boundary-border-milder); border-radius: var(--border-radius-medium); background: var(--color-fill-surface); }
+.aip-ticket.is-after { border-style: dashed; border-color: var(--color-fill-brand); }
+.aip-ticket small { font-size: var(--fs-caption); font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); }
+.aip-ticket dl { display: grid; gap: var(--spacing-075, 6px); margin: 0; }
+.aip-ticket dl > div { display: grid; grid-template-columns: 76px 1fr; gap: var(--spacing-100); font-size: var(--fs-body-sm); }
+.aip-ticket dt { color: var(--color-text-secondary); }
+.aip-ticket dd { margin: 0; min-width: 0; overflow-wrap: anywhere; color: var(--color-text-primary); }
+.aip-ticket mark, .aip-key mark { padding: 0 3px; border-radius: 3px; background: var(--color-fill-semantic-warning-mildest, #fff4d6); color: inherit; }
+.aip-key { display: grid; gap: var(--spacing-075, 6px); margin: var(--spacing-200) 0 0; padding: 0; list-style: none; font-size: var(--fs-body-sm); color: var(--color-text-secondary); }
+.aip-key li { display: flex; align-items: baseline; gap: var(--spacing-100); }
+.aip-key mark, .aip-kept { flex: none; min-width: 56px; font-size: var(--fs-caption); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); text-align: center; }
+.aip-kept { padding: 0 3px; border-radius: 3px; background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-mildest); }
+.aip-step b { font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.aip-step span { color: var(--color-text-secondary); }
+.aip-step.is-dashed { border-style: dashed; }
+.aip-step.is-strong { border-color: var(--color-fill-brand); background: color-mix(in srgb, var(--color-fill-brand) 6%, var(--color-fill-surface)); }
+.aip-faq { display: grid; }
+.aip-faq > div { border-bottom: 1px solid var(--color-boundary-border-mildest); }
+.aip-faq > div:last-child { border-bottom: 0; }
+.aip-faq button { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-150); width: 100%; padding: var(--spacing-150) 0; border: 0; background: none; font: inherit; font-size: var(--fs-body); font-weight: var(--font-weight-medium); color: var(--color-text-primary); text-align: left; cursor: pointer; }
+.aip-faq button:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; border-radius: 2px; }
+.aip-faq p { margin: 0 0 var(--spacing-150); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-secondary); }
+.aip-modal-p { margin: 0 0 var(--spacing-100); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-primary); }
+.aip-modal-p:last-child { margin-bottom: 0; }
+/* The activity log page. */
+.aip-table { margin-top: var(--spacing-200); }
+.aip-by { display: grid; gap: var(--spacing-025); }
+.aip-by b { font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
+.aip-by small { font-size: var(--fs-caption); color: var(--color-text-secondary); }
+.aip-pager { margin-top: var(--spacing-200); }

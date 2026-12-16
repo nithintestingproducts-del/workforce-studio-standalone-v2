@@ -1,0 +1,175 @@
+/*
+  "How digital workers work together", drawn in the same 950 x 457 Figma frame as the worker flows, scaled to fit. Sizes inside the frame are
+  frame units. Colours are Dew tokens: the request is blue, the answer green, the handover to your team a dashed slate. The shapes, words and
+  timings live in crewFlow (flows/crew.ts), crewScript.ts and beat.ts.
+*/
+
+.cf {
+  --cf-req: var(--color-fill-semantic-info); --cf-req-signal: var(--color-fill-semantic-info-bold);
+  --cf-ans: var(--color-boundary-semantic-success); --cf-ans-signal: var(--color-fill-semantic-success-bold);
+  --cf-hand: var(--color-icon-secondary);
+  --cf-rt: var(--color-text-semantic-info); --cf-rb: var(--color-fill-semantic-info-mildest);
+  --cf-card-radius: var(--border-radius-medium); --cf-pill-radius: var(--border-radius-large);
+  display: grid; gap: var(--spacing-150);
+}
+/* The connect slider also has a .cf-foot, as a column; this one is a row of caption and legend, so it says so. Without it the caption's 320px basis became its height. */
+.cf > .cf-foot { display: flex; flex-direction: row; align-items: flex-start; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+.cf-caption { margin: 0; min-height: 40px; flex: 1 1 320px; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-secondary); text-wrap: pretty; }
+.cf-caption-t { display: inline-block; animation: cf-caption-in .3s ease both; }
+.cf-legend { display: flex; gap: 18px; align-items: center; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+.cf-legend span { display: inline-flex; align-items: center; }
+.cf-legend i { display: inline-block; width: 22px; height: 0; border-top: 2px solid; margin-right: 6px; }
+.cf-legend i.is-req { border-color: var(--cf-req); }
+.cf-legend i.is-ans { border-color: var(--cf-ans); }
+.cf-legend i.is-hand { border-color: var(--cf-hand); border-top-style: dashed; }
+
+.cf-board { position: relative; overflow: hidden; border-radius: var(--border-radius-large); background: var(--color-fill-container); box-shadow: inset 0 0 0 1px var(--color-boundary-border-mildest); }
+.cf-sizer { position: relative; }
+.cf-stage { position: absolute; top: 0; left: 0; width: 950px; height: 457px; transform-origin: 0 0; font-family: inherit; --fs-lc: var(--cf-req); }
+.cf-abs { position: absolute; }
+.cf-si { width: 20px; height: 20px; flex: none; display: grid; place-items: center; }
+
+/* The dots behind everything: lit near the pointer, and a wave runs through them from Concierge */
+.cf-dots { position: absolute; inset: 0; pointer-events: none; }
+.cf-dots.is-base { background-image: radial-gradient(circle, color-mix(in srgb, var(--color-icon-secondary) 45%, transparent) 1px, transparent 1.4px); background-position: 4px 4px; opacity: .6; }
+.cf-dots.is-hot, .cf-dots.is-wave { background-image: radial-gradient(circle, var(--cf-req) 1.3px, transparent 1.8px); background-size: 19px 19px; background-position: 4px 4px; opacity: 0; }
+.cf-dots.is-hot { transition: opacity .4s ease;
+  -webkit-mask-image: radial-gradient(circle 95px at var(--hx, -999px) var(--hy, -999px), #000 0, rgba(0, 0, 0, .35) 55%, transparent 100%);
+          mask-image: radial-gradient(circle 95px at var(--hx, -999px) var(--hy, -999px), #000 0, rgba(0, 0, 0, .35) 55%, transparent 100%); }
+.cf-dots.is-hot.is-on { opacity: .85; }
+.cf-dots.is-wave {
+  -webkit-mask-image: radial-gradient(circle at 521px 227.4px, transparent calc(var(--rr, 0px) - 40px), #000 var(--rr, 0px), transparent calc(var(--rr, 0px) + 40px));
+          mask-image: radial-gradient(circle at 521px 227.4px, transparent calc(var(--rr, 0px) - 40px), #000 var(--rr, 0px), transparent calc(var(--rr, 0px) + 40px)); }
+
+/* Routes */
+.cf-wires { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.cf-w-base { fill: none; stroke: var(--color-boundary-border-mild); stroke-width: 1; }
+.cf-w-on { fill: none; stroke-width: 1; transition-timing-function: cubic-bezier(.4, 0, .2, 1); }
+.cf-w-on.is-req { stroke: var(--cf-req); }
+.cf-w-on.is-ans { stroke: var(--cf-ans); }
+.cf-w-on.is-hand { stroke: var(--cf-hand); }
+.cf-w-hand { fill: none; stroke: var(--cf-hand); stroke-width: 1.3; stroke-dasharray: 3 3; stroke-linecap: round; opacity: 0; transition: opacity .4s ease; }
+.cf-w-hand.is-on { opacity: 1; }
+.cf-comet { fill: none; stroke-width: 2.4; stroke-linecap: butt; stroke-dashoffset: 24; }
+.cf-comet.k-req { stroke: var(--cf-req-signal); }
+.cf-comet.k-ans { stroke: var(--cf-ans-signal); }
+.cf-comet.k-hand { stroke: var(--cf-hand); }
+.cf-comet.is-run.is-out { animation: cf-comet-out var(--fs-ms) cubic-bezier(.4, 0, .2, 1) both; }
+.cf-comet.is-run.is-back { animation: cf-comet-back var(--fs-ms) cubic-bezier(.4, 0, .2, 1) both; }
+
+.cf-fx { opacity: 0; transform: translateY(8px); transition: opacity .55s ease, transform .7s cubic-bezier(.2, .8, .2, 1); }
+.cf-fade { opacity: 0; transition: opacity .5s ease; }
+.cf-fx.is-in, .cf-fade.is-in { opacity: 1; transform: none; }
+
+/* Channels: small and grey; the one the employee asked in opens into the employee card */
+.cf-chc { position: absolute; height: 34px; background: var(--color-fill-container); border: 1px solid var(--color-boundary-border-mildest); border-radius: 12px; overflow: hidden;
+  transition: top .55s cubic-bezier(.3, 1.15, .4, 1), height .55s cubic-bezier(.3, 1.15, .4, 1), border-color .5s ease, box-shadow .5s ease, background .4s ease; }
+.cf-hd { height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 12px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-disabled); transition: color .4s ease; }
+.cf-hd .cf-si { width: 16px; height: 16px; filter: grayscale(1); opacity: .5; transition: filter .4s ease, opacity .4s ease; }
+.cf-bd { text-align: center; padding-top: 6px; opacity: 0; transition: opacity .3s ease; }
+.cf-chc.is-open { height: 140px; background: var(--color-fill-surface); }
+.cf-chc.is-open .cf-hd { color: var(--color-text-primary); border-bottom: 1px dashed var(--color-boundary-border-mildest); }
+.cf-chc.is-open .cf-hd .cf-si { filter: none; opacity: 1; }
+.cf-chc.is-open .cf-bd { opacity: 1; transition-delay: .25s; }
+.cf-chc.is-on { border-color: color-mix(in srgb, var(--cf-req) 45%, var(--color-fill-surface)); box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--cf-req) 50%, transparent); }
+.cf-chc.is-on.is-ans { border-color: color-mix(in srgb, var(--cf-ans) 50%, var(--color-fill-surface)); }
+.cf-ping { position: absolute; inset: -1px; border-radius: 12px; animation: cf-ping 1s ease-out; pointer-events: none; }
+.cf-ping.is-ans { animation-name: cf-ping-ans; }
+.cf-eav { position: relative; width: 40px; height: 40px; margin: 0 auto; border-radius: 50%; background: var(--color-fill-semantic-warning-mildest); border: 1px solid var(--color-boundary-semantic-warning-mild); display: grid; place-items: center; font-size: 12px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); }
+.cf-enm { margin-top: 8px; font-size: 10.5px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.cf-erl { margin-top: 1px; font-size: 7.5px; color: var(--color-text-secondary); }
+
+/* The ticket and Concierge's reply */
+.cf-msg { position: absolute; left: 259.48px; top: 159.68px; width: 178.2px; height: 137.64px; background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--cf-card-radius); }
+.cf-mhead { position: absolute; left: 273.97px; top: 168px; width: 152px; display: flex; align-items: center; justify-content: space-between; font-size: 8.5px; color: var(--color-text-placeholder); }
+.cf-mhead .cf-si { width: 16px; height: 16px; }
+.cf-divider { position: absolute; left: 260px; top: 195.09px; width: 177.17px; border-top: 1px dashed var(--color-boundary-border-mildest); }
+.cf-quote { position: absolute; left: 273.97px; top: 209.11px; width: 150px; margin: 0; font-size: 12px; font-weight: var(--font-weight-medium); line-height: normal; color: var(--color-text-primary); }
+.cf-quote .cf-w { display: inline-block; opacity: 0; transform: translateY(3px); transition: opacity .35s ease, transform .35s ease; }
+.cf-quote .cf-w.is-in { opacity: 1; transform: none; }
+.cf-person { position: absolute; left: 273.97px; top: 267.68px; display: flex; align-items: center; gap: 4px; font-size: 8.5px; color: var(--color-text-secondary); }
+.cf-av { width: 14px; height: 14px; border-radius: 50%; background: var(--color-fill-semantic-warning-mildest); border: .75px solid var(--color-boundary-semantic-warning-mild); display: grid; place-items: center; font-size: 7px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); }
+.cf-reply { position: absolute; left: 259.48px; top: 306px; width: 178.2px; padding: 7px 9px; background: var(--color-fill-surface); border: 1px solid color-mix(in srgb, var(--cf-ans) 40%, var(--color-fill-surface)); border-radius: var(--cf-card-radius);
+  font-size: 8.5px; line-height: 1.35; color: var(--color-text-primary); opacity: 0; transform: translateY(6px); transition: opacity .45s ease, transform .6s cubic-bezier(.2, .9, .3, 1.3); }
+.cf-reply.is-in { opacity: 1; transform: none; }
+.cf-reply b { display: flex; align-items: center; gap: 4px; font-size: 7.5px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); margin-bottom: 2px; }
+.cf-reply b .cf-si { width: 11px; height: 11px; }
+.cf-ok { display: inline-flex; align-items: center; gap: 3px; margin-top: 5px; font-size: 7.5px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-semantic-success); background: var(--color-fill-semantic-success-mildest); border-radius: 3px; padding: 1px 5px; }
+.cf-reply.is-team .cf-ok { color: var(--color-text-secondary); background: var(--color-fill-container); }
+
+/* Concierge: a round card, asleep until a request arrives */
+.cf-wcard { position: absolute; left: 473px; top: 179.4px; width: 96px; height: 96px; background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-mildest); border-radius: 50%;
+  opacity: 0; transform: scale(.7); transform-origin: 50% 50%; transition: opacity .5s ease, transform .6s cubic-bezier(.2, .9, .3, 1.3), box-shadow .6s ease; }
+.cf-wcard::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--cf-req) 45%, transparent); animation: cf-spin 14s linear infinite; }
+.cf-wcard.is-live { opacity: 1; transform: none; box-shadow: 0 10px 28px -14px color-mix(in srgb, var(--fs-digit) 45%, transparent); }
+.cf-dg { position: absolute; transition: filter .7s ease; transform-origin: 50% 70%; }
+.cf-dg .fs-shape { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cf-dg .fs-shape path, .cf-dg .fs-shape rect { fill: var(--fs-digit); }
+.cf-eyes { position: absolute; display: flex; align-items: center; transition: transform .5s ease; }
+.cf-eyes i { display: block; background: var(--color-fill-surface); transition: height .35s cubic-bezier(.3, 1.7, .5, 1); animation: cf-blink 4.6s infinite; }
+.cf-dg.is-sleep { filter: saturate(.45) brightness(1.2); animation: cf-snooze 3.6s ease-in-out infinite; }
+.cf-dg.is-sleep .cf-eyes i { height: 1.8px !important; border-radius: 1px; animation: none; }
+.cf-dg.is-wake { animation: cf-wake .75s cubic-bezier(.3, 1.4, .5, 1); }
+.cf-dg.is-work { animation: cf-breathe 1.6s ease-in-out infinite; }
+.cf-dg.is-work .cf-eyes { transform: translateX(3px); }
+.cf-stage .fs-zz b { color: var(--cf-req); }
+
+/* Concierge's steps: one at a time, centred over it */
+.cf-tag { position: absolute; top: 287px; display: flex; align-items: center; gap: 3.5px; padding: 0 2.5px 0 4px; border-radius: 4px; white-space: nowrap;
+  background: var(--cf-rb); color: var(--cf-rt); font-size: 10.8px; font-weight: var(--font-weight-medium); line-height: 18px;
+  opacity: 0; transform: translateY(6px) scale(.9); transform-origin: left center;
+  transition: opacity .35s ease, transform .5s cubic-bezier(.2, .9, .3, 1.3), background .35s ease, color .35s ease, box-shadow .6s ease; }
+.cf-tag.is-in { opacity: 1; transform: none; box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--cf-rt) 35%, transparent); }
+.cf-tl { padding: 0 3.5px 0 2px; }
+.cf-tag.is-done { background: var(--color-fill-semantic-success-mildest); color: var(--color-text-semantic-success); box-shadow: 0 0 0 4px color-mix(in srgb, var(--cf-ans) 22%, transparent); }
+.cf-tag.is-done.is-settle { box-shadow: none; }
+.cf-tag.is-done .fs-sp { opacity: 0; }
+.cf-tag.is-done .fs-ck { opacity: 1; transform: none; }
+
+/* The crew: your knowledge, the workers, your team */
+.cf-crew { position: absolute; width: 162px; height: 44px; overflow: hidden; background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--cf-pill-radius);
+  transition: border-color .5s ease, background .3s ease, box-shadow .5s ease, height .45s cubic-bezier(.3, 1.2, .4, 1); }
+.cf-ico { position: absolute; left: 12px; top: 11px; width: 22px; height: 22px; display: grid; place-items: center; transition: filter .4s ease, opacity .4s ease; }
+.cf-et { position: absolute; left: 42px; top: 9px; font-size: 10.5px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); white-space: nowrap; }
+.cf-es { position: absolute; left: 42px; top: 23px; font-size: 7.5px; color: var(--color-text-secondary); white-space: nowrap; display: flex; align-items: center; gap: 3px; }
+.cf-es .fs-ti { width: 9px; height: 9px; display: none; }
+.cf-crew.is-off { background: var(--color-fill-container); border-color: var(--color-boundary-border-mildest); }
+.cf-crew.is-off .cf-ico { filter: grayscale(1); opacity: .45; }
+.cf-crew.is-off .cf-et { color: var(--color-text-disabled); }
+.cf-crew.is-off .cf-es { color: var(--color-text-placeholder); }
+.cf-crew.is-busy { border-color: color-mix(in srgb, var(--cf-req) 60%, var(--color-fill-surface)); box-shadow: 0 8px 22px -12px color-mix(in srgb, var(--cf-req) 55%, transparent); }
+.cf-crew.is-busy .cf-es { color: var(--cf-rt); }
+.cf-crew.is-busy .cf-es .fs-ti, .cf-crew.is-done .cf-es .fs-ti { display: block; }
+.cf-crew.is-done { border-color: var(--cf-ans); }
+.cf-crew.is-done .cf-es { color: var(--color-text-semantic-success); }
+.cf-crew.is-done .fs-sp { opacity: 0; }
+.cf-crew.is-done .fs-ck { opacity: 1; transform: none; }
+.cf-crew.is-read { border-color: color-mix(in srgb, var(--cf-req) 45%, var(--color-fill-surface)); }
+.cf-crew.is-stop { border-color: var(--color-boundary-border-mild); }
+.cf-crew.is-stop .cf-es { color: var(--color-text-secondary); }
+.cf-crew.is-stop .cf-ico { filter: grayscale(.6); }
+.cf-crew.is-team-on { height: 78px; border-color: var(--cf-hand); box-shadow: 0 8px 22px -12px color-mix(in srgb, var(--cf-hand) 55%, transparent); }
+.cf-sum { position: absolute; left: 42px; right: 10px; top: 40px; display: none; gap: 4px; }
+.cf-crew.is-team-on .cf-sum { display: grid; }
+.cf-sl { position: relative; padding-left: 8px; font-size: 7.5px; line-height: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--color-text-primary); opacity: 0; transform: translateY(3px); transition: opacity .3s ease, transform .35s ease; }
+.cf-sl::before { content: ""; position: absolute; left: 0; top: 3.5px; width: 3px; height: 3px; border-radius: 50%; background: var(--cf-hand); }
+.cf-sl.is-in { opacity: 1; transform: none; }
+.cf-hchip { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) scale(.6); opacity: 0; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px;
+  background: var(--color-fill-surface); border: 1px solid var(--color-boundary-border-mild); border-radius: 999px; font-size: 8px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); box-shadow: var(--shadow-md);
+  transition: opacity .25s ease, transform .3s cubic-bezier(.3, 1.6, .5, 1); pointer-events: none; }
+.cf-hchip.is-go { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+@keyframes cf-caption-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cf-spin { to { transform: rotate(360deg); } }
+@keyframes cf-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--cf-req) 55%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+@keyframes cf-ping-ans { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--cf-ans) 55%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+@keyframes cf-snooze { 50% { transform: scale(1.035); } }
+@keyframes cf-wake { 0% { transform: none; } 22% { transform: scale(1.1, .88) translateY(3px); } 52% { transform: scale(.92, 1.12) translateY(-9px); } 78% { transform: scale(1.04, .96); } 100% { transform: none; } }
+@keyframes cf-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.15); } }
+@keyframes cf-breathe { 50% { transform: scale(1.045); } }
+@keyframes cf-comet-out { from { stroke-dashoffset: 24; } to { stroke-dashoffset: calc(var(--fs-len) * -1); } }
+@keyframes cf-comet-back { from { stroke-dashoffset: calc(var(--fs-len) * -1); } to { stroke-dashoffset: 24; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-board *, .cf-board *::before, .cf-board *::after, .cf-caption-t { animation: none !important; transition: none !important; }
+}

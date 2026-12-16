@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Procedures: one-page brief</title>
+<style>
+@page { size: A4; margin: 11mm 13mm; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 8.7pt/1.36 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #12334c; }
+h1 { font-size: 17pt; margin: 0 0 2pt; letter-spacing: -0.02em; line-height: 1.15; } h2 { font-size: 9pt; text-transform: uppercase; letter-spacing: .07em; color: #2c5cc5; margin: 8pt 0 2pt; }
+p { margin: 0 0 4pt; } .sub { color: #4a6277; font-size: 9.6pt; margin-bottom: 6pt; }
+.meta { font-size: 8.5pt; color: #7b8d9d; margin-bottom: 4pt; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7pt; margin: 4pt 0 2pt; }
+.box { border: 1px solid #dde4ec; border-radius: 6px; padding: 6pt 8pt; } .box b { display: block; font-size: 10pt; margin-bottom: 1pt; } .box span { color: #4a6277; font-size: 9pt; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; } th { text-align: left; font-size: 7.5pt; text-transform: uppercase; letter-spacing: .06em; color: #7b8d9d; padding: 3pt 6pt 3pt 0; border-bottom: 1px solid #dde4ec; }
+td { padding: 2.5pt 6pt 2.5pt 0; border-bottom: 1px solid #edf1f6; vertical-align: top; } td:first-child { width: 28%; color: #4a6277; } td b { color: #12334c; }
+ul { margin: 0 0 2pt; padding-left: 13pt; } li { margin: 0 0 2pt; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; }
+.foot { margin-top: 8pt; font-size: 8pt; color: #7b8d9d; border-top: 1px solid #dde4ec; padding-top: 4pt; }
+</style></head><body>
+<div class="meta">Product brief · Digital workers · Studio</div>
+<h1>Procedures: one place to teach a digital worker a new task</h1>
+<p class="sub">Replace jobs and skills as the thing customers manage with one flat list of Procedures. Jobs become labels. Skills become the steps inside.</p>
+
+<h2>The problem</h2>
+<ul>
+<li><b>No home for custom work.</b> A customer who wants to automate "laptop setup" or a software licence has nowhere obvious to do it. Jobs describe how we process a ticket (Deflection, Diagnosis, Resolution), not what people ask for. Skills are single steps, too small to be the thing someone creates.</li>
+<li><b>Order is not what runs.</b> A request can reach any job and any skill. Showing jobs as a sequence suggests a pipeline that does not exist.</li>
+</ul>
+
+<h2>The proposal</h2>
+<div class="three">
+<div class="box"><b>Procedures</b><span>What it does. The one thing a customer creates. Defaults ship built in and cannot be deleted.</span></div>
+<div class="box"><b>Connectors</b><span>What it can touch. Connected once for the Studio. Unchanged.</span></div>
+<div class="box"><b>Knowledge</b><span>What it knows. Shared sources. Unchanged.</span></div>
+</div>
+<p style="margin-top:4pt">A procedure has a plain-language <b>When to use</b> line (what requests are routed on), <b>Steps</b> (sentences, built-in skills as chips, tools, or a fixed workflow when it must run exactly as written), <b>Rules</b> (approvals and handover) and the <b>worker</b> that runs it, suggested automatically. The most specific matching procedure wins, and adding one never changes the defaults.</p>
+
+<h2>What changes in the design</h2>
+<table>
+<tr><th>Today</th><th>Proposed</th></tr>
+<tr><td>Jobs page, per worker</td><td><b>Procedures</b> page: one flat list with search and filters (Default, Custom, Draft), a Worker filter, and the same list Studio-wide.</td></tr>
+<tr><td>Jobs</td><td><b>Labels</b> to sort and filter. They no longer decide what runs.</td></tr>
+<tr><td>Skills</td><td><b>Built-in steps</b> dropped into a procedure, with the same tools and connectors.</td></tr>
+<tr><td>Add a custom skill (no clear place)</td><td><b>New procedure</b>, from the Studio, a worker, or an Improve suggestion ("34 laptop-setup requests went to a person. Create a procedure?").</td></tr>
+<tr><td>Try and Logs chain</td><td>Gains one event: <b>Using procedure: Laptop setup</b>. An unmatched request shows which default handled it.</td></tr>
+<tr><td>Connectors, Knowledge, Deploy, Versions</td><td>Unchanged.</td></tr>
+</table>
+
+<div class="two">
+<div>
+<h2>Why this shape</h2>
+<ul>
+<li>Intercom (Fin Procedures), Decagon (Agent Operating Procedures), Serval (Workflows), Sierra (Journeys) and Moveworks (Plugins) all give customers one flat, named unit with a plain-language trigger.</li>
+<li>Salesforce and Microsoft began with containers (topics) and now route by description. ElevenLabs' own docs warn that nested workflows cause knowledge silos.</li>
+<li><b>Analogy:</b> default route plus specific routes. The most specific match wins. Customers only add routes.</li>
+</ul>
+</div>
+<div>
+<h2>Risks and answers</h2>
+<ul>
+<li><b>Two places to start.</b> One list in two views, never two lists.</li>
+<li><b>Overlapping descriptions.</b> The editor flags competing "When to use" lines before publish.</li>
+<li><b>Quality depends on the sentence.</b> Test before publish, and show the matched procedure in Try and Logs.</li>
+<li><b>Edits colliding with our updates.</b> Defaults are duplicated to customize, never edited in place.</li>
+</ul>
+</div>
+</div>
+
+<h2>Delivery and decisions</h2>
+<p><b>Steps:</b> 1 Flat Procedures page (rename Jobs) · 2 Editor with Test and Publish · 3 Create from tickets in Improve · 4 Overlap checks and the procedure name in Try and Logs. Each ships on its own.</p>
+<p><b>Decide before building:</b> the name ("Procedures" or "Agent Operating Procedures") · who may publish (any admin or a builder role) · whether a fixed-workflow step reuses existing Freshservice workflows · whether a custom procedure may replace a default or only sit beside it.</p>
+<div class="foot">Competitor details come from each vendor's public documentation. Check them before quoting outside the team. Interactive mockups: Procedures Proposal page.</div>
+</body></html>

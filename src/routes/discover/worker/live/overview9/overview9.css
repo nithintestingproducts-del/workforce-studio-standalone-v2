@@ -1,0 +1,673 @@
+/*
+  The live Overview (o9), widget-calm. Two colours carry every chart: --o9-digital (what digital workers did) and --o9-team (your team).
+  Cards are white on the page, with one soft-tinted hero; nothing else is coloured. Dew tokens only.
+*/
+:is(.o9, .o9-glass, .ll) {
+  --o9-digital: var(--color-fill-brand);
+  --o9-digital-soft: color-mix(in oklab, var(--color-fill-brand) 14%, var(--color-fill-surface));
+  --o9-team: color-mix(in oklab, var(--color-text-secondary) 34%, var(--color-fill-surface));
+  --o9-hair: var(--color-boundary-border-mildest);
+  --o9-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* The roll: a long, soft ease-out that settles without a bounce, like a value settling on iOS. */
+  --o9-roll-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --o9-roll-time: 1100ms;
+}
+.o9 {
+  width: 100%; max-width: 976px; min-width: 0;
+  display: flex; flex-direction: column; gap: var(--spacing-200);
+  padding-bottom: var(--spacing-400, 32px);
+  color: var(--color-text-primary);
+  container: o9 / inline-size;
+}
+:where(.o9) :where(h2, p, ol, ul) { margin: 0; }
+:where(.o9) :where(ol, ul) { padding: 0; list-style: none; }
+.o9 .num { font-variant-numeric: tabular-nums; }
+
+/*
+  The summary, read before any card. Type sits between the page title (24 bold) and card titles (16 semibold), so it reads
+  first without fighting the title. Only values carry the brand colour.
+*/
+.o9-sum { min-width: 0; border-radius: var(--border-radius-large); color: var(--color-text-primary); }
+.o9-sum b { font-weight: var(--font-weight-semi-bold); white-space: nowrap; }
+.o9-sum-t { max-width: 66ch; text-wrap: pretty; }
+.o9-sum-t b { color: var(--color-text-brand); }
+.o9-sum-i { flex: none; display: inline-grid; place-items: center; background: var(--color-fill-surface); color: var(--color-text-brand); box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-fill-brand) 14%, transparent); }
+
+/* Banner: a soft brand tint, a white tile, one sentence. */
+.o9-sum.is-banner { display: flex; align-items: center; gap: var(--spacing-200); padding: var(--spacing-200) var(--spacing-250); background: color-mix(in oklab, var(--color-fill-brand) 6%, var(--color-fill-surface)); }
+.o9-sum.is-banner .o9-sum-i { width: 40px; height: 40px; border-radius: 10px; }
+.o9-sum.is-banner .o9-sum-t { font-size: 16px; line-height: 24px; font-weight: var(--font-weight-semi-bold); letter-spacing: -0.01em; }
+
+/* Headline: no box. A small label, the sentence as the page's opening line. */
+.o9-sum.is-headline { display: flex; flex-direction: column; gap: var(--spacing-100); padding: var(--spacing-050) 0 var(--spacing-100); }
+.o9-sum-k { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-brand); }
+.o9-sum.is-headline .o9-sum-t { font-size: 22px; line-height: 30px; font-weight: var(--font-weight-regular, 400); letter-spacing: -0.015em; }
+
+/* Brief: a small card with a Summary label and the sentence. */
+.o9-sum.is-brief { display: flex; flex-direction: column; gap: var(--spacing-150); padding: var(--spacing-250) var(--spacing-300); border: 1px solid var(--o9-hair); background: linear-gradient(180deg, color-mix(in oklab, var(--color-fill-brand) 5%, var(--color-fill-surface)), var(--color-fill-surface) 70%); }
+.o9-sum-h { display: flex; align-items: center; gap: var(--spacing-100); font-size: 13px; line-height: 18px; color: var(--color-text-secondary); }
+.o9-sum-h b { font-size: 14px; color: var(--color-text-primary); }
+.o9-sum-h b + span::before { content: '·'; margin-right: var(--spacing-100); }
+.o9-sum.is-brief .o9-sum-i { width: 28px; height: 28px; border-radius: 8px; }
+.o9-sum.is-brief .o9-sum-t { font-size: 16px; line-height: 24px; font-weight: var(--font-weight-semi-bold); letter-spacing: -0.01em; }
+
+@container o9 (max-width: 640px) {
+  .o9-sum.is-banner { align-items: flex-start; }
+  .o9-sum.is-banner .o9-sum-t, .o9-sum.is-brief .o9-sum-t { font-size: 16px; line-height: 24px; }
+  .o9-sum.is-headline .o9-sum-t { font-size: 20px; line-height: 28px; }
+  .o9-sum.is-brief { padding: var(--spacing-200); }
+}
+
+.o9-card { min-width: 0; padding: var(--spacing-250) var(--spacing-300); border: 1px solid var(--o9-hair); border-radius: var(--border-radius-large); background: var(--color-fill-surface); }
+.o9-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-200); }
+.o9-head h2 { font-size: 16px; line-height: 24px; font-weight: var(--font-weight-semi-bold); text-wrap: balance; }
+.o9-head p { margin-top: 2px; display: flex; align-items: center; font-size: 13px; line-height: 18px; color: var(--color-text-secondary); }
+.o9-link { flex: none; font-size: 13px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-brand); text-decoration: none; white-space: nowrap; border-radius: var(--border-radius-small, 4px); }
+.o9-link:focus-visible { outline: 2px solid var(--color-boundary-border-brand); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .o9-link:hover { text-decoration: underline; text-underline-offset: 3px; } }
+.o9-live { width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: var(--color-fill-semantic-success-bold); }
+.o9-delta { display: inline-flex; align-items: center; font-size: 12px; line-height: 18px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-semantic-success); white-space: nowrap; }
+.o9-delta.is-down { color: var(--color-text-semantic-error, var(--color-text-primary)); }
+
+/* ---- Time given back: the one tinted card ---- */
+.o9-hero {
+  display: grid; grid-template-columns: minmax(220px, 0.8fr) 1.4fr; gap: var(--spacing-400); align-items: center;
+  padding: var(--spacing-300);
+  background: color-mix(in oklab, var(--color-fill-brand) 4%, var(--color-fill-surface));
+  border-color: color-mix(in oklab, var(--color-fill-brand) 10%, var(--color-fill-surface));
+}
+.o9-eyebrow { font-size: 13px; font-weight: var(--font-weight-medium); color: var(--color-text-secondary); }
+.o9-big { display: flex; align-items: baseline; gap: 6px; margin-top: var(--spacing-050) !important; }
+.o9-big b { font-size: 56px; line-height: 60px; font-weight: var(--font-weight-semi-bold); letter-spacing: -0.03em; }
+.o9-big span { font-size: 18px; font-weight: var(--font-weight-medium); color: var(--color-text-secondary); }
+.o9-hero-s { display: flex; flex-direction: column; gap: 2px; margin-top: var(--spacing-150) !important; font-size: 13px; color: var(--color-text-secondary); }
+
+.o9-chart { width: 100%; height: auto; display: block; overflow: visible; }
+.o9-chart-stop-a { stop-color: var(--o9-digital); stop-opacity: 0.16; }
+.o9-chart-stop-b { stop-color: var(--o9-digital); stop-opacity: 0; }
+.o9-chart-base { stroke: var(--o9-hair); stroke-width: 1; }
+.o9-chart-line { fill: none; stroke: var(--o9-digital); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.o9-chart-x { font-size: 11px; fill: var(--color-text-secondary); }
+.o9-chart-hit { fill: transparent; }
+.o9-chart-guide { stroke: color-mix(in oklab, var(--o9-digital) 45%, transparent); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0; }
+.o9-chart-dot { fill: var(--color-fill-surface); stroke: var(--o9-digital); stroke-width: 2; opacity: 0; }
+.o9-chart-v { font-size: 11px; font-weight: 600; fill: var(--color-text-primary); opacity: 0; }
+.o9-chart-end { fill: var(--o9-digital); stroke: var(--color-fill-surface); stroke-width: 2; }
+.o9-chart-guide, .o9-chart-dot, .o9-chart-v { transition: opacity 0.15s var(--o9-ease); }
+.o9-chart-pt:hover .o9-chart-guide, .o9-chart-pt:hover .o9-chart-dot, .o9-chart-pt:hover .o9-chart-v { opacity: 1; }
+
+/* ---- The three numbers ---- */
+.o9-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-200); }
+.o9-kpi { display: flex; flex-direction: column; padding: var(--spacing-250); }
+.o9-kpi-l { font-size: 13px; font-weight: var(--font-weight-medium); color: var(--color-text-secondary); }
+.o9-kpi-row { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--spacing-150); margin-top: var(--spacing-100); }
+.o9-kpi-v { font-size: 32px; line-height: 38px; font-weight: var(--font-weight-semi-bold); letter-spacing: -0.02em; }
+.o9-kpi-s { margin-top: var(--spacing-100) !important; font-size: 12px; line-height: 18px; color: var(--color-text-secondary); text-wrap: pretty; }
+.o9-kpi-s .o9-delta { margin-right: 4px; }
+.o9-spark { flex: none; width: 88px; height: 30px; margin-bottom: 4px; }
+.o9-spark path { fill: none; stroke: var(--o9-digital); stroke-width: 1.6; stroke-linecap: round; opacity: 0.7; }
+.o9-spark circle { fill: var(--o9-digital); }
+
+/* ---- Who did the work: two colours, two weights ---- */
+.o9-who { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--spacing-300); margin-top: var(--spacing-250); }
+.o9-side { display: flex; flex-direction: column; min-width: 96px; }
+.o9-side.is-team { text-align: right; }
+.o9-side p { font-size: 20px; line-height: 1; font-weight: var(--font-weight-medium); }
+.o9-side p b { font-size: 40px; letter-spacing: -0.03em; }
+.o9-side.is-digital p { color: var(--color-text-brand); }
+.o9-side.is-digital p b { font-weight: var(--font-weight-semi-bold); }
+.o9-side.is-team p { color: var(--color-text-secondary); }
+.o9-side.is-team p b { font-weight: var(--font-weight-medium); }
+.o9-side span { margin-top: var(--spacing-100); font-size: 13px; font-weight: var(--font-weight-semi-bold); }
+.o9-side em { font-style: normal; margin-top: 2px; font-size: 12px; color: var(--color-text-secondary); }
+.o9-side em b { font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.o9-ticks { height: 36px; display: flex; align-items: stretch; gap: 2px; }
+.o9-ticks i { flex: 1 1 0; min-width: 0; border-radius: var(--border-radius-circular); background: var(--o9-team); transition: background-color 0.35s var(--o9-ease) calc(var(--o, 0) * 6ms); }
+.o9-ticks i.is-on { background: var(--o9-digital); }
+.o9-who-f { display: flex; justify-content: space-between; align-items: center; gap: var(--spacing-150); margin-top: var(--spacing-200) !important; padding-top: var(--spacing-150); border-top: 1px solid var(--o9-hair); font-size: 12px; color: var(--color-text-secondary); }
+
+/* ---- Level up: the one glass card ---- */
+.o9-glass {
+  position: relative; isolation: isolate; overflow: hidden; border-radius: var(--border-radius-large);
+  border: 1px solid color-mix(in oklab, var(--color-fill-brand) 10%, var(--color-fill-surface));
+  background: color-mix(in oklab, var(--color-fill-brand) 5%, var(--color-fill-surface));
+}
+.o9-glass-in {
+  padding: var(--spacing-250) var(--spacing-300);
+  background: color-mix(in oklab, var(--color-fill-surface) 62%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-fill-surface) 80%, transparent);
+}
+.o9-ideas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-150); margin-top: var(--spacing-200) !important; }
+/* Each idea is a white tile on the card's faint tint, like the three numbers inside Time given back: one thing to read, one thing to do. */
+.o9-ideas li { display: flex; flex-direction: column; gap: var(--spacing-100); min-width: 0; padding: var(--spacing-200); border-radius: var(--border-radius-large); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--o9-hair); transition: box-shadow 0.15s var(--o9-ease); }
+@media (hover: hover) and (pointer: fine) { .o9-ideas li:hover { box-shadow: inset 0 0 0 1px var(--color-boundary-border-mild); } }
+.o9-mark { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; }
+.o9-mark.is-tile { border-radius: var(--border-radius-medium); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--o9-hair); }
+.o9-idea-t { margin-top: var(--spacing-050); font-size: 14px; line-height: 20px; font-weight: var(--font-weight-semi-bold); text-wrap: pretty; }
+.o9-idea-w { font-size: 13px; line-height: 18px; color: var(--color-text-secondary); text-wrap: pretty; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.o9-idea-f { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-100); margin-top: auto; padding-top: var(--spacing-100); }
+.o9-gain { font-size: 13px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-semantic-success); }
+
+/* ---- Where it went: three numbers in a row, one bar ---- */
+.o9-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--spacing-250) !important; }
+.o9-flow li { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 0 var(--spacing-250); }
+.o9-flow li:first-child { padding-left: 0; }
+.o9-flow li + li::before { content: '›'; position: absolute; left: -6px; top: 4px; font-size: 22px; line-height: 1; color: var(--color-text-placeholder); }
+.o9-flow p b { font-size: 28px; line-height: 32px; font-weight: var(--font-weight-semi-bold); letter-spacing: -0.02em; }
+.o9-flow li.is-digital p b { color: var(--color-text-brand); }
+.o9-flow span { margin-top: var(--spacing-050); font-size: 13px; font-weight: var(--font-weight-semi-bold); }
+.o9-flow em { font-style: normal; margin-top: 2px; font-size: 12px; color: var(--color-text-secondary); }
+.o9-split { display: flex; gap: 3px; height: 8px; margin-top: var(--spacing-250); }
+.o9-split i { display: block; min-width: 4px; border-radius: var(--border-radius-circular); transform-origin: left; }
+.o9-split .is-digital { background: var(--o9-digital); }
+.o9-split .is-team { background: var(--o9-team); }
+
+
+/* ---- Time given back, one card with its three numbers inside ---- */
+.o9-hero2 {
+  padding: var(--spacing-300) var(--spacing-300) var(--spacing-250);
+  background: color-mix(in oklab, var(--color-fill-brand) 4%, var(--color-fill-surface));
+  border-color: color-mix(in oklab, var(--color-fill-brand) 10%, var(--color-fill-surface));
+}
+.o9-hero2-top { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 1.1fr); gap: var(--spacing-400); align-items: end; }
+.o9-big.is-brand b { color: var(--color-text-brand); }
+.o9-big.is-brand span { color: color-mix(in oklab, var(--color-text-brand) 60%, var(--color-text-secondary)); }
+.o9-hero2-s { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-100); margin-top: var(--spacing-150) !important; font-size: 13px; color: var(--color-text-secondary); }
+.o9-hero2-s .o9-delta { font-size: 13px; }
+.o9-mile { margin-top: var(--spacing-250); }
+.o9-mile p { display: flex; justify-content: space-between; align-items: baseline; gap: var(--spacing-100); font-size: 13px; color: var(--color-text-secondary); }
+.o9-mile p b { font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
+.o9-mile-bar { display: block; height: 6px; margin-top: var(--spacing-100); border-radius: var(--border-radius-circular); background: color-mix(in oklab, var(--color-fill-brand) 12%, var(--color-fill-surface)); overflow: hidden; }
+.o9-mile-bar i { display: block; height: 100%; border-radius: inherit; background: color-mix(in oklab, var(--color-fill-brand) 70%, var(--color-fill-surface)); transform-origin: left; }
+
+.o9-bars { display: flex; align-items: stretch; gap: var(--spacing-150); height: 150px; }
+.o9-bar { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: var(--spacing-100); }
+.o9-bar-track { position: relative; flex: 1; width: 100%; display: flex; justify-content: center; border-bottom: 1px solid color-mix(in oklab, var(--color-fill-brand) 12%, var(--color-fill-surface)); }
+.o9-bar-track i {
+  display: block; width: min(44px, 100%); height: 100%;
+  background: color-mix(in oklab, var(--color-fill-brand) 14%, var(--color-fill-surface));
+  clip-path: inset(calc(100% - var(--h, 0%)) 0 0 0 round 8px 8px 4px 4px);
+  transition: clip-path var(--o9-roll-time) var(--o9-roll-ease) calc(var(--o, 0) * 45ms), background-color 0.2s var(--o9-ease);
+}
+.o9-bar.is-peak .o9-bar-track i { background: color-mix(in oklab, var(--color-fill-brand) 45%, var(--color-fill-surface)); }
+.o9-bar-v { position: absolute; left: 0; right: 0; bottom: calc(var(--h, 0%) + 6px); text-align: center; font-size: 12px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); opacity: 0; transition: opacity 0.15s var(--o9-ease), bottom var(--o9-roll-time) var(--o9-roll-ease) calc(var(--o, 0) * 45ms); }
+.o9-bar.is-peak .o9-bar-v { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .o9-bars:hover .o9-bar.is-peak:not(:hover) .o9-bar-v { opacity: 0; }
+  .o9-bar:hover .o9-bar-v { opacity: 1; }
+  .o9-bar:hover .o9-bar-track i { background: color-mix(in oklab, var(--color-fill-brand) 45%, var(--color-fill-surface)); }
+}
+.o9-bar-x { font-size: 12px; color: var(--color-text-secondary); }
+
+.o9-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-150); margin-top: var(--spacing-250) !important; }
+.o9-tile { display: flex; flex-direction: column; min-width: 0; padding: var(--spacing-200) var(--spacing-250); border-radius: var(--border-radius-large); }
+.o9-tile.is-volume { background: color-mix(in oklab, var(--color-fill-brand) 8%, var(--color-fill-surface)); }
+.o9-tile.is-self { background: color-mix(in oklab, var(--color-fill-semantic-info-bold) 7%, var(--color-fill-surface)); }
+.o9-tile.is-resolution { background: var(--color-fill-semantic-success-mildest); }
+.o9-tile p { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--spacing-100); }
+.o9-tile p b { font-size: 26px; line-height: 32px; font-weight: var(--font-weight-semi-bold); letter-spacing: -0.02em; }
+.o9-tile span { margin-top: 2px; font-size: 13px; font-weight: var(--font-weight-medium); }
+.o9-tile em { font-style: normal; margin-top: 2px; font-size: 12px; color: var(--color-text-secondary); }
+
+/* ---- Level up: today, the goal, and each idea pinned where it gets you ---- */
+.o9-reach { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--spacing-200); margin-top: var(--spacing-200); padding: var(--spacing-100) var(--spacing-200); border-radius: var(--border-radius-medium); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--o9-hair); }
+.o9-reach-end { display: flex; align-items: baseline; gap: 6px; }
+.o9-reach-end b { font-size: 18px; line-height: 24px; font-weight: var(--font-weight-semi-bold); letter-spacing: -0.01em; color: var(--color-text-primary); }
+.o9-reach-end.is-goal { flex-direction: row; }
+.o9-reach-end.is-goal b { color: var(--color-text-brand); }
+.o9-reach-end span { font-size: 12px; color: var(--color-text-secondary); white-space: nowrap; }
+.o9-reach-mid { display: flex; align-items: center; gap: var(--spacing-150); min-width: 0; }
+.o9-reach-gain { order: 2; flex: none; display: inline-flex; white-space: nowrap; }
+.o9-reach-track { position: relative; flex: 1; min-width: 80px; height: 6px; margin: 0 10px; border-radius: var(--border-radius-circular); background: color-mix(in oklab, var(--color-fill-brand) 12%, var(--color-fill-surface)); }
+.o9-reach-today { position: absolute; inset: 0; border-radius: inherit; background: var(--o9-digital); transform-origin: left; transition: transform var(--o9-roll-time) var(--o9-roll-ease); }
+.o9-reach-pin { position: absolute; top: 50%; transform: translate(-50%, -50%); transition: left var(--o9-roll-time) var(--o9-roll-ease); display: inline-flex; padding: 2px; border-radius: 6px; background: var(--color-fill-surface); box-shadow: 0 0 0 1px var(--o9-hair); }
+.o9-mark.is-small { width: 18px; height: 18px; }
+.o9-mark.is-small.is-tile { box-shadow: none; }
+.o9-mark.is-small svg { width: 9px; height: 13px; }
+.o9-mark.is-small img { width: 14px; height: 14px; }
+
+/* ---- Where it went: three boxes, joined ---- */
+.o9-boxes { display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr) 64px minmax(0, 1fr); align-items: stretch; margin-top: var(--spacing-250) !important; }
+.o9-box { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: var(--spacing-150) var(--spacing-200); border-radius: var(--border-radius-large); background: var(--color-fill-surface); box-shadow: inset 0 0 0 1px var(--o9-hair); }
+.o9-box.is-digital { background: color-mix(in oklab, var(--o9-digital) 7%, var(--color-fill-surface)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--o9-digital) 18%, var(--color-fill-surface)); }
+.o9-box.is-team { background: color-mix(in oklab, var(--color-text-secondary) 6%, var(--color-fill-surface)); }
+.o9-box-v { display: flex; align-items: baseline; gap: var(--spacing-100); }
+.o9-box-v b { font-size: 22px; line-height: 28px; font-weight: var(--font-weight-semi-bold); letter-spacing: -0.02em; }
+.o9-box.is-digital .o9-box-v b { font-size: 22px; line-height: 28px; font-weight: var(--font-weight-semi-bold); letter-spacing: -0.02em; }
+.o9-box-v span { font-size: 13px; font-weight: var(--font-weight-semi-bold); }
+.o9-src { display: flex; flex-wrap: wrap; gap: var(--spacing-150); margin-top: var(--spacing-100) !important; }
+.o9-src li { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; }
+.o9-src b { font-weight: var(--font-weight-semi-bold); }
+.o9-src-i { display: inline-flex; width: 16px; height: 16px; align-items: center; justify-content: center; }
+.o9-src-i img, .o9-src-i svg { max-width: 16px; max-height: 16px; }
+.o9-box-s { margin-top: 4px !important; font-size: 12px; line-height: 16px; color: var(--color-text-secondary); }
+.o9-link-x { display: flex; align-items: center; justify-content: center; }
+.o9-conn { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; padding: 0 var(--spacing-100); }
+.o9-conn i { position: relative; display: block; width: 100%; height: 2px; background: var(--o9-digital); }
+.o9-conn i::after { content: ''; position: absolute; right: -1px; top: 50%; width: 8px; height: 8px; border-top: 2px solid var(--o9-digital); border-right: 2px solid var(--o9-digital); transform: translateY(-50%) rotate(45deg); }
+.o9-conn.is-team i { background: var(--o9-team); }
+.o9-conn.is-team i::after { border-color: var(--o9-team); }
+.o9-conn em { order: -1; font-style: normal; font-size: 12px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); white-space: nowrap; }
+
+/* ---- Numbers that roll into place ---- */
+.o9-roll { display: inline-flex; white-space: nowrap; }
+/* Card rules style the spans next to a number ("hrs", labels); the rolling digits keep the number's own size, weight and colour. */
+:is(.o9, .o9-glass, .ll, .vt-card) span.o9-roll, :is(.o9, .o9-glass, .ll, .vt-card) span.o9-roll span { margin: 0; padding: 0; font: inherit; color: inherit; letter-spacing: inherit; }
+.o9-roll-d { position: relative; display: inline-block; clip-path: inset(0 -0.08em); user-select: none; }
+.o9-roll-ghost { visibility: hidden; }
+.o9-roll-s {
+  position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; text-align: center;
+  transform: translateY(calc(var(--d, 0) * -1lh));
+  transition: transform var(--o9-roll-time) var(--o9-roll-ease) calc(var(--o, 0) * 60ms);
+  will-change: transform;
+}
+.o9-roll-s > span { display: block; height: 1lh; }
+/* On load every number counts up from zero, and every bar grows from the axis. */
+@starting-style {
+  .o9-roll-s { transform: translateY(0); }
+  .o9-bar-track i { clip-path: inset(100% 0 0 0 round 8px 8px 4px 4px); }
+  .o9-bar-v { bottom: 6px; }
+  .o9-reach-today { transform: scaleX(0); }
+  .o9-mile-bar i { transform: scaleX(0); }
+  .o9-ticks i.is-on { background-color: var(--o9-team); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .o9-roll-s, .o9-bar-track i, .o9-bar-v, .o9-reach-today, .o9-reach-pin, .o9-ticks i, .o9-mile-bar i { transition: none !important; }
+}
+
+/* ---- Narrow ---- */
+@container o9 (max-width: 640px) {
+  .o9-hero { grid-template-columns: 1fr; gap: var(--spacing-200); }
+  .o9-ideas, .o9-flow { grid-template-columns: 1fr; gap: var(--spacing-150); }
+  .o9-kpi { padding: var(--spacing-200); }
+  .o9-kpi-row { flex-direction: column; align-items: flex-start; }
+  .o9-flow li { padding: 0; border-left: 0; }
+  .o9-flow li + li::before { display: none; }
+  .o9-who { grid-template-columns: 1fr 1fr; }
+  .o9-ticks { grid-column: 1 / -1; grid-row: 2; }
+  .o9-hero2-top { grid-template-columns: 1fr; gap: var(--spacing-250); }
+  .o9-tiles { grid-template-columns: 1fr; }
+  .o9-reach { grid-template-columns: 1fr 1fr; row-gap: var(--spacing-100); }
+  .o9-reach-mid { grid-column: 1 / -1; grid-row: 2; }
+  .o9-reach-end.is-goal { justify-content: flex-end; }
+  .o9-boxes { grid-template-columns: 1fr; }
+  .o9-link-x { height: 40px; }
+  .o9-conn { flex-direction: row; justify-content: center; width: auto; height: 100%; }
+  .o9-conn i { width: 2px; height: 100%; }
+  .o9-conn i::after { right: auto; left: 50%; top: auto; bottom: -1px; transform: translateX(-50%) rotate(135deg); }
+  .o9-conn em { order: 2; }
+}
+
+@container o9 (max-width: 520px) { .o9-kpis { grid-template-columns: 1fr; } .o9-kpi-row { flex-direction: row; align-items: flex-end; } }
+
+.o9-mile-bar i { transition: transform var(--o9-roll-time) var(--o9-roll-ease); }
+.o9-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* An optional second line under the summary sentence: the figures that make it up. */
+.o9-sum-c { min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-050); }
+.o9-sum-d { font-size: 13px; line-height: 20px; color: var(--color-text-secondary); }
+.o9-sum-d b { font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+
+/* Every summary has the same dual mild border: a hairline edge and a fainter ring just inside it, so none of them float. */
+body .o9-sum.o9-sum { border: 1px solid var(--color-boundary-border-mildest); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-boundary-border-mildest) 45%, transparent); }
+.o9-sum.is-headline { padding: var(--spacing-200) var(--spacing-250); background: var(--color-fill-surface); }
+
+
+/* Detail: speed, hours by group, topics as tiles, ranked lists. Drillable rows look like links, not like buttons. */
+.o9-tiles { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); }
+
+/* Topics: tiles sized by their share. Selectable tiles look like tiles, with a visible focus ring. */
+.is-drill { cursor: pointer; }
+.o9-tile-t[role=button] { cursor: pointer; }
+.o9-tile-t[role=button]:focus-visible { outline: 2px solid var(--color-boundary-brand, var(--color-fill-brand)); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .o9-tile-t[role=button]:hover { filter: brightness(0.97); } }
+.o9-tree { display: flex; gap: 4px; height: 280px; margin-top: var(--spacing-200); }
+.o9-tree-col { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex-basis: 0; }
+.o9-tile-t { flex-basis: 0; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; padding: var(--spacing-150); border-radius: var(--border-radius-medium, 8px); overflow: hidden; background: color-mix(in oklab, var(--color-fill-brand) calc(10% + var(--s, 0.2) * 30%), var(--color-fill-surface)); color: var(--color-text-primary); }
+.o9-tile-t b { font-size: 13px; line-height: 18px; font-weight: var(--font-weight-semi-bold); overflow: hidden; text-overflow: ellipsis; }
+.o9-tile-t span { font-size: 12px; line-height: 16px; color: var(--color-text-secondary); }
+@container o9 (max-width: 640px) { .o9-tree { height: 360px; } }
+
+@media (hover: hover) and (pointer: fine) { .o9-tile.is-drill:hover { filter: brightness(0.97); } }
+.o9-tile.is-drill:focus-visible { outline: 2px solid var(--color-boundary-brand, var(--color-fill-brand)); outline-offset: 2px; }
+
+/* The one tile that opens its items says so: a right arrow at its corner, which steps forward on hover. */
+.o9-tile.is-drill { position: relative; }
+.o9-tile-go { position: absolute; top: var(--spacing-150); right: var(--spacing-150); display: inline-grid; place-items: center; width: 20px; height: 20px; font-style: normal; color: var(--color-text-secondary); transition: transform 0.18s var(--o9-ease), color 0.18s var(--o9-ease); }
+@media (hover: hover) and (pointer: fine) { .o9-tile.is-drill:hover .o9-tile-go { transform: translateX(2px); color: var(--color-text-brand); } }
+@media (prefers-reduced-motion: reduce) { .o9-tile-go { transition: none; } }
+
+/* A two-part share under a tile's figure: resolved by the digit, and assisted. */
+.o9-tile .o9-split { display: flex; gap: 2px; height: 6px; margin-top: var(--spacing-100); border-radius: var(--border-radius-circular, 999px); overflow: hidden; background: none; }
+.o9-tile .o9-split i { display: block; min-width: 4px; background: var(--o9-digital); }
+.o9-tile .o9-split i + i { background: color-mix(in oklab, var(--color-text-secondary) 38%, var(--color-fill-surface)); }
+.o9-tile .o9-split-l { display: flex; justify-content: space-between; gap: var(--spacing-100); white-space: nowrap; }
+.o9-tile .o9-split-l span:first-child { color: var(--color-text-brand); font-weight: var(--font-weight-semi-bold); }
+
+/*
+  The top card, simplified: the number and one line of context on the left, a quiet trend line on the right, then the figures in one
+  row divided by hairlines. No tinted boxes, no day-by-day bars, no milestone bar, no description under each figure.
+*/
+.o9-hero2-top { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--spacing-300); }
+.o9-hero2-trend { width: 168px; color: var(--color-fill-brand); }
+.o9-hero2-trend .o9-spark { display: block; width: 100%; height: 56px; overflow: visible; }
+.o9-hero2-trend .o9-spark path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.o9-hero2-trend .o9-spark circle { fill: currentColor; }
+.o9-tiles { gap: 0; margin-top: var(--spacing-300) !important; padding-top: var(--spacing-250) !important; border-top: 1px solid var(--o9-hair); }
+.o9-tile, .o9-tile.is-volume, .o9-tile.is-self, .o9-tile.is-resolution { padding: 0 var(--spacing-250); border-radius: 0; background: none; }
+.o9-tile:first-child { padding-left: 0; }
+.o9-tile + .o9-tile { border-left: 1px solid var(--o9-hair); }
+.o9-tile p b { font-size: 24px; line-height: 30px; }
+.o9-tile .o9-tile-l { display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; font-size: 13px; font-weight: var(--font-weight-regular, 400); color: var(--color-text-secondary); }
+.o9-tile.is-drill { cursor: pointer; border-radius: 0; }
+.o9-tile .o9-tile-go { position: static; width: 16px; height: 16px; color: var(--color-text-secondary); }
+@media (hover: hover) and (pointer: fine) { .o9-tile.is-drill:hover { filter: none; } .o9-tile.is-drill:hover .o9-tile-l { color: var(--color-text-primary); } .o9-tile.is-drill:hover .o9-tile-go { color: var(--color-text-brand); } }
+.o9-tile .o9-split-l { display: flex; align-items: center; justify-content: flex-start; gap: var(--spacing-100); margin-top: 2px; font-size: 12px; line-height: 16px; white-space: nowrap; color: var(--color-text-secondary); }
+.o9-tile .o9-split-l span:first-child { color: var(--color-text-brand); font-weight: var(--font-weight-semi-bold); }
+.o9-tile .o9-split-l i { flex: none; width: 1px; height: 12px; background: color-mix(in oklab, var(--color-text-secondary) 45%, transparent); }
+@container o9 (max-width: 640px) {
+  .o9-hero2-trend { display: none; }
+  .o9-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--spacing-250); }
+  .o9-tile:nth-child(odd) { padding-left: 0; border-left: 0; }
+}
+
+.o9-tile .o9-tile-d { margin-top: 2px; font-style: normal; font-size: 12px; line-height: 16px; color: var(--color-text-secondary); }
+.o9-tile .o9-tile-l { color: var(--color-text-primary); font-weight: var(--font-weight-medium); }
+
+/* This period against the one before: two bars on one scale, the current one in the brand colour. */
+.o9-cmp { width: 300px; margin: 0; display: grid; gap: var(--spacing-100); }
+.o9-cmp figcaption { margin-bottom: 2px; font-size: 12px; line-height: 16px; color: var(--color-text-secondary); }
+.o9-cmp-r { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; align-items: center; gap: var(--spacing-150); font-size: 13px; line-height: 20px; }
+.o9-cmp-l { color: var(--color-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.o9-cmp-r.is-now .o9-cmp-l { color: var(--color-text-primary); font-weight: var(--font-weight-medium); }
+.o9-cmp-b { height: 10px; border-radius: var(--border-radius-circular, 999px); background: color-mix(in oklab, var(--color-fill-brand) 8%, var(--color-fill-surface)); overflow: hidden; }
+.o9-cmp-b i { display: block; height: 100%; border-radius: inherit; background: color-mix(in oklab, var(--color-text-secondary) 40%, var(--color-fill-surface)); transform-origin: left; transition: transform var(--o9-roll-time) var(--o9-roll-ease); }
+.o9-cmp-r.is-now .o9-cmp-b i { background: var(--color-fill-brand); }
+.o9-cmp-r b { min-width: 56px; text-align: right; font-weight: var(--font-weight-semi-bold); }
+@media (prefers-reduced-motion: reduce) { .o9-cmp-b i { transition: none; } }
+@container o9 (max-width: 640px) { .o9-cmp { width: 100%; } }
+
+/*
+  The figures as cards again, one per metric: white on the soft hero, a hairline edge, the value with its change as a small pill,
+  then its heading and one line of description. Every card is the same height. The one that opens its items lifts its edge on hover.
+*/
+.o9-tiles { gap: var(--spacing-150); padding-top: 0 !important; border-top: 0; }
+.o9-tile, .o9-tile.is-volume, .o9-tile.is-self, .o9-tile.is-resolution, .o9-tile:first-child {
+  padding: var(--spacing-200); border: 1px solid color-mix(in oklab, var(--color-fill-brand) 10%, var(--color-boundary-border-mildest));
+  border-radius: var(--border-radius-large, 12px); background: var(--color-fill-surface);
+}
+.o9-tile + .o9-tile { border-left: 1px solid color-mix(in oklab, var(--color-fill-brand) 10%, var(--color-boundary-border-mildest)); }
+.o9-tile p { align-items: center; gap: var(--spacing-100); }
+.o9-tile p b { font-size: 24px; line-height: 30px; }
+.o9-tile p .o9-delta { padding: 1px 6px; border-radius: var(--border-radius-circular, 999px); background: var(--color-fill-semantic-success-mildest); font-size: 12px; line-height: 18px; }
+.o9-tile p .o9-delta.is-down { background: var(--color-fill-semantic-error-mildest, var(--color-fill-container)); }
+.o9-tile p .o9-delta:empty { display: none; }
+.o9-tile .o9-tile-l { margin-top: var(--spacing-100); }
+.o9-tile.is-drill { transition: border-color 0.18s var(--o9-ease), box-shadow 0.18s var(--o9-ease); }
+@media (hover: hover) and (pointer: fine) { .o9-tile.is-drill:hover { border-color: color-mix(in oklab, var(--color-fill-brand) 45%, var(--color-fill-surface)); box-shadow: 0 2px 6px color-mix(in srgb, var(--color-text-primary) 8%, transparent); } }
+.o9-tile.is-drill:active { transform: scale(0.99); }
+@container o9 (max-width: 640px) { .o9-tile:nth-child(odd) { padding-left: var(--spacing-200); border-left: 1px solid color-mix(in oklab, var(--color-fill-brand) 10%, var(--color-boundary-border-mildest)); } }
+@media (prefers-reduced-motion: reduce) { .o9-tile.is-drill { transition: none; } .o9-tile.is-drill:active { transform: none; } }
+
+/* Heading first, then the figure, then its description. One corner radius for every card: the design system's large radius. */
+.o9-tile, .o9-tile.is-drill, .o9-tile:first-child { border-radius: var(--border-radius-large, 12px); }
+.o9-tile .o9-tile-l { margin-top: 0; font-size: 13px; line-height: 18px; color: var(--color-text-secondary); font-weight: var(--font-weight-medium); }
+.o9-tile p { margin-top: var(--spacing-050); }
+.o9-tile.is-drill:hover .o9-tile-l { color: var(--color-text-brand); }
+
+/* Back to the tinted value cards: blue, light blue, and green for work finished without a person. No border, the change as plain text. */
+.o9-tile, .o9-tile:first-child, .o9-tile + .o9-tile { border: 0; padding: var(--spacing-200) var(--spacing-250); border-radius: var(--border-radius-large, 12px); }
+.o9-tile.is-volume { background: color-mix(in oklab, var(--color-fill-brand) 8%, var(--color-fill-surface)); }
+.o9-tile.is-self { background: color-mix(in oklab, var(--color-fill-semantic-info-bold) 7%, var(--color-fill-surface)); }
+.o9-tile.is-resolution { background: var(--color-fill-semantic-success-mildest); }
+.o9-tile p .o9-delta, .o9-tile p .o9-delta.is-down { padding: 0; background: none; }
+.o9-tile p b { font-size: 26px; line-height: 32px; }
+@media (hover: hover) and (pointer: fine) { .o9-tile.is-drill:hover { border: 0; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-fill-brand) 40%, transparent); } }
+@container o9 (max-width: 640px) { .o9-tile:nth-child(odd) { border-left: 0; padding-left: var(--spacing-250); } }
+
+/*
+  Value card construct (all tokens are Dew's):
+    padding 16px on every side · radius 12px (large) · 12px between cards · no border
+    title     12 / 16, medium, secondary
+    gap       4px
+    figure    24 / 32, semibold, -0.02em; its unit 14 / 20 medium, secondary, 2px after the number; the change 12 / 16 semibold, 8px after
+    gap       4px
+    note      12 / 16, secondary, up to two lines
+*/
+.o9-tiles { gap: var(--spacing-150); }
+.o9-tile, .o9-tile:first-child, .o9-tile + .o9-tile { display: flex; flex-direction: column; gap: var(--spacing-050); padding: var(--spacing-200) var(--spacing-250); }
+.o9-tile .o9-tile-l, .o9-tile p, .o9-tile .o9-tile-d, .o9-tile .o9-split-l { margin: 0 !important; }
+.o9-tile .o9-tile-l { font-size: 13px; line-height: 18px; }
+.o9-tile p { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--spacing-100); }
+.o9-tile-v { display: inline-flex; align-items: baseline; gap: 2px; }
+.o9-tile-v b { font-size: 26px; line-height: 32px; font-weight: var(--font-weight-semi-bold); letter-spacing: -0.02em; }
+.o9-tile-v small { font-size: 14px; line-height: 20px; font-weight: var(--font-weight-medium); color: var(--color-text-secondary); }
+.o9-tile .o9-tile-d { font-size: 12px; line-height: 16px; text-wrap: pretty; }
+.o9-tile .o9-split-l { flex-wrap: wrap; gap: 2px var(--spacing-100); white-space: normal; font-size: 12px; line-height: 16px; }
+.o9-tile .o9-split-l span { white-space: nowrap; }
+
+/* The split reads as two short lines, each with its own dot: never a dangling divider when the card is narrow. */
+.o9-tile .o9-split-l { display: flex; flex-direction: column; gap: 0; }
+.o9-tile .o9-split-l span { display: inline-flex; align-items: center; gap: 6px; }
+.o9-tile .o9-split-l span::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--o9-digital); }
+.o9-tile .o9-split-l span + span { color: var(--color-text-secondary); font-weight: var(--font-weight-regular, 400); }
+.o9-tile .o9-split-l span + span::before { background: color-mix(in oklab, var(--color-text-secondary) 45%, var(--color-fill-surface)); }
+.o9-tile .o9-split-l { align-items: flex-start; justify-content: flex-start; }
+
+/*
+  Dew's type scale is 10 · 12 · 14 · 16 · 18 · 24 · 32. The top card and its value cards now sit on it: no 13 or 26 left.
+  Colours were already Dew tokens throughout (--color-text-*, --color-fill-*, and mixes of them).
+*/
+.o9-hero2 .o9-eyebrow { font-size: 14px; line-height: 20px; }
+.o9-hero2 .o9-hero2-s, .o9-hero2 .o9-hero2-s .o9-delta { font-size: 12px; line-height: 16px; }
+.o9-cmp-r { font-size: 12px; line-height: 16px; }
+.o9-tile .o9-tile-l { font-size: 12px; line-height: 16px; }
+.o9-tile-v b { font-size: 24px; line-height: 32px; }
+.o9-tile-v small { font-size: 14px; line-height: 20px; }
+.o9-tile p .o9-delta { font-size: 12px; line-height: 16px; }
+.o9-tile .o9-tile-d, .o9-tile .o9-split-l { font-size: 12px; line-height: 16px; }
+.o9-tile p .o9-tile-v b { font-size: 24px; line-height: 32px; }
+.o9-tile .o9-split-l span { font-size: 12px; line-height: 16px; }
+/* One-line titles, so every card's figure sits on the same line; the full title shows on hover. */
+.o9-tile .o9-tile-l { display: flex; min-width: 0; white-space: nowrap; }
+.o9-tile .o9-tile-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.o9-tile, .o9-tile:first-child, .o9-tile + .o9-tile { padding: var(--spacing-200); }
+.o9-tile .o9-tile-l { width: 100%; }
+.o9-tile .o9-tile-name { font: inherit; font-size: 12px; line-height: 16px; font-weight: var(--font-weight-medium); }
+
+/* "Digit 79%" and "Assisted 21%" read as the other descriptions do: regular weight, secondary colour. The dots keep the two apart. */
+.o9-tile .o9-split-l span, .o9-tile .o9-split-l span:first-child { font-weight: var(--font-weight-regular, 400); color: var(--color-text-secondary); }
+/* The Digit line takes the dot's blue; Assisted stays the grey of the other descriptions. Both stay regular weight. */
+.o9-tile .o9-split-l span:first-child { color: var(--color-text-brand); }
+/* The arrow sits last in the card, at its right edge, on the title's line. */
+.o9-tile .o9-tile-l { justify-content: space-between; gap: var(--spacing-100); }
+.o9-tile .o9-tile-name { flex: 0 1 auto; }
+.o9-tile .o9-tile-go { margin-left: auto; flex: none; }
+
+/* A wide card holds one story told by two figures, side by side, divided by a hairline: how fast, and how it got resolved. */
+.o9-tile.is-wide { grid-column: span 2; }
+.o9-tile-pair { display: grid; grid-template-columns: 1fr 1fr; }
+.o9-tile-pair > div { display: flex; flex-direction: column; gap: var(--spacing-050); min-width: 0; }
+.o9-tile-pair > div + div { padding-left: var(--spacing-200); margin-left: var(--spacing-200); border-left: 1px solid color-mix(in oklab, var(--color-fill-brand) 14%, transparent); }
+.o9-tile-pair p { margin: 0 !important; }
+@container o9 (max-width: 640px) { .o9-tile.is-wide { grid-column: 1 / -1; } }
+
+/* The comparison starts at the same top edge as the "Capacity created" heading, in the same size and colour. */
+.o9-hero2-top { align-items: start; }
+.o9-cmp { align-self: start; gap: var(--spacing-100); }
+.o9-cmp figcaption { margin: 0; font-size: 14px; line-height: 20px; font-weight: var(--font-weight-medium); color: var(--color-text-secondary); }
+@container o9 (max-width: 640px) { .o9-cmp { margin-top: var(--spacing-100); } }
+
+/* The two bars are hairlines: 4px, so they read as a quiet comparison, not as thick cards. */
+.o9-cmp-b { height: 4px; }
+.o9-cmp-r { gap: var(--spacing-150); }
+
+/* Compared with the period before: this period is the bar, a tick marks where the period before ended, and a two-line key gives the figures. */
+.o9-cmp { width: 300px; gap: var(--spacing-100); }
+.o9-cmp-bar { position: relative; display: block; height: 8px; border-radius: var(--border-radius-circular, 999px); background: color-mix(in oklab, var(--color-fill-brand) 8%, var(--color-fill-surface)); }
+.o9-cmp-fill { display: block; height: 100%; border-radius: inherit; background: var(--color-fill-brand); transition: width var(--o9-roll-time) var(--o9-roll-ease); }
+.o9-cmp-bar.is-up .o9-cmp-fill { background: var(--color-fill-semantic-success-bold, var(--color-fill-brand)); }
+.o9-cmp-tick { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--color-text-primary); }
+.o9-cmp-k { display: grid; gap: 2px; font-size: 12px; line-height: 16px; color: var(--color-text-secondary); }
+.o9-cmp-k > span { display: flex; align-items: center; gap: 6px; }
+.o9-cmp-k > span b { margin-left: auto; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.o9-cmp-k i { flex: none; border-radius: 2px; }
+.o9-cmp-k .is-now { width: 8px; height: 8px; background: var(--color-fill-semantic-success-bold, var(--color-fill-brand)); }
+.o9-cmp-k .is-tick { width: 2px; height: 10px; margin: 0 3px; background: var(--color-text-primary); }
+@media (prefers-reduced-motion: reduce) { .o9-cmp-fill { transition: none; } }
+@container o9 (max-width: 640px) { .o9-cmp { width: 100%; } }
+
+
+/* Comparison, option A: the change first, the two figures in one quiet line. */
+.o9-cmp { width: 220px; gap: var(--spacing-100); align-self: start; }
+.o9-cmp figcaption { margin: 0; font-size: 12px; line-height: 16px; font-weight: var(--font-weight-regular); color: var(--color-text-secondary); }
+.o9-cmp-main { margin: 0; display: flex; align-items: baseline; gap: var(--spacing-100); }
+.o9-cmp-main b { font-size: 24px; line-height: 32px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.o9-cmp-chip { padding: 0 8px; border-radius: var(--border-radius-circular, 999px); font-size: 12px; line-height: 20px; font-weight: var(--font-weight-medium); }
+.o9-cmp-chip.is-up { background: color-mix(in oklab, var(--color-fill-semantic-success-bold, var(--color-fill-brand)) 14%, var(--color-fill-surface)); color: var(--color-text-semantic-success, var(--color-text-primary)); }
+.o9-cmp-chip.is-down { background: color-mix(in oklab, var(--color-fill-semantic-danger-bold, var(--color-text-secondary)) 14%, var(--color-fill-surface)); color: var(--color-text-semantic-danger, var(--color-text-primary)); }
+.o9-cmp-k { margin: 0; font-size: 12px; line-height: 16px; color: var(--color-text-secondary); display: block; }
+@container o9 (max-width: 640px) { .o9-cmp { width: 100%; } }
+
+/* The hours as full-time people: one person mark in a soft brand circle, the figure in words. */
+.o9-people { display: flex; align-items: center; gap: var(--spacing-100); margin: var(--spacing-150) 0 0 !important; font-size: 14px; line-height: 20px; color: var(--color-text-primary); }
+.o9-people b { font-weight: var(--font-weight-semi-bold); }
+.o9-person { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: color-mix(in oklab, var(--color-fill-brand) 12%, var(--color-fill-surface)); color: var(--color-fill-brand); }
+
+/* The top sits on the tiles' own columns, so the comparison starts where the last tile starts, with the same inner padding. */
+.o9-hero2-top { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); column-gap: var(--spacing-150); align-items: start; }
+.o9-hero2-copy { grid-column: 1 / span calc(var(--n, 3) - var(--last, 1)); }
+.o9-cmp { grid-column: span var(--last, 1) / -1; width: auto; padding: 0 var(--spacing-200); }
+@container o9 (max-width: 640px) {
+  .o9-hero2-top { grid-template-columns: 1fr; }
+  .o9-hero2-copy, .o9-cmp { grid-column: 1 / -1; padding: 0; }
+}
+
+/* The comparison sits flush right, its right edge on the last tile's inner right edge. */
+.o9-cmp { justify-self: end; text-align: right; }
+.o9-cmp-main { justify-content: flex-end; }
+@container o9 (max-width: 640px) { .o9-cmp { justify-self: start; text-align: left; } .o9-cmp-main { justify-content: flex-start; } }
+
+.o9-note { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-secondary); }
+
+/* Insight cards under a section's title and its line: they start 12 px lower, so the subtext and the first row no longer touch. */
+.o9-card > .proto > .wfx-grid, .o9-glass-in > .proto > .wfx-grid { margin-top: var(--spacing-150); }
+.o9-glass-in > .kr-page { margin-top: var(--spacing-150); }
+
+/* Incidents by flow: a label, a bar for the share, and the count. */
+.o9-byflow { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-150); }
+.o9-byflow li { display: grid; grid-template-columns: minmax(150px, 220px) 1fr auto; align-items: center; gap: var(--spacing-200); font-size: 14px; }
+.o9-byflow li > i { display: block; height: 8px; border-radius: 4px; background: var(--color-fill-surface-secondary); overflow: hidden; }
+.o9-byflow li > i > b { display: block; height: 100%; border-radius: 4px; background: var(--color-fill-brand); }
+.o9-byflow li.is-drill { cursor: pointer; }
+.o9-tile .o9-spark { margin-top: var(--spacing-100); }
+
+/* Service requests by type: two donuts side by side, stacked when narrow. */
+.o9-donuts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-200); }
+.o9-donut { display: flex; align-items: center; gap: var(--spacing-300); }
+.o9-donut svg { width: 120px; flex: none; }
+.o9-donut ul { list-style: none; margin: 0; padding: 0; flex: 1; display: flex; flex-direction: column; gap: var(--spacing-100); font-size: 13px; }
+.o9-donut li { display: flex; align-items: center; gap: var(--spacing-100); }
+.o9-donut li b { margin-inline-start: auto; font-weight: var(--font-weight-semi-bold); }
+.o9-donut li i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.o9-dn-0 { stroke: var(--color-fill-brand); } .o9-dn-k0 { background: var(--color-fill-brand); }
+.o9-dn-1 { stroke: var(--color-fill-brand-secondary); } .o9-dn-k1 { background: var(--color-fill-brand-secondary); }
+.o9-dn-2 { stroke: var(--color-fill-success); } .o9-dn-k2 { background: var(--color-fill-success); }
+.o9-dn-3 { stroke: var(--color-fill-warning); } .o9-dn-k3 { background: var(--color-fill-warning); }
+.o9-dn-4 { stroke: var(--color-fill-tertiary); } .o9-dn-k4 { background: var(--color-fill-tertiary); }
+
+
+/* Jobs usage: one split line, then each job's share, name and movement beneath its part of the line. */
+.o9-jobs-card { padding-block: var(--spacing-200); }
+.o9-jobs-l { font-size: 13px; color: var(--color-text-secondary); }
+.o9-jobs-c { font-size: 12px; color: var(--color-text-secondary); }
+
+.o9-stages { margin-top: var(--spacing-200); }
+.o9-stages .o9-sk0 { background: color-mix(in oklab, var(--color-fill-semantic-info) 38%, var(--color-fill-surface)); }
+.o9-stages .o9-sk1 { background: color-mix(in oklab, var(--color-fill-semantic-success-mild) 36%, var(--color-fill-surface)); }
+.o9-stages .o9-sk2 { background: color-mix(in oklab, var(--color-fill-semantic-warning-mild) 36%, var(--color-fill-surface)); }
+.o9-stages .o9-sk3 { background: color-mix(in oklab, color-mix(in oklab, var(--color-fill-semantic-error-mild) 45%, var(--color-fill-brand)) 34%, var(--color-fill-surface)); }
+.o9-stage-legend { list-style: none; margin: var(--spacing-200) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--spacing-200); }
+.o9-stage-legend li { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.o9-stage-p { display: inline-flex; align-items: center; gap: 6px; font-size: 22px; font-weight: 600; }
+.o9-stage-p i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+
+.o9-stagebar { display: flex; gap: 2px; height: 28px; border-radius: 8px; overflow: hidden; margin-top: var(--spacing-200); }
+.o9-stagebar i { display: block; min-width: 4px; }
+.o9-stages .o9-sk4 { background: color-mix(in oklab, var(--color-text-secondary) 22%, var(--color-fill-surface)); }
+.o9-stage-all { font: inherit; font-size: 13px; font-weight: 600; color: var(--color-text-link, var(--color-fill-brand)); background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.o9-stage-all:focus-visible, .o9-stage-x:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; border-radius: 4px; }
+.o9-stage-dlg { width: min(460px, calc(100vw - 32px)); max-height: min(560px, 80vh); padding: var(--spacing-250); border: 1px solid var(--color-boundary-primary); border-radius: var(--onb-radius-card, 14px); background: var(--color-fill-surface); color: var(--color-text-primary); }
+.o9-stage-dlg::backdrop { background: rgb(0 0 0 / 0.28); }
+.o9-stage-dlg header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-150); }
+.o9-stage-dlg h3 { margin: 0; font-size: 16px; }
+.o9-stage-x { font-size: 22px; line-height: 1; background: none; border: 0; color: var(--color-text-secondary); cursor: pointer; padding: 2px 8px; }
+.o9-stage-dlg ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.o9-stage-dlg li { display: grid; grid-template-columns: 10px 1fr auto; gap: 0 10px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--color-boundary-primary); font-size: 14px; }
+.o9-stage-dlg li:first-child { border-top: 0; }
+.o9-stage-dlg li > i { width: 10px; height: 10px; border-radius: 50%; align-self: center; }
+.o9-stage-dlg li .o9-jobs-c { grid-column: 2 / 4; }
+
+/* What a figure is made of, inside its own tile: a bar of shares and one line per part. */
+.o9-parts { margin-top: var(--spacing-150); }
+.o9-parts .o9-split { height: 6px; margin-top: 0; }
+.o9-parts .o9-split i { border-radius: 0; }
+.o9-parts ul { display: grid; gap: var(--spacing-50, 4px); margin: var(--spacing-100) 0 0; padding: 0; list-style: none; }
+.o9-parts li { display: flex; align-items: center; gap: var(--spacing-100); min-width: 0; font-size: 12px; }
+.o9-parts li span { flex: 1; min-width: 0; margin: 0; font-size: 12px; font-weight: var(--font-weight-regular, 400); color: var(--color-text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.o9-parts li b { font-size: 12px; line-height: 16px; font-weight: var(--font-weight-semi-bold); }
+.o9-parts li small { font-size: 11px; font-weight: var(--font-weight-regular, 400); color: var(--color-text-secondary); }
+.o9-parts li i { flex: none; width: 8px; height: 8px; border-radius: 2px; }
+.o9-pk0 { background: var(--o9-digital); }
+.o9-pk1 { background: color-mix(in oklab, var(--color-fill-semantic-info-bold) 55%, var(--color-fill-surface)); }
+.o9-pk2 { background: color-mix(in oklab, var(--color-text-secondary) 38%, var(--color-fill-surface)); }
+.o9-tile .o9-parts .o9-split i + i { background: inherit; }
+.o9-tile .o9-parts .o9-split .o9-pk0 { background: var(--o9-digital); }
+.o9-tile .o9-parts .o9-split .o9-pk1 { background: color-mix(in oklab, var(--color-fill-semantic-info-bold) 55%, var(--color-fill-surface)); }
+.o9-tile .o9-parts .o9-split .o9-pk2 { background: color-mix(in oklab, var(--color-text-secondary) 38%, var(--color-fill-surface)); }
+
+.o9-tile.has-details { position: relative; }
+.o9-tile.has-details .o9-tile-l { padding-right: 84px; }
+.o9-see { position: absolute; top: var(--spacing-150); right: var(--spacing-150); padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
+.proto.vh-cap-dialog .is-human { --eco-c: color-mix(in srgb, var(--color-text-secondary) 38%, var(--color-fill-surface)); }
+/* "See details" is a link in the same style as "See all" in Recommendations; a button needs its own text rules to match. */
+button.o9-link, .wp button.o9-link:not(.o9-none):not([data-o9-none]) { font-size: 13px; font-weight: var(--font-weight-semi-bold); color: var(--color-text-brand); line-height: inherit; }
+@media (hover: hover) and (pointer: fine) { button.o9-link:hover { text-decoration: underline; text-underline-offset: 3px; } }
+button.o9-link:focus-visible { outline: 2px solid var(--color-boundary-border-brand); outline-offset: 2px; }
+
+/* Capacity: the hours and people on the left, the change on the right, both centred on the same line. */
+.o9-hero2-top { align-items: center; }
+.o9-cmp { align-self: center; }
+/* The two cards of Workplace Concierge: a smaller footprint, the same content. */
+.o9-tile.has-details { padding: var(--spacing-150) var(--spacing-200); gap: 2px; }
+.o9-tile.has-details .o9-tile-v b { font-size: 20px; line-height: 26px; }
+.o9-tile.has-details .o9-tile-d { font-size: 11px; line-height: 14px; }
+.o9-tile.has-details .o9-tile-l { padding-right: 76px; }
+.o9-tile.has-details .o9-see { top: var(--spacing-150); right: var(--spacing-200); font-size: 12px; }
+
+.o9-tile.has-details-bottom .o9-tile-d { margin-bottom: var(--spacing-150) !important; }
+.o9-tile.has-details-bottom .o9-tile-d { margin-bottom: var(--spacing-100) !important; }
+/* "See details" follows the last line of the content ("created in the period") instead of sitting at the card's bottom edge. */
+.o9-tile.has-details-bottom .o9-tile-d { margin-bottom: 0 !important; }
+
+.o9-own { display: contents; }
+
+/* "See details" is Dew's blue link button. Under the figure on a tile that carries it at the bottom, like "See all" in Recommendations. */
+.o9-tile .o9-see-link { align-self: flex-start; margin-top: var(--spacing-100); padding: 0; }
+.o9-tile.has-details-bottom .o9-tile-d { margin-bottom: 0 !important; }
+
+.o9-stagebar { display: flex; gap: 2px; height: 28px; border-radius: 8px; overflow: hidden; margin-top: var(--spacing-200); }
+.o9-stagebar i { display: block; min-width: 4px; }
+.o9-stages .o9-sk4 { background: color-mix(in oklab, var(--color-text-secondary) 22%, var(--color-fill-surface)); }
+.o9-stage-all { font: inherit; font-size: 13px; font-weight: 600; color: var(--color-text-link, var(--color-fill-brand)); background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.o9-stage-all:focus-visible, .o9-stage-x:focus-visible { outline: 2px solid var(--color-fill-brand); outline-offset: 2px; border-radius: 4px; }
+.o9-stage-dlg { width: min(460px, calc(100vw - 32px)); max-height: min(560px, 80vh); padding: var(--spacing-250); border: 1px solid var(--color-boundary-primary); border-radius: var(--onb-radius-card, 14px); background: var(--color-fill-surface); color: var(--color-text-primary); }
+.o9-stage-dlg::backdrop { background: rgb(0 0 0 / 0.28); }
+.o9-stage-dlg header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-150); }
+.o9-stage-dlg h3 { margin: 0; font-size: 16px; }
+.o9-stage-x { font-size: 22px; line-height: 1; background: none; border: 0; color: var(--color-text-secondary); cursor: pointer; padding: 2px 8px; }
+.o9-stage-dlg ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.o9-stage-dlg li { display: grid; grid-template-columns: 10px 1fr auto; gap: 0 10px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--color-boundary-primary); font-size: 14px; }
+.o9-stage-dlg li:first-child { border-top: 0; }
+.o9-stage-dlg li > i { width: 10px; height: 10px; border-radius: 50%; align-self: center; }
+.o9-stage-dlg li .o9-jobs-c { grid-column: 2 / 4; }

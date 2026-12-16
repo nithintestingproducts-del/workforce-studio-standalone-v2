@@ -1,0 +1,80 @@
+/*
+  The designer's pages (src/prototype: Value, Monitor, Performance, Improve) in our frame. They already speak Dew tokens; this file only
+  sets what we decided on top: the 1040px page frame, and the top of Value (capacity 70 / MTTR 30, 8px between, 16px inside, a squircle
+  FTE mark, the FTE number bold in the brand colour). It is not scoped, so it is loaded after the prototype's own CSS and wins on order.
+*/
+
+/* One page frame for every page: the title and the content start in the same place. */
+.dsc-center .dsc-center-inner:has(.eco-page),
+.dsc-center .dsc-center-inner:has(.dsc-im-page),
+.dsc-center .dsc-center-inner:has(.pf-monitor) { max-width: 1040px; }
+
+/* Value: capacity and MTTR side by side, 70 / 30, 8px apart, 16px inside each card. */
+.proto .eco-page .eco-kpis.is-v1.is-merged { grid-template-columns: minmax(0, 13fr) minmax(0, 7fr); gap: var(--spacing-100); align-items: stretch; }
+.proto .eco-page .eco-kpis.is-v1.is-merged > .eco-kpi { padding: var(--spacing-200); }
+/* Their narrow-screen rule puts every card on its own row; ours keeps the two side by side until the page itself is narrow. */
+.proto .eco-page .eco-kpis.is-v1.is-merged > .eco-worktile { grid-column: auto; order: 0; }
+@container (max-width: 760px) { .proto .eco-page .eco-kpis.is-v1.is-merged { grid-template-columns: minmax(0, 1fr); } }
+
+/* The FTE mark: a 36px squircle in a soft brand tint, with the number bold in the brand colour. */
+.proto .eco-page .vh-fte-p { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: color-mix(in oklab, var(--color-fill-brand) 12%, var(--color-fill-surface)); color: var(--color-text-brand); }
+.proto .eco-page .vh-fte-p svg { width: 20px; height: 20px; }
+.proto .eco-page .vh-fte-text b { font-weight: var(--font-weight-bold, 700); color: var(--color-text-brand); }
+
+/*
+  One rhythm for all four pages: 24px between the page's blocks, 16px inside a card, the title at the same height, and type a step
+  smaller than the designer's: hero numbers 24px (not 28 to 32), the summary sentence 16px.
+*/
+.proto .eco-page.is-home .eco-tab, .proto .eco-page .eco-tab { gap: var(--spacing-300); }
+.proto .eco-page.is-home .eco-section { gap: var(--spacing-200); }
+.proto .dsc-im4 { gap: var(--spacing-300); }
+.proto .pf-page { gap: var(--spacing-300); padding-bottom: var(--spacing-700); }
+.proto .pf-monitor { --pf-gap: var(--spacing-300); }
+.proto .pf .mh { margin-bottom: var(--spacing-200); }
+.proto .eco-page, .proto .dsc-im-page { padding-top: 0; }
+.proto .dsc-prd-hero { margin-bottom: 0; }
+
+/* Cards: the same 16px inside, the same radius. */
+.proto .eco-kpi, .proto .eco-section > .ui-card, .proto .ui-card.pad-md { padding: var(--spacing-200); }
+
+/* A card header keeps its title and the (i) on one row. */
+.proto .eco-page .eco-kpi > .eco-kpi-head { flex-wrap: nowrap; align-items: flex-start; }
+.proto .eco-page .eco-kpi > .eco-kpi-head > h3 { min-width: 0; font-size: 14px; line-height: 20px; }
+.proto .eco-page .eco-kpi > .eco-kpi-head > :not(h3) { flex: none; }
+.proto .eco-page .eco-kpis.is-v1.is-merged { align-items: stretch; }
+.proto .eco-page .eco-kpis.is-v1.is-merged > .vh-mttr { align-self: stretch; min-height: 0; }
+.proto .eco-page .vh-donut-mid small { max-width: 104px; font-size: 12px; line-height: 14px; text-align: center; text-wrap: balance; }
+
+/* The donut and the figures inside it, a size down. */
+.proto .vh-donut { width: 168px; height: 168px; }
+.proto .vh-donut-mid { transform-origin: center; }
+@container (min-width: 601px) { .proto .vh-cap-body { grid-template-columns: 168px 1px minmax(0, 1fr); } }
+.proto .vh-donut-hrs b { font-size: 24px; line-height: 28px; }
+.proto .vh-mttr-hero > b:first-child { font-size: 24px; line-height: 28px; }
+
+/* The summary sentence everywhere: 16 / 24, like a card title one step up. */
+.o9-sum.is-banner .o9-sum-t, .o9-sum.is-brief .o9-sum-t, .proto .eco-summary-text.is-lead { font-size: 16px; line-height: 24px; }
+.o9-sum.is-headline .o9-sum-t { font-size: 20px; line-height: 28px; }
+
+/* The title block sits where every other page's does: 32px from the left, 16px from the top. */
+.proto .eco-page .eco-bar { margin: 0 0 calc(var(--sp-1) - var(--sp-6)); padding: 0; }
+
+/* Disclosure chevrons are the Dew icon: it points right, and turns down when the row is open. */
+.proto .eco-wrow-chev { display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; border: 0; color: var(--color-icon-secondary, var(--color-text-secondary)); transform: none; }
+.proto .vh-g[open] > summary .eco-wrow-chev, .proto .vh-x[open] > summary .eco-wrow-chev, .proto .eco-wrow[open] .eco-wrow-chev { transform: rotate(90deg); }
+
+/* Insight icons: one Dew line icon in a quiet tile, the same size and colour for every fix type. */
+.proto .dsc-fixtype-icon { display: inline-grid; place-items: center; color: var(--color-text-secondary); }
+.proto .dsc-fixtype-icon, .proto .dsc-fixtype-icon svg { fill: none; stroke: none; }
+.proto .dsc-fixtype-icon { width: 20px; height: 20px; }
+.proto .dsc-fixtype-icon svg { width: 20px; height: 20px; }
+
+/* MTTR rows: the label gives way before it touches the figure. */
+.proto .vh-mttr-rows li { column-gap: var(--spacing-100); }
+.proto .vh-mttr-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* One hover card: the Dew popover is the card, so the content inside it carries no border, shadow or background of its own. */
+.proto .eco-pop { background: transparent; border: 0; box-shadow: none; border-radius: 0; padding: 0; z-index: auto; }
+
+/* The first-run Dew banner and the summary below it keep the page's 16px. */
+.proto .pf-body > :not(.pf-page) + .pf-page { margin-top: var(--spacing-200); }

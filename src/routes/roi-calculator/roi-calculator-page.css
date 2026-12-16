@@ -1,0 +1,14 @@
+/* Public calculator page. Reuses the onboarding shell chrome; this only fills the viewport. */
+.rc-page {
+  min-height: 100dvh;
+}
+
+.rc-page-body {
+  margin-top: var(--spacing-300);
+}
+
+@media (max-width: 1100px) {
+  .rc-page .onb-shell-column {
+    padding-inline: var(--spacing-200);
+  }
+}
