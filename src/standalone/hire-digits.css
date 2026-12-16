@@ -1,0 +1,20 @@
+/* Step 3 of Get started, Hire your Digits. Reuses the step 1/2 layout, the Digit rows and the Dew Toggle. */
+.s3h { gap: var(--spacing-150); }
+.s3h-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-100); }
+.s3h-row { display: flex; align-items: center; gap: var(--spacing-150); padding: var(--spacing-100) var(--spacing-150); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--border-radius-large); }
+.s3h-row.is-off { opacity: 0.55; }
+.s3h-copy { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.s3h-copy b, .s3h-row > b { font-size: var(--fs-body); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.s3h-copy span { font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--color-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s3h-proj { flex: none; font-size: var(--fs-body-sm); color: var(--color-text-secondary); white-space: nowrap; }
+.s3h-row.is-done > b { flex: 1; }
+.s3h-tick { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; color: var(--color-icon-semantic-success, #00795c); background: var(--color-fill-semantic-success-mildest, #e5f5ef); }
+.s3h-okta { display: flex; align-items: center; gap: var(--spacing-150); padding: var(--spacing-100) var(--spacing-150); border-radius: var(--border-radius-large); background: var(--color-fill-surface-subtle, #f7f8fa); }
+.s3h-okta p { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--color-text-primary); }
+.s3h-okta p b { font-weight: var(--font-weight-semi-bold); }
+.s3h-act { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-200); }
+.s3h-done-h { display: flex; align-items: center; gap: var(--spacing-150); }
+.s3h-avatars { display: inline-flex; }
+.s3h-avatars > * + * { margin-left: -6px; }
+.s3h-title { margin: 0; font-size: var(--fs-body); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
+.dsc.sa .ss-step.is-open .ss-step-b.s1-step-b:has(.s3h) { padding-left: calc(var(--spacing-200) + 28px + var(--spacing-200)); padding-bottom: var(--spacing-200); }
