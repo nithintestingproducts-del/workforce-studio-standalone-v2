@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import ConnectHelpdesk, { ZendeskAuthModal, CONNECT_STATES, type ConnectState } from './ConnectHelpdesk';
+import StoryBar from './StoryBar';
 import HireDigits, { HIRE_PINS, type HireState } from './HireDigits';
 import ConnectKnowledge, { KNOWLEDGE_STATES, type KnowledgeState } from './ConnectKnowledge';
 import { TextButton } from '@freshworks/dew-components';
@@ -10,6 +11,7 @@ import { LaunchMap } from '../../routes/discover/rollout/launch/LaunchMap';
 import { HEADLINE, INTRO } from '../../routes/discover/rollout/launch/setupCopy';
 import { ARTICLE_COUNT, digits, helpdeskById, sampleArticles, user, type DigitId, type HelpdeskId } from '../data';
 import { useChatDock } from '../chat';
+import { integrationStore } from '../integrations/store';
 import { COMING_SOON, REQUIRED, STEP_ORDER, currentStep, doneCount, isDone, lockedReason, useSetup, type StepId } from '../store';
 
 /** Long enough to read as "working", short enough not to make anyone wait. */
@@ -133,7 +135,7 @@ export default function Home() {
           state={s1 === 'auth' ? 'start' : s1}
           app={authApp}
           onConnect={(app) => { setAuthApp(app); goS1('auth'); }}
-          onDone={() => { actions.connectHelpdesk('zendesk'); goS1('done'); /* Hand over to step 2: drop the step 1 pin so step 2 opens and step 1 folds. */ if (pinned) { const q = new URLSearchParams(params); q.delete('s1'); setParams(q, { replace: true }); } setOpenId(null); }}
+          onDone={() => { actions.connectHelpdesk('zendesk'); goS1('done'); /* Hand over to step 2: drop the step 1 pin so step 2 opens and step 1 folds. */ if (pinned && !params.get('story')) { const q = new URLSearchParams(params); q.delete('s1'); setParams(q, { replace: true }); } setOpenId(null); }}
         />
       );
     }
@@ -223,7 +225,7 @@ export default function Home() {
               const reason = stored === 'Set up your helpdesk first.' && helpdeskReady ? null : stored !== null ? VALUE[id] : stored;
               const locked = reason !== null;
               const isOpen = opened === id && !locked && !done;
-              const storyOpen = id === 'helpdesk' && (openId === 'helpdesk' || (!done && (isOpen || pinned !== null)) || (done && opened === 'helpdesk' && pinned2 === null && pinned3 === null));
+              const storyOpen = id === 'helpdesk' && (openId === 'helpdesk' || (!done && (isOpen || pinned !== null)) || (done && opened === 'helpdesk' && pinned2 === null && pinned3 === null) || (pinned === 'done' && pinned2 === null && pinned3 === null));
               const story3 = id === 'digits' && knowledgeReady && !locked && (pinned3 !== null || opened === 'digits' || (done && s3 === 'done' && opened !== 'helpdesk' && opened !== 'knowledge'));
               const story2 = id === 'knowledge' && helpdeskReady && (isOpen || done || pinned2 !== null) && (pinned2 !== null || opened === 'knowledge' || (done && pinned3 === null && opened !== 'digits'));
               return (
@@ -269,6 +271,7 @@ export default function Home() {
 
       <ZendeskAuthModal open={s1 === 'auth'} app={authApp} onCancel={() => goS1('start')} onApprove={() => goS1('reading')} />
 
+      {params.get('story') ? <StoryBar onRestart={() => { actions.reset(); integrationStore.setStatus('okta', 'off'); setOpenId(null); }} /> : null}
       <p className="sa-reset"><button type="button" className="sa-link" onClick={() => { actions.reset(); setOpenId(null); setShowAll(false); goS1('start'); }}>Reset this demo</button></p>
     </div>
   );

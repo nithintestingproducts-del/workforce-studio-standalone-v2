@@ -78,11 +78,12 @@ const Arrow = () => <svg width="14" height="14" viewBox="0 0 16 16" fill="none" 
 const Tick = () => <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>;
 
 /** Explore: the Digit introduces itself, then you test it on a sample ticket or chat with it. */
-function DigitPanel({ d, included, onInclude, okta, view, setView, onClose }: {
+function DigitPanel({ d, included, onInclude, okta, view, setView, onClose, fresh }: {
+  fresh?: boolean;
   d: Digit; included: boolean; onInclude: (on: boolean) => void; okta: boolean; view: View; setView: (v: View) => void; onClose: () => void;
 }) {
   const all = steps(okta);
-  const [shown, setShown] = useState(view === 'resolved' ? all.length : view === 'running' ? 3 : 0);
+  const [shown, setShown] = useState(view === 'resolved' ? all.length : view === 'running' ? (fresh ? 1 : 3) : 0);
   const [asked, setAsked] = useState<string | null>(null);
   useEffect(() => {
     if (view !== 'running') return;
@@ -181,7 +182,10 @@ export default function HireDigits({ done, picked, onPick, oktaPinned, onHire, o
   const okta = findIntegration(integrationStore.get(), 'okta');
   const [panel, setPanel] = useState(false);
   const [open, setOpen] = useState<DigitId | null>(DIGITS.some((d) => d.id === pinDigit) ? (pinDigit as DigitId) : null);
-  const [view, setView] = useState<View>(VIEWS.includes(pinView as View) ? (pinView as View) : 'about');
+  const pinnedView = (v?: string | null): View => (v === 'run' ? 'running' : VIEWS.includes(v as View) ? (v as View) : 'about');
+  const [view, setView] = useState<View>(pinnedView(pinView));
+  /* Story mode and deep links move the panel by changing ?d3 / ?v3. */
+  useEffect(() => { setOpen(DIGITS.some((d) => d.id === pinDigit) ? (pinDigit as DigitId) : null); setView(pinnedView(pinView)); }, [pinDigit, pinView]);
   const oktaOn = oktaPinned || status('okta') === 'connected';
   const on = DIGITS.filter((r) => picked.includes(r.id));
   const resolverOn = picked.includes('resolver');
@@ -258,7 +262,8 @@ export default function HireDigits({ done, picked, onPick, oktaPinned, onHire, o
 
       {openD ? (
         <DigitPanel
-          key={openD.id}
+          key={openD.id + ':' + (pinView ?? '')}
+          fresh={pinView === 'run'}
           d={openD}
           included={picked.includes(openD.id)}
           onInclude={(v) => onPick(v ? [...picked, openD.id] : picked.filter((x) => x !== openD.id))}
