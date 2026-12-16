@@ -97,7 +97,7 @@ export function Progress() {
     <div className="af">
       <header className="af-head">
         <h1>Monitor</h1>
-        <p>In your first 6 weeks, <b>your Digits resolved 1,284 tickets</b> and saved your team about 214 hours. Resolution on their own rose from 22% to 51%.</p>
+        <p>I've tracked your first 6 weeks: <b>your Digits resolved 1,284 tickets</b> and saved your team about 214 hours. Resolution on their own rose from 22% to 51%.</p>
       </header>
       <div className="an-stats af-stats">
         <div className="an-stat"><span className="an-stat-l">Resolution rate</span><span className="an-stat-v is-brand">51%</span><span className="an-stat-b">of tickets solved by Digits alone</span></div>
