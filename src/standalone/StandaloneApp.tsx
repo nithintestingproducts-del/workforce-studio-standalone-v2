@@ -3,6 +3,7 @@ import Shell from './Shell';
 import Home from './pages/Home';
 import Placeholder from './pages/Placeholder';
 import { Approvals } from './pages/AfterStory';
+import { SettingsPage, AdminPage, AutomationsPage } from './pages/Manage';
 import Digits from './pages/Digits';
 import Integrations from './pages/Integrations';
 import CustomIntegration from './pages/CustomIntegration';
@@ -21,18 +22,19 @@ export default function StandaloneApp() {
         <Route path="monitor/*" element={<Monitor />} />
         <Route path="usage" element={<Usage />} />
         <Route path="usage/:digitId" element={<UsageDigit />} />
-        <Route path="admin" element={<Admin />} />
+        <Route path="admin" element={<AdminPage />} />
+        <Route path="admin/workers" element={<Admin />} />
         <Route path="admin/:digitId" element={<AdminEdit />} />
         <Route path="chat" element={<Placeholder title="Chat" lede="Talk to your Digits. Ask for a report, give an instruction, or have one set something up." />} />
         <Route path="approvals" element={<Approvals />} />
         <Route path="integrations" element={<Integrations />} />
         <Route path="integrations/custom" element={<CustomIntegration />} />
         <Route path="digits" element={<Digits />} />
-        <Route path="automations" element={<Placeholder title="Automations" lede="What wakes a Digit, and what it may do on its own." />} />
+        <Route path="automations" element={<AutomationsPage />} />
         {/* Settings is a dialog opened from the navigation; its old address goes Home. */}
         <Route path="story/found" element={<Decoded />} />
         <Route path="story/workforce" element={<Placeholder title="Recommended workforce" lede="The Digits we recommend for your tickets." />} />
-        <Route path="settings" element={<Navigate to="/standalone/home" replace />} />
+        <Route path="settings" element={<SettingsPage />} />
         <Route path="*" element={<Navigate to="home" replace />} />
       </Route>
     </Routes>

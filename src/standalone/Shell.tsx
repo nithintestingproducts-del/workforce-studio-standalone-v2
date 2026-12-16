@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type MouseEvent } from 'react';
-import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Icon, IconButton, TextButton } from '@freshworks/dew-components';
 import { studioMark } from '../routes/discover/data';
 import { NavGroup, NavItem } from '../routes/discover/nav/NavBits';
@@ -106,10 +106,10 @@ export default function Shell() {
                 <NavGroup variant="quiet">
                   <NavItem to={`/standalone/${admin.id}`} icon={admin.icon} label={admin.label} />
                   <li>
-                    <button type="button" className={`dsc-nav-link sa-nav-btn${settingsOpen ? ' is-active' : ''}`} aria-haspopup="dialog" onClick={() => setSettingsOpen(true)}>
+                    <NavLink to="/standalone/settings" className="dsc-nav-link sa-nav-btn">
                       <Icon name={settings.icon as never} size="md" color="var(--color-icon-secondary)" />
                       <span className="dsc-nav-link-label">{settings.label}</span>
-                    </button>
+                    </NavLink>
                   </li>
                 </NavGroup>
               </div>

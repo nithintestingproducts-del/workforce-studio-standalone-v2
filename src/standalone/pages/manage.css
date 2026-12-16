@@ -1,0 +1,17 @@
+.mg { gap: var(--spacing-200); }
+.mg-card { border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--border-radius-large); background: var(--color-fill-surface); overflow: hidden; }
+.mg-card h2 { margin: 0; padding: var(--spacing-150) var(--spacing-200) var(--spacing-050); font-size: var(--fs-body-sm); font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); }
+.mg-row { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-200); padding: var(--spacing-125, 10px) var(--spacing-200); min-height: 44px; }
+.mg-card h2 + .mg-row, .mg-row + .mg-row { border-top: 1px solid var(--color-boundary-border-mildest); }
+.mg-card > .mg-row:first-child { border-top: 0; }
+.mg-row > div { display: grid; gap: 1px; min-width: 0; flex: 1; }
+.mg-row b { font-weight: var(--font-weight-semi-bold); }
+.mg-row span { color: var(--color-text-secondary); font-size: var(--fs-body-sm); }
+.mg-digit { justify-content: flex-start; }
+.mg-digit > div { flex: 1; }
+.mg-ok { color: var(--color-text-semantic-success, #00795c) !important; font-size: var(--fs-body-sm); }
+.mg-role { font-size: var(--fs-body-sm); }
+.mg-foot-row > span { flex: 1; }
+.mg-rec { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-200); padding: var(--spacing-150) var(--spacing-200); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--border-radius-large); background: var(--color-fill-semantic-info-mildest); }
+.mg-rec > div { display: grid; gap: 2px; }
+.mg-rec span { color: var(--color-text-secondary); font-size: var(--fs-body-sm); }
