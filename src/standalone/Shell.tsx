@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, Fragment, type MouseEvent } from 'react';
+import { useCallback, useEffect, useMemo, useState, type MouseEvent } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Icon, IconButton, TextButton } from '@freshworks/dew-components';
 import { studioMark } from '../routes/discover/data';
@@ -10,8 +10,10 @@ import { SPECIALISTS, deploySelection, dispatchStudio, getStudioState, type Work
 import '../routes/discover/discover.css';
 import '../routes/discover/rollout/launch/launch.css';
 import { ChatDock, type Dock } from './chat';
+import { freddy, useFreddy } from './freddy';
+import FreddyScriptView from './FreddyScript';
+import './freddy.css';
 import { navItems, user } from './data';
-import { PLAN, USED } from './analytics/data';
 import './analytics/analytics.css';
 import { SettingsDialog } from './SettingsDialog';
 import { seedExampleCrew } from './seed';
@@ -50,8 +52,9 @@ export default function Shell() {
     setDock({ kind: 'try', worker });
   }, []);
   const meet = useCallback((worker: WorkerId) => setDock({ kind: 'meet', worker }), []);
-  const value = useMemo(() => ({ open, meet }), [open, meet]);
-  const close = () => setDock(null);
+  const close = () => { setDock(null); freddy.set(null); };
+  const value = useMemo(() => ({ open, meet, close, isOpen: dock !== null }), [open, meet, dock]);
+  const script = useFreddy();
   // The Meet pane's own button opens the worker's Studio page. Standalone has none yet, so it leads to Home's setup instead.
   const onMeetClick = (event: MouseEvent<HTMLDivElement>) => {
     if (!(event.target as HTMLElement).closest('.lc-meet-foot button')) return;
@@ -64,7 +67,6 @@ export default function Shell() {
   const { pathname: navPath } = useLocation();
   const onMonitor = navPath.startsWith('/standalone/monitor');
   // Same split as Studio's sidebar: the performance pages (and their drill-ins) belong to Service Quality.
-  const onPerformance = onMonitor && !/^\/standalone\/monitor\/?(live.*)?$/.test(navPath);
   const main = navItems.filter((n) => n.id !== 'settings' && n.id !== 'chat' && n.id !== 'admin');
   const admin = navItems.find((n) => n.id === 'admin')!;
   const settings = navItems.find((n) => n.id === 'settings')!;
@@ -92,22 +94,14 @@ export default function Shell() {
                 {main.map((n) =>
                   n.id === 'monitor' ? (
                     // Studio's two Monitor items, as in its own sidebar: Monitor owns the live page, Service Quality the performance pages.
-                    <Fragment key={n.id}>
-                      <NavItem to="/standalone/monitor" icon={n.icon} label={n.label} active={onMonitor && !onPerformance} />
-                      <NavItem to="/standalone/monitor/performance" icon="Reports" label="Service Quality" active={onPerformance} />
-                    </Fragment>
+                    // Service Quality moves inside Monitor as a tab later; not a sidebar item for now.
+                    <NavItem key={n.id} to="/standalone/monitor" icon={n.icon} label={n.label} active={onMonitor} />
                   ) : (
                     <NavItem key={n.id} to={`/standalone/${n.id}`} icon={n.icon} mark={n.id === 'digits' ? <WorkerAvatar worker="concierge" size="xs" motion="none" /> : undefined} label={n.label} />
                   ),
                 )}
               </NavGroup>
               <div className="dsc-nav-last">
-                {/* Usage sits where the account's limits are watched, at the foot: one glance, one click to the Usage page. */}
-                <button type="button" className="sa-usage" onClick={() => navigate('/standalone/usage')} aria-label={`Usage: ${USED.toLocaleString('en-GB')} of ${PLAN.included.toLocaleString('en-GB')} work units used. Open Usage`}>
-                  <span className="sa-usage-t"><b>Usage</b><span>{Math.round((USED / PLAN.included) * 100)}%</span></span>
-                  <span className="sa-usage-bar" aria-hidden="true"><span style={{ width: `${Math.min(100, Math.round((USED / PLAN.included) * 100))}%` }} /></span>
-                  <span className="sa-usage-t"><span>{USED.toLocaleString('en-GB')} of {PLAN.included.toLocaleString('en-GB')} work units</span></span>
-                </button>
                 {/* Settings opens a dialog over the page, as Claude's and Cursor's do, rather than a page of its own. */}
                 <NavGroup variant="quiet">
                   <NavItem to={`/standalone/${admin.id}`} icon={admin.icon} label={admin.label} />
@@ -126,7 +120,7 @@ export default function Shell() {
               <Outlet />
             </div>
           </main>
-          {dock?.kind === 'try' ? <TryPane worker={dock.worker} onClose={close} /> : null}
+          {dock?.kind === 'try' ? <TryPane key={script ? 'script-' + script.key : 'try'} worker={dock.worker} onClose={close} script={script ? <FreddyScriptView /> : undefined} onScriptSend={(t) => freddy.say(t)} /> : null}
           {dock?.kind === 'meet' ? <div className="sa-dock" onClickCapture={onMeetClick}><MeetPane key={dock.worker} worker={dock.worker} onClose={close} /></div> : null}
         </div>
       </div>

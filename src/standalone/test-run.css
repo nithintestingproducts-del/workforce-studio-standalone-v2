@@ -1,0 +1,39 @@
+/* Step 4 of Get started, Test run. Reuses step 1/2 reading styles, step 3 avatars and the Usage stat row. */
+.s4t { gap: var(--spacing-200); }
+.s4t-count { color: var(--color-text-primary); font-variant-numeric: tabular-nums; }
+.s4t-tally { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--spacing-100) var(--spacing-300); font-size: var(--fs-body-sm); color: var(--color-text-secondary); }
+.s4t-tally li { display: inline-flex; align-items: center; gap: var(--spacing-075); }
+.s4t-tally b { color: var(--color-text-primary); font-variant-numeric: tabular-nums; }
+.s4t-dot { width: 8px; height: 8px; border-radius: 50%; }
+.s4t-dot.is-resolved { background: var(--color-fill-semantic-success-bold, #0a8f6a); }
+.s4t-dot.is-drafted { background: var(--color-fill-brand); }
+.s4t-dot.is-handed { background: var(--color-fill-semantic-warning-bold, #e5a000); }
+.s4t-feed { list-style: none; margin: 0; padding: 0; display: grid; min-height: 176px; align-content: start; }
+.s4t-row { display: flex; align-items: center; gap: var(--spacing-150); padding: var(--spacing-100) 0; border-top: 1px solid var(--color-boundary-border-mildest); animation: s1-in 260ms ease-out both; }
+.s4t-row:first-child { border-top: 0; }
+.s4t-by { flex: none; display: inline-flex; }
+.s4t-by > * + * { margin-left: -6px; }
+.s4t-t { flex: 1; min-width: 0; font-size: var(--fs-body); color: var(--color-text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s4t-id { color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.s4t-out { flex: none; font-size: var(--fs-body-sm); font-weight: var(--font-weight-medium); }
+.s4t-out.is-resolved { color: var(--color-text-semantic-success, #00795c); }
+.s4t-out.is-drafted { color: var(--color-text-brand); }
+.s4t-out.is-handed { color: var(--color-text-secondary); }
+.s4t-stats { padding: var(--spacing-100) 0; }
+.s4t-stats .an-stat-v { font-size: 28px; line-height: 36px; }
+.s4t-insight { padding: var(--spacing-150) var(--spacing-200) !important; border-radius: var(--border-radius-large); background: var(--color-fill-surface-subtle, #f7f8fa); font-size: var(--fs-body-sm) !important; }
+.s4t-insight b { color: var(--color-text-primary); font-weight: var(--font-weight-medium); }
+.s1-done-foot.s4t-foot { justify-content: space-between; }
+.s4t-quiet { font-size: var(--fs-body-sm); }
+@media (max-width: 640px) {
+  .s4t-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .s4t-stats .an-stat { padding: 0 var(--spacing-100); }
+  .s4t-out { white-space: nowrap; }
+  .s4t-row { flex-wrap: wrap; }
+}
+.s1-done-foot.s4t-complete { margin: var(--spacing-200) var(--spacing-200) 0; }
+.s4t-complete p { font-size: var(--fs-body) !important; color: var(--color-text-secondary); }
+.s4t-complete b { color: var(--color-text-primary); }
+/* Story bar: leave room so it never covers the last lines on a phone or a short window. */
+body:has(.story-bar) .sa-home { padding-bottom: 96px; }
+@media (max-width: 640px) { body:has(.story-bar) .sa-home { padding-bottom: 160px; } }

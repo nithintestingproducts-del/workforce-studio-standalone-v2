@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import Shell from './Shell';
 import Home from './pages/Home';
 import Placeholder from './pages/Placeholder';
+import { Approvals } from './pages/AfterStory';
 import Digits from './pages/Digits';
 import Integrations from './pages/Integrations';
 import CustomIntegration from './pages/CustomIntegration';
@@ -23,7 +24,7 @@ export default function StandaloneApp() {
         <Route path="admin" element={<Admin />} />
         <Route path="admin/:digitId" element={<AdminEdit />} />
         <Route path="chat" element={<Placeholder title="Chat" lede="Talk to your Digits. Ask for a report, give an instruction, or have one set something up." />} />
-        <Route path="approvals" element={<Placeholder title="Approvals" lede="Answer your Digits' questions and approve what they ask to do." />} />
+        <Route path="approvals" element={<Approvals />} />
         <Route path="integrations" element={<Integrations />} />
         <Route path="integrations/custom" element={<CustomIntegration />} />
         <Route path="digits" element={<Digits />} />

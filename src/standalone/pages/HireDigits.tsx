@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { SliderPanel, TextButton, Toggle } from '@freshworks/dew-components';
+import { TextButton, Toggle } from '@freshworks/dew-components';
 import WorkerAvatar from '../../components/WorkerAvatar';
 import { AppMark } from '../../routes/discover/jobs/AppMark';
-import { TraceStepRow } from '../../routes/discover/trace/TraceParts';
-import type { TraceStep } from '../../routes/discover/trace/data';
 import { IntegrationPanel } from '../integrations/Panel';
 import { findIntegration, integrationStore, useIntegrations } from '../integrations/store';
 import type { DigitId } from '../data';
+import { useChatDock } from '../chat';
+import { freddy, WORKER_OF, type FreddyView } from '../freddy';
 import '../connect-helpdesk.css';
 import '../connect-knowledge.css';
 import '../integrations/integrations.css';
@@ -17,8 +17,6 @@ import '../hire-digits.css';
 
 export type HireState = 'recommend' | 'done';
 export const HIRE_PINS = ['recommend', 'okta', 'done'];
-type View = 'about' | 'ticket' | 'running' | 'resolved' | 'chat';
-const VIEWS: View[] = ['about', 'ticket', 'running', 'resolved', 'chat'];
 
 /* Example data, consistent with screens 1 and 2: 12,847 tickets, 4,882 resolvable on their own, 2 of 3 gaps closed. */
 const fmt = (n: number) => n.toLocaleString('en-US');
@@ -59,120 +57,8 @@ const DIGITS: Digit[] = [
   },
 ];
 
-/* The sample ticket, and how the Digits solve it together. Mock data: nothing is created in Zendesk. */
-const TICKET = { id: '#4821', title: "Can't connect to VPN after macOS update", from: 'Priya Raman, Marketing', body: "Since this morning's macOS update the VPN won't connect. It says authentication failed. I have a client call at 11." };
-function steps(okta: boolean): TraceStep[] {
-  return [
-    { id: 'in', kind: 'received', title: 'Ticket ' + TICKET.id + ' received', time: '0:00', meta: 'From ' + TICKET.from, channel: 'Slack' },
-    { id: 'cls', kind: 'intent', title: 'Employee Concierge classified it', time: '0:04', meta: 'VPN and network · needs an account fix', badge: { label: '96%', tone: 'confidence' } },
-    { id: 'ho', kind: 'handoff', title: 'Handed to Ticket Resolver', time: '0:06', meta: 'Concierge answers questions. Resolver can fix accounts.' },
-    { id: 'kb', kind: 'investigate', title: 'Ticket Resolver asked Knowledge Curator for the fix', time: '0:21', meta: 'Got "Set up the VPN on macOS", drafted from 412 tickets', tools: [{ app: 'Confluence', action: 'VPN setup on macOS', endpoint: '' }] },
-    okta
-      ? { id: 'act', kind: 'investigate', title: 'Ticket Resolver reset the VPN sign-in in Okta', time: '0:48', meta: 'Identity checked first', tools: [{ app: 'Okta', action: 'Reset sign-in session', endpoint: '' }] }
-      : { id: 'act', kind: 'investigate', title: 'Ticket Resolver wrote a guided fix', time: '0:48', meta: 'Connect Okta and I reset the sign-in myself next time', bullets: ['Remove the old VPN profile', 'Reinstall VPN Client for macOS', 'Sign in again and approve on your phone'] },
-    { id: 'out', kind: 'confirm', title: 'Reply ready for Priya', time: '1:12', badge: { label: 'Test mode', tone: 'neutral' }, bubble: okta ? "Hi Priya, I've reset your VPN sign-in. Open VPN Client and sign in again; it will connect. Reply here if it doesn't." : "Hi Priya, the macOS update broke your VPN profile. Remove it, reinstall VPN Client and sign in again. It takes about 3 minutes." },
-  ];
-}
-
 const Arrow = () => <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>;
 const Tick = () => <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>;
-
-/** Explore: the Digit introduces itself, then you test it on a sample ticket or chat with it. */
-function DigitPanel({ d, included, onInclude, okta, view, setView, onClose, fresh }: {
-  fresh?: boolean;
-  d: Digit; included: boolean; onInclude: (on: boolean) => void; okta: boolean; view: View; setView: (v: View) => void; onClose: () => void;
-}) {
-  const all = steps(okta);
-  const [shown, setShown] = useState(view === 'resolved' ? all.length : view === 'running' ? (fresh ? 1 : 3) : 0);
-  const [asked, setAsked] = useState<string | null>(null);
-  useEffect(() => {
-    if (view !== 'running') return;
-    if (shown >= all.length) { const t = window.setTimeout(() => setView('resolved'), 500); return () => window.clearTimeout(t); }
-    const t = window.setTimeout(() => setShown((n) => n + 1), 1100);
-    return () => window.clearTimeout(t);
-  }, [view, shown, all.length, setView]);
-  const run = () => { setShown(1); setView('running'); };
-
-  return (
-    <SliderPanel open onOpenChange={(o) => { if (!o) onClose(); }}>
-      <SliderPanel.Content size="lg" placement="right" portalTarget={document.body} onClose={onClose} aria-label={d.name}>
-        <SliderPanel.Content.Heading
-          customHeader={(
-            <div className="tl-sheet-head s3p-head">
-              <div className="tl-sheet-head-row">
-                <WorkerAvatar worker={d.id} size="md" motion="none" />
-                <h3>{d.name}</h3>
-                <span className="s3p-include"><Toggle size="small" checked={included} onChange={onInclude} label="Include in hire" /></span>
-              </div>
-              <p>{view === 'about' ? d.value : view === 'chat' ? 'Ask me anything about how I work.' : 'Sample ticket, test mode. Nothing is sent to anyone.'}</p>
-            </div>
-          )}
-        />
-        <SliderPanel.Content.Body>
-          {view === 'about' ? (
-            <div className="s3p">
-              <p className="s3p-intro">{d.intro}</p>
-              <section className="s3p-sec"><h4>What I do</h4><ul className="s3p-list is-do">{d.can.map((t) => <li key={t}><span aria-hidden="true"><Tick /></span>{t}</li>)}</ul></section>
-              <section className="s3p-sec"><h4>What I won't do</h4><ul className="s3p-list is-wont">{d.wont.map((t) => <li key={t}><span aria-hidden="true" />{t}</li>)}</ul></section>
-            </div>
-          ) : view === 'ticket' ? (
-            <div className="s3p">
-              <article className="s3p-ticket">
-                <div className="s3p-ticket-h"><span className="s3p-ticket-id">{TICKET.id}</span><b>{TICKET.title}</b></div>
-                <p className="s3p-ticket-from">{TICKET.from} · via Slack</p>
-                <p>{TICKET.body}</p>
-              </article>
-              <p className="s3p-quiet">I'll work it with Ticket Resolver and Knowledge Curator, the way we would on a real ticket.</p>
-            </div>
-          ) : view === 'chat' ? (
-            <div className="s3p s3p-chat">
-              <div className="dsc-trace-bubble s3p-bot"><p>{d.intro} What would you like to know?</p></div>
-              {asked ? (
-                <>
-                  <div className="s3p-me"><p>{asked}</p></div>
-                  <div className="dsc-trace-bubble s3p-bot"><p>{d.reply}</p></div>
-                </>
-              ) : (
-                <div className="s3p-asks">{d.ask.map((q) => <button key={q} type="button" className="s3p-ask" onClick={() => setAsked(q)}>{q}</button>)}</div>
-              )}
-            </div>
-          ) : (
-            <div className="s3p">
-              {view === 'resolved' ? (
-                <p className="s3p-result"><span aria-hidden="true"><Tick /></span><span><b>Resolved in 1m 12s</b>, in test mode. Nothing sent to Priya.</span></p>
-              ) : (
-                <p className="s3p-running"><span className="s1-spin" aria-hidden="true" />Working {TICKET.id} in test mode</p>
-              )}
-              <ol className="dsc-trace-steps s3p-steps" aria-live="polite">
-                {all.slice(0, view === 'resolved' ? all.length : shown).map((s, i, arr) => <TraceStepRow key={s.id} step={s} last={i === arr.length - 1} />)}
-              </ol>
-            </div>
-          )}
-        </SliderPanel.Content.Body>
-        <SliderPanel.Content.Footer className="tl-sheet-foot">
-          {view === 'about' ? (
-            <>
-              <TextButton variant="secondary" type="button" onClick={() => setView('chat')}>Chat with me</TextButton>
-              <TextButton variant="primary" type="button" onClick={() => setView('ticket')}>Test on a sample ticket</TextButton>
-            </>
-          ) : view === 'ticket' ? (
-            <>
-              <TextButton variant="secondary" type="button" onClick={() => setView('about')}>Back</TextButton>
-              <TextButton variant="primary" type="button" onClick={run}>Run test</TextButton>
-            </>
-          ) : view === 'resolved' ? (
-            <>
-              <TextButton variant="secondary" type="button" onClick={() => setView('about')}>Back</TextButton>
-              <TextButton variant="primary" type="button" onClick={onClose}>Done</TextButton>
-            </>
-          ) : (
-            <TextButton variant="secondary" type="button" onClick={() => { setAsked(null); setView('about'); }}>Back</TextButton>
-          )}
-        </SliderPanel.Content.Footer>
-      </SliderPanel.Content>
-    </SliderPanel>
-  );
-}
 
 export default function HireDigits({ done, picked, onPick, oktaPinned, onHire, onNext, nextValue, pinDigit, pinView }: {
   done: boolean; picked: DigitId[]; onPick: (ids: DigitId[]) => void; oktaPinned: boolean;
@@ -181,18 +67,30 @@ export default function HireDigits({ done, picked, onPick, oktaPinned, onHire, o
   const { status } = useIntegrations();
   const okta = findIntegration(integrationStore.get(), 'okta');
   const [panel, setPanel] = useState(false);
-  const [open, setOpen] = useState<DigitId | null>(DIGITS.some((d) => d.id === pinDigit) ? (pinDigit as DigitId) : null);
-  const pinnedView = (v?: string | null): View => (v === 'run' ? 'running' : VIEWS.includes(v as View) ? (v as View) : 'about');
-  const [view, setView] = useState<View>(pinnedView(pinView));
-  /* Story mode and deep links move the panel by changing ?d3 / ?v3. */
-  useEffect(() => { setOpen(DIGITS.some((d) => d.id === pinDigit) ? (pinDigit as DigitId) : null); setView(pinnedView(pinView)); }, [pinDigit, pinView]);
+  const dock = useChatDock();
   const oktaOn = oktaPinned || status('okta') === 'connected';
   const on = DIGITS.filter((r) => picked.includes(r.id));
   const resolverOn = picked.includes('resolver');
   const total = RESOLVE + (oktaOn && resolverOn ? OKTA_MORE : 0);
   const valueOf = (d: Digit) => (oktaOn && d.valueOkta ? d.valueOkta : d.value);
-  const openD = DIGITS.find((d) => d.id === open) ?? null;
-  const explore = (id: DigitId) => { setView('about'); setOpen(id); };
+  const show = (id: DigitId, view: FreddyView) => { freddy.set({ digit: id, view, included: picked.includes(id), okta: oktaOn }); dock.open(WORKER_OF[id]); };
+  const explore = (id: DigitId) => show(id, 'about');
+  const enable = (id: DigitId) => {
+    const on = picked.includes(id);
+    onPick(on ? picked.filter((x) => x !== id) : [...picked, id]);
+    if (!on) show(id, 'enabled');
+  };
+  useEffect(() => () => { if (freddy.get()) freddy.set(null); }, []);
+  /* Story mode and deep links drive the Freddy pane through ?d3 / ?v3. */
+  useEffect(() => {
+    if (pinDigit && DIGITS.some((d) => d.id === pinDigit)) {
+      const v = (pinView === 'run' ? 'run' : ['about', 'enabled', 'ticket', 'resolved', 'chat'].includes(pinView ?? '') ? pinView : 'about') as FreddyView;
+      show(pinDigit as DigitId, v);
+    } else if (pinDigit === null || pinDigit === undefined) {
+      if (freddy.get()) { freddy.set(null); dock.close(); }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pinDigit, pinView]);
 
   if (done) {
     return (
@@ -235,7 +133,10 @@ export default function HireDigits({ done, picked, onPick, oktaPinned, onHire, o
                 <span className="s3h-does">{r.does}</span>
                 <span className="s3h-val">{valueOf(r)}</span>
               </div>
-              <TextButton variant="secondary" size="mini" type="button" onClick={() => explore(r.id)}>Explore</TextButton>
+              <span className="s3h-btns">
+                <Toggle size="small" checked={isOn} aria-label={(isOn ? 'Disable ' : 'Enable ') + r.name} onChange={() => enable(r.id)} />
+                <TextButton variant="secondary" size="mini" type="button" onClick={() => explore(r.id)}>Explore</TextButton>
+              </span>
             </li>
           );
         })}
@@ -260,19 +161,6 @@ export default function HireDigits({ done, picked, onPick, oktaPinned, onHire, o
         <TextButton variant="primary" type="button" disabled={!on.length} onClick={onHire}>{on.length > 1 ? 'Hire ' + on.length + ' Digits' : on.length === 1 ? 'Hire 1 Digit' : 'Hire Digits'}</TextButton>
       </div>
 
-      {openD ? (
-        <DigitPanel
-          key={openD.id + ':' + (pinView ?? '')}
-          fresh={pinView === 'run'}
-          d={openD}
-          included={picked.includes(openD.id)}
-          onInclude={(v) => onPick(v ? [...picked, openD.id] : picked.filter((x) => x !== openD.id))}
-          okta={oktaOn}
-          view={view}
-          setView={setView}
-          onClose={() => setOpen(null)}
-        />
-      ) : null}
       {panel && okta ? <IntegrationPanel app={okta} blockedBy={null} onClose={() => setPanel(false)} onDisconnect={() => setPanel(false)} onNote={() => undefined} /> : null}
     </div>
   );

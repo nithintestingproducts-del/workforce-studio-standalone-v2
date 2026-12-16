@@ -4,8 +4,8 @@ import type { DigitId, HelpdeskId } from './data';
 export type StepId = 'helpdesk' | 'knowledge' | 'digits' | 'test';
 export const STEP_ORDER: StepId[] = ['helpdesk', 'knowledge', 'digits', 'test'];
 /** The test run is shown as coming soon, so setup is ready after the first three. */
-export const REQUIRED: StepId[] = ['helpdesk', 'knowledge', 'digits'];
-export const COMING_SOON: StepId[] = ['test'];
+export const REQUIRED: StepId[] = ['helpdesk', 'knowledge', 'digits', 'test'];
+export const COMING_SOON: StepId[] = [];
 
 export type KnowledgeState = 'idle' | 'declined' | 'allowed';
 
@@ -36,8 +36,8 @@ export const doneCount = (s: SetupState) => REQUIRED.filter((id) => isDone(s, id
 export function lockedReason(s: SetupState, id: StepId): string | null {
   if (id === 'helpdesk') return null;
   if (!isDone(s, 'helpdesk')) return 'Set up your helpdesk first.';
-  if (id === 'test' && !isDone(s, 'knowledge')) return 'Connect your articles first.';
-  if (id === 'test' && !isDone(s, 'digits')) return 'Hire at least one Digit first.';
+  if (id === 'test' && !isDone(s, 'knowledge')) return 'Connect your knowledge sources so Digits replay your tickets with every answer.';
+  if (id === 'test' && !isDone(s, 'digits')) return 'Hire the Digits that fit your tickets, then see what they resolve on a test run.';
   return null;
 }
 

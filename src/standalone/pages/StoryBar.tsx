@@ -20,6 +20,13 @@ export const STORY: { q: string; label: string }[] = [
   { q: 's3=recommend&d3=concierge&v3=resolved', label: 'Resolved in test mode' },
   { q: 's3=recommend', label: 'Hire the workforce' },
   { q: 's3=done', label: 'Hired, in test mode' },
+  { q: 's4=proposal', label: 'Test run on your tickets' },
+  { q: 's4=running', label: 'Replaying 200 tickets' },
+  { q: 's4=result', label: 'Test run results' },
+  { q: 's4=complete', label: 'Get started complete' },
+  { q: 's5=inbox', label: 'Approvals: your Digits learn' },
+  { q: 's6=solved', label: 'A ticket solved in Zendesk' },
+  { q: 's7=progress', label: 'Your progress' },
 ];
 
 export default function StoryBar({ onRestart }: { onRestart: () => void }) {

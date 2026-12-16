@@ -356,7 +356,7 @@ export function HeadButton({ tip, children }: { tip: string; children: ReactNode
 }
 
 /** The right-hand pane that lets you try a worker: a dry run through the Digits you set up. Nothing is created or sent. */
-export function TryPane({ worker, onClose }: { worker: WorkerId; onClose: () => void }) {
+export function TryPane({ worker, onClose, script, onScriptSend }: { worker: WorkerId; onClose: () => void; script?: ReactNode; onScriptSend?: (text: string) => void }) {
   const info = workerById(worker);
   const name = info.name;
   const chat = useChat(worker);
@@ -421,7 +421,7 @@ export function TryPane({ worker, onClose }: { worker: WorkerId; onClose: () => 
         {/* Who is being tested, once a test has started (hidden before, as in the Figma). Clear and Minimize sit together on the right.
             Minimizing closes the pane and keeps the test, which the page's button picks up again. */}
         <span className="tr-id">
-          {started ? (
+          {started || script ? (
             <span className="tr-settle">
               <WorkerAvatar worker={WORKER_SLUG[worker]} size={16} motion="none" expression={chat.busy ? 'working' : 'default'} />
               <b>{name}</b>
@@ -431,7 +431,7 @@ export function TryPane({ worker, onClose }: { worker: WorkerId; onClose: () => 
         {worker === 'wc' && started ? <LinkedWorkers variant="header" /> : null}
         <span className="tr-head-actions">
           {/* A worker's preview runs its draft, so what you are editing is what you try. Concierge's runs the live versions, said with its linked workers. */}
-          {isDraft ? <span className="tr-draft-tag"><Tag variant="normal">Testing your draft</Tag></span> : null}
+          {isDraft && !script ? <span className="tr-draft-tag"><Tag variant="normal">Testing your draft</Tag></span> : null}
           <HeadButton tip="Clear conversation. Start the test over."><IconButton iconName="ClearConversation" withBackground={false} aria-label="Clear conversation" disabled={!started} onClick={reset} /></HeadButton>
           <HeadButton tip="Minimize. The test is kept."><IconButton iconName="custom" iconSrc={minimizeIcon} withBackground={false} aria-label="Minimize" onClick={onClose} /></HeadButton>
         </span>
@@ -439,6 +439,8 @@ export function TryPane({ worker, onClose }: { worker: WorkerId; onClose: () => 
 
       {blocked ? (
         <div className="tr-log" ref={log}><NeedsAWorker onChoose={() => { onClose(); navigate(workerPath('wc', 'channels')); }} /></div>
+      ) : script ? (
+        <div className="tr-log" ref={log}>{script}</div>
       ) : started ? (
         <div className="tr-log" ref={log} aria-live="polite">
           {chat.msgs.map((msg) => {
@@ -456,7 +458,7 @@ export function TryPane({ worker, onClose }: { worker: WorkerId; onClose: () => 
 
       {/* The box stays while a run works, as in the Figma; Send waits until the answer is in. */}
       {/* Keyed by the thread, so Clear conversation also empties the box, as Reset always has. */}
-      {blocked ? null : <Composer key={chat.current?.id ?? 'new'} busy={chat.busy} input={input} onSend={(text, files) => void sendMessage(worker, text, files)} />}
+      {blocked ? null : <Composer key={chat.current?.id ?? 'new'} busy={chat.busy} input={input} onSend={(text, files) => { if (script && onScriptSend) onScriptSend(text); else void sendMessage(worker, text, files); }} />}
     </aside>
   );
 }

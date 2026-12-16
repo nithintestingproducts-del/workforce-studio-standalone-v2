@@ -1,0 +1,44 @@
+/* Get started conversations inside the existing Freddy (Try) pane. Uses the pane's own hero, answer and suggestion styles. */
+.fp { display: flex; flex-direction: column; gap: var(--spacing-200); }
+.fp-start { padding-bottom: 0; min-height: 0; }
+.fp-msg { display: grid; gap: var(--spacing-100); }
+.fp-msg p { margin: 0; }
+.fp-me { align-self: flex-end; }
+.fp-sec h4 { margin: 0 0 var(--spacing-075); font-size: var(--fs-body-sm); font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); }
+.fp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-075); font-size: var(--fs-body); line-height: 20px; color: var(--color-text-primary); }
+.fp-list li { display: flex; gap: var(--spacing-100); align-items: flex-start; }
+.fp-list li > span { flex: none; display: inline-grid; place-items: center; width: 16px; height: 20px; }
+.fp-list.is-do li > span { color: var(--color-icon-semantic-success, #00795c); }
+.fp-list.is-wont li > span::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--color-icon-secondary, #647a8e); }
+.fp-chips { margin-top: var(--spacing-050); }
+.fp-thread { padding-top: var(--spacing-100); }
+.fp-ticket { display: grid; gap: 2px; padding: var(--spacing-150); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--border-radius-large); background: var(--color-fill-surface); }
+.fp-ticket-h { display: flex; gap: var(--spacing-100); align-items: baseline; flex-wrap: wrap; }
+.fp-ticket-h span { color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.fp-ticket-from, .fp-quiet { color: var(--color-text-secondary); font-size: var(--fs-body-sm); }
+.fp-result, .fp-running { display: flex !important; align-items: center; gap: var(--spacing-100); }
+.fp-result > span:first-child { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; color: var(--color-icon-semantic-success, #00795c); background: var(--color-fill-semantic-success-mildest, #e5f5ef); }
+.fp-steps { margin: var(--spacing-100) 0 0; }
+
+/* Content is centred in the white card while the Freddy pane is closed; it shifts with the pane when open. */
+.dsc.sa .dsc-center-inner { margin: 0 auto; }
+.sa-hello-acts { display: flex; align-items: center; gap: var(--spacing-100); }
+.s3h-btns { flex: none; display: inline-flex; gap: var(--spacing-075); }
+.s3h-btns button[aria-pressed="true"] { color: var(--color-text-semantic-success, #00795c); }
+@media (max-width: 640px) { .sa-hello { flex-wrap: wrap; } .s3h-btns { margin-left: auto; } }
+/* Keep the intro, both lists and the chips in view without scrolling. */
+.fp-start .tp-hero { gap: var(--spacing-100); min-height: 0; }
+.fp-start .tp-hero-mark { transform: scale(0.75); }
+.fp { gap: var(--spacing-150); }
+.fp .fp-sec h4 { margin-bottom: var(--spacing-050); }
+.fp .fp-list { gap: var(--spacing-050); }
+.fp-chips { display: flex; flex-wrap: wrap; gap: var(--spacing-075); }
+.fp-chips li { flex: none; }
+.fp-start .tp-hero-mark { transform: scale(0.62); margin: -10px 0; }
+.fp-chips li button { width: auto; }
+.fp-chips li button { padding-left: var(--spacing-100); padding-right: var(--spacing-100); }
+.fp .fp-start .tp-hero-mark { height: 42px; display: grid; place-items: center; margin: 0; }
+.tr-log:has(.fp) { padding-top: var(--spacing-100); }
+/* The pane's composer is the Studio one; keep its one-line height if it was measured while the pane was still opening. */
+.dsc.sa .tp-box textarea:placeholder-shown { height: 20px !important; }
+.s3h-btns { align-items: center; }
