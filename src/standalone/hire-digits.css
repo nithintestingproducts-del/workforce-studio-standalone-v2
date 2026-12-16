@@ -18,3 +18,38 @@
 .s3h-avatars > * + * { margin-left: -6px; }
 .s3h-title { margin: 0; font-size: var(--fs-body); font-weight: var(--font-weight-semi-bold); color: var(--color-text-primary); }
 .dsc.sa .ss-step.is-open .ss-step-b.s1-step-b:has(.s3h) { padding-left: calc(var(--spacing-200) + 28px + var(--spacing-200)); padding-bottom: var(--spacing-200); }
+
+/* Step 3 rows: name, what it does, one number, Explore. */
+.s3h-does { white-space: normal !important; overflow: visible !important; color: var(--color-text-secondary); }
+.s3h-val { white-space: normal !important; color: var(--color-text-primary) !important; font-weight: var(--font-weight-medium); }
+.s3h-out { font-weight: var(--font-weight-regular, 400); color: var(--color-text-secondary); }
+.s3h-row { align-items: center; }
+
+/* Explore panel */
+.s3p-head .tl-sheet-head-row { align-items: center; }
+.s3p-include { margin-left: auto; font-size: var(--fs-body-sm); }
+.s3p { display: grid; gap: var(--spacing-250, 20px); padding-top: var(--spacing-100); font-size: var(--fs-body); line-height: 22px; color: var(--color-text-primary); }
+.s3p-intro { margin: 0; font-size: var(--fs-body); }
+.s3p-sec { display: grid; gap: var(--spacing-100); }
+.s3p-sec h4 { margin: 0; font-size: var(--fs-body-sm); font-weight: var(--font-weight-semi-bold); color: var(--color-text-secondary); }
+.s3p-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-100); }
+.s3p-list li { display: flex; align-items: flex-start; gap: var(--spacing-100); }
+.s3p-list.is-do li > span { flex: none; margin-top: 4px; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; color: var(--color-icon-semantic-success, #00795c); background: var(--color-fill-semantic-success-mildest, #e5f5ef); }
+.s3p-list.is-do li > span svg { width: 10px; height: 10px; }
+.s3p-list.is-wont li > span { flex: none; margin-top: 10px; width: 6px; height: 6px; margin-left: 5px; margin-right: 5px; border-radius: 50%; background: var(--color-text-secondary); opacity: 0.5; }
+.s3p-ticket { display: grid; gap: var(--spacing-075); padding: var(--spacing-200); border: 1px solid var(--color-boundary-border-mildest); border-radius: var(--border-radius-large); }
+.s3p-ticket p { margin: 0; }
+.s3p-ticket-h { display: flex; align-items: baseline; gap: var(--spacing-100); }
+.s3p-ticket-id { font-size: var(--fs-body-sm); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.s3p-ticket-from { font-size: var(--fs-body-sm); color: var(--color-text-secondary); }
+.s3p-quiet { margin: 0; font-size: var(--fs-body-sm); color: var(--color-text-secondary); }
+.s3p-running, .s3p-result { margin: 0; display: flex; align-items: center; gap: var(--spacing-100); font-size: var(--fs-body); }
+.s3p-result > span:first-child { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; color: var(--color-icon-semantic-success, #00795c); background: var(--color-fill-semantic-success-mildest, #e5f5ef); }
+.s3p-steps { margin: 0; }
+.s3p-chat { gap: var(--spacing-150); }
+.s3p-bot { max-width: 85%; margin: 0 !important; }
+.s3p-me { justify-self: end; max-width: 80%; padding: var(--spacing-100) var(--spacing-150); border-radius: var(--border-radius-large); background: var(--color-fill-brand, #2c5cc5); color: #fff; }
+.s3p-me p { margin: 0; }
+.s3p-asks { display: flex; flex-wrap: wrap; gap: var(--spacing-100); }
+.s3p-ask { font: inherit; font-size: var(--fs-body-sm); padding: var(--spacing-075) var(--spacing-150); border-radius: 999px; border: 1px solid var(--color-boundary-border-mild, #cfd7df); background: #fff; color: var(--color-text-primary); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .s3p-ask:hover { border-color: var(--color-boundary-brand); } }

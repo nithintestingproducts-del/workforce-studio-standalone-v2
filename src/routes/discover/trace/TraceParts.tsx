@@ -93,7 +93,7 @@ function handoffWorker(step: TraceStep) {
   return workers.find((worker) => step.title.includes(worker.name)) ?? null;
 }
 
-function TraceStepRow({ step, last }: { step: TraceStep; last: boolean }) {
+export function TraceStepRow({ step, last }: { step: TraceStep; last: boolean }) {
   const icon = stepIcon(step.kind);
   const toWorker = handoffWorker(step);
   const realApp = toWorker ? undefined : step.tools?.[0]?.app ?? step.channel;

@@ -96,7 +96,7 @@ export default function Home() {
 
   const doneLine: Record<StepId, string> = {
     helpdesk: `${helpdeskName} connected.`,
-    knowledge: `${ARTICLE_COUNT} articles connected, read only.`,
+    knowledge: s2 === 'done' || pinned3 !== null ? `${joinNames(sources)} connected.` : `${ARTICLE_COUNT} articles connected, read only.`,
     digits: `${joinNames(hired)} hired.`,
     test: '',
   };
@@ -110,6 +110,8 @@ export default function Home() {
       onHire={() => { actions.hire(hirePick); goS3('done'); }}
       onNext={() => undefined}
       nextValue={VALUE.test}
+      pinDigit={params.get('d3')}
+      pinView={params.get('v3')}
     />
   );
 
@@ -211,7 +213,7 @@ export default function Home() {
                       <span className="ss-step-t">Step {i + 1}: {TITLES[id]}</span>
                       <span className="ss-step-s">Coming soon</span>
                     </button>
-                    <p className="ss-step-note">{VALUE.test}</p>
+                    {s3 === 'done' ? null : <p className="ss-step-note">{VALUE.test}</p>}
                   </li>
                 );
               }
